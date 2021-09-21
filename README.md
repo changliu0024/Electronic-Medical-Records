@@ -9,8 +9,7 @@ Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app w
 ## Dependencies
 
 ```
-npm install -g @angular/cli
-npm install firebase @angular/fire
+@angular/fire
 ```
 
 ## Code scaffolding
