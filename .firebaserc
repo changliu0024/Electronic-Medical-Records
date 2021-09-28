@@ -1,0 +1,11 @@
+{
+  "targets": {
+    "calvin-emr": {
+      "hosting": {
+        "calvin-emr": [
+          "calvin-emr"
+        ]
+      }
+    }
+  }
+}
