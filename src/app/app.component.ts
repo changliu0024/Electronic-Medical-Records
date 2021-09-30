@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PatientHeaderComponent } from './patient-header/patient-header.component';
 
 @Component({
   selector: 'app-root',
