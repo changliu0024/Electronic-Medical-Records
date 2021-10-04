@@ -1,0 +1,87 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 200px;
+}
+
+.sidenav .mat-toolbar {
+  background: inherit;
+}
+
+.mat-toolbar.mat-primary {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#nav-button-container {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.logo {
+  height: 50px;
+  width: 125px;
+  margin-top: 8px;
+}
+
+.about {
+  margin-right: 15px;
+}
+
+.analyze {
+  border: 1px solid black;
+  border-radius: 20px;
+}
+
+@media only screen and (max-width: 599px) {
+  #nav-button-container {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  .sidenav,
+  .drawerbutton {
+    display: none;
+  }
+}
+
+// ------------ Zach's Code Below -----------
+
+// mat-toolbar {
+//   background: #004a9f;
+//   color: white;
+// }
+
+// mat-sidenav {
+//   margin: 16px;
+//   width: 200px;
+//   border-right: none;
+//   background: #002b5c;
+//   color: white;
+//   border-radius: 10px;
+//   padding: 16px;
+//   text-align: center;
+// }
+
+// .content {
+//   height: calc(100vh - 98px);
+//   border-radius: 10px;
+//   margin: 16px;
+//   margin-left: 32px;
+
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+
+//   font-size: 2rem;
+//   color: lightgray;
+// }
+
+// mat-sidenav-container {
+//   height: calc(100vh - 65px);
+// }

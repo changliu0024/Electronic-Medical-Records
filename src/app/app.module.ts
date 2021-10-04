@@ -1,27 +1,41 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatButtonModule } from '@angular/material/button';
 
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PatientHeaderComponent } from './patient-header/patient-header.component';
-import { MainContainerComponent } from './main-container/main-container.component';
+import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { LoginComponent } from './nav-pages/login/login.component';
+import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
+import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
+import { HomeComponent } from './home/home.component';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    PatientHeaderComponent,
-    MainContainerComponent
-  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
+    MatButtonModule,
     MatToolbarModule,
     MatSidenavModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    MatIconModule,
+    MatListModule
+  ],
+  declarations: [
+    AppComponent,
+    PatientHeaderComponent,
+    MainNavComponent,
+    LoginComponent,
+    AboutUsComponent,
+    PageNotFoundComponent,
+    HomeComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]
