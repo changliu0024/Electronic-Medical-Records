@@ -22,10 +22,13 @@
   justify-content: flex-end;
 }
 
+#emr-nav-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .logo {
-  height: 50px;
-  width: 125px;
-  margin-top: 8px;
+  width: 20%;
 }
 
 .about {
