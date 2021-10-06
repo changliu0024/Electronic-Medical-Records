@@ -6,6 +6,7 @@ import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found
 import { HomeComponent } from './home/home.component';
 
 const appRoutes: Routes = [
+  { path: '', component: HomeComponent },
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'about-us', component: AboutUsComponent },
