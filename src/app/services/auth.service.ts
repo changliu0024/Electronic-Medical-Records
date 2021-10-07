@@ -1,25 +1,25 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+
+// New angular and firebase require compat layer to follow old tutorials
 import { AngularFirestore } from '@angular/fire/compat/firestore'
-import * as firebase from 'firebase/app';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth'
 import { Observable } from 'rxjs';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  constructor(
-    private Auth: AngularFireAuth,
-    private router: Router) {}
+  constructor(private router: Router) {}
     
-
   login(email: string, password: string) {
-    this.Auth.signInWithEmailAndPassword(email, password)
-    .then(value => {
+    const auth = getAuth();
+    const result = signInWithEmailAndPassword(auth, email, password)
+
+    result.then(value => {
       console.log('Nice, it worked!');
-      this.router.navigateByUrl('/profile');
+      this.router.navigateByUrl('/home');
     })
     .catch(err => {
       console.log('Something went wrong: ', err.message);
@@ -27,35 +27,37 @@ export class AuthService {
   }
 
   emailSignup(email: string, password: string) {
-    this.Auth.createUserWithEmailAndPassword(email, password)
-    .then(value => {
+    const auth = getAuth();
+    const result = createUserWithEmailAndPassword(auth, email, password)
+
+    result.then(value => {
      console.log('Sucess', value);
-     this.router.navigateByUrl('/profile');
+     this.router.navigateByUrl('/home');
     })
     .catch(error => {
       console.log('Something went wrong: ', error);
     });
   }
 
-  googleLogin() {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    return this.oAuthLogin(provider)
-      .then(value => {
-     console.log('Sucess', value),
-     this.router.navigateByUrl('/profile');
-   })
-    .catch(error => {
+  async googleLogin() {
+    const auth = getAuth();
+    const provider = new GoogleAuthProvider();
+
+    try {
+      const value = await signInWithPopup(auth, provider);
+      console.log('Sucess', value),
+        this.router.navigateByUrl('/home');
+    } catch (error) {
       console.log('Something went wrong: ', error);
-    });
+    }
   }
 
   logout() {
-    this.Auth.signOut().then(() => {
+    const auth = getAuth();
+    const result = signOut(auth)
+    
+    result.then(() => {
       this.router.navigate(['/']);
     });
-  }
-
-  private oAuthLogin(provider: unknown) {
-    return this.Auth.signInWithPopup(provider);
   }
 }

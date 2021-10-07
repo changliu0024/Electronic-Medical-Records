@@ -22,9 +22,10 @@ import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found
 import { HomeComponent } from './home/home.component';
 
 // Firebase
-// import { AngularFireModule } from "@angular/fire/compat";
-// import { AngularFireAuthModule } from "@angular/fire/compat/auth";
-// import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
+import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
+import { AngularFireAuthModule } from "@angular/fire/compat/auth";
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
+import { initializeApp } from "firebase/app";
 
 // Firebase DB configuration
 // TODO: Move config information to configuration file down the line
@@ -37,9 +38,14 @@ const firebaseConfig = {
   appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
   measurementId: "G-RKYF0QG1YN"
 };
+initializeApp(firebaseConfig);
 
 @NgModule({
   imports: [
+    AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
+    AngularFirestoreModule, // imports firebase/firestore, only needed for database features
+    AngularFireAuthModule, // imports firebase/auth, only needed for auth features
+
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
