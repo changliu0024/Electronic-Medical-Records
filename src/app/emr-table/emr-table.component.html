@@ -8,7 +8,7 @@
 <table mat-table [dataSource]="data">
   <ng-container matColumnDef="daytime">
     <th mat-header-cell *matHeaderCellDef> Day/Time </th>
-    <td mat-cell *matCellDef="let datum"> {{datum.day}} {{datum.time}}</td>
+    <td mat-cell *matCellDef="let datum">{{datum.date}}</td>
   </ng-container>
 
   <ng-container matColumnDef="orders">
