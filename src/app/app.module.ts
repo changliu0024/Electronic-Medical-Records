@@ -9,6 +9,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -37,6 +38,7 @@ import { ProviderChartsTabComponent } from './provider-charts-tab/provider-chart
     MatTabsModule,
     MatTableModule,
     MatMenuModule,
+    ReactiveFormsModule,
   ],
   declarations: [
     AppComponent,
