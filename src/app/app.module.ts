@@ -28,7 +28,7 @@ import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 
 // Firebase DB configuration
-// TODO: Move config information to configuration file down the line
+// TODO: Move config information to a separate configuration file down the line
 const firebaseConfig = {
   apiKey: "AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw",
   authDomain: "calvin-emr.firebaseapp.com",
@@ -38,6 +38,7 @@ const firebaseConfig = {
   appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
   measurementId: "G-RKYF0QG1YN"
 };
+// Initialize firebase
 initializeApp(firebaseConfig);
 
 @NgModule({

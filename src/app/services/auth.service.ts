@@ -12,7 +12,7 @@ import { Observable } from 'rxjs';
 export class AuthService {
 
   constructor(private router: Router) {}
-    
+  
   login(email: string, password: string) {
     const auth = getAuth();
     const result = signInWithEmailAndPassword(auth, email, password)
@@ -55,7 +55,7 @@ export class AuthService {
   logout() {
     const auth = getAuth();
     const result = signOut(auth)
-    
+
     result.then(() => {
       this.router.navigate(['/']);
     });
