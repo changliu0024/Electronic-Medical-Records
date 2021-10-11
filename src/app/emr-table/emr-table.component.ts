@@ -1,5 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-
+import { Component, Input, OnInit, SimpleChange } from '@angular/core';
 import { ProviderOrder } from '../provider-order';
 
 @Component({
@@ -9,12 +8,22 @@ import { ProviderOrder } from '../provider-order';
 })
 export class EmrTableComponent implements OnInit {
 
-  constructor() { }
-
   @Input() columns: string[] = ["no columns"];
   @Input() data: any[] = [];
 
+  constructor() { }
+
   ngOnInit(): void {
+  }
+
+  // Updates component if the "data" param changes
+  ngOnChanges(changes: SimpleChange) {
+  }
+
+  deleteOrder(order: ProviderOrder) {
+    this.data = this.data.filter((o) => {
+      return o.id != order.id;
+    })
   }
 
 }
