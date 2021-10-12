@@ -1,9 +1,15 @@
 <form [formGroup]="providerOrderForm" (ngSubmit)="addNewOrder()">
-  <label for="order">Order: </label>
-  <textarea id="order" type="text" cols="40" rows="5" formControlName="order"></textarea>
+  <div class="order-container">
+    <label for="order">Order: </label>
+    <textarea id="order" type="text" cols="40" rows="5" formControlName="order"></textarea>
+  </div>
 
-  <label for="signature">Signature: </label>
-  <input id="signature" type="text" formControlName="signature">
+  <div class="signature-container">
+    <label for="signature">Signature: </label>
+    <input id="signature" type="text" formControlName="signature">
+  </div>
 
-  <button type="submit" [disabled]="!providerOrderForm.valid">Add Order</button>
+  <div class="submit-btn-container">
+    <button class="submit-btn" type="submit" [disabled]="!providerOrderForm.valid">Add Order</button>
+  </div>
 </form>
