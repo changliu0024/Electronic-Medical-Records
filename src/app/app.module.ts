@@ -15,13 +15,38 @@ import { AppComponent } from './app.component';
 import { PatientHeaderComponent } from './patient-header/patient-header.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { UserLoginComponent } from './user-login/user-login.component';
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
 import { HomeComponent } from './home/home.component';
 
+// Firebase
+import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
+import { AngularFireAuthModule } from "@angular/fire/compat/auth";
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
+import { initializeApp } from "firebase/app";
+
+// Firebase DB configuration
+// TODO: Move config information to a separate configuration file down the line
+const firebaseConfig = {
+  apiKey: "AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw",
+  authDomain: "calvin-emr.firebaseapp.com",
+  projectId: "calvin-emr",
+  storageBucket: "calvin-emr.appspot.com",
+  messagingSenderId: "796970903777",
+  appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
+  measurementId: "G-RKYF0QG1YN"
+};
+// Initialize firebase
+initializeApp(firebaseConfig);
+
 @NgModule({
   imports: [
+    AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
+    AngularFirestoreModule, // imports firebase/firestore, only needed for database features
+    AngularFireAuthModule, // imports firebase/auth, only needed for auth features
+
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
@@ -38,6 +63,7 @@ import { HomeComponent } from './home/home.component';
     PatientHeaderComponent,
     MainNavComponent,
     LoginComponent,
+    UserLoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
