@@ -7,7 +7,9 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
-
+import { MatTableModule } from '@angular/material/table';
+import { MatMenuModule } from '@angular/material/menu';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -20,6 +22,8 @@ import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
 import { HomeComponent } from './home/home.component';
+import { EmrTableComponent } from './emr-table/emr-table.component';
+import { ProviderChartsTabComponent } from './provider-charts-tab/provider-charts-tab.component';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -57,6 +61,9 @@ initializeApp(firebaseConfig);
     MatListModule,
     MatCardModule,
     MatTabsModule,
+    MatTableModule,
+    MatMenuModule,
+    ReactiveFormsModule,
   ],
   declarations: [
     AppComponent,
@@ -67,6 +74,8 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
+    EmrTableComponent,
+    ProviderChartsTabComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]
