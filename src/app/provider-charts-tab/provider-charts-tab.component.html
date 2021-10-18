@@ -1,9 +1,18 @@
 <div>
-  
-  
-  <app-emr-table
-    [columns]="columns"
-    [data]="providerOrders"
-  >  
-  </app-emr-table>
+  <mat-tab-group mat-align-tabs="start">
+    <mat-tab label="Provider Orders">
+      <app-order-form
+        (newOrderEvent)="addOrder($event)">
+      </app-order-form>
+      
+      <app-emr-table
+        [columns]="columns"
+        [data]="providerOrders"
+      >  
+      </app-emr-table>
+    </mat-tab>
+    <mat-tab label="History and Physical">History and Physical</mat-tab>
+    <mat-tab label="Progress Notes">Progress Notes</mat-tab>
+    <mat-tab label="Consultation Reports">Consultation Reports</mat-tab>
+  </mat-tab-group>
 </div>
