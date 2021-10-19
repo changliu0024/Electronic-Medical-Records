@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Provider } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ProviderOrder } from '../provider-order';
+import { ProviderOrder } from '../../interface/provider-order';
 
 @Component({
   selector: 'app-order-form',
