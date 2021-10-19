@@ -7,7 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
-
+import { FormsModule } from '@angular/forms';
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -26,6 +26,7 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
+import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -57,6 +58,7 @@ initializeApp(firebaseConfig);
     MatListModule,
     MatCardModule,
     MatTabsModule,
+    FormsModule
   ],
   declarations: [
     AppComponent,
@@ -67,6 +69,7 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
+    UserRegistrationComponent
   ],
   providers: [],
   bootstrap: [AppComponent]
