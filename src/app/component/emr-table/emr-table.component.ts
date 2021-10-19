@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, SimpleChange } from '@angular/core';
-import { ProviderOrder } from '../provider-order';
+import { ProviderOrder } from '../../interface/provider-order';
 
 @Component({
   selector: 'app-emr-table',

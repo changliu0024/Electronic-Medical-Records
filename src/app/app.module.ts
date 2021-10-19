@@ -15,17 +15,16 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { PatientHeaderComponent } from './patient-header/patient-header.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UserLoginComponent } from './user-login/user-login.component';
+import { UserLoginComponent } from './admin/user-login/user-login.component';
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
 import { HomeComponent } from './home/home.component';
-import { EmrTableComponent } from './emr-table/emr-table.component';
-import { ProviderChartsTabComponent } from './provider-charts-tab/provider-charts-tab.component';
-import { OrderFormComponent } from './order-form/order-form.component';
+import { EmrTableComponent } from './component/emr-table/emr-table.component';
+import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
+import { OrderFormComponent } from './component/order-form/order-form.component';
 
 
 // Firebase
@@ -71,7 +70,6 @@ initializeApp(firebaseConfig);
   ],
   declarations: [
     AppComponent,
-    PatientHeaderComponent,
     MainNavComponent,
     LoginComponent,
     UserLoginComponent,

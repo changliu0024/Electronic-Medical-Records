@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
-import { ProviderOrder } from '../provider-order';
+import { ProviderOrder } from '../../interface/provider-order';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -18,27 +18,27 @@ export class ProviderChartsTabComponent implements OnInit {
   ];
 
   po1 = new ProviderOrder(
-    1, 
-    Date(), 
+    1,
+    Date(),
     [
-      "Discharge today", 
+      "Discharge today",
       "Patient to attend Alcoholic Anonymous (AA)",
       "Disulifiram 500 mg per day for 14 days",
       "Schedule follow-up appointment in 10 days"
-    ], 
-    "R Peterson, MD", 
-    true, 
+    ],
+    "R Peterson, MD",
+    true,
     ["Edit", "Delete"]
   );
 
   po2 = new ProviderOrder(
-    2, 
-    Date(), 
+    2,
+    Date(),
     [
       "91-DIVOC Vaccine"
-    ], 
-    "R Peterson, MD", 
-    true, 
+    ],
+    "R Peterson, MD",
+    true,
     ["Edit", "Delete"]
   );
 
