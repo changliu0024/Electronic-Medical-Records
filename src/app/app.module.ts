@@ -35,7 +35,6 @@ import { SecureInnerPagesGuard } from "./auth/guard/secure-inner-pages.guard";
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
-import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
@@ -58,9 +57,7 @@ initializeApp(firebaseConfig);
   imports: [
     AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
     AngularFirestoreModule, // imports firebase/firestore, only needed for database features
-    AngularFireAuth,
     AngularFireAuthModule, // imports firebase/auth, only needed for auth features
-
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
