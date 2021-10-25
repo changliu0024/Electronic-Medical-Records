@@ -8,18 +8,25 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FormsModule } from '@angular/forms';
+import { MatTableModule } from '@angular/material/table';
+import { MatMenuModule } from '@angular/material/menu';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { PatientHeaderComponent } from './patient-header/patient-header.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UserLoginComponent } from './user-login/user-login.component';
+import { UserLoginComponent } from './admin/user-login/user-login.component';
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
 import { HomeComponent } from './home/home.component';
+import { EmrTableComponent } from './component/emr-table/emr-table.component';
+import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
+import { OrderFormComponent } from './component/order-form/order-form.component';
+
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -27,6 +34,7 @@ import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
+import { UserProfileComponent } from './user-profile/user-profile.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -58,18 +66,25 @@ initializeApp(firebaseConfig);
     MatListModule,
     MatCardModule,
     MatTabsModule,
-    FormsModule
+    FormsModule,
+    MatTableModule,
+    MatMenuModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
   ],
   declarations: [
     AppComponent,
-    PatientHeaderComponent,
     MainNavComponent,
     LoginComponent,
     UserLoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
-    UserRegistrationComponent
+    UserRegistrationComponent,
+    EmrTableComponent,
+    ProviderChartsTabComponent,
+    OrderFormComponent,
+    UserProfileComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]

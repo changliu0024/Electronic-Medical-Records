@@ -2,6 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
 import { User } from '../../user'
 
+
+//
+import {
+  getAuth,
+  onAuthStateChanged
+} from 'firebase/auth'
+
 @Component({
   selector: 'app-user-registration',
   templateUrl: './user-registration.component.html',
@@ -11,12 +18,6 @@ export class UserRegistrationComponent implements OnInit {
   form: any = {
     usrEmail: null,
     usrPassword: null,
-    uid: null,
-    fName: null,
-    middleName: null,
-    lName: null,
-    calvinID: null,
-    permissionLevel: null
   }
   isSuccessful = false;
   isSignUpFailed = false;
@@ -28,23 +29,17 @@ export class UserRegistrationComponent implements OnInit {
   }
 
   onSubmit(): void {
-    this.emailRegister();
-  }
-
-  emailRegister(): void {
     let usrEmail = this.form.usrEmail;
     let usrPassword = this.form.usrPassword;
-    let uid = "";
-    let fName = "";
-    let middleName = "";
-    let lName = "";
-    let calvinID = 0;
-    let permissionLevel = "";
 
+    const auth = getAuth();
 
-    this.auth.emailSignup(usrEmail, usrPassword);
-    // Login to get uid
-    this.auth.login(usrEmail, usrPassword);
+    this.emailRegister(usrEmail, usrPassword);
+  }
+
+  emailRegister(email: string, pw: string): void {
+    this.auth.emailSignup(email, pw);
+    this.auth.login(email, pw);
   }
 
   //TODO

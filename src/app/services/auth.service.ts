@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
-// New angular and firebase require compat layer to follow old tutorials
-import { AngularFirestore } from '@angular/fire/compat/firestore'
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth'
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from 'firebase/auth'
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -11,19 +17,19 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
 
-  constructor(private router: Router) {}
-  
+  constructor(private router: Router) { }
+
   login(email: string, password: string) {
     const auth = getAuth();
     const result = signInWithEmailAndPassword(auth, email, password)
 
     result.then(value => {
       console.log('Nice, it worked!');
-      this.router.navigateByUrl('/home');
+      this.router.navigateByUrl('/profile');
     })
-    .catch(err => {
-      console.log('Something went wrong: ', err.message);
-    });
+      .catch(err => {
+        console.log('Something went wrong: ', err.message);
+      });
   }
 
   emailSignup(email: string, password: string) {
@@ -31,12 +37,12 @@ export class AuthService {
     const result = createUserWithEmailAndPassword(auth, email, password)
 
     result.then(value => {
-     console.log('Sucess', value);
-     this.router.navigateByUrl('/home');
+      console.log('Sucess', value);
+      // this.router.navigateByUrl('/home');
     })
-    .catch(error => {
-      console.log('Something went wrong: ', error);
-    });
+      .catch(error => {
+        console.log('Something went wrong: ', error);
+      });
   }
 
   async googleLogin() {

@@ -1,0 +1,60 @@
+<!-- 
+  Note: the matColumnDef strings must match the strings contained in the
+        ProviderChartsTab component's columns variable. There must be the
+        same amount of strings, and the strings must match. If not, the entire
+        table will not show up.
+-->
+
+<table mat-table [dataSource]="data">
+  <ng-container matColumnDef="daytime">
+    <th mat-header-cell *matHeaderCellDef> Day/Time </th>
+    <td mat-cell *matCellDef="let datum">{{datum.date}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="orders">
+    <th mat-header-cell *matHeaderCellDef> Orders </th>
+    <td mat-cell *matCellDef="let datum">
+      <ol>
+        <li *ngFor="let order of datum.orders">{{order}}</li>
+      </ol>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="signature">
+    <th mat-header-cell *matHeaderCellDef> Signature </th>
+    <td mat-cell *matCellDef="let datum"> {{datum.signature}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="verified">
+    <th mat-header-cell *matHeaderCellDef> Verified </th>
+    <td mat-cell *matCellDef="let datum"> {{datum.verified}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let datum">
+      <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Show actions">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>edit</mat-icon>
+          <span>Edit</span>
+        </button>
+        <button mat-menu-item disabled>
+          <mat-icon>delete</mat-icon>
+          <span>Delete</span>
+        </button>
+        <button mat-menu-item (click)="deleteOrder(datum)">
+          <mat-icon>delete</mat-icon>
+          <span>Delete</span>
+        </button>
+      </mat-menu>
+    </td>
+  </ng-container>
+
+
+
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+</table> 
