@@ -1,12 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
-import { User } from '../../user'
 
-
-//
 import {
   getAuth,
-  onAuthStateChanged
 } from 'firebase/auth'
 
 @Component({
@@ -39,7 +35,7 @@ export class UserRegistrationComponent implements OnInit {
 
   emailRegister(email: string, pw: string): void {
     this.auth.emailSignup(email, pw);
-    this.auth.login(email, pw);
+    // this.auth.login(email, pw);
   }
 
   //TODO

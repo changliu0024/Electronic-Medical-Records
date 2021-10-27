@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { getFirestore, doc, setDoc } from "firebase/firestore"; //May want to create service for storing info to firestore
 import { getAuth, onAuthStateChanged } from "firebase/auth";
@@ -23,7 +24,7 @@ export class UserProfileComponent implements OnInit {
   isSignUpFailed = false;
   errorMessage = '';
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
   }
@@ -40,8 +41,8 @@ export class UserProfileComponent implements OnInit {
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        
         this.addUserProfile(user.uid, fName, lName, calvinID, permissionLevel, middleName);
+        this.router.navigateByUrl('/profile');
       } else {
         console.log("user not logged in")
       }

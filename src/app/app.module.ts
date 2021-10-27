@@ -13,12 +13,12 @@ import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UserLoginComponent } from './admin/user-login/user-login.component';
+import { UserProfileComponent } from './admin/user-profile/user-profile.component';
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
@@ -27,6 +27,12 @@ import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
 
+// Auth service
+import { AuthService } from "./auth/service/auth.service";
+
+// Import canActivate guards
+import { AuthGuard } from "./auth/guard/auth.guard";
+import { LoginGuard } from './auth/guard/login.guard';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -34,7 +40,6 @@ import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
-import { UserProfileComponent } from './user-profile/user-profile.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -55,7 +60,6 @@ initializeApp(firebaseConfig);
     AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
     AngularFirestoreModule, // imports firebase/firestore, only needed for database features
     AngularFireAuthModule, // imports firebase/auth, only needed for auth features
-
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
@@ -85,8 +89,15 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     OrderFormComponent,
     UserProfileComponent,
+    EmrTableComponent,
+    ProviderChartsTabComponent,
+    OrderFormComponent,
   ],
-  providers: [],
+  providers: [
+    AuthService,
+    AuthGuard,
+    LoginGuard
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

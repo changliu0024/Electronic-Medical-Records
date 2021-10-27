@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
+// New angular and firebase require compat layer to follow old tutorials
+import { AngularFirestore } from '@angular/fire/compat/firestore'
 import {
   getAuth,
   GoogleAuthProvider,
@@ -37,8 +39,8 @@ export class AuthService {
     const result = createUserWithEmailAndPassword(auth, email, password)
 
     result.then(value => {
-      console.log('Sucess', value);
-      // this.router.navigateByUrl('/home');
+      console.log('Success', value);
+      this.router.navigateByUrl('/profile');
     })
       .catch(error => {
         console.log('Something went wrong: ', error);
@@ -51,7 +53,7 @@ export class AuthService {
 
     try {
       const value = await signInWithPopup(auth, provider);
-      console.log('Sucess', value),
+      console.log('Success', value),
         this.router.navigateByUrl('/home');
     } catch (error) {
       console.log('Something went wrong: ', error);
