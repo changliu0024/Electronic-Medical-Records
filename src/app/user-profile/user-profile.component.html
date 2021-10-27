@@ -67,14 +67,15 @@
           </div>
           <div class="form-group">
             <label for="permissionLevel">Role</label>
-            <input
-              type="text"
-              class="form-control"
-              name="permissionLevel"
-              [(ngModel)]="form.permissionLevel"
+            <select 
+              matNativeControl 
               required
+              [(ngModel)]="form.permissionLevel"
               #permissionLevel="ngModel"
-            />
+              [ngModelOptions]="{standalone: true}">
+                <option value="student">Student</option>
+                <option value="instructor">Instructor</option>
+            </select>
           </div>
         <div class="form-group">
           <button class="btn btn-primary btn-block">Sign Up</button>
