@@ -31,7 +31,7 @@ import { AuthService } from "./auth/service/auth.service";
 
 // Import canActivate guards
 import { AuthGuard } from "./auth/guard/auth.guard";
-import { SecureInnerPagesGuard } from "./auth/guard/secure-inner-pages.guard";
+import { LoginGuard } from './auth/guard/login.guard';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -89,7 +89,7 @@ initializeApp(firebaseConfig);
   providers: [
     AuthService,
     AuthGuard,
-    SecureInnerPagesGuard
+    LoginGuard
   ],
   bootstrap: [AppComponent]
 })

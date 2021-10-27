@@ -15,19 +15,15 @@ import { tap, delay } from 'rxjs/operators'
 
 export class AuthService {
 
-  // ------ code below from https://angular.io/guide/router-tutorial-toh#milestone-5-route-guards -------
-
-  // TODO: modify isLoggedIn so it's dynamic with Firebase, etc.
+  // ------ modified code below from https://angular.io/guide/router-tutorial-toh#milestone-5-route-guards -------
   isLoggedIn = false;
 
   // store the URL so we can redirect after logging in
   redirectUrl: string | null = null;
 
-  login(): Observable<boolean> {
-    return of(true).pipe(
-      delay(1000),
-      tap(() => this.isLoggedIn = true)
-    );
+  // TODO: modify login() so it's dynamic with Firebase, etc.
+  login(): void {
+    this.isLoggedIn = true;
   }
 
   logout(): void {

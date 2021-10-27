@@ -9,15 +9,14 @@ import { LoginComponent } from './nav-pages/login/login.component';
 import { UserProfileComponent } from './admin/user-profile/user-profile.component';
 
 // Import canActivate guards
-import { SecureInnerPagesGuard } from './auth/guard/secure-inner-pages.guard';
+import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 
 const appRoutes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
-  { path: 'home', component: HomeComponent },
-  { path: 'login', component: LoginComponent, canActivate: [AuthGuard] },
-  // { path: 'login', component: LoginComponent, canActivate: [SecureInnerPagesGuard] },
+  { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
+  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
   { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
   { path: 'about-us', component: AboutUsComponent },
   { path: '**', component: PageNotFoundComponent }
