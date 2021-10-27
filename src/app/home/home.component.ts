@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Patient } from '../interface/patient.model';
 import { PatientService } from '../services/patient.service';
 
+import { AngularFirestore } from '@angular/fire/compat/firestore';
+
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -9,7 +12,8 @@ import { PatientService } from '../services/patient.service';
 })
 export class HomeComponent implements OnInit {
 
-  constructor(private patientService: PatientService) { }
+  constructor(private patientService: PatientService,
+              private db: AngularFirestore) { }
 
   currentPatient: any;
 
@@ -44,18 +48,34 @@ export class HomeComponent implements OnInit {
   }
 
   getPatientInfo = () => {
-    this.patientService
-      .getPatientInfo()
+    this.db
+      .collection("patients")
+      .get()
       .subscribe(
-        // Success
-        res => (this.currentPatient = res),
-        // Error
+        (ss) => {
+          ss.docs.forEach((doc) => {
+            this.currentPatient = doc.data();
+          })
+        },
         err => console.error("Error loading patient data!"),
-        // Completion Handler
         () => {
           this.firstName = this.currentPatient.firstName;
           console.log(this.currentPatient)
         }
-      );
+      )
+
+    // this.patientService
+    //   .getPatientInfo()
+    //   .subscribe(
+    //     // Success
+    //     res => (this.currentPatient = res),
+    //     // Error
+    //     err => console.error("Error loading patient data!"),
+    //     // Completion Handler
+    //     () => {
+    //       this.firstName = this.currentPatient.firstName;
+    //       console.log(this.currentPatient)
+    //     }
+    //   );
   }
 }
