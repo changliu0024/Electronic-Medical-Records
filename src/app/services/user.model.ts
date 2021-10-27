@@ -1,8 +1,13 @@
 import * as internal from "stream";
 
-// TODO: Complete User interface after coming up with the schema
+import { Patient } from "../interface/patient.model";
+
 export interface User {
-    uid: string;
-    email: string;
-    level: number; // permission level
+  uid: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: string; // permission level
+  studentId: number;
+  patients: [Patient]
 }

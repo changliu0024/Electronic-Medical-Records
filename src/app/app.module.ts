@@ -32,6 +32,7 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
+import { PatientService } from './services/patient.service';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -80,7 +81,9 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     OrderFormComponent,
   ],
-  providers: [],
+  providers: [
+    PatientService
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

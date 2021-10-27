@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Patient } from '../interface/patient.model';
+import { PatientService } from '../services/patient.service';
 
 @Component({
   selector: 'app-home',
@@ -7,13 +9,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+  constructor(private patientService: PatientService) { }
 
-  ngOnInit(): void {
-  }
+  currentPatient: any;
 
   // Patient general info
-  firstName = "Mary";
+  firstName = "Nancy";
   lastName = "Klein";
   middleName = "Nathan";
   codeStatus = "FULL";
@@ -37,4 +38,24 @@ export class HomeComponent implements OnInit {
     "Acute Kidney Injury",
     "Urinary Tract Infection"
   ];
+
+  ngOnInit(): void {
+    this.getPatientInfo();
+  }
+
+  getPatientInfo = () => {
+    this.patientService
+      .getPatientInfo()
+      .subscribe(
+        // Success
+        res => (this.currentPatient = res),
+        // Error
+        err => console.error("Error loading patient data!"),
+        // Completion Handler
+        () => {
+          this.firstName = this.currentPatient.firstName;
+          console.log(this.currentPatient)
+        }
+      );
+  }
 }
