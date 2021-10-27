@@ -1,23 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
-<<<<<<< HEAD
-=======
-// New angular and firebase require compat layer to follow old tutorials
-import { AngularFirestore } from '@angular/fire/compat/firestore'
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-<<<<<<< HEAD
   signOut,
   onAuthStateChanged
-=======
-  signOut
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
 } from 'firebase/auth'
 import { Observable } from 'rxjs';
 
@@ -47,11 +38,7 @@ export class AuthService {
 
     result.then(value => {
       console.log('Sucess', value);
-<<<<<<< HEAD
       // this.router.navigateByUrl('/home');
-=======
-      this.router.navigateByUrl('/home');
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
     })
       .catch(error => {
         console.log('Something went wrong: ', error);

@@ -7,10 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
-<<<<<<< HEAD
 import { FormsModule } from '@angular/forms';
-=======
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
 import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -69,10 +66,7 @@ initializeApp(firebaseConfig);
     MatListModule,
     MatCardModule,
     MatTabsModule,
-<<<<<<< HEAD
     FormsModule,
-=======
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
     MatTableModule,
     MatMenuModule,
     ReactiveFormsModule,
@@ -86,17 +80,11 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
-<<<<<<< HEAD
     UserRegistrationComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
     UserProfileComponent,
-=======
-    EmrTableComponent,
-    ProviderChartsTabComponent,
-    OrderFormComponent,
->>>>>>> a35de13e21faa3beca1664513f15be22bb26328f
   ],
   providers: [],
   bootstrap: [AppComponent]
