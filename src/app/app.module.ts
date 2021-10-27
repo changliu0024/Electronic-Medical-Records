@@ -11,6 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -72,6 +73,7 @@ initializeApp(firebaseConfig);
     MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+    MatInputModule,
   ],
   declarations: [
     AppComponent,
