@@ -16,7 +16,8 @@ const appRoutes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
   { path: 'home', component: HomeComponent },
-  { path: 'login', component: LoginComponent, canActivate: [SecureInnerPagesGuard] },
+  { path: 'login', component: LoginComponent, canActivate: [AuthGuard] },
+  // { path: 'login', component: LoginComponent, canActivate: [SecureInnerPagesGuard] },
   { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
   { path: 'about-us', component: AboutUsComponent },
   { path: '**', component: PageNotFoundComponent }

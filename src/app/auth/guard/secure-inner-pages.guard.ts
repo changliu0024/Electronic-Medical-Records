@@ -18,6 +18,7 @@ export class SecureInnerPagesGuard implements CanActivate {
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
     if (this.authService.isLoggedIn) {
       window.alert("You are already signed in, access denied!");
+      // this.router.navigate(['login'])
       this.router.navigate(['user-profile'])
     }
     return true;
@@ -30,3 +31,5 @@ export class SecureInnerPagesGuard implements CanActivate {
   // }
 
 }
+
+// when do you think Zach is gonna hear back from Cigna
