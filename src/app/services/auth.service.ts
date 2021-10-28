@@ -40,6 +40,7 @@ export class AuthService {
 
     result.then(value => {
       console.log('Success', value);
+      this.login(email,password);
       this.router.navigateByUrl('/profile');
     })
       .catch(error => {

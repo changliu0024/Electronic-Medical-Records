@@ -12,6 +12,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -39,11 +40,8 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
-<<<<<<< HEAD
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
-=======
 import { MarTabComponent } from './mar-tab/mar-tab.component';
->>>>>>> 1cc2a7362709b63f9cbc70dc5edac073ab0f5400
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -79,6 +77,7 @@ initializeApp(firebaseConfig);
     MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+    MatInputModule
   ],
   declarations: [
     AppComponent,
