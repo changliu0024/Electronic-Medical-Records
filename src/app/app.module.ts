@@ -77,7 +77,11 @@ initializeApp(firebaseConfig);
     MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+<<<<<<< HEAD
     MatInputModule
+=======
+    MatInputModule,
+>>>>>>> 00d340e16a43336cf750dc8e4bc2f564bcf3fbe4
   ],
   declarations: [
     AppComponent,
