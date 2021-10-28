@@ -1,6 +1,7 @@
 .info-container {
-  // height: calc(100vh-200px);
-  width: 100vw;
+  padding-top: 65px;
+  height: 95vh;
+  // width: 100%;
   background-color: white;
   display: flex;
   flex-direction: row;
@@ -9,7 +10,7 @@
 .general-info-container {
   background-color: #3f51b5;
   width: 20rem;
-  margin: 1rem;
+  margin: 1vw;
   color: white;
 }
 
@@ -29,11 +30,11 @@
 }
 
 .general-info {
-  margin: 1rem;
+  margin: 1vw;
 }
 
 .other-info-container {
   background-color: #eee;
   flex: 1;
-  margin: 1rem;
+  margin: 1vw;
 }
