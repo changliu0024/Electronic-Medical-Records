@@ -1,3 +1,8 @@
+.wrapper {
+  padding-top: 0px;
+  height: 100vh;
+}
+
 .login-text {
   font-size: large;
 }
@@ -13,6 +18,7 @@ mat-card {
   width: 75%;
   margin-bottom: 2%;
 }
+
 button {
   padding: 0.5em;
   width: 51%;

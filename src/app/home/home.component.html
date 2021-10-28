@@ -1,52 +1,55 @@
-<div class="info-container">
-  <mat-card class="general-info-container">
-    <mat-card-header class="patient-header">
-      <div class="patient-headshot"></div>
-      <mat-card-title>{{lastName}}, {{firstName}}
-        <span *ngIf=" middleName != '' ">{{middleName[0]}}.</span>
-      </mat-card-title>
-    </mat-card-header>
-    <mat-card-content class="general-info">
-      <p>Code Status: {{codeStatus}}</p>
-      <p>Patient Age: {{age}}</p>
-      <p>Gender: {{gender}}</p>
-      <p>Weight: {{weight}} lbs</p>
-      <p>Height: {{heightFeet}}'{{heightInches}}"</p>
-      <p>Interdisciplinary Team Members</p>
-      <ul class="team-members">
-        <li *ngFor="let member of interdiscTeamMembers">
-          <span>{{ member.title }}: {{ member.name }}</span>
-          <span *ngIf=" member.status != '' "> ({{ member.status }})</span>
-        </li>
-      </ul>
-      <p>Allergies:</p>
-      <ul class="allergies">
-        <li *ngFor="let allergy of allergies">
-          <span>{{ allergy }}</span>
-        </li>
-      </ul>
-      <p>Current Active Medical Problems:</p>
-      <ul class="active-medical-problems">
-        <li *ngFor="let medProb of medProbs">
-          <span>{{ medProb }}</span>
-        </li>
-      </ul>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="other-info-container">
-    <mat-tab-group mat-align-tabs="center">
-      <mat-tab label="Provider Charts">
-        <app-provider-charts-tab></app-provider-charts-tab>
-      </mat-tab>
-      <mat-tab label="Patient Charting">Patient Charting</mat-tab>
-      <mat-tab label="Vital Signs">Vital Signs</mat-tab>
-      <mat-tab label="MAR">MAR</mat-tab>
-    </mat-tab-group>
-  </mat-card>
+<div class="wrapper">
+  <div id="screwoff">
+    <div class="info-container">
+      <mat-card class="general-info-container">
+        <mat-card-header class="patient-header">
+          <div class="patient-headshot"></div>
+          <mat-card-title>{{lastName}}, {{firstName}}
+            <span *ngIf=" middleName != '' ">{{middleName[0]}}.</span>
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="general-info">
+          <p>Code Status: {{codeStatus}}</p>
+          <p>Patient Age: {{age}}</p>
+          <p>Gender: {{gender}}</p>
+          <p>Weight: {{weight}} lbs</p>
+          <p>Height: {{heightFeet}}'{{heightInches}}"</p>
+          <p>Interdisciplinary Team Members</p>
+          <ul class="team-members">
+            <li *ngFor="let member of interdiscTeamMembers">
+              <span>{{ member.title }}: {{ member.name }}</span>
+              <span *ngIf=" member.status != '' "> ({{ member.status }})</span>
+            </li>
+          </ul>
+          <p>Allergies:</p>
+          <ul class="allergies">
+            <li *ngFor="let allergy of allergies">
+              <span>{{ allergy }}</span>
+            </li>
+          </ul>
+          <p>Current Active Medical Problems:</p>
+          <ul class="active-medical-problems">
+            <li *ngFor="let medProb of medProbs">
+              <span>{{ medProb }}</span>
+            </li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="other-info-container">
+        <mat-tab-group mat-align-tabs="center">
+          <mat-tab label="Provider Charts">
+            <app-provider-charts-tab></app-provider-charts-tab>
+          </mat-tab>
+          <mat-tab label="Patient Charting">Patient Charting</mat-tab>
+          <mat-tab label="Vital Signs">Vital Signs</mat-tab>
+          <mat-tab label="MAR">MAR</mat-tab>
+        </mat-tab-group>
+      </mat-card>
+    </div>
+    <footer>
+      Disclaimer: Names, characters, places and incidents either are products of the
+      author's imagination or are used fictitiously. Any resemblance to actual events
+      or locales or persons, living or dead, is entirely coincidental.
+    </footer>
+  </div>
 </div>
-<footer>
-  Disclaimer: Names, characters, places and incidents either are products of the
-  author's imagination or are used fictitiously. Any resemblance to actual events
-  or locales or persons, living or dead, is entirely coincidental.
-</footer>
