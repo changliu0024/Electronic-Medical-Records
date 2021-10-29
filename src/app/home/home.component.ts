@@ -60,6 +60,7 @@ export class HomeComponent implements OnInit {
         err => console.error("Error loading patient data!"),
         () => {
           this.firstName = this.currentPatient.firstName;
+          this.lastName = this.currentPatient.lastName;
           console.log(this.currentPatient)
         }
       )
