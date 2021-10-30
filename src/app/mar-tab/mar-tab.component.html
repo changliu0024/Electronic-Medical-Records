@@ -1,0 +1,19 @@
+<table mat-table [dataSource]="data">
+    <ng-container matColumnDef="drug">
+        <th mat-header-cell *matHeaderCellDef> Medication Name </th>
+        <td mat-cell *matCellDef="let datum">{{datum.medicationName}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="info">
+        <th mat-header-cell *matHeaderCellDef> Dosage </th>
+        <td mat-cell *matCellDef="let datum">{{datum.dosage}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="doctor">
+        <th mat-header-cell *matHeaderCellDef> Prescribing Physician </th>
+        <td mat-cell *matCellDef="let datum">{{datum.phys}}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+</table>
