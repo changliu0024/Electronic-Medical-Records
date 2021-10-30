@@ -10,7 +10,7 @@ export class Patient {
   lastName: string;
   middleName: string | null;
   dateCreated: any;
-  isVisibleByStudents: boolean;
+  isVisibleToStudents: boolean;
 
   // General info
   generalInfo: GeneralInfo;
@@ -22,7 +22,7 @@ export class Patient {
   // Provider orders
   providerOrders: ProviderOrder[]
 
-  constructor(isVisibleByStudents: boolean, uid?: string, firstName?: string, lastName?: string, middleName?: string,
+  constructor(uid?: string, firstName?: string, lastName?: string, middleName?: string, isVisibleToStudents?: boolean, 
               dateCreated?: string, generalInfo?: GeneralInfo, interdisciplinaryTeam?: SimPerson[],
               activeMedicalProblems?: MedicalCondition[], allergies?: MedicalCondition[] ) {
     this.uid = uid ? uid : "";
@@ -30,7 +30,7 @@ export class Patient {
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = 0;
-    this.isVisibleByStudents = isVisibleByStudents;
+    this.isVisibleToStudents = isVisibleToStudents != null ? isVisibleToStudents : false;
     this.generalInfo = generalInfo ? generalInfo : new GeneralInfo();
     this.interdisciplinaryTeam = interdisciplinaryTeam?.length == 0 ? interdisciplinaryTeam : [];
     this.activeMedicalProblems = activeMedicalProblems?.length == 0 ? activeMedicalProblems : [];

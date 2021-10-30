@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Patient } from '../interface/patient.model';
-import { PatientService } from '../services/patient.service';
+import { Patient } from '../../interface/patient.model';
+import { PatientService } from '../../services/patient.service';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 import { AngularFirestore } from '@angular/fire/compat/firestore';
@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
 
-  currentPatient = new Patient(true);
+  currentPatient = new Patient();
 
   constructor(private patientService: PatientService) { }
 

@@ -5,8 +5,20 @@
   <div class="new-patient-btn-container">
     <button mat-raised-button
             *ngIf="user.role == 'admin'"
-            (click)="addPatient()">+ New Patient
+            [matMenuTriggerFor]="menu" 
+            aria-label="Show actions">
+            + New Patient
     </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>
+        <mat-icon> insert_drive_file</mat-icon>
+        <span>Import Spreadsheet</span>
+      </button>
+      <button mat-menu-item routerLink="/create-patient">
+        <mat-icon>edit</mat-icon>
+        <span>Create Custom Patient</span>
+      </button>
+    </mat-menu>
   </div>
 </div>
 

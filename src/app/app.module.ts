@@ -22,7 +22,7 @@ import { UserLoginComponent } from './admin/user-login/user-login.component';
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { HomeComponent } from './home/home.component';
+import { HomeComponent } from './nav-pages/home/home.component';
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
@@ -34,7 +34,8 @@ import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { PatientService } from './services/patient.service';
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -84,6 +85,7 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     OrderFormComponent,
     DashboardComponent,
+    CreatePatientComponent,
   ],
   providers: [
     PatientService
