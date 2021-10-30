@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { Observable } from 'rxjs';
 import { Patient } from '../interface/patient.model';
 
 @Injectable({
@@ -18,8 +17,10 @@ export class PatientService {
   }
 
   createPatient(patient: Patient) {
-    //TODO: convert everything in patient to a JSON string/object
-    this.db.collection('patients').add(JSON.stringify(Object.assign({}, patient)))
+    // Convert Patient object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+
+    this.db.collection('patients').add(obj)
     .then(res => {
         console.log(res);
     })
@@ -27,5 +28,4 @@ export class PatientService {
         console.log(e);
     })
   }
-
 }
