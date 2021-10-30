@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-<div class="form-container">
-  <button (click)="login()" class="google">Login or Signup With Google</button>
-  <button routerLink="/email-login" class="email">Email</button>
-  <a routerLink="/registration" routerLinkActive="active" class="create-account-txt">No account? <strong>Create one here</strong></a>
-  <button mat-button routerLink="/home" (click)="login()">Login</button>
-=======
 <div class="wrapper">
   <div id="login-form">
     <mat-card class="mat-elevation-z4">
@@ -28,11 +21,10 @@
       </mat-form-field>
       <!-- various buttons for logging in -->
       <button mat-raised-button color="primary" routerLink="/home" (click)="login()">Login</button>
-      <button mat-flat-button color="accent" routerLink="/home" (click)="login()">Login as Guest</button>
+      <button mat-flat-button color="accent" routerLink="/home" (click)="guestLogin()">Login as Guest</button>
       <!-- <button mat-stroked-button color="warn" (click)="login()" class="google">Login or Signup With Google</button> -->
       <a routerLink="/signup" routerLinkActive="active" id="create-account-txt">No account? <strong>Create one
           here</strong></a>
     </mat-card>
   </div>
->>>>>>> 00d340e16a43336cf750dc8e4bc2f564bcf3fbe4
 </div>
