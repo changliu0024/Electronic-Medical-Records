@@ -8,7 +8,7 @@ export class Patient {
   firstName: string;
   lastName: string;
   middleName: string | null;
-  dateCreated: Date;
+  dateCreated: any;
   isVisibleByStudents: boolean;
 
   // General info
@@ -26,7 +26,7 @@ export class Patient {
     this.firstName = "";
     this.lastName = "";
     this.middleName = "";
-    this.dateCreated = new Date();
+    this.dateCreated = 0;
     this.isVisibleByStudents = true;
     this.generalInfo = new GeneralInfo();
     this.interdisciplinaryTeam = [];
@@ -39,5 +39,9 @@ export class Patient {
     return this.middleName ? 
             this.lastName + ", " + this.middleName + " " + this.firstName :
             this.lastName + ", " + this.firstName
+  }
+
+  setDates() {
+    this.dateCreated = this.dateCreated.toDate();
   }
 }

@@ -1,7 +1,7 @@
 export class ProviderOrder {
   constructor(
     public id: number,
-    public date: string,
+    public date: any,
     public orders: string[],
     public signature: string,
     public verified: boolean,

@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
 
-  currentPatient = <Patient> {};
+  currentPatient = new Patient();
 
   constructor(private patientService: PatientService) { }
 
@@ -42,6 +42,6 @@ export class HomeComponent implements OnInit {
 
   setCurrentPatient(res: any) {
     Object.assign(this.currentPatient, res);
-    console.log(this.currentPatient)
+    this.currentPatient.setDates();
   }
 }
