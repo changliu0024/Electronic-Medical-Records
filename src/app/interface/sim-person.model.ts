@@ -3,9 +3,7 @@
 
 export interface SimPerson {
   title: string;
-  firstName: string;
-  lastName: string;
-  middleName: string | null;
+  name: string;
   status: string | null;
   deleted: boolean;
 }

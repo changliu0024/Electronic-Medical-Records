@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Patient } from '../interface/patient.model';
 import { PatientService } from '../services/patient.service';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 
@@ -12,71 +13,35 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 })
 export class HomeComponent implements OnInit {
 
-  constructor(private patientService: PatientService,
-              private db: AngularFirestore) { }
+  // Loading indicator values
+  isLoading = false;
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
 
-  currentPatient: any;
+  currentPatient = <Patient> {};
 
-  // Patient general info
-  firstName = "Nancy";
-  lastName = "Klein";
-  middleName = "Nathan";
-  codeStatus = "FULL";
-  age = 67;
-  gender = "Female";
-  weight = 198;
-  heightFeet = 5;
-  heightInches = 4;
-  interdiscTeamMembers = [
-    {title: "Physician", name: "Anthoy Ruck", status: "M.D."},
-    {title: "Endocrinology", name: "Lisa Stark", status: ""},
-    {title: "Nephrology", name: "Allyson Zoom", status: ""},
-    {title: "Endocrinology", name: "Hospital Staff", status: ""},
-  ];
-  allergies = [
-    "PCN (Hives)",
-    "Grass",
-    "Cats"
-  ];
-  medProbs = [
-    "Acute Kidney Injury",
-    "Urinary Tract Infection"
-  ];
+  constructor(private patientService: PatientService) { }
 
   ngOnInit(): void {
-    this.getPatientInfo();
+    this.isLoading = true;
+    this.getCurrentPatient();
   }
 
-  getPatientInfo = () => {
-    this.db
-      .collection("patients")
-      .get()
+  getCurrentPatient() {
+    // TODO: replace id with variable
+    this.patientService.getPatient("nUodmL6lmjfqbsONMug4")
       .subscribe(
-        (ss) => {
-          ss.docs.forEach((doc) => {
-            this.currentPatient = doc.data();
-          })
-        },
-        err => console.error("Error loading patient data!"),
-        () => {
-          this.firstName = this.currentPatient.firstName;
-          this.lastName = this.currentPatient.lastName;
-          console.log(this.currentPatient)
-        }
-      )
+        // Success
+        (res) => this.setCurrentPatient(res.data()),
+        // Error
+        (err) => console.error("Error loading patient data!"),
+        // Completion Handler
+        () => this.isLoading = false
+      );
+  }
 
-    // this.patientService
-    //   .getPatientInfo()
-    //   .subscribe(
-    //     // Success
-    //     res => (this.currentPatient = res),
-    //     // Error
-    //     err => console.error("Error loading patient data!"),
-    //     // Completion Handler
-    //     () => {
-    //       this.firstName = this.currentPatient.firstName;
-    //       console.log(this.currentPatient)
-    //     }
-    //   );
+  setCurrentPatient(res: any) {
+    Object.assign(this.currentPatient, res);
+    console.log(this.currentPatient)
   }
 }

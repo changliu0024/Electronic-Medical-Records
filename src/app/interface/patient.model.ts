@@ -1,8 +1,9 @@
 import { SimPerson } from "./sim-person.model";
 import { MedicalCondition } from "./medical-condition.model";
 import { ProviderOrder } from "./provider-order";
+import { GeneralInfo } from "./general-info.model";
 
-export interface Patient {
+export class Patient {
   uid: string;
   firstName: string;
   lastName: string;
@@ -11,13 +12,7 @@ export interface Patient {
   isVisibleByStudents: boolean;
 
   // General info
-  codeStatus: string;
-  dateOfBirth: Date;
-  gender: string;
-  weight: number;
-  heightFeet: number;
-  heightInches: number;
-  dateOfDeath: Date | null;
+  generalInfo: GeneralInfo;
 
   interdisciplinaryTeam: SimPerson[]
   activeMedicalProblems: MedicalCondition[]
@@ -25,4 +20,24 @@ export interface Patient {
   
   // Provider orders
   providerOrders: ProviderOrder[]
+
+  constructor() {
+    this.uid = "";
+    this.firstName = "";
+    this.lastName = "";
+    this.middleName = "";
+    this.dateCreated = new Date();
+    this.isVisibleByStudents = true;
+    this.generalInfo = new GeneralInfo();
+    this.interdisciplinaryTeam = [];
+    this.activeMedicalProblems = [];
+    this.allergies = [];
+    this.providerOrders = [];
+  }
+
+  getFullName() {
+    return this.middleName ? 
+            this.lastName + ", " + this.middleName + " " + this.firstName :
+            this.lastName + ", " + this.firstName
+  }
 }

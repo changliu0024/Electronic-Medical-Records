@@ -11,6 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -68,6 +69,7 @@ initializeApp(firebaseConfig);
     MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+    MatProgressSpinnerModule
   ],
   declarations: [
     AppComponent,
