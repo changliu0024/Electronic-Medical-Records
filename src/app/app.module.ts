@@ -95,8 +95,8 @@ initializeApp(firebaseConfig);
   providers: [
     AuthService,
     AuthGuard,
-    LoginGuard
-    PatientService
+    LoginGuard,
+    PatientService,
     UserProfileComponent,
   ],
   bootstrap: [AppComponent]
