@@ -17,4 +17,15 @@ export class PatientService {
             .get()
   }
 
+  createPatient(patient: Patient) {
+    //TODO: convert everything in patient to a JSON string/object
+    this.db.collection('patients').add(JSON.stringify(Object.assign({}, patient)))
+    .then(res => {
+        console.log(res);
+    })
+    .catch(e => {
+        console.log(e);
+    })
+  }
+
 }

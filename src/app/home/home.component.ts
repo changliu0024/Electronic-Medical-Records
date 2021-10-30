@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
 
-  currentPatient = new Patient();
+  currentPatient = new Patient(true);
 
   constructor(private patientService: PatientService) { }
 

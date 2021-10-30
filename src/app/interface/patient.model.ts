@@ -2,6 +2,7 @@ import { SimPerson } from "./sim-person.model";
 import { MedicalCondition } from "./medical-condition.model";
 import { ProviderOrder } from "./provider-order";
 import { GeneralInfo } from "./general-info.model";
+import { SimpleChange } from "@angular/core";
 
 export class Patient {
   uid: string;
@@ -21,17 +22,19 @@ export class Patient {
   // Provider orders
   providerOrders: ProviderOrder[]
 
-  constructor() {
-    this.uid = "";
-    this.firstName = "";
-    this.lastName = "";
+  constructor(isVisibleByStudents: boolean, uid?: string, firstName?: string, lastName?: string, middleName?: string,
+              dateCreated?: string, generalInfo?: GeneralInfo, interdisciplinaryTeam?: SimPerson[],
+              activeMedicalProblems?: MedicalCondition[], allergies?: MedicalCondition[] ) {
+    this.uid = uid ? uid : "";
+    this.firstName = firstName ? firstName : "";
+    this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = 0;
-    this.isVisibleByStudents = true;
-    this.generalInfo = new GeneralInfo();
-    this.interdisciplinaryTeam = [];
-    this.activeMedicalProblems = [];
-    this.allergies = [];
+    this.isVisibleByStudents = isVisibleByStudents;
+    this.generalInfo = generalInfo ? generalInfo : new GeneralInfo();
+    this.interdisciplinaryTeam = interdisciplinaryTeam?.length == 0 ? interdisciplinaryTeam : [];
+    this.activeMedicalProblems = activeMedicalProblems?.length == 0 ? activeMedicalProblems : [];
+    this.allergies = allergies?.length == 0 ? allergies : [];
     this.providerOrders = [];
   }
 
