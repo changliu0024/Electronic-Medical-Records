@@ -14,9 +14,10 @@
   <ng-container matColumnDef="orders">
     <th mat-header-cell *matHeaderCellDef> Orders </th>
     <td mat-cell *matCellDef="let datum">
-      <ol>
+      <!-- <ol>
         <li *ngFor="let order of datum.orders">{{order}}</li>
-      </ol>
+      </ol> -->
+      {{datum.orders}}
     </td>
   </ng-container>
 

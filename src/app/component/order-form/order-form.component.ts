@@ -25,7 +25,7 @@ export class OrderFormComponent implements OnInit {
     let orders = this.providerOrderForm.value.order.split("\n").filter(String);
 
     let newOrder = new ProviderOrder(
-      3, Date(), orders, this.providerOrderForm.value.signature, true, []);
+      3, new Date(), orders, this.providerOrderForm.value.signature, true, []);
 
     this.providerOrderForm.reset();
     this.newOrderEvent.emit(newOrder);
