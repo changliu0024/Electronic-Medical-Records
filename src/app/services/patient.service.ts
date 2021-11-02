@@ -1,0 +1,31 @@
+import { Injectable } from '@angular/core';
+import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Patient } from '../interface/patient.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PatientService {
+
+  constructor(private db: AngularFirestore) { }
+
+  getPatient(id: string) {
+    return this.db
+            .collection("patients")
+            .doc(id)
+            .get()
+  }
+
+  createPatient(patient: Patient) {
+    // Convert Patient object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+
+    this.db.collection('patients').add(obj)
+    .then(res => {
+        console.log(res);
+    })
+    .catch(e => {
+        console.log(e);
+    })
+  }
+}

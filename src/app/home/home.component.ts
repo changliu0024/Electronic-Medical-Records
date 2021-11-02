@@ -1,4 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Patient } from '../interface/patient.model';
+import { PatientService } from '../services/patient.service';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+
+import { AngularFirestore } from '@angular/fire/compat/firestore';
+
 
 @Component({
   selector: 'app-home',
@@ -7,34 +13,35 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+  // Loading indicator values
+  isLoading = false;
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
+
+  currentPatient = new Patient(true);
+
+  constructor(private patientService: PatientService) { }
 
   ngOnInit(): void {
+    this.isLoading = true;
+    this.getCurrentPatient();
   }
 
-  // Patient general info
-  firstName = "Mary";
-  lastName = "Klein";
-  middleName = "Nathan";
-  codeStatus = "FULL";
-  age = 67;
-  gender = "Female";
-  weight = 198;
-  heightFeet = 5;
-  heightInches = 4;
-  interdiscTeamMembers = [
-    {title: "Physician", name: "Anthoy Ruck", status: "M.D."},
-    {title: "Endocrinology", name: "Lisa Stark", status: ""},
-    {title: "Nephrology", name: "Allyson Zoom", status: ""},
-    {title: "Endocrinology", name: "Hospital Staff", status: ""},
-  ];
-  allergies = [
-    "PCN (Hives)",
-    "Grass",
-    "Cats"
-  ];
-  medProbs = [
-    "Acute Kidney Injury",
-    "Urinary Tract Infection"
-  ];
+  getCurrentPatient() {
+    // TODO: replace id with variable
+    this.patientService.getPatient("nUodmL6lmjfqbsONMug4")
+      .subscribe(
+        // Success
+        (res) => this.setCurrentPatient(res.data()),
+        // Error
+        (err) => console.error("Error loading patient data!"),
+        // Completion Handler
+        () => this.isLoading = false
+      );
+  }
+
+  setCurrentPatient(res: any) {
+    Object.assign(this.currentPatient, res);
+    this.currentPatient.setDates();
+  }
 }

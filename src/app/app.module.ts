@@ -13,6 +13,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -41,6 +42,8 @@ import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
+import { PatientService } from './services/patient.service';
+import { DashboardComponent } from './dashboard/dashboard.component';
 import { MarTabComponent } from './mar-tab/mar-tab.component';
 
 // Firebase DB configuration
@@ -78,6 +81,7 @@ initializeApp(firebaseConfig);
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatProgressSpinnerModule
   ],
   declarations: [
     AppComponent,
@@ -96,11 +100,14 @@ initializeApp(firebaseConfig);
     EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
+    DashboardComponent,
   ],
   providers: [
     AuthService,
     AuthGuard,
-    LoginGuard
+    LoginGuard,
+    PatientService,
+    UserProfileComponent,
   ],
   bootstrap: [AppComponent]
 })

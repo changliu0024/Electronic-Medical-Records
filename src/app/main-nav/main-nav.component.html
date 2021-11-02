@@ -13,6 +13,7 @@
       <!-- <a mat-list-item routerLink="/datasets" (click)="drawer.toggle()">My Datasets</a> -->
       <!-- <a mat-list-item routerLink="/models" (click)="drawer.toggle()">My Models</a> -->
       <!-- <a mat-list-item routerLink="/fits" (click)="drawer.toggle()">My Fits</a> -->
+      <a mat-list-item routerLink="/dashboard" (click)="drawer.toggle()">Dashboard</a>
       <a mat-list-item routerLink="/about-us" (click)="drawer.toggle()">About</a>
       <!-- <a mat-list-item (click)="logOut(); drawer.toggle()" *ngIf="loggedIn">Log Out&emsp;<mat-icon>logout</mat-icon></a> -->
     </mat-nav-list>
@@ -28,7 +29,9 @@
       <a id='emr-nav-text' routerLink="/home"><img src='../assets/logos/calvin-university-1876-inverse.png'
           class="logo"></a>
       <div id="nav-button-container" class="myNav">
-        <a mat-button routerLink="/home">Home</a>
+
+        <a mat-button routerLink="/home" class="btn home">Home</a>
+        <a mat-button routerLink="/dashboard">Dashboard</a>
         <!-- <button mat-button class="btn navbutton" [matMenuTriggerFor]="account" class="btn account">Account</button> -->
         <a mat-button routerLink="/about-us">About</a>
         <!-- <button mat-button class="btnnavbutton" [matMenuTriggerFor]="mywork" class="btn my-work analyze">My

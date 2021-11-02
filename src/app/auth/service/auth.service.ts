@@ -31,7 +31,9 @@ export class AuthService {
   // store the URL so we can redirect after logging in
   redirectUrl: string | null = null;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router,
+              private db: AngularFirestore
+              ) { }
 
   // TODO: modify login() so it's dynamic with Firebase, etc.
   login(email:any, password:any): void {
@@ -45,16 +47,39 @@ export class AuthService {
     })
       .catch(err => {
         console.log('Something went wrong: ', err.message);
-      });
-    
+      }); 
   }
+
+  getUser(): any {
+    const auth = getAuth();
+
+    // Retrieve user's uid to use it for creating user document
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        return this.db
+        .collection("users")
+        .doc(user.uid)
+        .get();
+      } else {
+        console.log("user not logged in")
+        return null;
+      }
+    });
+  }
+
 
   guestLogin(): void {
     this.isLoggedIn = true;
   }
 
   logout(): void {
-    this.isLoggedIn = false;
+    const auth = getAuth();
+    const result = signOut(auth);
+
+    result.then(() => {
+      this.isLoggedIn = false;
+      this.router.navigate(['/']);
+    });
   }
 
   // ------ code below from tutorial in Teams, Resources Channel -------------

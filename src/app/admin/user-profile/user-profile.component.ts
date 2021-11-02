@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { User } from '../../interface/user.model';
 
 import { getFirestore, doc, setDoc } from "firebase/firestore"; //May want to create service for storing info to firestore
 import { getAuth, onAuthStateChanged } from "firebase/auth";
@@ -30,6 +31,11 @@ export class UserProfileComponent implements OnInit {
   }
 
   onSubmit(){
+    // TODO: Create user service that would parse user information to create more uniformed coding style
+    // Refer to patient.service and dashboard.component
+    
+    // let usr = new User()
+
     let uid = "";
     let fName = this.form.fName;
     let middleName = this.form.middleName;
@@ -39,6 +45,7 @@ export class UserProfileComponent implements OnInit {
 
     const auth = getAuth();
 
+    // Retrieve user's uid to use it for creating user document
     onAuthStateChanged(auth, (user) => {
       if (user) {
         this.addUserProfile(user.uid, fName, lName, calvinID, permissionLevel, middleName);
