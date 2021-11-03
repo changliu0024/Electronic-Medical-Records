@@ -32,10 +32,15 @@ export class PatientService {
   }
 
   // Update
-  setPatient(id: string, data: any) {
-    return this.db
-            .collection("patients")
-            .doc(id)
-            .update(data)
+  async setPatient(id: string, data: any) {
+    try {
+      const res = await this.db
+        .collection("patients")
+        .doc(id)
+        .update(data);
+      window.confirm("Patient saved!");
+    } catch (e) {
+      console.log(e);
+    }
   }
 }

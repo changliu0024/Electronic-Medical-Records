@@ -48,6 +48,6 @@ export class HomeComponent implements OnInit {
 
   updateCurrentPatient(update: Update) {
     // TODO: replace id with variable
-    this.patientService.setPatient("B2ytvgRJyWtSJZvBI9xW", {"providerOrders" : update.data});
+    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", JSON.parse(JSON.stringify({[update.field]: update.data})));
   }
 }
