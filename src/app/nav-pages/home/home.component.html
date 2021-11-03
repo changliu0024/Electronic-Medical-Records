@@ -1,13 +1,15 @@
-<!-- Loading indicator -->
-<mat-progress-spinner
-    *ngIf="isLoading"
-    class="loading-indicator"
-    [mode]="mode"
-    [value]="value">
-</mat-progress-spinner>
 
 <!-- Main content -->
-<div *ngIf="! isLoading" class="info-container">
+<div class="info-container">
+  <!-- Loading indicator -->
+  <mat-progress-spinner
+  *ngIf="isLoading"
+  class="loading-indicator"
+  [mode]="mode"
+  [value]="value">
+</mat-progress-spinner>
+</div>
+<div *ngIf="! isLoading">
   <mat-card class="general-info-container">
     <mat-card-header class="patient-header">
       <div class="patient-headshot"></div>

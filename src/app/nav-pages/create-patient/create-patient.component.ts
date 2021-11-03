@@ -20,6 +20,7 @@ export class CreatePatientComponent implements OnInit {
     generalInfo: this.fb.group({
       codeStatus: [''],
       dateOfBirth: [''],
+      // need to change "gender" to "sex"
       gender: [''],
       weight: [''],
       height: this.fb.group({

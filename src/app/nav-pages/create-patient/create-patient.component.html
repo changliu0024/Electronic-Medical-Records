@@ -1,51 +1,65 @@
-
 <div class="wrapper">
-<form [formGroup]="newPatientForm" (ngSubmit)="createPatient()">
-  <h2>Create Patient</h2>
+  <form [formGroup]="newPatientForm" (ngSubmit)="createPatient()">
+    <h2>Create Patient</h2>
+    <mat-form-field appearance="fill">
+      <mat-label for="firstName">First Name: </mat-label>
+      <input matInput id="firstName" type="text" formControlName="firstName">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label for="middleName">Middle Name: </mat-label>
+      <input matInput id="middleName" type="text" formControlName="middleName">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label for="lastName">Last Name: </mat-label>
+      <input matInput id="lastName" type="text" formControlName="lastName">
+    </mat-form-field>
+    <section>
+      <!-- <mat-label for="isVisibleToStudents">Make visible to students? </mat-label> -->
+      <mat-checkbox id="isVisibleToStudents" formControlName="isVisibleToStudents">
+        Make Visible to Students?
+      </mat-checkbox>
+    </section>
+    <div formGroupName="generalInfo">
+      <h2>General Information</h2>
+      <mat-form-field appearance="fill">
+        <mat-label for="codeStatus">Code Status: </mat-label>
+        <input matInput id="codeStatus" type="text" formControlName="codeStatus">
+      </mat-form-field>
+      
+      <mat-form-field appearance="fill">
+        <mat-label for="dateOfBirth">Date of Birth: </mat-label>
+        <input matInput id="dateOfBirth" type="date" formControlName="dateOfBirth">
+      </mat-form-field>
 
-  <label for="firstName">First Name: </label>
-  <input id="firstName" type="text" formControlName="firstName">
+      <mat-form-field appearance="fill">
+        <mat-label for="gender">Sex: </mat-label>
+        <input matInput id="sex" type="text" formControlName="gender">
+      </mat-form-field>
 
-  <label for="middleName">Middle Name: </label>
-  <input id="middleName" type="text" formControlName="middleName">
+      <mat-form-field appearance="fill">
+        <mat-label for="weight">Weight (lbs): </mat-label>
+        <input matInput id="weight" type="number" min="0" formControlName="weight">
+      </mat-form-field>
 
-  <label for="lastName">Last Name: </label>
-  <input id="lastName" type="text" formControlName="lastName">
-
-  <label for="isVisibleToStudents">Make visible to students? </label>
-  <input id="isVisibleToStudents" type="checkbox" formControlName="isVisibleToStudents">
-
-  <div formGroupName="generalInfo">
-    <h2>General Information</h2>
-
-    <label for="codeStatus">Code Status: </label>
-    <input id="codeStatus" type="text" formControlName="codeStatus">
-
-    <label for="dateOfBirth">Date of Birth: </label>
-    <input id="dateOfBirth" type="date" formControlName="dateOfBirth">
-
-    <label for="gender">Gender: </label>
-    <input id="gender" type="text" formControlName="gender">
-
-    <label for="weight">Weight: </label>
-    <input id="weight" type="number" formControlName="weight">
-
-    <div formGroupName="height">
-      <label for="heightFeet">Feet: </label>
-      <input id="heightFeet" type="number" formControlName="heightFeet">
-
-      <label for="heightInches">Inches: </label>
-      <input id="heightInches" type="number" formControlName="heightInches">
+      <div formGroupName="height">
+        <mat-form-field appearance="fill">
+          <mat-label for="heightFeet">Feet: </mat-label>
+          <input matInput id="heightFeet" type="number" min="0"formControlName="heightFeet">
+        </mat-form-field>
+       
+        <mat-form-field appearance="fill">
+          <mat-label for="heightInches">Inches: </mat-label>
+          <input matInput id="heightInches" type="number" min="0" formControlName="heightInches">
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="fill">
+        <mat-label for="dateOfDeath">Date of Death: </mat-label>
+        <input matInput id="dateOfDeath" type="date" formControlName="dateOfDeath">
+      </mat-form-field>
     </div>
 
-    <label for="dateOfDeath">Date of Death: </label>
-    <input id="dateOfDeath" type="date" formControlName="dateOfDeath">
-
-  </div>
-
-
-  <div class="submit-btn-container">
-    <button class="submit-btn" type="submit" [disabled]="!newPatientForm.valid">Create Patient</button>
-  </div>
-</form>
+    <div class="submit-btn-container">
+      <button mat-raised-button type="submit" [disabled]="!newPatientForm.valid">Create Patient</button>
+    </div>
+  </form>
 </div>
