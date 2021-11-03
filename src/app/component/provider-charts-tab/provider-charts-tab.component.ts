@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { ProviderOrder } from '../../interface/provider-order';
 
@@ -9,6 +9,8 @@ import { ProviderOrder } from '../../interface/provider-order';
 })
 export class ProviderChartsTabComponent implements OnInit {
 
+  @Input() providerOrders: ProviderOrder[] = [];
+
   columns: string[] = [
     "daytime",
     "orders",
@@ -17,33 +19,6 @@ export class ProviderChartsTabComponent implements OnInit {
     "actions"
   ];
 
-  po1 = new ProviderOrder(
-    1,
-    Date(),
-    [
-      "Discharge today",
-      "Patient to attend Alcoholic Anonymous (AA)",
-      "Disulifiram 500 mg per day for 14 days",
-      "Schedule follow-up appointment in 10 days"
-    ],
-    "R Peterson, MD",
-    true,
-    ["Edit", "Delete"]
-  );
-
-  po2 = new ProviderOrder(
-    2,
-    Date(),
-    [
-      "91-DIVOC Vaccine"
-    ],
-    "R Peterson, MD",
-    true,
-    ["Edit", "Delete"]
-  );
-
-  providerOrders = [this.po1, this.po2]
-
   constructor() { }
 
   ngOnInit(): void {
@@ -51,6 +26,7 @@ export class ProviderChartsTabComponent implements OnInit {
 
   addOrder(order: ProviderOrder) {
     this.providerOrders.push(order);
+    console.log(this.providerOrders)
 
     // Merge providerOrders array with empty array - this triggers the
     //  ngOnChanges() in the emr-table component, since pushing to an

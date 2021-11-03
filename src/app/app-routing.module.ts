@@ -2,7 +2,10 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { HomeComponent } from './home/home.component';
+import { HomeComponent } from './nav-pages/home/home.component';
+import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
+
 
 // Required components for routing services to be activated
 import { LoginComponent } from './nav-pages/login/login.component';
@@ -15,8 +18,10 @@ import { AuthGuard } from './auth/guard/auth.guard';
 const appRoutes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
-  { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
   { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+  { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
+  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+  { path: 'create-patient', component: CreatePatientComponent },
   { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
   { path: 'about-us', component: AboutUsComponent },
   { path: '**', component: PageNotFoundComponent }

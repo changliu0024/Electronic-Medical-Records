@@ -1,0 +1,51 @@
+
+<div class="wrapper">
+<form [formGroup]="newPatientForm" (ngSubmit)="createPatient()">
+  <h2>Create Patient</h2>
+
+  <label for="firstName">First Name: </label>
+  <input id="firstName" type="text" formControlName="firstName">
+
+  <label for="middleName">Middle Name: </label>
+  <input id="middleName" type="text" formControlName="middleName">
+
+  <label for="lastName">Last Name: </label>
+  <input id="lastName" type="text" formControlName="lastName">
+
+  <label for="isVisibleToStudents">Make visible to students? </label>
+  <input id="isVisibleToStudents" type="checkbox" formControlName="isVisibleToStudents">
+
+  <div formGroupName="generalInfo">
+    <h2>General Information</h2>
+
+    <label for="codeStatus">Code Status: </label>
+    <input id="codeStatus" type="text" formControlName="codeStatus">
+
+    <label for="dateOfBirth">Date of Birth: </label>
+    <input id="dateOfBirth" type="date" formControlName="dateOfBirth">
+
+    <label for="gender">Gender: </label>
+    <input id="gender" type="text" formControlName="gender">
+
+    <label for="weight">Weight: </label>
+    <input id="weight" type="number" formControlName="weight">
+
+    <div formGroupName="height">
+      <label for="heightFeet">Feet: </label>
+      <input id="heightFeet" type="number" formControlName="heightFeet">
+
+      <label for="heightInches">Inches: </label>
+      <input id="heightInches" type="number" formControlName="heightInches">
+    </div>
+
+    <label for="dateOfDeath">Date of Death: </label>
+    <input id="dateOfDeath" type="date" formControlName="dateOfDeath">
+
+  </div>
+
+
+  <div class="submit-btn-container">
+    <button class="submit-btn" type="submit" [disabled]="!newPatientForm.valid">Create Patient</button>
+  </div>
+</form>
+</div>

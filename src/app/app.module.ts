@@ -12,6 +12,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -22,7 +23,7 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { HomeComponent } from './home/home.component';
+import { HomeComponent } from './nav-pages/home/home.component';
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
@@ -39,6 +40,10 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
+import { PatientService } from './services/patient.service';
+import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
+import { MarTabComponent } from './mar-tab/mar-tab.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -74,6 +79,7 @@ initializeApp(firebaseConfig);
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatProgressSpinnerModule
   ],
   declarations: [
     AppComponent,
@@ -85,13 +91,17 @@ initializeApp(firebaseConfig);
     HomeComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
+    MarTabComponent,
     OrderFormComponent,
-    UserProfileComponent,
+    DashboardComponent,
+    CreatePatientComponent,
   ],
   providers: [
     AuthService,
     AuthGuard,
-    LoginGuard
+    LoginGuard,
+    PatientService,
+    UserProfileComponent,
   ],
   bootstrap: [AppComponent]
 })
