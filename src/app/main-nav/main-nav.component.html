@@ -4,6 +4,7 @@
     <mat-toolbar>Menu</mat-toolbar>
     <mat-nav-list>
       <a mat-list-item routerLink="/home" (click)="drawer.toggle()">Home</a>
+      <a mat-list-item routerLink="/login" (click)="logout(); drawer.toggle()">Logout</a>
       <!-- if logged in, display My Account button -->
       <!-- <a mat-list-item routerLink="/account" *ngIf="loggedIn && !isGuest" (click)="drawer.toggle()">Account Info</a> -->
       <!-- if not logged in, display Login/Register buttons -->
@@ -27,18 +28,14 @@
 
       <a id='emr-nav-text' routerLink="/home"><img src='../assets/logos/calvin-university-1876-inverse.png'
           class="logo"></a>
-
       <div id="nav-button-container" class="myNav">
-
         <a mat-button routerLink="/home" class="btn home">Home</a>
         <a mat-button routerLink="/dashboard">Dashboard</a>
         <!-- <button mat-button class="btn navbutton" [matMenuTriggerFor]="account" class="btn account">Account</button> -->
-
         <a mat-button routerLink="/about-us">About</a>
-
         <!-- <button mat-button class="btnnavbutton" [matMenuTriggerFor]="mywork" class="btn my-work analyze">My
           Work</button> -->
-
+        <a mat-button routerLink="/login" (click)="logout()">Logout</a>
       </div>
     </mat-toolbar>
 
@@ -60,9 +57,3 @@
     <router-outlet></router-outlet>
   </mat-sidenav-content>
 </mat-sidenav-container>
-
-<footer>
-  Disclaimer: Names, characters, places and incidents either are products of the
-  author's imagination or are used fictitiously. Any resemblance to actual events
-  or locales or persons, living or dead, is entirely coincidental.
-</footer>

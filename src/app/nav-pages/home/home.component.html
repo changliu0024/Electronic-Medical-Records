@@ -1,0 +1,72 @@
+<div>
+
+</div>
+<!-- Main content -->
+<div class="wrapper">
+  <!-- Loading indicator -->
+  <mat-progress-spinner
+  *ngIf="isLoading"
+  class="loading-indicator"
+  [mode]="mode"
+  [value]="value">
+  </mat-progress-spinner>
+  <div *ngIf="! isLoading">
+    <mat-card class="general-info-container">
+      <mat-card-header class="patient-header">
+        <div class="patient-headshot"></div>
+        <mat-card-title>{{currentPatient.lastName}}, {{currentPatient.firstName}} 
+          <span *ngIf=" currentPatient.middleName ">{{currentPatient.middleName[0]}}.</span>
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="general-info">
+        <p >Code Status: 
+          <span *ngIf="currentPatient.generalInfo.codeStatus">
+            {{currentPatient.generalInfo.codeStatus}}
+          </span>
+        </p>
+        <p>Patient Age: 65</p>
+        <p>Gender: 
+          <span *ngIf="currentPatient.generalInfo.gender == 'F'">Female</span>
+          <span *ngIf="currentPatient.generalInfo.gender == 'M'">Male</span>
+          <span *ngIf="currentPatient.generalInfo.gender != 'F' &&
+                      currentPatient.generalInfo.gender != 'M'">Other</span>
+        </p>
+        <p>Weight: {{currentPatient.generalInfo.weight}} lbs</p>
+        <p>Height: {{currentPatient.generalInfo.heightFeet}}'{{currentPatient.generalInfo.heightInches}}"</p>
+        <p>Interdisciplinary Team Members</p>
+        <ul class="team-members">
+          <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
+            <span>{{ member.title }}: {{ member.name }}</span>
+            <span *ngIf=" member.status != '' "> ({{ member.status }})</span>
+          </li>
+        </ul>
+        <p>Allergies:</p>
+        <ul class="allergies">
+          <li *ngFor="let allergy of currentPatient.allergies">
+            <span>{{ allergy.name }}</span> <span *ngIf=" allergy.altName "> ({{ allergy.altName }})</span>
+          </li>
+        </ul>
+        <p>Current Active Medical Problems:</p>
+        <ul class="active-medical-problems">
+          <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
+            <span>{{ medProb.name }}</span> <span *ngIf=" medProb.altName "> ({{ medProb.altName }})</span>
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div *ngIf="! isLoading">
+    <mat-card class="other-info-container">
+      <mat-tab-group mat-align-tabs="center">
+        <mat-tab label="Provider Charts">
+          <app-provider-charts-tab
+            [providerOrders]="currentPatient.providerOrders"
+          ></app-provider-charts-tab>
+        </mat-tab>
+        <mat-tab label="Patient Charting">Patient Charting</mat-tab>
+        <mat-tab label="Vital Signs">Vital Signs</mat-tab>
+        <mat-tab label="MAR"><app-mar-tab></app-mar-tab></mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  </div>
+</div>
