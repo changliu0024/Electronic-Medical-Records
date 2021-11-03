@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ProviderOrder } from '../../interface/provider-order';
+import { Timestamp } from '@firebase/firestore';
 
 @Component({
   selector: 'app-order-form',
@@ -25,7 +26,11 @@ export class OrderFormComponent implements OnInit {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
     let newOrder = new ProviderOrder(
-      new Date(), this.providerOrderForm.value.order, this.providerOrderForm.value.signature, true, false);
+      Timestamp.fromDate(new Date()), 
+      this.providerOrderForm.value.order, 
+      this.providerOrderForm.value.signature, 
+      true, 
+      false);
 
     this.providerOrderForm.reset();
 

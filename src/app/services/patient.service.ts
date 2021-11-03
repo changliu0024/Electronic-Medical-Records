@@ -38,7 +38,6 @@ export class PatientService {
         .collection("patients")
         .doc(id)
         .update(data);
-      window.confirm("Patient saved!");
     } catch (e) {
       console.log(e);
     }

@@ -12,10 +12,10 @@
     <td mat-cell *matCellDef="let datum">
       <!-- If order is deleted, put strikethrough through it -->
       <s *ngIf="datum.deleted; else show_not_deleted_date">
-        {{datum.date}}
+        {{datum.date.toDate()}}
       </s>
       <!-- If not, display date text normally -->
-      <ng-template #show_not_deleted_date>{{datum.date}}</ng-template>
+      <ng-template #show_not_deleted_date>{{datum.date.toDate()}}</ng-template>
     </td>
   </ng-container>
 

@@ -43,11 +43,11 @@ export class HomeComponent implements OnInit {
 
   setCurrentPatient(res: any) {
     Object.assign(this.currentPatient, res);
-    this.currentPatient.setDates();
+    this.currentPatient.toJSObject();
   }
 
   updateCurrentPatient(update: Update) {
     // TODO: replace id with variable
-    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", JSON.parse(JSON.stringify({[update.field]: update.data})));
+    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", {[update.field]: update.data});
   }
 }

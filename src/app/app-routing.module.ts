@@ -15,6 +15,7 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 
+// TODO: remove flag
 let devMode = true;
 
 const appRoutes: Routes = !devMode ? [
