@@ -15,17 +15,32 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 
-const appRoutes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+let devMode = true;
+
+const appRoutes: Routes = !devMode ? [
+    { path: '', redirectTo: '/login', pathMatch: 'full' },
+    // { path: '', component: LoginComponent }
+    { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+    { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
+    { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+    { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
+    { path: 'about-us', component: AboutUsComponent },
+    { path: '**', component: PageNotFoundComponent }
+] :
+[
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
-  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-  { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
-  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+  { path: 'login', component: LoginComponent},
+  { path: 'home', component: HomeComponent},
+  { path: 'dashboard', component: DashboardComponent},
   { path: 'create-patient', component: CreatePatientComponent },
-  { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
+  { path: 'user-profile', component: UserProfileComponent},
   { path: 'about-us', component: AboutUsComponent },
   { path: '**', component: PageNotFoundComponent }
-];
+]
+
+;
 
 @NgModule({
   imports: [RouterModule.forRoot(appRoutes)],

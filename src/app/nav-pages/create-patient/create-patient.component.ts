@@ -22,10 +22,8 @@ export class CreatePatientComponent implements OnInit {
       dateOfBirth: [''],
       gender: [''],
       weight: [''],
-      height: this.fb.group({
-        heightFeet: [''],
-        heightInches: [''],
-      }),
+      heightFeet: [''],
+      heightInches: [''],
       dateOfDeath: [''],
     }),
 

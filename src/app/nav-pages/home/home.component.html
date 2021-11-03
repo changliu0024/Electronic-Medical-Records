@@ -56,6 +56,7 @@
     <mat-tab-group mat-align-tabs="center">
       <mat-tab label="Provider Charts">
         <app-provider-charts-tab
+          (updatePatientEvent)="updateCurrentPatient($event)"
           [providerOrders]="currentPatient.providerOrders"
         ></app-provider-charts-tab>
       </mat-tab>
