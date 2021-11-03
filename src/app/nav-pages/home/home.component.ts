@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit {
 
   getCurrentPatient() {
     // TODO: replace id with variable
-    this.patientService.getPatient("nUodmL6lmjfqbsONMug4")
+    this.patientService.getPatient("mqJfmaNgmmHaylUmhRAI")
       .subscribe(
         // Success
         (res) => this.setCurrentPatient(res.data()),
