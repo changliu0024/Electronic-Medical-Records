@@ -61,6 +61,7 @@
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
             [providerOrders]="currentPatient.providerOrders"
+            (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-provider-charts-tab>
         </mat-tab>
         <mat-tab label="Patient Charting">Patient Charting</mat-tab>

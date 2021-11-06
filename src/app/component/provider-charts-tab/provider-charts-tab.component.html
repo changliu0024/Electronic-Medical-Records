@@ -8,8 +8,10 @@
       <app-emr-table
         [columns]="columns"
         [data]="providerOrders"
+        (changeOrderEvent)="updateProviderOrders()"
       >  
       </app-emr-table>
+
     </mat-tab>
     <mat-tab label="History and Physical">History and Physical</mat-tab>
     <mat-tab label="Progress Notes">Progress Notes</mat-tab>
