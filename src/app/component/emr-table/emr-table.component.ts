@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, SimpleChange } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChange } from '@angular/core';
 import { ProviderOrder } from '../../interface/provider-order';
 
 @Component({
@@ -11,6 +11,8 @@ export class EmrTableComponent implements OnInit {
   @Input() columns: string[] = ["no columns"];
   @Input() data: any[] = [];
 
+  @Output() changeOrderEvent = new EventEmitter<boolean>();
+
   constructor() { }
 
   ngOnInit(): void {
@@ -20,10 +22,8 @@ export class EmrTableComponent implements OnInit {
   ngOnChanges(changes: SimpleChange) {
   }
 
-  deleteOrder(order: ProviderOrder) {
-    this.data = this.data.filter((o) => {
-      return o.id != order.id;
-    })
+  toggleDeleteOrder(order: ProviderOrder) {
+    order.deleted = !order.deleted;
+    this.changeOrderEvent.emit();
   }
-
 }

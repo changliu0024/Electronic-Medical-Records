@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { Patient } from 'src/app/interface/patient.model';
 import { PatientService } from 'src/app/services/patient.service';
+import { Timestamp } from '@firebase/firestore';
 
 @Component({
   selector: 'app-create-patient',
@@ -23,10 +24,8 @@ export class CreatePatientComponent implements OnInit {
       // need to change "gender" to "sex"
       gender: [''],
       weight: [''],
-      height: this.fb.group({
-        heightFeet: [''],
-        heightInches: [''],
-      }),
+      heightFeet: [''],
+      heightInches: [''],
       dateOfDeath: [''],
     }),
 
@@ -49,6 +48,9 @@ export class CreatePatientComponent implements OnInit {
     // Format form as Patient object
     let newPatient = new Patient();
     Object.assign(newPatient, this.newPatientForm.value);
+
+    // Set date created to current date/time
+    newPatient.dateCreated = Timestamp.fromDate(new Date())
 
     // Send formatted patient to PatientService
     this.patientService.createPatient(newPatient);

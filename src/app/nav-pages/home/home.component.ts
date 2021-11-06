@@ -4,6 +4,7 @@ import { PatientService } from '../../services/patient.service';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Update } from 'src/app/services/update';
 
 
 @Component({
@@ -42,6 +43,11 @@ export class HomeComponent implements OnInit {
 
   setCurrentPatient(res: any) {
     Object.assign(this.currentPatient, res);
-    this.currentPatient.setDates();
+    this.currentPatient.toJSObject();
+  }
+
+  updateCurrentPatient(update: Update) {
+    // TODO: replace id with variable
+    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", {[update.field]: update.data});
   }
 }

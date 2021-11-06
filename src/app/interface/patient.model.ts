@@ -2,14 +2,15 @@ import { SimPerson } from "./sim-person.model";
 import { MedicalCondition } from "./medical-condition.model";
 import { ProviderOrder } from "./provider-order";
 import { GeneralInfo } from "./general-info.model";
-import { SimpleChange } from "@angular/core";
+import { Timestamp } from "firebase/firestore"; 
+
 
 export class Patient {
   uid: string;
   firstName: string;
   lastName: string;
   middleName: string | null;
-  dateCreated: any;
+  dateCreated: Timestamp;
   isVisibleToStudents: boolean;
 
   // General info
@@ -29,7 +30,7 @@ export class Patient {
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
-    this.dateCreated = 0;
+    this.dateCreated = Timestamp.fromDate(new Date());
     this.isVisibleToStudents = isVisibleToStudents != null ? isVisibleToStudents : false;
     this.generalInfo = generalInfo ? generalInfo : new GeneralInfo();
     this.interdisciplinaryTeam = interdisciplinaryTeam?.length == 0 ? interdisciplinaryTeam : [];
@@ -44,7 +45,13 @@ export class Patient {
             this.lastName + ", " + this.firstName
   }
 
-  setDates() {
-    this.dateCreated = this.dateCreated.toDate();
+  toJSObject() {
+    this.providerOrders = this.providerOrders.map((order) => {
+      return new ProviderOrder(order.date,
+                                order.orders,
+                                order.signature,
+                                order.verified,
+                                order.deleted);
+    })
   }
 }
