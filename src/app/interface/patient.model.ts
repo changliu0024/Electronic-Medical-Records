@@ -39,10 +39,47 @@ export class Patient {
     this.providerOrders = [];
   }
 
-  getFullName() {
+  getLastFirstMiddle() {
     return this.middleName ? 
-            this.lastName + ", " + this.middleName + " " + this.firstName :
-            this.lastName + ", " + this.firstName
+            this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
+            this.lastName + ", " + this.firstName;
+  }
+
+  getCodeStatus(): string {
+    return this.generalInfo.codeStatus;
+  }
+
+  getAge(): number {
+    return this.generalInfo.age;
+  }
+
+  getSex() {
+    switch(this.generalInfo.sex.toUpperCase()) {
+      case "F": return "Female";
+      case "M": return "Male";
+      default: return "Other";
+    }
+  }
+
+  getWeight(): number {
+    return this.generalInfo.weight;
+  }
+
+  getBMI(): number {
+    try {
+      return Math.round(703 * this.generalInfo.weight / 
+                        Math.pow(this.generalInfo.heightInches, 2)
+                        * 100) / 100; // to get 2 decimal precision
+    } catch (err) {
+      console.error(err)
+      return -1;
+    };
+  }
+
+  getHeightString(): string {
+    let feet = Math.floor(this.generalInfo.heightInches / 12);
+    let inches = this.generalInfo.heightInches % feet;
+    return "" + feet + "\'" + inches + "\""; 
   }
 
   toJSObject() {
