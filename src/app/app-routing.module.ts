@@ -16,7 +16,7 @@ import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 
 // TODO: remove flag
-let devMode = true;
+let devMode = false;
 
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
