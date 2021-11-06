@@ -14,25 +14,17 @@
     <mat-card class="general-info-container">
       <mat-card-header class="patient-header">
         <div class="patient-headshot"></div>
-        <mat-card-title>{{currentPatient.lastName}}, {{currentPatient.firstName}} 
-          <span *ngIf=" currentPatient.middleName ">{{currentPatient.middleName[0]}}.</span>
+        <mat-card-title>{{ currentPatient.getLastFirstMiddle() }}
         </mat-card-title>
       </mat-card-header>
       <mat-card-content class="general-info">
-        <p >Code Status: 
-          <span *ngIf="currentPatient.generalInfo.codeStatus">
-            {{currentPatient.generalInfo.codeStatus}}
-          </span>
-        </p>
-        <p>Patient Age: 65</p>
-        <p>Gender: 
-          <span *ngIf="currentPatient.generalInfo.gender == 'F'">Female</span>
-          <span *ngIf="currentPatient.generalInfo.gender == 'M'">Male</span>
-          <span *ngIf="currentPatient.generalInfo.gender != 'F' &&
-                      currentPatient.generalInfo.gender != 'M'">Other</span>
-        </p>
-        <p>Weight: {{currentPatient.generalInfo.weight}} lbs</p>
-        <p>Height: {{currentPatient.generalInfo.heightFeet}}'{{currentPatient.generalInfo.heightInches}}"</p>
+        <p >Code Status: {{ currentPatient.getCodeStatus() }} </p>
+        <p>Patient Age: {{ currentPatient.getAge() }}</p>
+        <p>Sex: {{ currentPatient.getSex() }}</p>
+        <p>Weight: {{ currentPatient.getWeight() }} lbs</p>
+        <p>Height: {{ currentPatient.getHeightString() }}</p>
+        <p>BMI: {{ currentPatient.getBMI() }}</p>
+        
         <p>Interdisciplinary Team Members</p>
         <ul class="team-members">
           <li *ngFor="let member of currentPatient.interdisciplinaryTeam">

@@ -1,19 +1,17 @@
+import { Timestamp } from "@firebase/firestore";
+
 export class GeneralInfo {
   codeStatus: string;
-  dateOfBirth: Date;
-  gender: string;
+  age: number;
+  sex: string;
   weight: number;
-  heightFeet: number;
   heightInches: number;
-  dateOfDeath: Date | null;
 
   constructor() {
     this.codeStatus = "";
-    this.dateOfBirth = new Date();
-    this.gender = "";
+    this.age = 0;
+    this.sex = "";
     this.weight = 0;
-    this.heightFeet = 0;
     this.heightInches = 0;
-    this.dateOfDeath = null;
   }
 }
