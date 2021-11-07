@@ -1,4 +1,16 @@
-// Inspiration: https://stackblitz.com/edit/angular-reusable-table?file=src%2Fapp%2Fapp.component.ts
+/**
+ * emr-table.component.ts
+ * 
+ * Inspiration: https://stackblitz.com/edit/angular-reusable-table?file=src%2Fapp%2Fapp.component.ts
+ * 
+ * Reusable table component. Can customize the following:
+ *    o Columns
+ *    o Data
+ *    o Actions
+ *    o Pagination
+ * 
+ * The table assumes that input data is stored in an array [] object.
+ */
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';

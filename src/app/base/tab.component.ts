@@ -1,3 +1,12 @@
+/**
+ * tab.component.ts
+ * 
+ * The purpose of this class is to provide base methods for updating a patient's
+ * information from a tab.
+ * 
+ * The parent component is assumed to be the Home component of this project.
+ */
+
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
 import { Update } from '../services/update';
@@ -14,6 +23,7 @@ import { Update } from '../services/update';
 })
 export class TabComponent implements OnInit {
 
+  // Event emitter to tell parent component to update patient.
   @Output() updatePatientEvent = new EventEmitter<Update>();
 
   constructor() { }
@@ -21,8 +31,15 @@ export class TabComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  // Emit the update to the parent component (the home component),
-  //  indicating that we update the [field] field of current patient
+  /**
+   * updatePatient
+   * 
+   * Emit the update to the parent component (the Home component), 
+   * indicating that we update the [field] field of current patient
+   *  
+   * Assumes that data is in an array object.
+   * Assumes that each data element contains a date property.
+   */ 
   updatePatient(field: string, data: any[]): void {
     // Create new update object
     let update = new Update(field, data);
