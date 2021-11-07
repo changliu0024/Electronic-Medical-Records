@@ -21,6 +21,7 @@
     "@angular/platform-browser": "^12.2.9",
     "@angular/platform-browser-dynamic": "^12.2.9",
     "@angular/router": "^12.2.9",
+    "@juggle/resize-observer": "^3.3.1",
     "echarts": "^5.2.2",
     "firebase": "^9.0.0",
     "ngx-echarts": "^7.0.2",
