@@ -4,6 +4,8 @@ import { Timestamp } from '@firebase/firestore';
 
 import { ProviderOrder } from '../../interface/provider-order';
 import { TabComponent } from 'src/app/base/tab.component';
+import { TableColumn } from 'src/app/interface/table-column.model';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -12,18 +14,27 @@ import { TabComponent } from 'src/app/base/tab.component';
 })
 export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
-  @Input() providerOrders: ProviderOrder[] = [];
-
-  columns: string[] = [
-    "daytime",
-    "orders",
-    "signature",
-    "verified",
-    "actions"
+  // Provider order table configurations
+  public columns: TableColumn[] = [
+    new TableColumn("Day/Time", "date",
+      (element: any) => {
+        return element.date.toDate()
+      }
+    ),
+    new TableColumn("Orders", "orders",
+      (element: any) => `${element['orders']}`),
+    new TableColumn("Signature", "signature", 
+      (element: any) => `${element['signature']}`),
+    new TableColumn("Verified", "verified",
+      (element: any) => `${element['verified']}`),
   ];
 
+  public actions: string[] = ["edit", "delete"];
+
+  @Input() providerOrders: ProviderOrder[] = [];
+
   constructor() { 
-    super()
+    super();
   }
 
   ngOnInit(): void {
@@ -31,7 +42,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   addOrder(order: ProviderOrder) {
     this.providerOrders.push(order);
-    this.updateProviderOrders()
+    // this.updateProviderOrders()
   }
 
   updateProviderOrders(): void {

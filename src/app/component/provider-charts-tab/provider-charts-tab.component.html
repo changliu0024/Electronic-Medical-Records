@@ -6,9 +6,10 @@
       </app-order-form>
       
       <app-emr-table
-        [columns]="columns"
-        [data]="providerOrders"
-        (changeOrderEvent)="updateProviderOrders()"
+        [tableData]="providerOrders"
+        [tableColumns]="columns"
+        [tableActions]="actions"
+        (rowAction)="updateProviderOrders()"
       >  
       </app-emr-table>
 
