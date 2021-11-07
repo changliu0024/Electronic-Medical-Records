@@ -1,19 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Update } from 'src/app/services/update';
 import { Timestamp } from '@firebase/firestore';
 
 import { ProviderOrder } from '../../interface/provider-order';
+import { TabComponent } from 'src/app/base/tab.component';
 
 @Component({
   selector: 'app-provider-charts-tab',
   templateUrl: './provider-charts-tab.component.html',
   styleUrls: ['./provider-charts-tab.component.scss']
 })
-export class ProviderChartsTabComponent implements OnInit {
+export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   @Input() providerOrders: ProviderOrder[] = [];
-
-  @Output() updatePatientEvent = new EventEmitter<Update>();
 
   columns: string[] = [
     "daytime",
@@ -23,7 +22,9 @@ export class ProviderChartsTabComponent implements OnInit {
     "actions"
   ];
 
-  constructor() { }
+  constructor() { 
+    super()
+  }
 
   ngOnInit(): void {
   }

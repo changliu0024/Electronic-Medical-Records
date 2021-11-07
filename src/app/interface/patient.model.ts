@@ -3,6 +3,7 @@ import { MedicalCondition } from "./medical-condition.model";
 import { ProviderOrder } from "./provider-order";
 import { GeneralInfo } from "./general-info.model";
 import { Timestamp } from "firebase/firestore"; 
+import { Vital } from "./vitals.model";
 
 
 export class Patient {
@@ -23,20 +24,22 @@ export class Patient {
   // Provider orders
   providerOrders: ProviderOrder[]
 
-  constructor(uid?: string, firstName?: string, lastName?: string, middleName?: string, isVisibleToStudents?: boolean, 
-              dateCreated?: string, generalInfo?: GeneralInfo, interdisciplinaryTeam?: SimPerson[],
-              activeMedicalProblems?: MedicalCondition[], allergies?: MedicalCondition[] ) {
+  // Vitals
+  vitals: Vital[]
+
+  constructor(uid?: string, firstName?: string, lastName?: string) {
     this.uid = uid ? uid : "";
-    this.firstName = firstName ? firstName : "";
+    this.firstName = firstName ? firstName: "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = Timestamp.fromDate(new Date());
-    this.isVisibleToStudents = isVisibleToStudents != null ? isVisibleToStudents : false;
-    this.generalInfo = generalInfo ? generalInfo : new GeneralInfo();
-    this.interdisciplinaryTeam = interdisciplinaryTeam?.length == 0 ? interdisciplinaryTeam : [];
-    this.activeMedicalProblems = activeMedicalProblems?.length == 0 ? activeMedicalProblems : [];
-    this.allergies = allergies?.length == 0 ? allergies : [];
+    this.isVisibleToStudents = false;
+    this.generalInfo = new GeneralInfo();
+    this.interdisciplinaryTeam = [];
+    this.activeMedicalProblems = [];
+    this.allergies = [];
     this.providerOrders = [];
+    this.vitals = [];
   }
 
   getLastFirstMiddle() {
@@ -46,7 +49,7 @@ export class Patient {
   }
 
   getCodeStatus(): string {
-    return this.generalInfo.codeStatus;
+    return this.generalInfo.codeStatus.toUpperCase();
   }
 
   getAge(): number {
@@ -89,6 +92,13 @@ export class Patient {
                                 order.signature,
                                 order.verified,
                                 order.deleted);
+    })
+
+    this.vitals = this.vitals.map((vital) => {
+      return new Vital(vital.heartRate,
+                        vital.oxySat,
+                        vital.respirations,
+                        vital.temp);
     })
   }
 }
