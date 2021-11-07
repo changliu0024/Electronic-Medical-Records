@@ -1,10 +1,14 @@
+import { Timestamp } from "@firebase/firestore";
+
 export class Vital {
+  date: Timestamp;
   heartRate: number;
   oxySat: number;
   respirations: number;
   temp: number;
 
-  constructor(heartRate: number, oxySat: number, respirations: number, temp: number) {
+  constructor(date: Timestamp, heartRate: number, oxySat: number, respirations: number, temp: number) {
+    this.date = date;
     this.heartRate = heartRate;
     this.oxySat = oxySat;
     this.respirations = respirations;

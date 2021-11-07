@@ -1,2 +1,8 @@
-<p>vitals-tab works!</p>
-{{vitals}}
+<div>
+  <app-emr-table
+  [tableData]="vitals"
+  [tableColumns]="columns"
+  [tableActions]="actions"
+  (rowAction)="updateVitals()">
+  </app-emr-table>
+</div>

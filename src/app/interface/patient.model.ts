@@ -95,7 +95,8 @@ export class Patient {
     })
 
     this.vitals = this.vitals.map((vital) => {
-      return new Vital(vital.heartRate,
+      return new Vital(vital.date,
+                        vital.heartRate,
                         vital.oxySat,
                         vital.respirations,
                         vital.temp);
