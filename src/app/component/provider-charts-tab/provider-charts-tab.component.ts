@@ -42,7 +42,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   addOrder(order: ProviderOrder) {
     this.providerOrders.push(order);
-    // this.updateProviderOrders()
+    this.updateProviderOrders()
   }
 
   updateProviderOrders(): void {
