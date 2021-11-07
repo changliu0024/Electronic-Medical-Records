@@ -39,8 +39,18 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  updateVitals() {
-    console.log(this.vitals)
+  addVital(vital: Vital) {
+    this.vitals.push(vital);
+    this.updateVitals()
   }
+
+  updateVitals(): void {
+    // Merge vitals array with empty array - this triggers the
+    //  ngOnChanges() in the emr-table component, since pushing to an
+    //  array is not seen as a change by onChanges()
+    this.vitals = ([] as any[]).concat(this.vitals);
+    this.updatePatient("vitals", this.vitals);
+  }
+
 
 }

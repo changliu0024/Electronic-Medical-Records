@@ -6,6 +6,7 @@ export class Vital {
   oxySat: number;
   respirations: number;
   temp: number;
+  deleted: boolean;
 
   constructor(date: Timestamp, heartRate: number, oxySat: number, respirations: number, temp: number) {
     this.date = date;
@@ -13,5 +14,6 @@ export class Vital {
     this.oxySat = oxySat;
     this.respirations = respirations;
     this.temp = temp;
+    this.deleted = false;
   }
 }

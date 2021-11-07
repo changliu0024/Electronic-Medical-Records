@@ -48,6 +48,7 @@ import { CreatePatientComponent } from './nav-pages/create-patient/create-patien
 import { MarTabComponent } from './mar-tab/mar-tab.component';
 import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
 import { TabComponent } from './base/tab.component';
+import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -102,6 +103,7 @@ initializeApp(firebaseConfig);
     CreatePatientComponent,
     VitalsTabComponent,
     TabComponent,
+    VitalsFormComponent,
   ],
   providers: [
     AuthService,
