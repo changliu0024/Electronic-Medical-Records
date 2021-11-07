@@ -15,6 +15,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgxEchartsModule } from 'ngx-echarts';
+import { MatSelectModule } from '@angular/material/select';
+
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -90,7 +92,8 @@ initializeApp(firebaseConfig);
     MatCheckboxModule,
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')
-    })
+    }),
+    MatSelectModule,
   ],
   declarations: [
     AppComponent,

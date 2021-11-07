@@ -1,21 +1,22 @@
 <div class="vitals-container">
   <app-vitals-form 
-  class="vitals-form"
-  (newVitalEvent)="addVital($event)">
+    class="vitals-form"
+    (newVitalEvent)="addVital($event)">
   </app-vitals-form>
 
   <app-emr-table
-  class="vitals-table"
-  [tableData]="vitals"
-  [tableColumns]="columns"
-  [tableActions]="actions"
-  (rowAction)="updateVitals()">
+    class="vitals-table"
+    [tableData]="vitals"
+    [tableColumns]="columns"
+    [tableActions]="actions"
+    (rowAction)="updateVitals()">
   </app-emr-table>
 </div>
 <div>
   
   <app-vitals-chart
-  [chartData]="vitals">
+    [chartData]="vitals"
+    [views]="viewableVitals">
     
   </app-vitals-chart>
 </div>

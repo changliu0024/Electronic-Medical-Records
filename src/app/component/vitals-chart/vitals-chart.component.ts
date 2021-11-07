@@ -10,8 +10,10 @@ import { EChartsOption } from 'echarts';
 export class VitalsChartComponent implements OnInit {
 
   options: EChartsOption = {};
+  selectedProp: string = "Heart Rate";
 
   @Input() chartData: Vital[] = [];
+  @Input() views: string[] = [];
 
   constructor() { }
 
@@ -20,6 +22,10 @@ export class VitalsChartComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    this.setOptions();
+  }
+
+  changeView() {
     this.setOptions();
   }
 
@@ -32,7 +38,16 @@ export class VitalsChartComponent implements OnInit {
       let dates = filteredVitals.map((vital) => vital.date.toDate().toDateString())
 
       // Get data for y-axis
-      let temps = filteredVitals.map((vital) => vital.temp)
+      let targetProp = "heartRate"
+      switch(this.selectedProp) {
+        case "Oxygen Saturation": targetProp = "oxySat"; break;
+        case "Respirations": targetProp = "respirations"; break;
+        case "Temperature": targetProp = "temp"; break;
+        default: targetProp = "heartRate"
+      }
+
+      // Get specific property from data based on user's selection
+      let data = filteredVitals.map((vital) => vital[targetProp as keyof Vital] as number)
 
       // Initialize chart options
       this.options = {
@@ -55,7 +70,7 @@ export class VitalsChartComponent implements OnInit {
           }
         },
         series: [{
-          data: temps,
+          data: data,
           type: 'line',
         }]
       };

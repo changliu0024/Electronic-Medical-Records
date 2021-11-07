@@ -29,6 +29,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   ];
 
   public actions: string[] = ["edit", "delete"];
+  public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature"];
 
   @Input() vitals: Vital[] = [];
 
