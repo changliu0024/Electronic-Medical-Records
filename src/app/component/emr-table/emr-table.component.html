@@ -4,7 +4,7 @@
         same amount of strings, and the strings must match. If not, the entire
         table will not show up.
 -->
-<table mat-table [dataSource]="tableDataSource" multiTemplateDataRows>
+<table mat-table [dataSource]="tableDataSource" *ngIf="tableDataSource.data.length > 0" multiTemplateDataRows>
 
   <ng-container *ngFor="let column of tableColumns" [matColumnDef]="column.name">
     <th mat-header-cell *matHeaderCellDef>{{ column.name }}</th>
