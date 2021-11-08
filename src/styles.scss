@@ -61,10 +61,10 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 .wrapper {
-  padding-top: 200px;
+  padding-top: 65px;
   display: flex;
-  height: calc(100vh - 200px);
+  height: calc(100vh - 65px); // height: 95vh;
   width: 100vw;
-  justify-content: center;
+  // justify-content: row;
   align-items: center;
 }

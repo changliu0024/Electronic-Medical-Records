@@ -2,15 +2,17 @@ import { SimPerson } from "./sim-person.model";
 import { MedicalCondition } from "./medical-condition.model";
 import { ProviderOrder } from "./provider-order";
 import { GeneralInfo } from "./general-info.model";
-import { SimpleChange } from "@angular/core";
+import { Timestamp } from "firebase/firestore"; 
+import { Vital } from "./vitals.model";
+
 
 export class Patient {
   uid: string;
   firstName: string;
   lastName: string;
   middleName: string | null;
-  dateCreated: any;
-  isVisibleByStudents: boolean;
+  dateCreated: Timestamp;
+  isVisibleToStudents: boolean;
 
   // General info
   generalInfo: GeneralInfo;
@@ -22,29 +24,82 @@ export class Patient {
   // Provider orders
   providerOrders: ProviderOrder[]
 
-  constructor(isVisibleByStudents: boolean, uid?: string, firstName?: string, lastName?: string, middleName?: string,
-              dateCreated?: string, generalInfo?: GeneralInfo, interdisciplinaryTeam?: SimPerson[],
-              activeMedicalProblems?: MedicalCondition[], allergies?: MedicalCondition[] ) {
+  // Vitals
+  vitals: Vital[]
+
+  constructor(uid?: string, firstName?: string, lastName?: string) {
     this.uid = uid ? uid : "";
-    this.firstName = firstName ? firstName : "";
+    this.firstName = firstName ? firstName: "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
-    this.dateCreated = 0;
-    this.isVisibleByStudents = isVisibleByStudents;
-    this.generalInfo = generalInfo ? generalInfo : new GeneralInfo();
-    this.interdisciplinaryTeam = interdisciplinaryTeam?.length == 0 ? interdisciplinaryTeam : [];
-    this.activeMedicalProblems = activeMedicalProblems?.length == 0 ? activeMedicalProblems : [];
-    this.allergies = allergies?.length == 0 ? allergies : [];
+    this.dateCreated = Timestamp.fromDate(new Date());
+    this.isVisibleToStudents = false;
+    this.generalInfo = new GeneralInfo();
+    this.interdisciplinaryTeam = [];
+    this.activeMedicalProblems = [];
+    this.allergies = [];
     this.providerOrders = [];
+    this.vitals = [];
   }
 
-  getFullName() {
+  getLastFirstMiddle() {
     return this.middleName ? 
-            this.lastName + ", " + this.middleName + " " + this.firstName :
-            this.lastName + ", " + this.firstName
+            this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
+            this.lastName + ", " + this.firstName;
   }
 
-  setDates() {
-    this.dateCreated = this.dateCreated.toDate();
+  getCodeStatus(): string {
+    return this.generalInfo.codeStatus.toUpperCase();
+  }
+
+  getAge(): number {
+    return this.generalInfo.age;
+  }
+
+  getSex() {
+    switch(this.generalInfo.sex.toUpperCase()) {
+      case "F": return "Female";
+      case "M": return "Male";
+      default: return "Other";
+    }
+  }
+
+  getWeight(): number {
+    return this.generalInfo.weight;
+  }
+
+  getBMI(): number {
+    try {
+      return Math.round(703 * this.generalInfo.weight / 
+                        Math.pow(this.generalInfo.heightInches, 2)
+                        * 100) / 100; // to get 2 decimal precision
+    } catch (err) {
+      console.error(err)
+      return -1;
+    };
+  }
+
+  getHeightString(): string {
+    let feet = Math.floor(this.generalInfo.heightInches / 12);
+    let inches = this.generalInfo.heightInches % feet;
+    return "" + feet + "\'" + inches + "\""; 
+  }
+
+  toJSObject() {
+    this.providerOrders = this.providerOrders.map((order) => {
+      return new ProviderOrder(order.date,
+                                order.orders,
+                                order.signature,
+                                order.verified,
+                                order.deleted);
+    })
+
+    this.vitals = this.vitals.map((vital) => {
+      return new Vital(vital.date,
+                        vital.heartRate,
+                        vital.oxySat,
+                        vital.respirations,
+                        vital.temp);
+    })
   }
 }

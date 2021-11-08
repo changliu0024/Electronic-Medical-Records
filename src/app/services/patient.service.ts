@@ -9,6 +9,7 @@ export class PatientService {
 
   constructor(private db: AngularFirestore) { }
 
+  // Read
   getPatient(id: string) {
     return this.db
             .collection("patients")
@@ -16,6 +17,7 @@ export class PatientService {
             .get()
   }
 
+  // Create
   createPatient(patient: Patient) {
     // Convert Patient object to a JSON object
     let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
@@ -27,5 +29,17 @@ export class PatientService {
     .catch(e => {
         console.log(e);
     })
+  }
+
+  // Update
+  async setPatient(id: string, data: any) {
+    try {
+      const res = await this.db
+        .collection("patients")
+        .doc(id)
+        .update(data);
+    } catch (e) {
+      console.log(e);
+    }
   }
 }

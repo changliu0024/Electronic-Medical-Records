@@ -1,0 +1,25 @@
+<form [formGroup]="vitalsForm" (ngSubmit)="addNewVital()" autocomplete="off">
+  <mat-form-field appearance="fill">
+    <mat-label for="heartRate">Heart Rate</mat-label>
+    <input matInput placeholder="Enter heart rate here" id="heart-rate" type="number" formControlName="heartRate">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label for="oxySat">Oxygen Saturation</mat-label>
+    <input matInput placeholder="Enter oxygen saturation here" id="oxy-sat" type="number" formControlName="oxySat">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label for="respirations">Respirations</mat-label>
+    <input matInput placeholder="Enter respirations here" id="respirations" type="number" formControlName="respirations">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label for="temperature">Temperature</mat-label>
+    <input matInput placeholder="Enter temperature here" id="temperature" type="number" formControlName="temperature">
+  </mat-form-field>
+
+  <div class="submit-btn-container">
+    <button mat-raised-button color = "accent" type="submit" [disabled]="!vitalsForm.valid">Add Vital</button>
+  </div>
+</form>

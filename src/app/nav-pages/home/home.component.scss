@@ -1,17 +1,26 @@
-.info-container {
-  padding-top: 65px;
-  height: 95vh;
-  // width: 100%;
-  background-color: white;
-  display: flex;
+.wrapper {
   flex-direction: row;
 }
+.mat-progress-spinner {
+  margin: 0 auto;
+}
+
+// .info-container {
+//   padding-top: 65px;
+//   height: 95vh;
+//   // width: 100%;
+//   background-color: white;
+//   display: flex;
+//   flex-direction: row;
+// }
 
 .general-info-container {
   background-color: #3f51b5;
+  height: calc(90vh - 65px);
   width: 20rem;
   margin: 1vw;
   color: white;
+  // flex: 1;
 }
 
 .patient-header {
@@ -36,5 +45,7 @@
 .other-info-container {
   background-color: #eee;
   flex: 1;
+  height: calc(90vh - 65px);
+  width: 100%;
   margin: 1vw;
 }

@@ -13,7 +13,12 @@ import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { NgxEchartsModule } from 'ngx-echarts';
+import { MatSelectModule } from '@angular/material/select';
+
+
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -24,7 +29,7 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { HomeComponent } from './home/home.component';
+import { HomeComponent } from './nav-pages/home/home.component';
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
@@ -43,8 +48,13 @@ import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 import { MarTabComponent } from './mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
+import { TabComponent } from './base/tab.component';
+import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
+import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -81,7 +91,12 @@ initializeApp(firebaseConfig);
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts')
+    }),
+    MatSelectModule,
   ],
   declarations: [
     AppComponent,
@@ -101,6 +116,11 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     OrderFormComponent,
     DashboardComponent,
+    CreatePatientComponent,
+    VitalsTabComponent,
+    TabComponent,
+    VitalsFormComponent,
+    VitalsChartComponent,
   ],
   providers: [
     AuthService,

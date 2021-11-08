@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Patient } from '../interface/patient.model';
-import { PatientService } from '../services/patient.service';
+import { Patient } from '../../interface/patient.model';
+import { PatientService } from '../../services/patient.service';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Update } from 'src/app/services/update';
 
 
 @Component({
@@ -18,7 +19,7 @@ export class HomeComponent implements OnInit {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
 
-  currentPatient = new Patient(true);
+  currentPatient = new Patient();
 
   constructor(private patientService: PatientService) { }
 
@@ -29,7 +30,7 @@ export class HomeComponent implements OnInit {
 
   getCurrentPatient() {
     // TODO: replace id with variable
-    this.patientService.getPatient("nUodmL6lmjfqbsONMug4")
+    this.patientService.getPatient("mqJfmaNgmmHaylUmhRAI")
       .subscribe(
         // Success
         (res) => this.setCurrentPatient(res.data()),
@@ -42,6 +43,12 @@ export class HomeComponent implements OnInit {
 
   setCurrentPatient(res: any) {
     Object.assign(this.currentPatient, res);
-    this.currentPatient.setDates();
+    this.currentPatient.toJSObject();
+  }
+
+  // Assumes update is pre-formatted for Firebase
+  updateCurrentPatient(update: Update) {
+    // TODO: replace id with variable
+    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", {[update.field]: update.data});
   }
 }
