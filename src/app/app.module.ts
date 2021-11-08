@@ -13,7 +13,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { NgxEchartsModule } from 'ngx-echarts';
+import { MatSelectModule } from '@angular/material/select';
+
 
 
 import { AppRoutingModule } from './app-routing.module';
@@ -46,6 +49,10 @@ import { PatientService } from './services/patient.service';
 import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
 import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 import { MarTabComponent } from './mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
+import { TabComponent } from './base/tab.component';
+import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
+import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -82,7 +89,11 @@ initializeApp(firebaseConfig);
     MatFormFieldModule,
     MatInputModule,
     MatProgressSpinnerModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts')
+    }),
+    MatSelectModule,
   ],
   declarations: [
     AppComponent,
@@ -98,6 +109,10 @@ initializeApp(firebaseConfig);
     OrderFormComponent,
     DashboardComponent,
     CreatePatientComponent,
+    VitalsTabComponent,
+    TabComponent,
+    VitalsFormComponent,
+    VitalsChartComponent,
   ],
   providers: [
     AuthService,

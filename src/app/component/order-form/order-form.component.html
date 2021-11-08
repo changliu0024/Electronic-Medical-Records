@@ -1,14 +1,14 @@
-<form [formGroup]="providerOrderForm" (ngSubmit)="addNewOrder()">
+<form [formGroup]="providerOrderForm" (ngSubmit)="addNewOrder()" autocomplete="off">
   <div class="order-container">
     <mat-form-field appearance="fill">
-      <mat-label for="order">Order: </mat-label>
+      <mat-label for="order">Order</mat-label>
       <textarea matInput placeholder="Enter order here" id="order" type="text" cols="40" rows="5" formControlName="order"></textarea>
     </mat-form-field>
   </div>
 
   <div class="sign-order-container">
     <mat-form-field appearance="fill">
-      <mat-label for="signature">Sign here </mat-label>
+      <mat-label for="signature">Sign here</mat-label>
       <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature">
     </mat-form-field>
     <div class="submit-btn-container">

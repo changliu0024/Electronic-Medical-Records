@@ -57,7 +57,12 @@
           ></app-provider-charts-tab>
         </mat-tab>
         <mat-tab label="Patient Charting">Patient Charting</mat-tab>
-        <mat-tab label="Vital Signs">Vital Signs</mat-tab>
+        <mat-tab label="Vital Signs">
+          <app-vitals-tab
+            [vitals]="currentPatient.vitals"
+            (updatePatientEvent)="updateCurrentPatient($event)"
+          ></app-vitals-tab>
+        </mat-tab>
         <mat-tab label="MAR"><app-mar-tab></app-mar-tab></mat-tab>
       </mat-tab-group>
     </mat-card>

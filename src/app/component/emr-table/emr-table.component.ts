@@ -1,5 +1,20 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChange } from '@angular/core';
-import { ProviderOrder } from '../../interface/provider-order';
+/**
+ * emr-table.component.ts
+ * 
+ * Inspiration: https://stackblitz.com/edit/angular-reusable-table?file=src%2Fapp%2Fapp.component.ts
+ * 
+ * Reusable table component. Can customize the following:
+ *    o Columns
+ *    o Data
+ *    o Actions
+ *    o Pagination
+ * 
+ * The table assumes that input data is stored in an array [] object.
+ */
+
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { TableColumn } from 'src/app/interface/table-column.model';
 
 @Component({
   selector: 'app-emr-table',
@@ -8,22 +23,38 @@ import { ProviderOrder } from '../../interface/provider-order';
 })
 export class EmrTableComponent implements OnInit {
 
-  @Input() columns: string[] = ["no columns"];
-  @Input() data: any[] = [];
+  public tableDataSource = new MatTableDataSource(([] as any[]));
+  public displayedColumns: string[] = [];
 
-  @Output() changeOrderEvent = new EventEmitter<boolean>();
+  @Input() tableColumns: TableColumn[] = [];
+  @Input() tableActions: string[] = [];
+  @Input() set tableData(data: any[]) {
+    this.setTableDataSource(data);
+  }
 
-  constructor() { }
+  @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
+
+  constructor() {}
 
   ngOnInit(): void {
+    const columnNames = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
+    if (this.tableActions.length > 0) {
+      this.displayedColumns = [...columnNames, "actions"]
+    } else {
+      this.displayedColumns = columnNames;
+    }
   }
 
-  // Updates component if the "data" param changes
-  ngOnChanges(changes: SimpleChange) {
+  setTableDataSource(data: any) {
+    this.tableDataSource = new MatTableDataSource<any>(data);
   }
 
-  toggleDeleteOrder(order: ProviderOrder) {
-    order.deleted = !order.deleted;
-    this.changeOrderEvent.emit();
+  toggleDelete(element: any) {
+    element.deleted = !element.deleted;
+    this.emitRowAction();
+  }
+
+  emitRowAction() {
+    this.rowAction.emit();
   }
 }

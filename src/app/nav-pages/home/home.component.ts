@@ -46,6 +46,7 @@ export class HomeComponent implements OnInit {
     this.currentPatient.toJSObject();
   }
 
+  // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {
     // TODO: replace id with variable
     this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", {[update.field]: update.data});
