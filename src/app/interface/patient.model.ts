@@ -99,7 +99,8 @@ export class Patient {
                         vital.heartRate,
                         vital.oxySat,
                         vital.respirations,
-                        vital.temp);
+                        vital.temp,
+                        vital.deleted);
     })
   }
 }
