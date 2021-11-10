@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { User } from '../../interface/user.model';
+import { FormControl, Validators } from '@angular/forms';
 
 import { getFirestore, doc, setDoc } from "firebase/firestore"; //May want to create service for storing info to firestore
 import { getAuth, onAuthStateChanged } from "firebase/auth";
@@ -13,21 +14,22 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
   styleUrls: ['./user-profile.component.scss']
 })
 export class UserProfileComponent implements OnInit {
-  form: any = {
-    fName: null,
-    middleName: null,
-    lName: null,
-    calvinID: null,
-    permissionLevel: null
-  }
-
-  isSuccessful = false;
-  isSignUpFailed = false;
-  errorMessage = '';
+  firstName = new FormControl('', [Validators.required]);
+  middleName = new FormControl('');
+  lastName = new FormControl('', [Validators.required]);
+  calvinID = new FormControl('', [Validators.required, Validators.pattern("^[0-9]*$"), Validators.maxLength(7), Validators.minLength(7)]);
+  permissionLevel = new FormControl('', [Validators.required]);
 
   constructor(private router: Router) { }
 
   ngOnInit(): void {
+  }
+
+  getEmailErrorMessage() {
+    if (this.firstName.hasError('required')) {
+      return 'You must enter a value';
+    }
+    return this.firstName.hasError('email') ? 'Not a valid email' : '';
   }
 
   onSubmit(){
@@ -37,11 +39,11 @@ export class UserProfileComponent implements OnInit {
     // let usr = new User()
 
     let uid = "";
-    let fName = this.form.fName;
-    let middleName = this.form.middleName;
-    let lName = this.form.lName;
-    let calvinID = this.form.calvinID;
-    let permissionLevel = "student";
+    let fName = this.firstName.value;
+    let middleName = this.middleName.value;
+    let lName = this.lastName.value;
+    let calvinID = this.calvinID.value;
+    let permissionLevel = this.permissionLevel.value;
 
     const auth = getAuth();
 

@@ -26,6 +26,8 @@ const appRoutes: Routes = !devMode ? [
     { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
     { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'registration', component: UserRegistrationComponent},
+    { path: 'profile', component: UserProfileComponent},
     { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
     { path: 'about-us', component: AboutUsComponent },
     { path: '**', component: PageNotFoundComponent }
