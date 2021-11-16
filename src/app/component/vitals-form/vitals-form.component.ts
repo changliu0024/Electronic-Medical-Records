@@ -33,6 +33,7 @@ export class VitalsFormComponent implements OnInit {
       this.vitalsForm.value.oxySat,
       this.vitalsForm.value.respirations,
       this.vitalsForm.value.temperature,
+      false
     );
 
     this.vitalsForm.reset();
