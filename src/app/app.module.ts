@@ -55,6 +55,7 @@ import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component'
 import { TabComponent } from './base/tab.component';
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
+import { NoteFormComponent } from './component/notes-form/note-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -121,6 +122,7 @@ initializeApp(firebaseConfig);
     TabComponent,
     VitalsFormComponent,
     VitalsChartComponent,
+    NoteFormComponent,
   ],
   providers: [
     AuthService,

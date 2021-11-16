@@ -44,6 +44,7 @@ export class HomeComponent implements OnInit {
   setCurrentPatient(res: any) {
     Object.assign(this.currentPatient, res);
     this.currentPatient.toJSObject();
+    console.log(this.currentPatient)
   }
 
   // Assumes update is pre-formatted for Firebase
