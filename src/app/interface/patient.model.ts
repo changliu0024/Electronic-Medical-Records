@@ -4,6 +4,7 @@ import { ProviderOrder } from "./provider-order";
 import { GeneralInfo } from "./general-info.model";
 import { Timestamp } from "firebase/firestore"; 
 import { Vital } from "./vitals.model";
+import { ProgressNotes } from './progress-notes.model';
 
 
 export class Patient {
@@ -23,7 +24,8 @@ export class Patient {
   
   // Provider orders
   providerOrders: ProviderOrder[]
-
+  progressNotes: ProgressNotes[]
+  
   // Vitals
   vitals: Vital[]
 
@@ -39,6 +41,7 @@ export class Patient {
     this.activeMedicalProblems = [];
     this.allergies = [];
     this.providerOrders = [];
+    this.progressNotes = [];
     this.vitals = [];
   }
 
@@ -92,6 +95,13 @@ export class Patient {
                                 order.signature,
                                 order.verified,
                                 order.deleted);
+    })
+
+    this.progressNotes = this.progressNotes.map((note) => {
+      return new ProgressNotes(note.date,
+        note.notes,
+        note.signature,
+        note.deleted);
     })
 
     this.vitals = this.vitals.map((vital) => {
