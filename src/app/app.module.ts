@@ -7,6 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
+import { FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -45,6 +46,7 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
+import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
 import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
 import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
@@ -84,6 +86,7 @@ initializeApp(firebaseConfig);
     MatListModule,
     MatCardModule,
     MatTabsModule,
+    FormsModule,
     MatTableModule,
     MatMenuModule,
     ReactiveFormsModule,
@@ -104,9 +107,14 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     HomeComponent,
+    UserRegistrationComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
     MarTabComponent,
+    OrderFormComponent,
+    UserProfileComponent,
+    EmrTableComponent,
+    ProviderChartsTabComponent,
     OrderFormComponent,
     DashboardComponent,
     CreatePatientComponent,

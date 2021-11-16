@@ -1,0 +1,35 @@
+<div class="wrapper">
+  <div id="login-form">
+    <mat-card class="mat-elevation-z4">
+      <!-- ask for email -->
+      <p class="login-text"><strong>Username</strong></p>
+      <mat-form-field appearance="fill">
+        <mat-label>Enter your email</mat-label>
+        <input matInput placeholder="abc123@students.calvin.com" [formControl]="usrEmail">
+        <mat-error *ngIf="usrEmail.invalid">{{getEmailErrorMessage()}}</mat-error>
+      </mat-form-field>
+      <!-- ask for password -->
+      <p class="login-text"><strong>Password</strong></p>
+      <mat-form-field appearance="fill">
+        <mat-label>Enter your password</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'" [formControl]="usrPassword">
+        <mat-error *ngIf="usrPassword.invalid">{{getPasswordErrorMessage()}}</mat-error>
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+      <p class="login-text"><strong>Confirm Password</strong></p>
+      <mat-form-field appearance="fill">
+        <mat-label>Confirm your password</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'" [formControl]="confPassword">
+        <mat-error *ngIf="confPassword.invalid">{{getPasswordConfirmErrorMessage()}}</mat-error>
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+      <button mat-raised-button color="primary" routerLink="/profile" (click)="register()">Register</button>
+    </mat-card>
+  </div>
+</div>

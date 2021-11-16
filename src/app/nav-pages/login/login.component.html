@@ -21,10 +21,9 @@
       </mat-form-field>
       <!-- various buttons for logging in -->
       <button mat-raised-button color="primary" routerLink="/home" (click)="login()">Login</button>
-      <button mat-flat-button color="accent" routerLink="/home" (click)="login()">Login as Guest</button>
+      <button mat-flat-button color="accent" routerLink="/home" (click)="guestLogin()">Login as Guest</button>
       <!-- <button mat-stroked-button color="warn" (click)="login()" class="google">Login or Signup With Google</button> -->
-      <a routerLink="/signup" routerLinkActive="active" id="create-account-txt">No account? <strong>Create one
-          here</strong></a>
+      <a routerLink="/registration" routerLinkActive="active" id="create-account-txt">No account? <strong>Create one here</strong></a>
     </mat-card>
   </div>
 </div>

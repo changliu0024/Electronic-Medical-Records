@@ -30,9 +30,14 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    
   }
+
+  guestLogin() {
+    this.auth.guestLogin();
+  }
+
   login() {
-    // this.auth.googleLogin();
-    this.auth.login();
+    this.auth.login(this.email.value, this.password.value);
   }
 }

@@ -9,7 +9,8 @@ import {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from 'firebase/auth'
 import { Observable } from 'rxjs';
 
@@ -26,7 +27,7 @@ export class AuthService {
 
     result.then(value => {
       console.log('Nice, it worked!');
-      this.router.navigateByUrl('/home');
+      this.router.navigateByUrl('/profile');
     })
       .catch(err => {
         console.log('Something went wrong: ', err.message);
@@ -38,8 +39,9 @@ export class AuthService {
     const result = createUserWithEmailAndPassword(auth, email, password)
 
     result.then(value => {
-      console.log('Sucess', value);
-      this.router.navigateByUrl('/home');
+      console.log('Success', value);
+      this.login(email,password);
+      this.router.navigateByUrl('/profile');
     })
       .catch(error => {
         console.log('Something went wrong: ', error);
@@ -52,7 +54,7 @@ export class AuthService {
 
     try {
       const value = await signInWithPopup(auth, provider);
-      console.log('Sucess', value),
+      console.log('Success', value),
         this.router.navigateByUrl('/home');
     } catch (error) {
       console.log('Something went wrong: ', error);
