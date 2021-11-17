@@ -51,9 +51,10 @@ export class UserProfileComponent implements OnInit {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         this.addUserProfile(user.uid, fName, lName, calvinID, permissionLevel, middleName);
+        alert("Profile setting successful");
         this.router.navigateByUrl('/home');
       } else {
-        console.log("user not logged in")
+        alert("user not logged in");
       }
     });
   }

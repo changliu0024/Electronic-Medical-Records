@@ -1,11 +1,12 @@
   <div class="wrapper">
-    <div id="login-form">
+    <div id="profile-form">
       <mat-card class="mat-elevation-z4">
-        <!-- ask for email -->
-        <p class="login-text"><strong>Full Name</strong></p>
+        <!-- ask for first, middle, and last name -->
+        <p class="profile-text"><strong>Full Name</strong></p>
         <mat-form-field appearance="fill">
           <mat-label>Enter your first name</mat-label>
           <input matInput placeholder="John" [formControl]="firstName">
+          <!-- Show an error when user enters invalid values -->
           <mat-error *ngIf="firstName.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
         <mat-form-field appearance="fill">
@@ -18,13 +19,15 @@
           <input matInput placeholder="Doe" [formControl]="lastName">
           <mat-error *ngIf="lastName.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
-        <p class="login-text"><strong>Calvin ID</strong></p>
+        <!-- ask for Calvin ID number (may be substituted for other form of IDs) -->
+        <p class="profile-text"><strong>Calvin ID</strong></p>
         <mat-form-field appearance="fill">
           <mat-label>Enter your Student ID</mat-label>
           <input matInput placeholder="123456" [formControl]="calvinID">
           <mat-error *ngIf="calvinID.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
-        <p class="login-text"><strong>Role</strong></p>
+        <!-- user permission level -->
+        <p class="profile-text"><strong>Role</strong></p>
         <mat-form-field appearance="outline">
           <mat-select placeholder="Select" [formControl] = "permissionLevel">
             <mat-option value = "student">Student</mat-option>
@@ -32,7 +35,7 @@
           </mat-select>
           <mat-error *ngIf="permissionLevel.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
-        <button mat-raised-button color="primary" routerLink="/profile" (click)=onSubmit()>Register</button>
+        <button mat-raised-button color="primary" (click)=onSubmit()>Register</button>
       </mat-card>
     </div>
   </div>

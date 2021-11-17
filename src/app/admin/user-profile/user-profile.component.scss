@@ -3,23 +3,22 @@
   // height: calc(100vh - 65px);
 }
 
-.login-text {
-  font-size: large;
+.profile-text {
+  margin-bottom: 0px;
 }
+
 mat-card {
-  padding-top: 1.5%;
-  padding-bottom: 1.5%;
-  padding-left: 2vw;
-  padding-right: 2vw;
+  padding: 8%;
 }
-#login-form {
+
+#profile-form {
   text-align: center;
   justify-content: space-between;
 }
 
-#login-form .mat-form-field {
-  width: 55%;
-  margin-bottom: 3%;
+#profile-form .mat-form-field {
+  width: 90%;
+  margin-bottom: 1%;
 }
 
 button {
