@@ -20,8 +20,8 @@
         </mat-form-field>
         <p class="login-text"><strong>Calvin ID</strong></p>
         <mat-form-field appearance="fill">
-          <mat-label>Enter your last name</mat-label>
-          <input matInput placeholder="1111111" [formControl]="calvinID">
+          <mat-label>Enter your Student ID</mat-label>
+          <input matInput placeholder="123456" [formControl]="calvinID">
           <mat-error *ngIf="calvinID.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
         <p class="login-text"><strong>Role</strong></p>
