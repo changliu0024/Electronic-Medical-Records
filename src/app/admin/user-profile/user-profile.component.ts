@@ -32,6 +32,7 @@ export class UserProfileComponent implements OnInit {
     return this.firstName.hasError('email') ? 'Not a valid email' : '';
   }
 
+  // 
   onSubmit(){
     // TODO: Create user service that would parse user information to create more uniformed coding style
     // Refer to patient.service and dashboard.component
@@ -58,8 +59,9 @@ export class UserProfileComponent implements OnInit {
     });
   }
 
+  // 
   async addUserProfile(uid: string, fName: string, lName: string, calvinID: number, permissionLevel: string, mName:string) {
-    // link to DB
+    // link to firestore DB
     const db = getFirestore();
 
     await setDoc(doc(db, "users", uid), {
