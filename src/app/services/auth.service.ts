@@ -27,7 +27,6 @@ export class AuthService {
 
     result.then(value => {
       console.log('Nice, it worked!');
-      this.router.navigateByUrl('/profile');
     })
       .catch(err => {
         console.log('Something went wrong: ', err.message);
@@ -36,15 +35,16 @@ export class AuthService {
 
   emailSignup(email: string, password: string) {
     const auth = getAuth();
-    const result = createUserWithEmailAndPassword(auth, email, password)
+    const result = createUserWithEmailAndPassword(auth, email, password);
 
     result.then(value => {
-      console.log('Success', value);
+      alert('Registration Successful');
+      // See if two codes below could be separated
       this.login(email,password);
       this.router.navigateByUrl('/profile');
     })
       .catch(error => {
-        console.log('Something went wrong: ', error);
+        alert('Something went wrong: ' + error);
       });
   }
 

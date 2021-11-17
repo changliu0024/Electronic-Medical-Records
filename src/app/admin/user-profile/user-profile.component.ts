@@ -32,7 +32,6 @@ export class UserProfileComponent implements OnInit {
     return this.firstName.hasError('email') ? 'Not a valid email' : '';
   }
 
-  // 
   onSubmit(){
     // TODO: Create user service that would parse user information to create more uniformed coding style
     // Refer to patient.service and dashboard.component
@@ -52,16 +51,16 @@ export class UserProfileComponent implements OnInit {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         this.addUserProfile(user.uid, fName, lName, calvinID, permissionLevel, middleName);
+        alert("Profile setting successful");
         this.router.navigateByUrl('/home');
       } else {
-        console.log("user not logged in")
+        alert("user not logged in");
       }
     });
   }
 
-  // 
   async addUserProfile(uid: string, fName: string, lName: string, calvinID: number, permissionLevel: string, mName:string) {
-    // link to firestore DB
+    // link to DB
     const db = getFirestore();
 
     await setDoc(doc(db, "users", uid), {

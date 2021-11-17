@@ -22,8 +22,8 @@
         <!-- ask for Calvin ID number (may be substituted for other form of IDs) -->
         <p class="profile-text"><strong>Calvin ID</strong></p>
         <mat-form-field appearance="fill">
-          <mat-label>Enter your last name</mat-label>
-          <input matInput placeholder="1111111" [formControl]="calvinID">
+          <mat-label>Enter your Student ID</mat-label>
+          <input matInput placeholder="123456" [formControl]="calvinID">
           <mat-error *ngIf="calvinID.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
         <!-- user permission level -->
@@ -35,7 +35,7 @@
           </mat-select>
           <mat-error *ngIf="permissionLevel.invalid">{{getEmailErrorMessage()}}</mat-error>
         </mat-form-field>
-        <button mat-raised-button color="primary" routerLink="/home" (click)=onSubmit()>Register</button>
+        <button mat-raised-button color="primary" (click)=onSubmit()>Register</button>
       </mat-card>
     </div>
   </div>
