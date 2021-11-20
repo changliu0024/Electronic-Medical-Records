@@ -7,7 +7,7 @@
  *    o Columns
  *    o Data
  *    o Actions
- *    o Pagination
+ *    o Pagination (TODO)
  * 
  * The table assumes that input data is stored in an array [] object.
  */
@@ -32,17 +32,29 @@ export class EmrTableComponent implements OnInit {
     this.setTableDataSource(data);
   }
 
+  /**
+   * Table type is a specifier that enables the emr-table to render
+   * certain aspects of the table depending on the value.
+   * 
+   * Dashboard - render a "View Patient" button
+   */
+  @Input() tableType: string = "none"
+
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
 
   constructor() {}
 
   ngOnInit(): void {
-    const columnNames = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
+    this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
+
     if (this.tableActions.length > 0) {
-      this.displayedColumns = [...columnNames, "actions"]
-    } else {
-      this.displayedColumns = columnNames;
+      this.displayedColumns = [...this.displayedColumns, "actions"]
+    } 
+
+    if (this.tableType == "dashboard") {
+      this.displayedColumns = [...this.displayedColumns, "viewPatientBtn"]
     }
+
   }
 
   setTableDataSource(data: any) {
