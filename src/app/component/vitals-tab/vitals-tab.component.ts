@@ -14,18 +14,18 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   // Provider order table configurations
   public columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
-      (element: any) => {
+      (element: Vital) => {
         return element.date.toDate()
       }
     ),
     new TableColumn("Heart Rate", "heartRate",
-      (element: any) => `${element['heartRate']}`),
+      (element: Vital) => element.heartRate),
     new TableColumn("Oxygen saturation", "oxySat", 
-      (element: any) => `${element['oxySat']}`),
+      (element: Vital) => element.oxySat),
     new TableColumn("Respirations", "respirations",
-      (element: any) => `${element['respirations']}`),
+      (element: Vital) => element.respirations),
     new TableColumn("Temperature", "temperature",
-      (element: any) => `${element['temp']}`),
+      (element: Vital) => element.temp),
   ];
 
   public actions: string[] = ["edit", "delete"];

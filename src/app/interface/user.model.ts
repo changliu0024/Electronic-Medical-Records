@@ -1,7 +1,7 @@
 import { Patient } from "./patient.model";
 
 export class User {
-  uid: string;
+  id: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -9,14 +9,26 @@ export class User {
   studentId: number;
   patients: Patient[]
 
-  constructor(uid?: string, firstName?: string, lastName?: string,
+  constructor(id?: string, firstName?: string, lastName?: string,
               role?: string) {
-    this.uid = uid ? uid : "";
+    this.id = id ? id : "";
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
     this.email = "";
     this.role = role ? role : "student";
     this.studentId = 0;
     this.patients = [];
+  }
+
+  setId(id: string) {
+    this.id = id;
+  }
+
+  toJSObject(): void {
+    this.patients = this.patients.map((patient) => {
+      return new Patient(patient.id,
+                          patient.firstName,
+                          patient.lastName)
+    })
   }
 }

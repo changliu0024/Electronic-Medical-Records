@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Patient } from '../../interface/patient.model';
 import { PatientService } from '../../services/patient.service';
-import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-
-import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Update } from 'src/app/services/update';
+import { PageComponent } from 'src/app/base/page.component';
 
 
 @Component({
@@ -12,19 +10,16 @@ import { Update } from 'src/app/services/update';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
-
-  // Loading indicator values
-  isLoading = false;
-  mode: ProgressSpinnerMode = 'indeterminate';
-  value = 50;
+export class HomeComponent extends PageComponent implements OnInit {
 
   currentPatient = new Patient();
 
-  constructor(private patientService: PatientService) { }
+  constructor(private patientService: PatientService) { 
+    super()
+  }
 
   ngOnInit(): void {
-    this.isLoading = true;
+    super.ngOnInit();
     this.getCurrentPatient();
   }
 
@@ -33,18 +28,21 @@ export class HomeComponent implements OnInit {
     this.patientService.getPatient("mqJfmaNgmmHaylUmhRAI")
       .subscribe(
         // Success
-        (res) => this.setCurrentPatient(res.data()),
+        (res) => {
+          this.setCurrentPatient(res);
+          this.isLoading = false;
+        },
         // Error
         (err) => console.error("Error loading patient data!"),
         // Completion Handler
-        () => this.isLoading = false
+        () => console.log("Patient loaded successfully!")
       );
   }
 
   setCurrentPatient(res: any) {
-    Object.assign(this.currentPatient, res);
+    Object.assign(this.currentPatient, res.data());
+    this.currentPatient.setId(res.id);
     this.currentPatient.toJSObject();
-    console.log(this.currentPatient)
   }
 
   // Assumes update is pre-formatted for Firebase

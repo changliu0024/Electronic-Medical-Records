@@ -1,61 +1,42 @@
-<div class = "wrapper">
-  <h1>{{user.firstName}}'s Dashboard</h1>
-  <div class="dashboard-header">
-    <div>
-      <button mat-raised-button
-      *ngIf="user.role == 'admin'"
-      [matMenuTriggerFor]="menu" 
-      aria-label="Show actions">
-      + New Patient
-      </button>
-      <mat-menu #menu="matMenu">
-      <button mat-menu-item>
-        <mat-icon> insert_drive_file</mat-icon>
-        <span>Import Spreadsheet</span>
-      </button>
-      <button mat-menu-item routerLink="/create-patient">
-        <mat-icon>edit</mat-icon>
-        <span>Create Custom Patient</span>
-      </button>
-      </mat-menu>
+<div class="wrapper">
+  <!-- Loading indicator -->
+  <mat-progress-spinner
+  *ngIf="isLoading"
+  class="loading-indicator"
+  [mode]="mode"
+  [value]="value">
+  </mat-progress-spinner>
+
+  <div class="dashboard-container" *ngIf="! isLoading">
+    <h1>{{currentUser.firstName}}'s Dashboard</h1>
+    <div class="dashboard-header">
+      <div>
+        <button mat-raised-button
+        *ngIf="currentUser.role == 'admin'"
+        [matMenuTriggerFor]="menu" 
+        aria-label="Show actions">
+        + New Patient
+        </button>
+        <mat-menu #menu="matMenu">
+        <button mat-menu-item>
+          <mat-icon> insert_drive_file</mat-icon>
+          <span>Import Spreadsheet</span>
+        </button>
+        <button mat-menu-item routerLink="/create-patient">
+          <mat-icon>edit</mat-icon>
+          <span>Create Custom Patient</span>
+        </button>
+        </mat-menu>
+      </div>
     </div>
+
+    <div>
+      <app-emr-table
+        [tableData]="patients"
+        [tableColumns]="columns"
+      >  
+      </app-emr-table>
+    </div> 
+
   </div>
-
-  <div>
-    <table mat-table [dataSource]="patients">
-      <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef> ID </th>
-        <td mat-cell *matCellDef="let patient"> {{patient.uid}} </td>
-      </ng-container>
-
-      <ng-container matColumnDef="pname">
-        <th mat-header-cell *matHeaderCellDef> Patient Name </th>
-        <td mat-cell *matCellDef="let patient"> 
-          <a routerLink="/home"> {{patient.lastName}}, {{patient.firstName}} </a>
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef> Actions </th>
-        <td mat-cell *matCellDef="let patient">
-          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Show actions">
-            <mat-icon>more_vert</mat-icon>
-          </button>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item>
-              <mat-icon>edit</mat-icon>
-              <span>Edit</span>
-            </button>
-            <button mat-menu-item disabled>
-              <mat-icon>delete</mat-icon>
-              <span>Delete</span>
-            </button>
-          </mat-menu>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-  </div> 
 </div>

@@ -9,7 +9,7 @@ export class PatientService {
 
   constructor(private db: AngularFirestore) { }
 
-  // Read
+  // Read full patient information
   getPatient(id: string) {
     return this.db
             .collection("patients")

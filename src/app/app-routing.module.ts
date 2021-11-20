@@ -17,7 +17,7 @@ import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 
 // TODO: remove flag
-let devMode = false;
+let devMode = true;
 
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -33,7 +33,7 @@ const appRoutes: Routes = !devMode ? [
     { path: '**', component: PageNotFoundComponent }
 ] :
 [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
   { path: 'login', component: LoginComponent},
   { path: 'home', component: HomeComponent},
