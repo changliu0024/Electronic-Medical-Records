@@ -18,29 +18,29 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   // Provider order table configurations
   public columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
-      (element: any) => {
+      (element: ProviderOrder) => {
         return element.date.toDate()
       }
     ),
     new TableColumn("Orders", "orders",
-      (element: any) => `${element['orders']}`),
+      (element: ProviderOrder) => element.orders),
     new TableColumn("Signature", "signature", 
-      (element: any) => `${element['signature']}`),
+      (element: ProviderOrder) => element.signature),
     new TableColumn("Verified", "verified",
-      (element: any) => `${element['verified']}`),
+      (element: ProviderOrder) => element.verified),
   ];
 
   // Progress Notes tab (PN = Progress Notes)
   public columnsPN: TableColumn[] = [
     new TableColumn("Day/Time", "date",
-      (element: any) => {
+      (element: ProgressNotes) => {
         return element.date.toDate()
       }
     ),
     new TableColumn("Notes", "notes",
-      (element: any) => `${element['notes']}`),
+      (element: ProgressNotes) => element.notes),
     new TableColumn("Signature", "signature", 
-      (element: any) => `${element['signature']}`)
+      (element: ProgressNotes) => element.signature)
   ];
 
   public actions: string[] = ["edit", "delete"];

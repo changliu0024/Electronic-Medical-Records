@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Patient } from '../../interface/patient.model';
 import { PatientService } from '../../services/patient.service';
-import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-
-import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Update } from 'src/app/services/update';
+import { PageComponent } from 'src/app/base/page.component';
+
+import { ActivatedRoute } from '@angular/router';
 
 
 @Component({
@@ -12,39 +12,45 @@ import { Update } from 'src/app/services/update';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
-
-  // Loading indicator values
-  isLoading = false;
-  mode: ProgressSpinnerMode = 'indeterminate';
-  value = 50;
+export class HomeComponent extends PageComponent implements OnInit {
 
   currentPatient = new Patient();
 
-  constructor(private patientService: PatientService) { }
-
-  ngOnInit(): void {
-    this.isLoading = true;
-    this.getCurrentPatient();
+  constructor(private route: ActivatedRoute,
+              private patientService: PatientService) { 
+    super()
   }
 
-  getCurrentPatient() {
-    // TODO: replace id with variable
-    this.patientService.getPatient("mqJfmaNgmmHaylUmhRAI")
+  ngOnInit(): void {
+    super.ngOnInit();
+
+    // Get id from the router URL, set from Dashboard component
+    let patientId = this.route.snapshot.paramMap.get('id');
+    // TODO: change default patient or make "patient not loaded" page
+    patientId = patientId ? patientId : "B2ytvgRJyWtSJZvBI9xW"
+    
+    this.getCurrentPatient(patientId);
+  }
+
+  getCurrentPatient(patientId: string) {
+    this.patientService.getPatient(patientId)
       .subscribe(
         // Success
-        (res) => this.setCurrentPatient(res.data()),
+        (res) => {
+          this.setCurrentPatient(res);
+          this.isLoading = false;
+        },
         // Error
         (err) => console.error("Error loading patient data!"),
         // Completion Handler
-        () => this.isLoading = false
+        () => console.log("Patient loaded successfully!")
       );
   }
 
   setCurrentPatient(res: any) {
-    Object.assign(this.currentPatient, res);
+    Object.assign(this.currentPatient, res.data());
+    this.currentPatient.setId(res.id);
     this.currentPatient.toJSObject();
-    console.log(this.currentPatient)
   }
 
   // Assumes update is pre-formatted for Firebase

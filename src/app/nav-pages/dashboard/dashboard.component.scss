@@ -4,6 +4,12 @@
   justify-content: center;
 }
 
+.dashboard-container {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .mat-raised-button {
   margin: 10px;
 }

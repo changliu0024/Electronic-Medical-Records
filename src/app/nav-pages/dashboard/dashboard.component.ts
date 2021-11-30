@@ -1,28 +1,96 @@
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../interface/user.model';
 import { Patient } from '../../interface/patient.model';
-import { GeneralInfo } from '../../interface/general-info.model';
-import { PatientService } from '../../services/patient.service';
+import { UserService } from 'src/app/services/user.service';
+import { PageComponent } from 'src/app/base/page.component';
+import { PatientService } from 'src/app/services/patient.service';
+import { TableColumn } from 'src/app/interface/table-column.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent extends PageComponent implements OnInit {
 
-  displayedColumns = ["id", "pname", "actions"]
+  currentUser = new User();
+  patients: Patient[] = []
 
-  user = new User("uniqueID", "Harry", "Potter", "admin");
+  // Provider order table configurations
+  public columns: TableColumn[] = [
+    new TableColumn("MRN", "mrn",
+      (element: Patient) => element.getId()),
+    new TableColumn("Patient Name", "patientName",
+    (element: Patient) => element.getLastFirstMiddle())
+  ];
 
-  patients: Patient[] = [
-    new Patient("1", "Ron", "Weasly"),
-    new Patient("2", "Hermione", "Granger")
-  ]
-
-  constructor(private patientService: PatientService) { }
+  constructor(private router: Router,
+              private userService: UserService, 
+              private patientService: PatientService) { 
+    super();
+  }
 
   ngOnInit(): void {
+    super.ngOnInit();
+    this.getCurrentUser();
+  }
+
+  gotoPatient(patientId: string) {
+    // TODO: change home to patient page
+    this.router.navigate(['/home', { id: patientId }]);
+  }
+
+  getCurrentUser() {
+    this.userService.getUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")
+      .subscribe(
+        // Success
+        (res) => {
+          this.setCurrentUser(res);
+        },
+        // Error
+        (err) => console.error("Error loading user data!"),
+        // Completion Handler
+        () => console.log("User loaded successfully!")
+      );
+  }
+
+  getPatients() {
+    this.currentUser.patients.forEach((patient) =>
+      this.patientService.getPatient(patient.id)
+        .subscribe(
+          // Success
+          (res) => {
+            this.addPatient(res);
+            if(this.patients.length == this.currentUser.patients.length) {
+              this.isLoading = false;
+            }
+          },
+          // Error
+          (err) => console.error("Error loading user data!"),
+          // Completion Handler
+          () => {}
+        )
+    )
+  }
+
+  setCurrentUser(res: any) {
+    // Put JSON data into JavaScript object
+    Object.assign(this.currentUser, res.data());
+    this.currentUser.setId(res.id);
+    this.currentUser.toJSObject();
+
+    // Get each patient that the user has
+    this.getPatients()
+  }
+
+  addPatient(res: any) {
+    let patient = new Patient();
+    Object.assign(patient, res.data());
+
+    this.patients.push(
+      new Patient(res.id, patient.firstName, patient.lastName)
+    );
   }
 
 }

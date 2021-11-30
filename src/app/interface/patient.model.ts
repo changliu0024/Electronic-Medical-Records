@@ -8,7 +8,7 @@ import { ProgressNotes } from './progress-notes.model';
 
 
 export class Patient {
-  uid: string;
+  id: string;
   firstName: string;
   lastName: string;
   middleName: string | null;
@@ -29,8 +29,8 @@ export class Patient {
   // Vitals
   vitals: Vital[]
 
-  constructor(uid?: string, firstName?: string, lastName?: string) {
-    this.uid = uid ? uid : "";
+  constructor(id?: string, firstName?: string, lastName?: string) {
+    this.id = id ? id : "";
     this.firstName = firstName ? firstName: "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
@@ -43,6 +43,10 @@ export class Patient {
     this.providerOrders = [];
     this.progressNotes = [];
     this.vitals = [];
+  }
+
+  getId() {
+    return this.id;
   }
 
   getLastFirstMiddle() {
@@ -88,7 +92,11 @@ export class Patient {
     return "" + feet + "\'" + inches + "\""; 
   }
 
-  toJSObject() {
+  setId(id: string): void {
+    this.id = id
+  }
+
+  toJSObject(): void {
     this.providerOrders = this.providerOrders.map((order) => {
       return new ProviderOrder(order.date,
                                 order.orders,

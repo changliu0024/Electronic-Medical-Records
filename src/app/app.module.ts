@@ -52,6 +52,7 @@ import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
 import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 import { MarTabComponent } from './mar-tab/mar-tab.component';
 import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
+import { PageComponent } from './base/page.component';
 import { TabComponent } from './base/tab.component';
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
@@ -119,6 +120,7 @@ initializeApp(firebaseConfig);
     DashboardComponent,
     CreatePatientComponent,
     VitalsTabComponent,
+    PageComponent,
     TabComponent,
     VitalsFormComponent,
     VitalsChartComponent,

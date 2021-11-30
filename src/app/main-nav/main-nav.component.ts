@@ -12,6 +12,7 @@ export class MainNavComponent implements OnInit {
 
   ngOnInit(): void {
   }
+
   logout() {
     // this.auth.googleLogin();
     this.auth.logout();
