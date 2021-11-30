@@ -14,6 +14,7 @@
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { TableColumn } from 'src/app/interface/table-column.model';
 
 @Component({
@@ -39,10 +40,17 @@ export class EmrTableComponent implements OnInit {
    * Dashboard - render a "View Patient" button
    */
   @Input() tableType: string = "none"
+  @Input() buttonAction: Function = () => {}
 
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
 
-  constructor() {}
+  /**
+   * Default constructor
+   * 
+   * @param router Allows table to navigate to other routes if table
+   *                is specified to be "Dashboard" type
+   */
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);

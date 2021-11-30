@@ -3,9 +3,9 @@ import { User } from '../../interface/user.model';
 import { Patient } from '../../interface/patient.model';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/base/page.component';
-import { EmrTableComponent } from 'src/app/component/emr-table/emr-table.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -25,13 +25,20 @@ export class DashboardComponent extends PageComponent implements OnInit {
     (element: Patient) => element.getLastFirstMiddle())
   ];
 
-  constructor(private userService: UserService, private patientService: PatientService) { 
+  constructor(private router: Router,
+              private userService: UserService, 
+              private patientService: PatientService) { 
     super();
   }
 
   ngOnInit(): void {
     super.ngOnInit();
     this.getCurrentUser();
+  }
+
+  gotoPatient(patientId: string) {
+    // TODO: change home to patient page
+    this.router.navigate(['/home', { id: patientId }]);
   }
 
   getCurrentUser() {
