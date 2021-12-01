@@ -11,7 +11,8 @@ table {
   transition: transform 0.15s;
 }
 
-.mat-row:hover {
+// "zoom" only on rows for patient list
+#patient-list.mat-row:hover {
   background-color: rgb(241, 241, 241);
   cursor: pointer;
   transform: scale(1.07); // zooms in on hover
