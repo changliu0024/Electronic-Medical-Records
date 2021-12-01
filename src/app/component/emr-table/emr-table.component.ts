@@ -59,9 +59,9 @@ export class EmrTableComponent implements OnInit {
       this.displayedColumns = [...this.displayedColumns, "actions"]
     } 
 
-    if (this.tableType == "dashboard") {
-      this.displayedColumns = [...this.displayedColumns, "viewPatientBtn"]
-    }
+    // if (this.tableType == "dashboard") {
+    //   this.displayedColumns = [...this.displayedColumns, "viewPatientBtn"]
+    // }
 
   }
 

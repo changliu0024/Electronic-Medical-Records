@@ -7,7 +7,14 @@ table {
 }
 
 .mat-row {
-  height: auto;
+  height: 3em;
+  transition: transform 0.15s;
+}
+
+.mat-row:hover {
+  background-color: rgb(241, 241, 241);
+  cursor: pointer;
+  transform: scale(1.07); // zooms in on hover
 }
 
 .mat-cell {
