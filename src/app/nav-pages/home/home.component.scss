@@ -1,6 +1,8 @@
 .wrapper {
+  display: flex;
   flex-direction: row;
 }
+
 .mat-progress-spinner {
   margin: 0 auto;
 }
@@ -20,7 +22,7 @@
   width: 20rem;
   margin: 1vw;
   color: white;
-  // flex: 1;
+  flex: 1;
 }
 
 .patient-header {
