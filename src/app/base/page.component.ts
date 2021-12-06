@@ -4,7 +4,7 @@
  * The purpose of this class is to provide base methods for updating a patient's
  * information from a tab.
  * 
- * The parent component is assumed to be the Home component of this project.
+ * The parent component is assumed to be the PatientDashboard component of this project.
  */
 
 import { Component, OnInit } from '@angular/core';

@@ -8,11 +8,11 @@ import { ActivatedRoute } from '@angular/router';
 
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  selector: 'app-patient-dashboard',
+  templateUrl: './patient-dashboard.component.html',
+  styleUrls: ['./patient-dashboard.component.scss']
 })
-export class HomeComponent extends PageComponent implements OnInit {
+export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   currentPatient = new Patient();
 
@@ -24,7 +24,7 @@ export class HomeComponent extends PageComponent implements OnInit {
   ngOnInit(): void {
     super.ngOnInit();
 
-    // Get id from the router URL, set from Dashboard component
+    // Get id from the router URL, set from PatientList component
     let patientId = this.route.snapshot.paramMap.get('id');
     // TODO: change default patient or make "patient not loaded" page
     patientId = patientId ? patientId : "B2ytvgRJyWtSJZvBI9xW"

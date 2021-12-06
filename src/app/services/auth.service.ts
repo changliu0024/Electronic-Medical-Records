@@ -55,7 +55,7 @@ export class AuthService {
     try {
       const value = await signInWithPopup(auth, provider);
       console.log('Success', value),
-        this.router.navigateByUrl('/home');
+        this.router.navigateByUrl('/patients');
     } catch (error) {
       console.log('Something went wrong: ', error);
     }

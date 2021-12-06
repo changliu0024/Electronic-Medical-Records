@@ -34,7 +34,7 @@ export class UserProfileComponent implements OnInit {
 
   onSubmit(){
     // TODO: Create user service that would parse user information to create more uniformed coding style
-    // Refer to patient.service and dashboard.component
+    // Refer to patient.service and patient-list.component
     
     // let usr = new User()
 
@@ -52,7 +52,7 @@ export class UserProfileComponent implements OnInit {
       if (user) {
         this.addUserProfile(user.uid, fName, lName, calvinID, permissionLevel, middleName);
         alert("Profile setting successful");
-        this.router.navigateByUrl('/home');
+        this.router.navigateByUrl('/patients');
       } else {
         alert("user not logged in");
       }

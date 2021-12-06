@@ -29,7 +29,7 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 import { LoginComponent } from './nav-pages/login/login.component';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { HomeComponent } from './nav-pages/home/home.component';
+import { PatientDashboardComponent } from './nav-pages/patient-dashboard/patient-dashboard.component';
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
@@ -48,7 +48,7 @@ import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
-import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { PatientListComponent } from './nav-pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 import { MarTabComponent } from './mar-tab/mar-tab.component';
 import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
@@ -107,7 +107,7 @@ initializeApp(firebaseConfig);
     UserLoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
-    HomeComponent,
+    PatientDashboardComponent,
     UserRegistrationComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
@@ -117,7 +117,7 @@ initializeApp(firebaseConfig);
     EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
-    DashboardComponent,
+    PatientListComponent,
     CreatePatientComponent,
     VitalsTabComponent,
     PageComponent,

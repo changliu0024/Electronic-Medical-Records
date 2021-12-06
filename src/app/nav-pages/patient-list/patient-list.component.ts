@@ -8,11 +8,11 @@ import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+  selector: 'app-patient-list',
+  templateUrl: './patient-list.component.html',
+  styleUrls: ['./patient-list.component.scss']
 })
-export class DashboardComponent extends PageComponent implements OnInit {
+export class PatientListComponent extends PageComponent implements OnInit {
 
   currentUser = new User();
   patients: Patient[] = []
@@ -37,8 +37,7 @@ export class DashboardComponent extends PageComponent implements OnInit {
   }
 
   gotoPatient(patientId: string) {
-    // TODO: change home to patient page
-    this.router.navigate(['/home', { id: patientId }]);
+    this.router.navigate(['/patient', patientId]);
   }
 
   getCurrentUser() {
