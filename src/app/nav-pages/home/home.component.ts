@@ -27,7 +27,7 @@ export class HomeComponent extends PageComponent implements OnInit {
     // Get id from the router URL, set from Dashboard component
     let patientId = this.route.snapshot.paramMap.get('id');
     // TODO: change default patient or make "patient not loaded" page
-    patientId = patientId ? patientId : "B2ytvgRJyWtSJZvBI9xW"
+    patientId = patientId ? patientId : "mqJfmaNgmmHaylUmhRAI"
     
     this.getCurrentPatient(patientId);
   }
