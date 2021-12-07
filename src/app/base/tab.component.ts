@@ -4,7 +4,7 @@
  * The purpose of this class is to provide base methods for updating a patient's
  * information from a tab.
  * 
- * The parent component is assumed to be the Home component of this project.
+ * The parent component is assumed to be the PatientDashboard component of this project.
  */
 
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
@@ -34,7 +34,7 @@ export class TabComponent implements OnInit {
   /**
    * updatePatient
    * 
-   * Emit the update to the parent component (the Home component), 
+   * Emit the update to the parent component (the PatientDashboard component), 
    * indicating that we update the [field] field of current patient
    *  
    * Assumes that data is in an array object.
