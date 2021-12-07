@@ -3,8 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
 import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
-import { HomeComponent } from './nav-pages/home/home.component';
-import { DashboardComponent } from './nav-pages/dashboard/dashboard.component';
+import { PatientDashboardComponent } from './nav-pages/patient-dashboard/patient-dashboard.component';
+import { PatientListComponent } from './nav-pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
 
 
@@ -21,10 +21,9 @@ let devMode = false;
 
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
-    // { path: '', component: LoginComponent }
     { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-    { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
-    { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
+    { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
+    { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },
     { path: 'registration', component: UserRegistrationComponent},
     { path: 'profile', component: UserProfileComponent},
@@ -33,11 +32,11 @@ const appRoutes: Routes = !devMode ? [
     { path: '**', component: PageNotFoundComponent }
 ] :
 [
-  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: '/patients', pathMatch: 'full' },
   // { path: '', component: LoginComponent }
   { path: 'login', component: LoginComponent},
-  { path: 'home', component: HomeComponent},
-  { path: 'dashboard', component: DashboardComponent},
+  { path: 'patients', component: PatientListComponent},
+  { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
   { path: 'create-patient', component: CreatePatientComponent },
   { path: 'user-profile', component: UserProfileComponent},
   { path: 'about-us', component: AboutUsComponent },

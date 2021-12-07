@@ -43,7 +43,7 @@ export class AuthService {
     result.then(value => {
       console.log('Nice, it worked!');
       this.isLoggedIn = true;
-      this.router.navigateByUrl('/home');
+      this.router.navigateByUrl('/patients');
     })
       .catch(err => {
         console.log('Something went wrong: ', err.message);

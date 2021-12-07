@@ -23,7 +23,7 @@ export class LoginGuard implements CanActivate {
   }
 
   // TODO: ensure user cannot see login page if they are signed in; we should
-  // redirect to the home screen
+  // redirect to the PatientList screen
   checkLogin(url: string): boolean | UrlTree {
     if (this.authService.isLoggedIn) { return false; }
     return true;
@@ -31,8 +31,8 @@ export class LoginGuard implements CanActivate {
     // Store the attempted URL for redirecting
     this.authService.redirectUrl = url;
 
-    // Redirect to the home page
-    return this.router.parseUrl('/home');
+    // Redirect to the PatientList page
+    return this.router.parseUrl('/patients');
   }
   
 }

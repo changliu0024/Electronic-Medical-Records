@@ -37,7 +37,7 @@ export class EmrTableComponent implements OnInit {
    * Table type is a specifier that enables the emr-table to render
    * certain aspects of the table depending on the value.
    * 
-   * Dashboard - render a "View Patient" button
+   * patient-list: make the table rows clickable
    */
   @Input() tableType: string = "none"
   @Input() buttonAction: Function = () => {}
@@ -48,7 +48,7 @@ export class EmrTableComponent implements OnInit {
    * Default constructor
    * 
    * @param router Allows table to navigate to other routes if table
-   *                is specified to be "Dashboard" type
+   *                is specified to be "patient-list" type
    */
   constructor(private router: Router) {}
 
