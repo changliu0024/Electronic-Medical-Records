@@ -39,6 +39,32 @@ html {
   color: white;
 }
 
+#cs-dept {
+  text-decoration: none;
+  color: black;
+}
+
+#cs-dept:hover {
+  text-decoration: underline;
+}
+
+.vision-section {
+  width: 50vw;
+}
+.vision-section h1 {
+  text-align: center;
+}
+// ------ start matcard demo
+// demo ref: https://github.com/thisiszoaib/card-view-demo/blob/master/src/app/app.component.html
+.content {
+  padding: 16px;
+}
+
+.content > mat-card {
+  margin-bottom: 16px;
+}
+
+// ------ end of matcard demo
 .container {
   padding: 0 16px;
 }
