@@ -52,13 +52,13 @@
   <!-- Column header row -->
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 
-  <!-- If table type is Dashboard, make rows clickable -->
-  <ng-container *ngIf="tableType == 'dashboard'">
+  <!-- If table type is "patient-list", make rows clickable -->
+  <ng-container *ngIf="tableType == 'patient-list'">
     <!-- We assume that the buttonAction for the table takes the patient ID 
           (this is primarily for navigation/routing) -->
     <tr id="patient-list" mat-row *matRowDef="let row; columns: displayedColumns" (click)="buttonAction(row.id)"></tr>
   </ng-container>
-  <ng-container *ngIf="tableType != 'dashboard'">
+  <ng-container *ngIf="tableType != 'patient-list'">
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
   </ng-container>
 </table>
