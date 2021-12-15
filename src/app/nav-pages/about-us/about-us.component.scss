@@ -1,0 +1,110 @@
+.wrapper {
+  flex-direction: column;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.column {
+  float: left;
+  width: 30%;
+  // display: flex;
+  // flex-wrap: wrap;
+  // justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  margin: 8px;
+  // flex: 0 0 50%;
+}
+
+.about-section {
+  margin-top: -1px;
+  margin-bottom: 20px;
+  padding: 50px;
+  // padding-top: 60px;
+  width: 100vw;
+  text-align: center;
+  background-color: #474e5d;
+  color: white;
+}
+
+#cs-dept {
+  text-decoration: none;
+  color: black;
+}
+
+#cs-dept:hover {
+  text-decoration: underline;
+}
+
+.vision-section {
+  width: 50vw;
+}
+.vision-section h1 {
+  text-align: center;
+}
+// ------ start matcard demo
+// demo ref: https://github.com/thisiszoaib/card-view-demo/blob/master/src/app/app.component.html
+.content {
+  padding: 16px;
+}
+
+.content > mat-card {
+  margin-bottom: 16px;
+}
+
+// ------ end of matcard demo
+.container {
+  padding: 0 16px;
+}
+
+.container::after,
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.title {
+  color: grey;
+}
+
+.button {
+  border: none;
+  outline: 0;
+  display: inline-block;
+  padding: 8px;
+  color: white;
+  background-color: #000;
+  text-align: center;
+  cursor: pointer;
+  width: 95%;
+}
+
+.button:hover {
+  background-color: #555;
+}
+
+a {
+  text-decoration: none;
+}
+.mat-raised-button {
+  margin: 10px;
+}
+@media screen and (max-width: 650px) {
+  .column {
+    width: 100%;
+    display: block;
+  }
+}

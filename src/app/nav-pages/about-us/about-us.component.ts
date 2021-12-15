@@ -8,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 export class AboutUsComponent implements OnInit {
 
   constructor() { }
-
+  gridColumns = 3;
   ngOnInit(): void {
   }
 
