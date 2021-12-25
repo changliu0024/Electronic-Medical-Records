@@ -63,7 +63,7 @@ export class VitalsChartComponent implements OnInit {
           currentVitalUnit = "%";
           currentVitalLowerBound = 95;
           currentVitalUpperBound = 100;
-          currentVitalMin = 50;
+          currentVitalMin = 70;
           currentVitalMax = 100;
           break;
         case "Respirations": 
@@ -79,8 +79,24 @@ export class VitalsChartComponent implements OnInit {
           currentVitalUnit = "°F";
           currentVitalLowerBound = 97;
           currentVitalUpperBound = 99;
-          currentVitalMin = 85;
+          currentVitalMin = 90;
           currentVitalMax = 108;
+          break;
+        case "Systolic BP": 
+          currentVital = "systolic"; 
+          currentVitalUnit = "mm Hg";
+          currentVitalLowerBound = 180;
+          currentVitalUpperBound = 180;
+          currentVitalMin = 100;
+          currentVitalMax = 200;
+          break;
+        case "Diastolic BP": 
+          currentVital = "diastolic"; 
+          currentVitalUnit = "mm Hg";
+          currentVitalLowerBound = 120;
+          currentVitalUpperBound = 120;
+          currentVitalMin = 60;
+          currentVitalMax = 140;
           break;
         default: 
           currentVital = "heartRate";

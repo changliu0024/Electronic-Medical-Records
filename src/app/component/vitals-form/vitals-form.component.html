@@ -19,7 +19,17 @@
     <input matInput placeholder="Enter temperature here" id="temperature" type="number" formControlName="temperature">
   </mat-form-field>
 
+  <mat-form-field appearance="fill">
+    <mat-label for="systolic">Systolic Blood Pressure</mat-label>
+    <input matInput placeholder="Enter systolic blood pressure here" id="systolic" type="number" formControlName="systolic">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label for="diastolic">Diastolic Blood Pressure</mat-label>
+    <input matInput placeholder="Enter diastolic blood pressure here" id="diastolic" type="number" formControlName="diastolic">
+  </mat-form-field>
+
   <div class="submit-btn-container">
-    <button mat-raised-button color = "accent" type="submit" [disabled]="!vitalsForm.valid">Add Vital</button>
+    <button mat-raised-button color="accent" type="submit" [disabled]="!vitalsForm.valid">Add Vital</button>
   </div>
 </form>

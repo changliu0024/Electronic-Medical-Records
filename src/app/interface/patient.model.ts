@@ -118,6 +118,8 @@ export class Patient {
                         vital.oxySat,
                         vital.respirations,
                         vital.temp,
+                        vital.systolic,
+                        vital.diastolic,
                         vital.deleted);
     })
   }
