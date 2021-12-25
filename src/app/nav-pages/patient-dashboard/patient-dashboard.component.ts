@@ -6,15 +6,40 @@ import { PageComponent } from 'src/app/base/page.component';
 
 import { ActivatedRoute } from '@angular/router';
 
+import {
+  trigger,
+  state,
+  style,
+  animate,
+  transition,
+} from '@angular/animations';
+
 
 @Component({
   selector: 'app-patient-dashboard',
   templateUrl: './patient-dashboard.component.html',
-  styleUrls: ['./patient-dashboard.component.scss']
+  styleUrls: ['./patient-dashboard.component.scss'],
+  animations: [
+    trigger('openCloseSnapshot', [
+      state('open', style({ transform: 'translateX(0)' })),
+      transition(':enter', [
+        style({ transform: 'translateX(-100%)' }),
+        animate('1s ease-in-out')
+      ]),
+      transition(':leave', [
+        animate('1s ease-in-out', style({ transform: 'translateX(-100%)' }))
+      ])
+    ])
+  ]
 })
 export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   currentPatient = new Patient();
+  patientId = "";
+
+  // Styles for the snapshot (general info) container
+  isSnapshotOpen = true;
+  snapshotStyle = "snapshot-open";
 
   constructor(private route: ActivatedRoute,
               private patientService: PatientService) { 
@@ -25,11 +50,11 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     super.ngOnInit();
 
     // Get id from the router URL, set from PatientList component
-    let patientId = this.route.snapshot.paramMap.get('id');
+    let pId = this.route.snapshot.paramMap.get('id');
     // TODO: change default patient or make "patient not loaded" page
-    patientId = patientId ? patientId : "mqJfmaNgmmHaylUmhRAI"
-    
-    this.getCurrentPatient(patientId);
+    this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
+
+    this.getCurrentPatient(this.patientId);
   }
 
   getCurrentPatient(patientId: string) {
@@ -55,7 +80,10 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {
-    // TODO: replace id with variable
-    this.patientService.setPatient("mqJfmaNgmmHaylUmhRAI", {[update.field]: update.data});
+    this.patientService.setPatient(this.patientId, {[update.field]: update.data});
+  }
+
+  toggleSnapshot() {
+    this.isSnapshotOpen = !this.isSnapshotOpen;
   }
 }

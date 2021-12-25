@@ -1,6 +1,11 @@
 .vitals-container {
   display: flex;
+  flex-direction: column;
   margin: 1rem;
+}
+
+.form-table-container {
+  display: flex;
 }
 
 .vitals-form {
