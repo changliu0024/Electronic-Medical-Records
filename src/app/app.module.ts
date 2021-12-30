@@ -60,6 +60,7 @@ import { NoteFormComponent } from './component/notes-form/note-form.component';
 import { AssessmentsTabComponent } from './component/assessments-tab/assessments-tab.component';
 import { ExpansionPanelComponent } from './component/expansion-panel/expansion-panel.component';
 import { GenitourinaryFormComponent } from './component/genitourinary-form/genitourinary-form.component';
+import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -133,6 +134,7 @@ initializeApp(firebaseConfig);
     AssessmentsTabComponent,
     ExpansionPanelComponent,
     GenitourinaryFormComponent,
+    MusculoskeletalFormComponent,
   ],
   providers: [
     AuthService,

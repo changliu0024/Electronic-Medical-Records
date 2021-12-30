@@ -1,7 +1,8 @@
 import { Component, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Assessment } from 'src/app/interface/assessment.model';
+import { Genitourinary } from 'src/app/interface/assessment.model';
 import { EventEmitter } from '@angular/core';
+import { FormOption } from 'src/app/interface/form-option.model';
 
 class UrineCharacteristics {
   clear: boolean;
@@ -25,8 +26,8 @@ class UrineCharacteristics {
 
 export class GenitourinaryFormComponent implements OnInit {
 
-  @Input() assessment: Assessment = new Assessment();
-  @Output() assessmentChange = new EventEmitter<Assessment>();
+  @Input() data: Genitourinary = new Genitourinary();
+  @Output() dataChange = new EventEmitter<Genitourinary>();
 
   formGroup = this.fb.group({
     urineColor: [''],
@@ -40,9 +41,24 @@ export class GenitourinaryFormComponent implements OnInit {
     odor: false
   });
 
-  urineColors = ["Yellow", "Dark Yellow", "Blood-Tinged"]
-  // urineCharacteristics = ["Clear", "Cloudy", "Sediment", "Odor"]
-  urinaryPatterns = ["Frequency", "Nocturia", "Dysuria"]
+  urineColors = [
+    new FormOption("yellow", "Yellow"),
+    new FormOption("dark yellow", "Dark Yellow"),
+    new FormOption("blood tinged", "Blood Tinged"),
+  ]
+
+  urinaryPatterns = [
+    new FormOption("frequency", "Frequency"),
+    new FormOption("nocturia", "Nocturia"),
+    new FormOption("dysuria", "Dysuria"),
+  ]
+
+  characteristics = [
+    new FormOption("clear", "Clear"),
+    new FormOption("cloudy", "Cloudy"),
+    new FormOption("sediment", "Sediment"),
+    new FormOption("odor", "Odor"),
+  ]
 
   constructor(private fb: FormBuilder) { }
 
@@ -50,11 +66,11 @@ export class GenitourinaryFormComponent implements OnInit {
   }
 
   /**
-   * updateCharacteristics
+   * updateCheckboxData
    * 
    * Converts urine characteristics form group object to array of characteristics.
    */
-  updateCharacteristics() {
+  updateCheckboxData() {
     let fgObject: UrineCharacteristics = new UrineCharacteristics();
     let characteristics: string[] = [];
 
@@ -67,11 +83,11 @@ export class GenitourinaryFormComponent implements OnInit {
       }
     })
 
-    this.assessment.urineCharacteristics = characteristics;
+    this.data.urineCharacteristics = characteristics;
   }
 
   updateGenitourinaryAssessment() {
-    this.assessmentChange.emit(this.assessment);
+    this.dataChange.emit(this.data);
   }
 
 }

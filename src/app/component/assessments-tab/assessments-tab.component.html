@@ -16,7 +16,7 @@
 
   <app-expansion-panel
     title="Musculoskeletal">
-    <p>Hello</p>
+    <app-musculoskeletal-form [(data)]="assessment.musculoskeletal"></app-musculoskeletal-form>
   </app-expansion-panel>
 
   <app-expansion-panel
@@ -26,7 +26,7 @@
 
   <app-expansion-panel
     title="Genitourinary">
-    <app-genitourinary-form [(assessment)]="assessment"></app-genitourinary-form>
+    <app-genitourinary-form [(data)]="assessment.genitourinary"></app-genitourinary-form>
   </app-expansion-panel>
 
   <app-expansion-panel
