@@ -1,5 +1,21 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Assessment } from 'src/app/interface/assessment.model';
+import { EventEmitter } from '@angular/core';
+
+class UrineCharacteristics {
+  clear: boolean;
+  cloudy: boolean;
+  sediment: boolean;
+  odor: boolean;
+
+  constructor() {
+    this.clear = false;
+    this.cloudy = false;
+    this.sediment = false;
+    this.odor = false;
+  }
+}
 
 @Component({
   selector: 'app-genitourinary-form',
@@ -9,18 +25,23 @@ import { FormBuilder } from '@angular/forms';
 
 export class GenitourinaryFormComponent implements OnInit {
 
-  selectedUrineColor: string = "";
-  selectedUrineCharacteristic: string = "";
-  selectedUrinaryPattern: string = "";
+  @Input() assessment: Assessment = new Assessment();
+  @Output() assessmentChange = new EventEmitter<Assessment>();
 
   formGroup = this.fb.group({
     urineColor: [''],
-    urineCharacteristics: [''],
     urinaryPattern: ['']
-  })
+  });
+
+  urineCharFG = this.fb.group({
+    clear: false,
+    cloudy: false,
+    sediment: false,
+    odor: false
+  });
 
   urineColors = ["Yellow", "Dark Yellow", "Blood-Tinged"]
-  urineCharacteristics = ["Clear", "Cloudy", "Sediment", "Odor"]
+  // urineCharacteristics = ["Clear", "Cloudy", "Sediment", "Odor"]
   urinaryPatterns = ["Frequency", "Nocturia", "Dysuria"]
 
   constructor(private fb: FormBuilder) { }
@@ -28,9 +49,29 @@ export class GenitourinaryFormComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  updatePatient() {
-    console.log(this.selectedUrineColor)
-    console.log(this.selectedUrineCharacteristic)
-    console.log(this.selectedUrinaryPattern)
+  /**
+   * updateCharacteristics
+   * 
+   * Converts urine characteristics form group object to array of characteristics.
+   */
+  updateCharacteristics() {
+    let fgObject: UrineCharacteristics = new UrineCharacteristics();
+    let characteristics: string[] = [];
+
+    Object.assign(fgObject, this.urineCharFG.value);
+
+    // Get only the characteristics that are checked
+    Object.keys(fgObject).forEach((key: string) => {
+      if(fgObject[key as keyof UrineCharacteristics] == true) {
+        characteristics.push(key);
+      }
+    })
+
+    this.assessment.urineCharacteristics = characteristics;
   }
+
+  updateGenitourinaryAssessment() {
+    this.assessmentChange.emit(this.assessment);
+  }
+
 }

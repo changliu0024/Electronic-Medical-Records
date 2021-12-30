@@ -1,34 +1,38 @@
 <div>
-  <form [formGroup]="formGroup" (ngSubmit)="updatePatient()">
+  <form [formGroup]="formGroup" class="form-container">
     <mat-form-field appearance="fill">
       <mat-label>Urine Color</mat-label>
-      <mat-select [(value)]="selectedUrineColor">
+      <mat-select [(value)]="assessment.urineColor">
         <mat-option *ngFor="let color of urineColors" [value]="color">
           {{color}}
         </mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field appearance="fill">
+    <!-- <mat-form-field appearance="fill">
       <mat-label>Urine Characteristics</mat-label>
-      <mat-select [(value)]="selectedUrineCharacteristic">
+      <mat-select [(value)]="assessment.urineCharacteristic">
         <mat-option *ngFor="let char of urineCharacteristics" [value]="char">
           {{char}}
         </mat-option>
       </mat-select>
-    </mat-form-field>
+    </mat-form-field> -->
+
+    <section [formGroup]="urineCharFG">
+      <h4>Urine Characteristics:</h4>
+      <p><mat-checkbox formControlName="clear" (change)="updateCharacteristics()">Clear</mat-checkbox></p>
+      <p><mat-checkbox formControlName="cloudy" (change)="updateCharacteristics()">Cloudy</mat-checkbox></p>
+      <p><mat-checkbox formControlName="sediment" (change)="updateCharacteristics()">Sediment</mat-checkbox></p>
+      <p><mat-checkbox formControlName="odor" (change)="updateCharacteristics()">Odor</mat-checkbox></p>
+    </section>
 
     <mat-form-field appearance="fill">
       <mat-label>Urinary Patterns</mat-label>
-      <mat-select [(value)]="selectedUrinaryPattern">
+      <mat-select [(value)]="assessment.urinaryPattern">
         <mat-option *ngFor="let pattern of urinaryPatterns" [value]="pattern">
           {{pattern}}
         </mat-option>
       </mat-select>
     </mat-form-field>
-
-    <div class="submit-btn-container">
-      <button mat-raised-button color="accent" type="submit" [disabled]="!formGroup.valid">Submit</button>
-    </div>
   </form>
 </div>

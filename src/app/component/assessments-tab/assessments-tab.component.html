@@ -26,7 +26,7 @@
 
   <app-expansion-panel
     title="Genitourinary">
-    <app-genitourinary-form></app-genitourinary-form>
+    <app-genitourinary-form [(assessment)]="assessment"></app-genitourinary-form>
   </app-expansion-panel>
 
   <app-expansion-panel
@@ -43,4 +43,9 @@
     title="Drains/Tubes">
     <p>Hello</p>
   </app-expansion-panel>
+
+  <button mat-raised-button color="accent" (click)="addAssessment()">Add Assessment</button>
 </mat-accordion>
+
+<!-- TODO: delete this -->
+{{assessment | json}}
