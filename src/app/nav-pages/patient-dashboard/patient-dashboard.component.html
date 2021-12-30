@@ -66,6 +66,10 @@
   <div *ngIf="! isLoading" class="other-info">
     <mat-card class="other-info-container">
       <mat-tab-group mat-align-tabs="center">
+        <mat-tab label="Patient Charting">
+          <app-assessments-tab
+          ></app-assessments-tab>
+        </mat-tab>
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
             [providerOrders]="currentPatient.providerOrders"
@@ -73,7 +77,6 @@
             (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-provider-charts-tab>
         </mat-tab>
-        <mat-tab label="Patient Charting">Patient Charting</mat-tab>
         <mat-tab label="Vital Signs">
           <app-vitals-tab
             [vitals]="currentPatient.vitals"

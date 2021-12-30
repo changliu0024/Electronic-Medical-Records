@@ -1,0 +1,34 @@
+<div>
+  <form [formGroup]="formGroup" (ngSubmit)="updatePatient()">
+    <mat-form-field appearance="fill">
+      <mat-label>Urine Color</mat-label>
+      <mat-select [(value)]="selectedUrineColor">
+        <mat-option *ngFor="let color of urineColors" [value]="color">
+          {{color}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Urine Characteristics</mat-label>
+      <mat-select [(value)]="selectedUrineCharacteristic">
+        <mat-option *ngFor="let char of urineCharacteristics" [value]="char">
+          {{char}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Urinary Patterns</mat-label>
+      <mat-select [(value)]="selectedUrinaryPattern">
+        <mat-option *ngFor="let pattern of urinaryPatterns" [value]="pattern">
+          {{pattern}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="submit-btn-container">
+      <button mat-raised-button color="accent" type="submit" [disabled]="!formGroup.valid">Submit</button>
+    </div>
+  </form>
+</div>
