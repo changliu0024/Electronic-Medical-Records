@@ -1,8 +1,8 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
 import { Genitourinary } from 'src/app/interface/assessment.model';
-import { EventEmitter } from '@angular/core';
 import { FormOption } from 'src/app/interface/form-option.model';
+import { AssessmentForm } from 'src/app/base/assessment-form.component';
 
 class UrineCharacteristics {
   clear: boolean;
@@ -24,10 +24,7 @@ class UrineCharacteristics {
   styleUrls: ['./genitourinary-form.component.scss']
 })
 
-export class GenitourinaryFormComponent implements OnInit {
-
-  @Input() data: Genitourinary = new Genitourinary();
-  @Output() dataChange = new EventEmitter<Genitourinary>();
+export class GenitourinaryFormComponent extends AssessmentForm<Genitourinary> implements OnInit {
 
   formGroup = this.fb.group({
     urineColor: [''],
@@ -60,7 +57,7 @@ export class GenitourinaryFormComponent implements OnInit {
     new FormOption("odor", "Odor"),
   ]
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder) { super() }
 
   ngOnInit(): void {
   }
@@ -85,9 +82,4 @@ export class GenitourinaryFormComponent implements OnInit {
 
     this.data.urineCharacteristics = characteristics;
   }
-
-  updateGenitourinaryAssessment() {
-    this.dataChange.emit(this.data);
-  }
-
 }

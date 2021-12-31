@@ -18,7 +18,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { MatSelectModule } from '@angular/material/select';
 // import { FlexLayoutModule } from '@angular/flex-layout';
-import {MatExpansionModule} from '@angular/material/expansion';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -61,6 +63,7 @@ import { AssessmentsTabComponent } from './component/assessments-tab/assessments
 import { ExpansionPanelComponent } from './component/expansion-panel/expansion-panel.component';
 import { GenitourinaryFormComponent } from './component/genitourinary-form/genitourinary-form.component';
 import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -104,6 +107,8 @@ initializeApp(firebaseConfig);
     }),
     MatSelectModule,
     MatExpansionModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     // FlexLayoutModule,
   ],
   declarations: [
@@ -135,6 +140,7 @@ initializeApp(firebaseConfig);
     ExpansionPanelComponent,
     GenitourinaryFormComponent,
     MusculoskeletalFormComponent,
+    GastrointestinalFormComponent,
   ],
   providers: [
     AuthService,

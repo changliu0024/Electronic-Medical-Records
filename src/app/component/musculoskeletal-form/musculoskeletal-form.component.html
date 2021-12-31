@@ -1,10 +1,10 @@
-<form [formGroup]="formGroup" class="form-container">
-  <mat-form-field appearance="fill">
-    <mat-label for="fallScale">Fall Scale</mat-label>
-    <input matInput placeholder="Enter fall scale here" id="fallScale" type="number" 
-      [(ngModel)]="data.fallScale" formControlName="fallScale">
-  </mat-form-field>
+<mat-form-field appearance="fill">
+  <mat-label for="fallScale">Fall Scale</mat-label>
+  <input matInput placeholder="Enter fall scale here" id="fallScale" type="number" 
+    [(ngModel)]="data.fallScale" name="fallScale" [ngModelOptions]="{standalone: true}">
+</mat-form-field>
 
+<form [formGroup]="formGroup" class="form-container">
   <mat-form-field appearance="fill">
     <mat-label>Mobility/Transfers</mat-label>
     <mat-select [(value)]="data.mobilityTransfers">

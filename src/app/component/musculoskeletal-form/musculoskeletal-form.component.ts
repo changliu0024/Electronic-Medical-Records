@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
-import { getMatIconFailedToSanitizeLiteralError } from '@angular/material/icon';
+import { AssessmentForm } from 'src/app/base/assessment-form.component';
 import { Musculoskeletal } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
 
@@ -23,13 +23,13 @@ class AssistiveDevices {
   templateUrl: './musculoskeletal-form.component.html',
   styleUrls: ['./musculoskeletal-form.component.scss']
 })
-export class MusculoskeletalFormComponent implements OnInit {
+export class MusculoskeletalFormComponent extends AssessmentForm<Musculoskeletal> implements OnInit {
 
-  @Input() data: Musculoskeletal = new Musculoskeletal();
-  @Output() dataChange = new EventEmitter<Musculoskeletal>();
-
+  // fallScale is outside of the form, and thus doesn't need to be a form control. This is due to
+  //  an update that deprecated use of ngModel with formControlName:
+  //  https://stackoverflow.com/questions/49918503/angular-6-warning-for-using-formcontrolname-and-ngmodel
+  // Essentially, we cannot use the <form> tags in conjunction with template-driven forms.
   formGroup = this.fb.group({
-    fallScale: [''],
     mobilityTransfers: ['']
   });
 
@@ -48,11 +48,9 @@ export class MusculoskeletalFormComponent implements OnInit {
     new FormOption("trapeze", "Trapeze"),
   ]
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder) { super() }
 
-  ngOnInit(): void {
-    console.log(this.assistiveDevicesFG.value)
-  }
+  ngOnInit(): void { }
 
   /**
    * updateCheckboxData
@@ -74,9 +72,4 @@ export class MusculoskeletalFormComponent implements OnInit {
 
     this.data.assistiveDevices = devices;
   }
-
-  updateMusculoskeletalAssessment() {
-    this.dataChange.emit(this.data);
-  }
-
 }

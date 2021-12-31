@@ -60,6 +60,4 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
     this.vitals = ([] as any[]).concat(this.vitals);
     this.updatePatient("vitals", this.vitals);
   }
-
-
 }
