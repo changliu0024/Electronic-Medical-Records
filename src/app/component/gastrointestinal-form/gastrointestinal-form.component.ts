@@ -11,16 +11,16 @@ import { FormOption } from 'src/app/interface/form-option.model';
 })
 export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestinal> implements OnInit {
 
+  // Used to store the date provided by the DatePicker
+  date: Date = new Date();
+  minDate: Date;
+  maxDate: Date;
+
   bowelSounds = [
     new FormOption("hypoactive", "Hypoactive"),
     new FormOption("hyperactive", "Hyperactive"),
     new FormOption("absent", "absent"),
   ]
-
-  // Used to store the date provided by the DatePicker
-  date: Date = new Date();
-  minDate: Date;
-  maxDate: Date;
 
   emesisOptions = [
     new FormOption("small", "Small"),

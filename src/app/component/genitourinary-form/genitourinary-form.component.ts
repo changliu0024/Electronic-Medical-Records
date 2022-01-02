@@ -26,11 +26,6 @@ class UrineCharacteristics {
 
 export class GenitourinaryFormComponent extends AssessmentForm<Genitourinary> implements OnInit {
 
-  formGroup = this.fb.group({
-    urineColor: [''],
-    urinaryPattern: ['']
-  });
-
   urineCharFG = this.fb.group({
     clear: false,
     cloudy: false,

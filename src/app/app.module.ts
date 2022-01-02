@@ -64,6 +64,7 @@ import { ExpansionPanelComponent } from './component/expansion-panel/expansion-p
 import { GenitourinaryFormComponent } from './component/genitourinary-form/genitourinary-form.component';
 import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
 import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
+import { RespiratoryFormComponent } from './component/respiratory-form/respiratory-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -141,6 +142,7 @@ initializeApp(firebaseConfig);
     GenitourinaryFormComponent,
     MusculoskeletalFormComponent,
     GastrointestinalFormComponent,
+    RespiratoryFormComponent,
   ],
   providers: [
     AuthService,

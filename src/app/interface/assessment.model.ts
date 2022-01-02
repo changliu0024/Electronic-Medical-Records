@@ -1,5 +1,15 @@
 import { Timestamp } from "firebase/firestore";
 
+export class Respiratory {
+  rhythm: string;
+  quality: string;
+
+  constructor(rhythm?: string, quality?: string) {
+    this.rhythm = rhythm ? rhythm : "";
+    this.quality = quality ? quality : "";
+  }
+}
+
 export class Musculoskeletal {
   fallScale: number;
   mobilityTransfers: string;  // standby, one, two, max
@@ -32,7 +42,6 @@ export class Gastrointestinal {
     this.luq = luq ? luq : "";
     this.llq = llq ? llq : "";
     this.dateLastBM = date ? date : Timestamp.fromDate(new Date());
-    // this.dateLastBMTimestamp = Timestamp.fromDate(this.dateLastBMDate);
     this.nausea = (nausea != null) ? nausea : false;
     this.emesis = emesis ? emesis : "";
     this.continence = (continence != null) ? continence : false;
@@ -54,12 +63,14 @@ export class Genitourinary {
 
 export class Assessment {
   dateCreated: Timestamp;
+  respiratory: Respiratory;
   musculoskeletal: Musculoskeletal;
   gastrointestinal: Gastrointestinal;
   genitourinary: Genitourinary;
 
-  constructor(musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary) {
+  constructor(respiratory?: Respiratory, musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary) {
     this.dateCreated = Timestamp.fromDate(new Date());
+    this.respiratory = respiratory ? respiratory : new Respiratory();
     this.musculoskeletal = musculoskeletal ? musculoskeletal : new Musculoskeletal();
     this.gastrointestinal = gastrointestinal ? gastrointestinal : new Gastrointestinal();
     this.genitourinary = genitourinary ? genitourinary : new Genitourinary();
