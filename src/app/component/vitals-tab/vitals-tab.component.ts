@@ -12,24 +12,32 @@ import { Update } from 'src/app/services/update';
 export class VitalsTabComponent extends TabComponent implements OnInit {
 
   // Provider order table configurations
+  // The TableColumn configurations for Vitals is different - the "cell" function returns an object
+  // containing the vital value and a boolean indicating whether that vital is within a normal range
+  // or not. The emr-table component uses this information to decide whether to display the vital
+  // in red or not. 
   public columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Vital) => {
-        return element.date.toDate()
+        return {vital: element.date.toDate(), normal: true}
       }
     ),
     new TableColumn("Heart Rate", "heartRate",
-      (element: Vital) => element.heartRate),
+      (element: Vital) => { return {vital: element.heartRate, normal: element.isHeartRateWithinNormalRange()} }),
     new TableColumn("Oxygen saturation", "oxySat", 
-      (element: Vital) => element.oxySat),
+      (element: Vital) => { return {vital: element.oxySat, normal: element.isOxySatWithinNormalRange()} }),
     new TableColumn("Respirations", "respirations",
-      (element: Vital) => element.respirations),
+      (element: Vital) => { return {vital: element.respirations, normal: element.isRespirationsWithinNormalRange()} }),
     new TableColumn("Temperature", "temperature",
-      (element: Vital) => element.temp),
-  ];
+      (element: Vital) => { return {vital: element.temp, normal: element.isTempWithinNormalRange()} }),    
+    new TableColumn("Systolic", "systolic",
+      (element: Vital) => { return {vital: element.systolic, normal: element.isSystolicWithinNormalRange()} }),    
+    new TableColumn("Diastolic", "diastolic",
+      (element: Vital) => { return {vital: element.diastolic, normal: element.isDiastolicWithinNormalRange()} }),
+    ];
 
   public actions: string[] = ["edit", "delete"];
-  public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature"];
+  public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
 
   @Input() vitals: Vital[] = [];
 

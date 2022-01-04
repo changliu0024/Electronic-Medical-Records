@@ -38,6 +38,7 @@ export class EmrTableComponent implements OnInit {
    * certain aspects of the table depending on the value.
    * 
    * patient-list: make the table rows clickable
+   * vitals: numbers outside of specified range are red
    */
   @Input() tableType: string = "none"
   @Input() buttonAction: Function = () => {}

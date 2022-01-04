@@ -15,6 +15,8 @@ export class VitalsFormComponent implements OnInit {
     oxySat: ['', Validators.required],
     respirations: ['', Validators.required],
     temperature: ['', Validators.required],
+    systolic: ['', Validators.required],
+    diastolic: ['', Validators.required]
   });
 
   @Output() newVitalEvent = new EventEmitter<Vital>();
@@ -33,6 +35,8 @@ export class VitalsFormComponent implements OnInit {
       this.vitalsForm.value.oxySat,
       this.vitalsForm.value.respirations,
       this.vitalsForm.value.temperature,
+      this.vitalsForm.value.systolic,
+      this.vitalsForm.value.diastolic,
       false
     );
 

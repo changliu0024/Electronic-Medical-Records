@@ -1,8 +1,8 @@
 <div>
-  <h4>View: </h4>
+  <h4>View vital: </h4>
   <mat-form-field appearance="fill">
     <mat-label>Choose an option</mat-label>
-    <mat-select [(value)]="selectedProp" (selectionChange)="changeView()">
+    <mat-select [(value)]="selectedVital" (selectionChange)="changeView()">
       <mat-option [value]="option" *ngFor="let option of views">{{option}}</mat-option>
     </mat-select>
   </mat-form-field>
@@ -10,6 +10,5 @@
 
 <div 
   echarts 
-  *ngIf="chartData.length > 0"
   [options]="options"
   class="vitals-chart"></div>

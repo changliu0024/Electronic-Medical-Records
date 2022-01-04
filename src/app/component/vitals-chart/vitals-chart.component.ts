@@ -1,3 +1,9 @@
+/**
+ * vitals-chart.component.ts
+ * 
+ * Echarts Options Documentation: https://echarts.apache.org/en/option.html#title
+ */
+
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { Vital } from 'src/app/interface/vitals.model';
 import { EChartsOption } from 'echarts';
@@ -10,7 +16,7 @@ import { EChartsOption } from 'echarts';
 export class VitalsChartComponent implements OnInit {
 
   options: EChartsOption = {};
-  selectedProp: string = "Heart Rate";
+  selectedVital: string = "Heart Rate";
 
   @Input() chartData: Vital[] = [];
   @Input() views: string[] = [];
@@ -37,42 +43,116 @@ export class VitalsChartComponent implements OnInit {
       // Get dates for x-axis
       let dates = filteredVitals.map((vital) => vital.date.toDate().toDateString())
 
-      // Get data for y-axis
-      let targetProp = "heartRate"
-      switch(this.selectedProp) {
-        case "Oxygen Saturation": targetProp = "oxySat"; break;
-        case "Respirations": targetProp = "respirations"; break;
-        case "Temperature": targetProp = "temp"; break;
-        default: targetProp = "heartRate"
+      // Default vital to view is heart rate
+      let currentVital = "heartRate";
+      let currentVitalUnit = "bpm";
+
+      // Instantiate boundaries of data - lower and upper bounds
+      //  indicate the boundaries of the normal levels of each vital.
+      //  Maximum/minimum indicates the highest/lowest the vital can possibly go (or
+      //  be displayed on the chart).
+      let currentVitalLowerBound = 0;
+      let currentVitalUpperBound = 0;
+      let currentVitalMin = 0;
+      let currentVitalMax = 0;
+
+      // Get desired data type, corresponding normal levels, and min/max for y-axis
+      switch(this.selectedVital) {
+        case "Oxygen Saturation": 
+          currentVital = "oxySat";
+          currentVitalUnit = "%";
+          currentVitalLowerBound = 95;
+          currentVitalUpperBound = 100;
+          currentVitalMin = 70;
+          currentVitalMax = 100;
+          break;
+        case "Respirations": 
+          currentVital = "respirations";
+          currentVitalUnit = ""
+          currentVitalLowerBound = 12;
+          currentVitalUpperBound = 25;
+          currentVitalMin = 0;
+          currentVitalMax = 50;
+          break;
+        case "Temperature": 
+          currentVital = "temp"; 
+          currentVitalUnit = "°F";
+          currentVitalLowerBound = 97;
+          currentVitalUpperBound = 99;
+          currentVitalMin = 90;
+          currentVitalMax = 108;
+          break;
+        case "Systolic BP": 
+          currentVital = "systolic"; 
+          currentVitalUnit = "mm Hg";
+          currentVitalLowerBound = 180;
+          currentVitalUpperBound = 180;
+          currentVitalMin = 100;
+          currentVitalMax = 200;
+          break;
+        case "Diastolic BP": 
+          currentVital = "diastolic"; 
+          currentVitalUnit = "mm Hg";
+          currentVitalLowerBound = 120;
+          currentVitalUpperBound = 120;
+          currentVitalMin = 60;
+          currentVitalMax = 140;
+          break;
+        default: 
+          currentVital = "heartRate";
+          currentVitalUnit = "bpm";
+          currentVitalLowerBound = 40;
+          currentVitalUpperBound = 100;
+          currentVitalMin = 0;
+          currentVitalMax = 120;
       }
 
       // Get specific property from data based on user's selection
-      let data = filteredVitals.map((vital) => vital[targetProp as keyof Vital] as number)
+      let data = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number)
 
       // Initialize chart options
       this.options = {
         xAxis: {
           type: 'category',
-          // boundaryGap: false,
-          data: dates
+          name: "Date/Time",
+          nameLocation: "end",
+          data: dates,
         },
         yAxis: {
-          type: 'value'
+          type: 'value',
+          name: this.selectedVital + " (" + currentVitalUnit + ")",
+          nameLocation: 'end',
+          min: currentVitalMin,
+          max: currentVitalMax
         },
         tooltip: {
           trigger: 'axis',
           formatter: (params: any) => {
             params = params[0];
-            return params.name + ' : ' + params.value;
+            return params.name + ' : ' + params.value + currentVitalUnit;
           },
           axisPointer: {
             animation: false
           }
         },
-        series: [{
-          data: data,
-          type: 'line',
-        }]
+        series: [
+          {
+            data: data,
+            type: 'line',
+            // Boundary lines for vital
+            markLine: {
+              data: [
+                {name: 'Upper', yAxis: currentVitalUpperBound},
+                {name: 'Lower', yAxis: currentVitalLowerBound}
+              ],
+              lineStyle: {
+                color: 'red'
+              },
+              // Remove arrow at the end of the line
+              symbol: ['none', 'none']
+            }
+          }
+        ]
       };
     }
   }

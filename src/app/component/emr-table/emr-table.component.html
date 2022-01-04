@@ -9,12 +9,34 @@
   <ng-container *ngFor="let column of tableColumns" [matColumnDef]="column.name">
     <th mat-header-cell *matHeaderCellDef>{{ column.name }}</th>
     <td mat-cell *matCellDef="let element">
+
+      <!-- tableType == 'vitals' (display values outside normal range in red) -->
+      <!-- For more information on how this is set up, reference vitals-tab.component.ts -->
+      <span *ngIf="tableType == 'vitals'; else normal_text">
+        <!-- If element is deleted, put strikethrough through it -->
+        <s *ngIf="element.deleted; else show_not_deleted_vitals">
+          <span style="color:#aaa">{{ column.cell(element).vital }}</span>
+        </s>
+        <!-- If not, display text normally, making it red if value is outside normal range -->
+        <ng-template #show_not_deleted_vitals>
+          <span *ngIf="column.cell(element).normal; else outside_normal_range">{{ column.cell(element).vital }}</span>
+          <ng-template #outside_normal_range>
+            <span style="color: red;">{{ column.cell(element).vital }}</span>
+          </ng-template>
+        </ng-template>
+      </span>
+
+      <!-- tableType == 'none' -->
       <!-- If element is deleted, put strikethrough through it -->
-      <s *ngIf="element.deleted; else show_not_deleted_orders">
-        {{ column.cell(element) }}
-      </s>
-      <!-- If not, display order text normally -->
-      <ng-template #show_not_deleted_orders>{{ column.cell(element) }}</ng-template>
+      <ng-template #normal_text>
+        <s *ngIf="element.deleted; else show_not_deleted_items">
+          <span style="color:#aaa">{{ column.cell(element) }}</span>
+        </s>
+        <!-- If not, display text normally -->
+        <ng-template #show_not_deleted_items>
+          {{ column.cell(element) }}
+        </ng-template>
+      </ng-template>
     </td>
   </ng-container>
 
@@ -52,7 +74,7 @@
   <!-- Column header row -->
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 
-  <!-- If table type is "patient-list", make rows clickable -->
+  <!-- tableType == 'patient-list' (make rows clickable) -->
   <ng-container *ngIf="tableType == 'patient-list'">
     <!-- We assume that the buttonAction for the table takes the patient ID 
           (this is primarily for navigation/routing) -->
