@@ -1,0 +1,21 @@
+<mat-form-field appearance="fill">
+  <mat-label for="fallScale">Fall Scale</mat-label>
+  <input matInput placeholder="Enter fall scale here" id="fallScale" type="number" 
+    [(ngModel)]="data.fallScale" name="fallScale" [ngModelOptions]="{standalone: true}">
+</mat-form-field>
+
+<form [formGroup]="formGroup" class="form-container">
+  <mat-form-field appearance="fill">
+    <mat-label>Mobility/Transfers</mat-label>
+    <mat-select [(value)]="data.mobilityTransfers">
+      <mat-option *ngFor="let mt of mobilityTransfers" [value]="mt">
+        {{mt}} assist
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <section [formGroup]="assistiveDevicesFG">
+    <h4>Assistive Devices:</h4>
+      <p *ngFor="let device of devices"><mat-checkbox formControlName="{{device.value}}" (change)="updateCheckboxData()">{{device.viewValue}}</mat-checkbox></p>
+  </section>
+</form>

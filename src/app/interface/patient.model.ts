@@ -5,6 +5,7 @@ import { GeneralInfo } from "./general-info.model";
 import { Timestamp } from "firebase/firestore"; 
 import { Vital } from "./vitals.model";
 import { ProgressNotes } from './progress-notes.model';
+import { Assessment } from "./assessment.model";
 
 
 export class Patient {
@@ -18,16 +19,19 @@ export class Patient {
   // General info
   generalInfo: GeneralInfo;
 
-  interdisciplinaryTeam: SimPerson[]
-  activeMedicalProblems: MedicalCondition[]
-  allergies: MedicalCondition[]
+  interdisciplinaryTeam: SimPerson[];
+  activeMedicalProblems: MedicalCondition[];
+  allergies: MedicalCondition[];
   
   // Provider orders
-  providerOrders: ProviderOrder[]
-  progressNotes: ProgressNotes[]
+  providerOrders: ProviderOrder[];
+  progressNotes: ProgressNotes[];
+
+  // Nursing Assessment
+  assessments: Assessment[];
   
   // Vitals
-  vitals: Vital[]
+  vitals: Vital[];
 
   constructor(id?: string, firstName?: string, lastName?: string) {
     this.id = id ? id : "";
@@ -42,6 +46,7 @@ export class Patient {
     this.allergies = [];
     this.providerOrders = [];
     this.progressNotes = [];
+    this.assessments = [];
     this.vitals = [];
   }
 

@@ -1,0 +1,55 @@
+<mat-accordion>
+  <app-expansion-panel
+    title="Cardiovascular">
+    <p>Hello</p>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Respiratory">
+    <app-respiratory-form [(data)]="assessment.respiratory"></app-respiratory-form>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Neurological">
+    <p>Hello</p>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Musculoskeletal">
+    <app-musculoskeletal-form [(data)]="assessment.musculoskeletal"></app-musculoskeletal-form>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Gastrointestinal">
+    <app-gastrointestinal-form [(data)]="assessment.gastrointestinal"></app-gastrointestinal-form>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Genitourinary">
+    <app-genitourinary-form [(data)]="assessment.genitourinary"></app-genitourinary-form>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Psychosocial">
+    <p>Hello</p>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Wounds">
+    <p>Hello</p>
+  </app-expansion-panel>
+
+  <app-expansion-panel
+    title="Drains/Tubes">
+    <p>Hello</p>
+  </app-expansion-panel>
+
+  <button mat-raised-button color="accent" (click)="addAssessment()">Add Assessment</button>
+</mat-accordion>
+
+<!-- TODO: delete this -->
+<div>
+  Debug:
+  
+  {{assessment | json}}
+</div>

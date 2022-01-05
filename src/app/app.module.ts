@@ -18,6 +18,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { MatSelectModule } from '@angular/material/select';
 // import { FlexLayoutModule } from '@angular/flex-layout';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -56,6 +59,12 @@ import { TabComponent } from './base/tab.component';
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './component/notes-form/note-form.component';
+import { AssessmentsTabComponent } from './component/assessments-tab/assessments-tab.component';
+import { ExpansionPanelComponent } from './component/expansion-panel/expansion-panel.component';
+import { GenitourinaryFormComponent } from './component/genitourinary-form/genitourinary-form.component';
+import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
+import { RespiratoryFormComponent } from './component/respiratory-form/respiratory-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -98,6 +107,9 @@ initializeApp(firebaseConfig);
       echarts: () => import('echarts')
     }),
     MatSelectModule,
+    MatExpansionModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     // FlexLayoutModule,
   ],
   declarations: [
@@ -125,6 +137,12 @@ initializeApp(firebaseConfig);
     VitalsFormComponent,
     VitalsChartComponent,
     NoteFormComponent,
+    AssessmentsTabComponent,
+    ExpansionPanelComponent,
+    GenitourinaryFormComponent,
+    MusculoskeletalFormComponent,
+    GastrointestinalFormComponent,
+    RespiratoryFormComponent,
   ],
   providers: [
     AuthService,
