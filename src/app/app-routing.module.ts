@@ -15,9 +15,10 @@ import { UserProfileComponent } from './admin/user-profile/user-profile.componen
 // Import canActivate guards
 import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
+import { MedicationListComponent } from './nav-pages/medication-list/medication-list.component';
 
 // TODO: remove flag
-let devMode = false;
+let devMode = true;
 
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -25,6 +26,7 @@ const appRoutes: Routes = !devMode ? [
     { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
     { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'medications', component: MedicationListComponent},
     { path: 'registration', component: UserRegistrationComponent},
     { path: 'profile', component: UserProfileComponent},
     { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
@@ -37,6 +39,7 @@ const appRoutes: Routes = !devMode ? [
   { path: 'patients', component: PatientListComponent},
   { path: 'patient/:id', component: PatientDashboardComponent},
   { path: 'create-patient', component: CreatePatientComponent },
+  { path: 'medications', component: MedicationListComponent},
   { path: 'user-profile', component: UserProfileComponent},
   { path: 'about-us', component: AboutUsComponent },
   { path: 'registration', component: UserRegistrationComponent},

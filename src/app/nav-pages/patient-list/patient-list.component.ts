@@ -41,7 +41,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getCurrentUser() {
-    this.userService.getUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")
+    this.userService.getUser("L4hBBIHb7Uc89vN2lsTU")
       .subscribe(
         // Success
         (res) => {
@@ -80,7 +80,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.toJSObject();
 
     // Get each patient that the user has
-    this.getPatients()
+    if(this.currentUser.patients.length > 0) {
+      this.getPatients();
+    }
+    else {
+      this.isLoading = false;
+    }
   }
 
   addPatient(res: any) {

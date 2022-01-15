@@ -10,34 +10,43 @@
   <div class="patient-list-container" *ngIf="! isLoading">
     <h1>{{currentUser.firstName}}'s Patient List</h1>
     <div class="patient-list-header">
-      <div>
+      <div *ngIf="currentUser.role == 'admin'">
         <button mat-raised-button
-        *ngIf="currentUser.role == 'admin'"
         [matMenuTriggerFor]="menu" 
         aria-label="Show actions">
-        + New Patient
+          <mat-icon>add</mat-icon>
+          <span>New Patient</span>
         </button>
         <mat-menu #menu="matMenu">
-        <button mat-menu-item>
-          <mat-icon> insert_drive_file</mat-icon>
-          <span>Import Spreadsheet</span>
-        </button>
-        <button mat-menu-item routerLink="/create-patient">
-          <mat-icon>edit</mat-icon>
-          <span>Create Custom Patient</span>
-        </button>
+          <button mat-menu-item>
+            <mat-icon> insert_drive_file</mat-icon>
+            <span>Import Spreadsheet</span>
+          </button>
+          <button mat-menu-item routerLink="/create-patient">
+            <mat-icon>edit</mat-icon>
+            <span>Create Custom Patient</span>
+          </button>
         </mat-menu>
+
+        <button mat-raised-button routerLink="/medications"
+        aria-label="View list of medications">
+        Medication List
+        </button>
       </div>
     </div>
 
     <div>
       <app-emr-table
+        *ngIf="currentUser.patients.length > 0; else noPatients"
         [tableData]="patients"
         [tableColumns]="columns"
         [tableType]="'patient-list'"
         [buttonAction]="gotoPatient"
       >  
       </app-emr-table>
+      <ng-template #noPatients>
+        <h3>You currently have no patients.</h3>
+      </ng-template>
     </div> 
 
   </div>
