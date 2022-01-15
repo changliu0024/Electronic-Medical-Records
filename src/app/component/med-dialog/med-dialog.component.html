@@ -1,24 +1,47 @@
-<h1 mat-dialog-title>New Medication</h1>
+<h1 mat-dialog-title>{{title}}</h1>
+
 <div mat-dialog-content>
-  <mat-form-field appearance="fill">
-    <mat-label>ID</mat-label>
-    <input matInput [(ngModel)]="data.id">
-  </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>Name</mat-label>
-    <input matInput [(ngModel)]="data.name">
-  </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>Method of Intake</mat-label>
-    <input matInput [(ngModel)]="data.intake">
-  </mat-form-field>
-  <mat-form-field appearance="fill">
-    <mat-label>Description</mat-label>
-    <input matInput [(ngModel)]="data.desc">
-  </mat-form-field>
+  <!-- Add/edit medication -->
+  <div *ngIf="type == action.Add || type == action.Edit; else deleteMed">
+    <mat-form-field *ngIf="type == action.Add" appearance="fill">
+      <mat-label>ID</mat-label>
+      <input matInput [(ngModel)]="med.id">
+    </mat-form-field>
+    <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
+    <p *ngIf="type == action.Edit">ID: {{med.id}}</p>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="med.name">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Method of Intake</mat-label>
+      <input matInput [(ngModel)]="med.intake">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Dosage</mat-label>
+      <input matInput [(ngModel)]="med.dosage">
+    </mat-form-field>
+  </div>
+
+  <!-- Delete medication -->
+  <ng-template #deleteMed>
+    <p>Are you sure you would like to delete the following medication:</p>
+    <p>Name: {{med.name}}</p>
+    <p>ID: {{med.id}}</p>
+    <p>Intake method: {{med.intake}}</p>
+    <p>Dosage: {{med.dosage}}</p>
+  </ng-template>
 </div>
 <div mat-dialog-actions>
-  <button mat-button mat-dialog-close>Cancel</button>
-  <button mat-button [mat-dialog-close]="data" cdkFocusInitial>Add Medication</button>
-  <!-- <button mat-button [mat-dialog-close]="data.animal" cdkFocusInitial>Ok</button> -->
+  <button mat-button mat-dialog-close (cdkFocusInitial)="focusCancel">Cancel</button>
+
+  <!-- Add medication -->
+  <button mat-button *ngIf="type == action.Add" (click)="addMedication()" cdkFocusInitial>Add Medication</button>
+
+  <!-- Edit medication -->
+  <button mat-button *ngIf="type == action.Edit" (click)="updateMedication()" cdkFocusInitial>Update Medication</button>
+
+  <!-- Delete medication -->
+  <button mat-button *ngIf="type == action.Delete" (click)="deleteMedication()">Delete Medication</button>
 </div>

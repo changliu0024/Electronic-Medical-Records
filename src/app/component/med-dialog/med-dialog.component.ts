@@ -1,6 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Medication } from 'src/app/interface/medication.model';
+import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
+import { MedicationService } from 'src/app/services/medication.service';
 
 @Component({
   selector: 'app-med-dialog',
@@ -9,11 +11,66 @@ import { Medication } from 'src/app/interface/medication.model';
 })
 export class MedDialogComponent implements OnInit {
 
+  // Specifies the content to render within the dialog
+  type: string = "";
+
+  // Title of the dialog box
+  title: string = "";
+
+  // Local variable representation of ActionName enum; allows us to use
+  // the enum in the template file
+  action = ActionName;
+
+  // Medication that is being added/edited/deleted
+  med: Medication = new Medication();
+
+  // Boolean for the dialog box's "Cancel" button
+  focusCancel: boolean = false;
+
   constructor(
     public dialogRef: MatDialogRef<MedDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: Medication,
+    @Inject(MAT_DIALOG_DATA) public data: TableEvent,
+    private medService: MedicationService
   ) { }
 
+  // Change title and type depending on what action is passed to the dialog
   ngOnInit(): void {
+    Object.assign(this.med, this.data.data);
+    switch(this.data.action.name) {
+      case ActionName.Add: {
+        this.type = ActionName.Add;
+        this.title = "New Medication";
+        break;
+      }
+      case ActionName.Edit: {
+        this.type = ActionName.Edit;
+        this.title = "Edit Medication";
+        break;
+      }
+      case ActionName.Delete: {
+        this.focusCancel = true;
+        this.type = ActionName.Delete;
+        this.title = "Delete Medication";
+        break;
+      }
+      default: {
+        this.title = "Error";
+      }
+    }
+  }
+
+  addMedication(): void {
+    this.medService.createMedication(this.med)
+    this.dialogRef.close();
+  }
+
+  updateMedication(): void {
+    this.medService.updateMedication(this.med);
+    this.dialogRef.close();
+  }
+
+  deleteMedication(): void {
+    this.medService.deleteMedication(this.med.id);
+    this.dialogRef.close();
   }
 }

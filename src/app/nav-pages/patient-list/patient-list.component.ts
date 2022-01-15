@@ -41,7 +41,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getCurrentUser() {
-    this.userService.getUser("L4hBBIHb7Uc89vN2lsTU")
+    this.userService.getUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")
       .subscribe(
         // Success
         (res) => {

@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/base/page.component';
 import { MedDialogComponent } from 'src/app/component/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/interface/medication.model';
+import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { MedicationService } from 'src/app/services/medication.service';
 
@@ -15,17 +16,26 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
   medications: Medication[] = [];
 
+  // Local variable representation of ActionName enum; allows us to use
+  // the enum in the template file
+  action = ActionName;
+
   // Medication table configurations
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("Name", "name",
       (element: Medication) => element.getName()),
     new TableColumn("ID", "id",
     (element: Medication) => element.getId()),
     new TableColumn("Intake", "intake",
     (element: Medication) => element.getIntake()),
-    new TableColumn("Description", "desc",
-    (element: Medication) => element.getDescription()),
+    new TableColumn("Dosage", "dosage",
+    (element: Medication) => element.getDosage()),
   ];
+
+  actions: TableAction[] = [
+    new TableAction("Edit", "edit"),
+    new TableAction("Delete", "delete"),
+  ]
 
   constructor(private medService: MedicationService,
               public dialog: MatDialog) { 
@@ -37,6 +47,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     this.getMedications();
   }
 
+  // Read all medications from Firestore
   getMedications(): void {
     this.medService.getMedications().subscribe(actionArray => {
       this.medications = actionArray.map(item => {
@@ -49,14 +60,24 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
   }
 
-  openMedDialog(): void {
+  /**
+   * openMedDialog
+   * 
+   * @param event Specifies the action to carry out and the Medication object to act upon
+   */
+  public openMedDialog(event?: TableEvent) {
+    // If event was not specified, assume action is an "Add medication"
+    if(!event) {
+      // Create new Table Event for "Add medication" operation
+      event = new TableEvent(
+        new TableAction("Add", "add"),
+        new Medication()
+      )
+    }
+
     const dialogRef = this.dialog.open(MedDialogComponent, {
       width: '250px',
-      data: new Medication(),
-    });
-
-    dialogRef.afterClosed().subscribe((result: Medication) => {
-      this.medService.createMedication(result);
+      data: event,
     });
   }
 

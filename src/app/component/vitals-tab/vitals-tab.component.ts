@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TabComponent } from 'src/app/base/tab.component';
+import { TableAction } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Vital } from 'src/app/interface/vitals.model';
 import { Update } from 'src/app/services/update';
@@ -36,7 +37,10 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
       (element: Vital) => { return {vital: element.diastolic, normal: element.isDiastolicWithinNormalRange()} }),
     ];
 
-  public actions: string[] = ["edit", "delete"];
+  public actions: TableAction[] = [
+    new TableAction("Edit", "edit"),
+    new TableAction("Delete", "delete"),
+  ];
   public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
 
   @Input() vitals: Vital[] = [];
@@ -51,6 +55,14 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   addVital(vital: Vital) {
     this.vitals.push(vital);
     this.updateVitals()
+  }
+
+  editVital() {
+    console.log("Edit")
+  }
+
+  toggleDelete() {
+    console.log("Delete")
   }
 
   updateVitals(): void {

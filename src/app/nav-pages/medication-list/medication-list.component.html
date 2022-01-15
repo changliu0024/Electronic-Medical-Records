@@ -17,6 +17,8 @@
       *ngIf="medications.length > 0; else noMeds"
       [tableData]="medications"
       [tableColumns]="columns"
+      [tableActions]="actions"
+      (rowAction)="openMedDialog($event)"
     >
     </app-emr-table>
     <ng-template #noMeds>

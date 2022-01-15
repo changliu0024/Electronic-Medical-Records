@@ -1,29 +1,29 @@
 export class Medication {
   id: string;
   name: string;
-  desc: string;
+  dosage: string;
   intake: string;
 
-  constructor(id?: string, name?: string, desc?: string, intake?: string) {
+  constructor(id?: string, name?: string, dosage?: string, intake?: string) {
     this.id = id ? id : "";
     this.name = name ? name : "";
-    this.desc = desc ? desc : "";
+    this.dosage = dosage ? dosage : "";
     this.intake = intake ? intake : "";
   }
 
   getId(): string {
-    return this.id
+    return this.id;
   }
 
   getName(): string {
-    return this.name
+    return this.name;
   }
 
-  getDescription(): string {
-    return this.desc
+  getDosage(): string {
+    return this.dosage;
   }
 
   getIntake(): string {
-    return this.intake
+    return this.intake;
   }
 }

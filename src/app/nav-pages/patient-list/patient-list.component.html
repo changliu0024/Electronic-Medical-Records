@@ -41,7 +41,7 @@
         [tableData]="patients"
         [tableColumns]="columns"
         [tableType]="'patient-list'"
-        [buttonAction]="gotoPatient"
+        [onRowClick]="gotoPatient"
       >  
       </app-emr-table>
       <ng-template #noPatients>

@@ -7,6 +7,7 @@ import { TabComponent } from 'src/app/base/tab.component';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { MatTableDataSource } from '@angular/material/table';
 import { ProgressNotes } from 'src/app/interface/progress-notes.model';
+import { TableAction } from 'src/app/interface/table-action.model';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -43,7 +44,10 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: ProgressNotes) => element.signature)
   ];
 
-  public actions: string[] = ["edit", "delete"];
+  public actions: TableAction[] = [
+    new TableAction("Edit", "edit"),
+    new TableAction("Delete", "delete"),
+  ];
 
   @Input() providerOrders: ProviderOrder[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
@@ -60,10 +64,19 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     this.updateProviderOrders()
   }
 
+  editOrder() {
+    console.log("Edit")
+  }
+
   addNote(note: ProgressNotes) {
     this.progressNotes.push(note);
     this.updateProgressNotes();
   }
+
+  toggleDelete() {
+    console.log("Delete")
+  }
+
   updateProviderOrders(): void {
     // Merge providerOrders array with empty array - this triggers the
     //  ngOnChanges() in the emr-table component, since pushing to an

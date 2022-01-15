@@ -10,6 +10,25 @@ export class MedicationService {
 
   constructor(private db: AngularFirestore) { }
 
+  // Return a copy of the Medication object with the ID parameter removed
+  extractMedData(med: Medication): object {
+    // Convert Medication object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, med)));
+    // Do this since the ID will be the document name
+    delete obj.id;
+
+    return obj;
+  }
+
+  // Cleans the Medication object by ensuring no whitespaces are on either end
+  //  of the properties, and that there are no spaces in the ID
+  cleanMedData(med: Medication) {
+    med.id = med.id.replace(/\s/g, "");
+    med.name = med.name.trim();
+    med.dosage = med.dosage.trim();
+    med.intake = med.intake.trim();
+  }
+
   // Read medication information
   getMedication(id: string) {
     return this.db
@@ -27,10 +46,8 @@ export class MedicationService {
 
   // Create
   createMedication(med: Medication) {
-    // Convert Medication object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, med)));
-    // Do this since the ID will be the document name
-    delete obj.id;
+    this.cleanMedData(med);
+    let obj = this.extractMedData(med);
 
     this.db.collection('medications')
       .doc(med.id)
@@ -44,12 +61,25 @@ export class MedicationService {
   }
 
   // Update
-  async setMedication(id: string, data: any) {
+  updateMedication(med: Medication) {
+    this.cleanMedData(med);
+    let obj = this.extractMedData(med);
+
     try {
-      const res = await this.db
-        .collection("medications")
+      this.db.collection("medications")
+        .doc(med.id)
+        .set(obj);
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  // Delete
+  deleteMedication(id: string) {
+    try {
+      this.db.collection('medications')
         .doc(id)
-        .update(data);
+        .delete();
     } catch (e) {
       console.log(e);
     }
