@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TabComponent } from 'src/app/base/tab.component';
-import { TableAction } from 'src/app/interface/table-action.model';
+import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Vital } from 'src/app/interface/vitals.model';
 import { Update } from 'src/app/services/update';
@@ -12,7 +12,7 @@ import { Update } from 'src/app/services/update';
 })
 export class VitalsTabComponent extends TabComponent implements OnInit {
 
-  // Provider order table configurations
+  // Vitals table configurations
   // The TableColumn configurations for Vitals is different - the "cell" function returns an object
   // containing the vital value and a boolean indicating whether that vital is within a normal range
   // or not. The emr-table component uses this information to decide whether to display the vital
@@ -45,8 +45,8 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   @Input() vitals: Vital[] = [];
 
-  constructor() { 
-    super()
+  constructor() {
+    super();
   }
 
   ngOnInit(): void {
@@ -54,15 +54,29 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   addVital(vital: Vital) {
     this.vitals.push(vital);
-    this.updateVitals()
+    this.updateVitals();
   }
 
   editVital() {
     console.log("Edit")
   }
 
-  toggleDelete() {
-    console.log("Delete")
+  toggleDelete(vital: Vital) {
+    vital.deleted = !vital.deleted;
+  }
+
+  onActionClick(event: TableEvent) {
+    if(event.action.name == ActionName.Edit) {
+
+    }
+    else if(event.action.name == ActionName.Delete) {
+      let tempVital = new Vital();
+      Object.assign(tempVital, event.data);
+      let vitalToChange = this.vitals.find(v => v.date === tempVital.date) as Vital;
+      this.toggleDelete(vitalToChange);
+    }
+
+    this.updateVitals();
   }
 
   updateVitals(): void {
