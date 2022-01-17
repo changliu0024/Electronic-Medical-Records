@@ -17,3 +17,13 @@
     <tr mat-header-row *matHeaderRowDef="columns"></tr>
     <tr mat-row *matRowDef="let row; columns: columns"></tr>
 </table>
+
+<dx-scheduler id="scheduler"
+[dataSource]="appointments"
+    textExpr="title"
+    allDayExpr="dayLong"
+    recurrenceRuleExpr="recurrence"
+[(currentDate)]="currentDate"
+    >
+    <!-- Configuration goes here -->
+</dx-scheduler>
