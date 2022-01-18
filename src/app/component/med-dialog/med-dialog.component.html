@@ -22,21 +22,14 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-
-
-    <mat-form-field appearance="fill">
-      <mat-label>Dosage</mat-label>
-      <input matInput [(ngModel)]="med.dosage">
-    </mat-form-field>
   </div>
 
   <!-- Delete medication -->
   <ng-template #deleteMed>
-    <p>Are you sure you would like to delete the following medication:</p>
-    <p>Name: {{med.name}}</p>
-    <p>ID: {{med.id}}</p>
-    <p>Adminstration route: {{med.route}}</p>
-    <p>Dosage: {{med.dosage}}</p>
+    <p>Are you sure you would like to delete the following medication?</p>
+    <p>ID: <b>{{med.id}}</b></p>
+    <p>Name: <b>{{med.name}}</b></p>
+    <p>Adminstration route: <b>{{med.route}}</b></p>
   </ng-template>
 </div>
 <div mat-dialog-actions>

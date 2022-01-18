@@ -28,8 +28,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     (element: Medication) => element.getId()),
     new TableColumn("Route", "route",
     (element: Medication) => element.getRoute()),
-    new TableColumn("Dosage", "dosage",
-    (element: Medication) => element.getDosage()),
   ];
 
   actions: TableAction[] = [

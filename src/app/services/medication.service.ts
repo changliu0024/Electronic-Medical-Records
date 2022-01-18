@@ -25,7 +25,6 @@ export class MedicationService {
   cleanMedData(med: Medication) {
     med.id = med.id.replace(/\s/g, "");
     med.name = med.name.trim();
-    med.dosage = med.dosage.trim();
     med.route = med.route.trim();
   }
 
