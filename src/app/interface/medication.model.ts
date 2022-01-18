@@ -2,13 +2,13 @@ export class Medication {
   id: string;
   name: string;
   dosage: string;
-  intake: string;
+  route: string;
 
-  constructor(id?: string, name?: string, dosage?: string, intake?: string) {
+  constructor(id?: string, name?: string, dosage?: string, route?: string) {
     this.id = id ? id : "";
     this.name = name ? name : "";
     this.dosage = dosage ? dosage : "";
-    this.intake = intake ? intake : "";
+    this.route = route ? route : "";
   }
 
   getId(): string {
@@ -23,7 +23,7 @@ export class Medication {
     return this.dosage;
   }
 
-  getIntake(): string {
-    return this.intake;
+  getRoute(): string {
+    return this.route;
   }
 }

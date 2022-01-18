@@ -25,8 +25,8 @@ import { TableColumn } from 'src/app/interface/table-column.model';
 })
 export class EmrTableComponent implements OnInit {
 
-  public tableDataSource = new MatTableDataSource(([] as any[]));
-  public displayedColumns: string[] = [];
+  tableDataSource = new MatTableDataSource(([] as any[]));
+  displayedColumns: string[] = [];
 
   // Specifies the tables columns
   @Input() tableColumns: TableColumn[] = [];

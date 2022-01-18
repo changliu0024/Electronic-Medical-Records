@@ -57,21 +57,6 @@
           <mat-icon>{{tableAction.icon}}</mat-icon>
           <span>{{tableAction.name}}</span>
         </button>
-
-        <!-- Show delete button if order is not deleted; else show "undo delete" button -->
-        <!-- <ng-container *ngIf="!element.deleted; else show_undo_delete">
-          <button mat-menu-item (click)="toggleDelete(element)">
-            <mat-icon>delete</mat-icon>
-            <span>Delete</span>
-          </button>
-        </ng-container> -->
-        <!-- <ng-template #show_undo_delete>
-          <button mat-menu-item (click)="toggleDelete(element)">
-            <mat-icon>undo</mat-icon>
-            <span>Undo Delete</span>
-          </button>
-        </ng-template> -->
-
       </mat-menu>
     </td>
   </ng-container>

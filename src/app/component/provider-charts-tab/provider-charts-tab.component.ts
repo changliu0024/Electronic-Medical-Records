@@ -1,13 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Update } from 'src/app/services/update';
-import { Timestamp } from '@firebase/firestore';
 
 import { ProviderOrder } from '../../interface/provider-order';
 import { TabComponent } from 'src/app/base/tab.component';
 import { TableColumn } from 'src/app/interface/table-column.model';
-import { MatTableDataSource } from '@angular/material/table';
 import { ProgressNotes } from 'src/app/interface/progress-notes.model';
-import { TableAction } from 'src/app/interface/table-action.model';
+import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -17,7 +14,7 @@ import { TableAction } from 'src/app/interface/table-action.model';
 export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   // Provider order table configurations
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: ProviderOrder) => {
         return element.date.toDate()
@@ -32,7 +29,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   ];
 
   // Progress Notes tab (PN = Progress Notes)
-  public columnsPN: TableColumn[] = [
+  columnsPN: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: ProgressNotes) => {
         return element.date.toDate()
@@ -44,7 +41,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: ProgressNotes) => element.signature)
   ];
 
-  public actions: TableAction[] = [
+  actions: TableAction[] = [
     new TableAction("Edit", "edit"),
     new TableAction("Delete", "delete"),
   ];
@@ -73,8 +70,15 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     this.updateProgressNotes();
   }
 
-  toggleDelete() {
-    console.log("Delete")
+  onActionClick(event: TableEvent) {
+    if(event.action.name == ActionName.Edit) {
+      // TODO: implement dialog to edit
+    }
+    else if(event.action.name == ActionName.Delete) {
+      this.toggleDelete(event.data as ProviderOrder);
+    }
+
+    this.updateProviderOrders();
   }
 
   updateProviderOrders(): void {

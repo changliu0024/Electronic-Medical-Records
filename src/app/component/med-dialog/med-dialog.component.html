@@ -15,9 +15,15 @@
       <input matInput [(ngModel)]="med.name">
     </mat-form-field>
     <mat-form-field appearance="fill">
-      <mat-label>Method of Intake</mat-label>
-      <input matInput [(ngModel)]="med.intake">
+      <mat-label>Administration Route</mat-label>
+      <mat-select [(value)]="med.route">
+        <mat-option *ngFor="let route of routes" [value]="route.viewValue">
+          {{route.viewValue}}
+        </mat-option>
+      </mat-select>
     </mat-form-field>
+
+
     <mat-form-field appearance="fill">
       <mat-label>Dosage</mat-label>
       <input matInput [(ngModel)]="med.dosage">
@@ -29,7 +35,7 @@
     <p>Are you sure you would like to delete the following medication:</p>
     <p>Name: {{med.name}}</p>
     <p>ID: {{med.id}}</p>
-    <p>Intake method: {{med.intake}}</p>
+    <p>Adminstration route: {{med.route}}</p>
     <p>Dosage: {{med.dosage}}</p>
   </ng-template>
 </div>

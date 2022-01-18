@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FormOption } from 'src/app/interface/form-option.model';
 import { Medication } from 'src/app/interface/medication.model';
 import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
 import { MedicationService } from 'src/app/services/medication.service';
@@ -26,6 +27,19 @@ export class MedDialogComponent implements OnInit {
 
   // Boolean for the dialog box's "Cancel" button
   focusCancel: boolean = false;
+
+  // List of medication administration routes
+  routes = [
+    new FormOption("im", "IM (Intramuscular)"),
+    new FormOption("inhalation", "Inhalation"),
+    new FormOption("iv", "IV (Intravenous)"),
+    new FormOption("ns", "NS (Sublingual)"),
+    new FormOption("oral", "Oral"),
+    new FormOption("sl", "SL (Sublingual)"),
+    new FormOption("sq", "SQ (Subcutaneous)"),
+    new FormOption("topical", "Topical"),
+    new FormOption("other", "Other"),
+  ]
 
   constructor(
     public dialogRef: MatDialogRef<MedDialogComponent>,

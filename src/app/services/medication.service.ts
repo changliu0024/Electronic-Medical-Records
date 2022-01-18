@@ -26,7 +26,7 @@ export class MedicationService {
     med.id = med.id.replace(/\s/g, "");
     med.name = med.name.trim();
     med.dosage = med.dosage.trim();
-    med.intake = med.intake.trim();
+    med.route = med.route.trim();
   }
 
   // Read medication information

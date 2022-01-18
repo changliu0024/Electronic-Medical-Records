@@ -18,7 +18,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   patients: Patient[] = []
 
   // Provider order table configurations
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",

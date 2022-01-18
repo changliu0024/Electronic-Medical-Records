@@ -17,7 +17,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   // containing the vital value and a boolean indicating whether that vital is within a normal range
   // or not. The emr-table component uses this information to decide whether to display the vital
   // in red or not. 
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Vital) => {
         return {vital: element.date.toDate(), normal: true}
@@ -37,11 +37,12 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
       (element: Vital) => { return {vital: element.diastolic, normal: element.isDiastolicWithinNormalRange()} }),
     ];
 
-  public actions: TableAction[] = [
+  actions: TableAction[] = [
     new TableAction("Edit", "edit"),
     new TableAction("Delete", "delete"),
   ];
-  public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
+  
+  viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
 
   @Input() vitals: Vital[] = [];
 
@@ -61,19 +62,12 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
     console.log("Edit")
   }
 
-  toggleDelete(vital: Vital) {
-    vital.deleted = !vital.deleted;
-  }
-
   onActionClick(event: TableEvent) {
     if(event.action.name == ActionName.Edit) {
-
+      // TODO: implement dialog to edit
     }
     else if(event.action.name == ActionName.Delete) {
-      let tempVital = new Vital();
-      Object.assign(tempVital, event.data);
-      let vitalToChange = this.vitals.find(v => v.date === tempVital.date) as Vital;
-      this.toggleDelete(vitalToChange);
+      this.toggleDelete(event.data as Vital);
     }
 
     this.updateVitals();

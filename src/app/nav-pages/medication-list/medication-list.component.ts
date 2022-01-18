@@ -26,8 +26,8 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       (element: Medication) => element.getName()),
     new TableColumn("ID", "id",
     (element: Medication) => element.getId()),
-    new TableColumn("Intake", "intake",
-    (element: Medication) => element.getIntake()),
+    new TableColumn("Route", "route",
+    (element: Medication) => element.getRoute()),
     new TableColumn("Dosage", "dosage",
     (element: Medication) => element.getDosage()),
   ];
@@ -56,6 +56,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         Object.assign(med, obj)
         return med;
       })
+      // Sort medications by name
+      this.medications.sort((a, b) => a.name.localeCompare(b.name))
+      
       this.isLoading = false;
     })
   }

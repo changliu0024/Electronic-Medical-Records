@@ -8,7 +8,7 @@
         [tableData]="providerOrders"
         [tableColumns]="columns"
         [tableActions]="actions"
-        (rowAction)="updateProviderOrders()"
+        (rowAction)="onActionClick($event)"
       >  
       </app-emr-table>
     </mat-tab>
@@ -17,11 +17,11 @@
       <app-note-form
         (newNoteEvent)="addNote($event)">
       </app-note-form>
+      <!-- TODO: fix rowAction for provider notes sub-tab -->
       <app-emr-table
         [tableData]="progressNotes"
         [tableColumns]="columnsPN"
         [tableActions]="actions"
-        (rowAction)="updateProgressNotes()"
       >  
       </app-emr-table>
     </mat-tab>
