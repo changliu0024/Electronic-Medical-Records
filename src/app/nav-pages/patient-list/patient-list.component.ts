@@ -6,6 +6,7 @@ import { PageComponent } from 'src/app/base/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';
+import { onAuthStateChanged, getAuth } from 'firebase/auth';
 
 @Component({
   selector: 'app-patient-list',
@@ -33,15 +34,19 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.getCurrentUser();
+    onAuthStateChanged(getAuth(), (user) => {
+      if (user) {
+        this.getCurrentUser(user.uid)
+      }
+    })
   }
 
   gotoPatient(patientId: string) {
     this.router.navigate(['/patient', patientId]);
   }
 
-  getCurrentUser() {
-    this.userService.getUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")
+  getCurrentUser(uid: string) {
+    this.userService.getUser(uid)
       .subscribe(
         // Success
         (res) => {
@@ -55,7 +60,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getPatients() {
-    this.currentUser.patients.forEach((patient) =>
+    this.currentUser.patients.forEach((patient) => {
       this.patientService.getPatient(patient.id)
         .subscribe(
           // Success
@@ -70,7 +75,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
           // Completion Handler
           () => {}
         )
-    )
+    })
   }
 
   setCurrentUser(res: any) {
