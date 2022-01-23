@@ -6,59 +6,59 @@ import { Injectable } from '@angular/core';
 export class Appointment {
   // for an explanation of the ! after the variable name, see here:
   // https://stackoverflow.com/questions/49699067/property-has-no-initializer-and-is-not-definitely-assigned-in-the-construc
-  title: string;
+  medID: string;
   startDate: Date;
   endDate: Date;
   // commented out because we don't need a 
   // dayLong property for med administration
   // dayLong?: boolean; 
   recurrence?: string;
-  constructor(title?: string, startDate?: Date, endDate?: Date) {
-    this.title = title ? title : "";
+  constructor(medID?: string, startDate?: Date, endDate?: Date) {
+    this.medID = medID ? medID : "";
     this.startDate = startDate ? startDate : new Date();
     this.endDate = endDate ? endDate : new Date();
   }
 }
 
-const appointments: Appointment[] = [
+export const appointments: Appointment[] = [
   {
-      title: "Install New Database",
+      medID: "Install New Database",
       startDate: new Date("2021-05-23T08:45:00.000Z"),
       endDate: new Date("2021-05-23T09:45:00.000Z")
   }, {
-      title: "Create New Online Marketing Strategy",
+      medID: "Create New Online Marketing Strategy",
       startDate: new Date("2021-05-24T09:00:00.000Z"),
       endDate: new Date("2021-05-24T11:00:00.000Z")
   }, {
-      title: "Upgrade Personal Computers",
+      medID: "Upgrade Personal Computers",
       startDate: new Date("2021-05-25T10:15:00.000Z"),
       endDate: new Date("2021-05-25T13:30:00.000Z")
   }, {
-      title: "Customer Workshop",
+      medID: "Customer Workshop",
       startDate: new Date("2021-05-26T08:00:00.000Z"),
       endDate: new Date("2021-05-26T10:00:00.000Z"),
       recurrence: "FREQ=WEEKLY;BYDAY=TU,FR;COUNT=10"
   }, {
-      title: "Prepare Development Plan",
+      medID: "Prepare Development Plan",
       startDate: new Date("2021-05-27T08:00:00.000Z"),
       endDate: new Date("2021-05-27T10:30:00.000Z")
   }, {
-      title: "Testing",
+      medID: "Testing",
       startDate: new Date("2021-05-23T09:00:00.000Z"),
       endDate: new Date("2021-05-23T10:00:00.000Z"),
       recurrence: "FREQ=WEEKLY;INTERVAL=2;COUNT=2"
   }, {
-      title: "Meeting of Instructors",
+      medID: "Meeting of Instructors",
       startDate: new Date("2021-05-24T10:00:00.000Z"),
       endDate: new Date("2021-05-24T11:15:00.000Z"),
       recurrence: "FREQ=DAILY;BYDAY=WE;UNTIL=20211001"
   }, {
-      title: "Recruiting students",
+      medID: "Recruiting students",
       startDate: new Date("2021-05-25T08:00:00.000Z"),
       endDate: new Date("2021-05-25T09:00:00.000Z"),
       recurrence: "FREQ=YEARLY",
   }, {
-      title: "Monthly Planning",
+      medID: "Monthly Planning",
       startDate: new Date("2021-05-26T09:30:00.000Z"),
       endDate: new Date("2021-05-26T10:45:00.000Z"),
       recurrence: "FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1"

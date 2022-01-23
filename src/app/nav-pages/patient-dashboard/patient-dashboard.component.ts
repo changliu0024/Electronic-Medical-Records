@@ -76,6 +76,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     Object.assign(this.currentPatient, res.data());
     this.currentPatient.setId(res.id);
     this.currentPatient.toJSObject();
+    console.log(this.currentPatient);
   }
 
   // Assumes update is pre-formatted for Firebase
