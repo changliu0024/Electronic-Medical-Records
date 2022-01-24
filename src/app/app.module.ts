@@ -36,6 +36,9 @@ import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
 
+// DevExtreme: Scheduler
+import { DxSchedulerModule } from 'devextreme-angular'; 
+
 // Auth service
 import { AuthService } from "./auth/service/auth.service";
 
@@ -111,6 +114,7 @@ initializeApp(firebaseConfig);
     MatDatepickerModule,
     MatNativeDateModule,
     // FlexLayoutModule,
+    DxSchedulerModule
   ],
   declarations: [
     AppComponent,

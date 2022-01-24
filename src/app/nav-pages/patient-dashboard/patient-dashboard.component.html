@@ -83,7 +83,11 @@
             (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-vitals-tab>
         </mat-tab>
-        <mat-tab label="MAR"><app-mar-tab></app-mar-tab></mat-tab>
+        <mat-tab label="MAR"><app-mar-tab
+          [apts]="currentPatient.medApts"
+          (updatePatientEvent)="updateCurrentPatient($event)"
+          >
+        </app-mar-tab></mat-tab>
       </mat-tab-group>
     </mat-card>
   </div>

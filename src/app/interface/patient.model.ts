@@ -6,6 +6,7 @@ import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.model";
 import { ProgressNotes } from './progress-notes.model';
 import { Assessment } from "./assessment.model";
+import { Appointment, appointments } from "../services/mar.service"; //@todo: Remove this later
 
 
 export class Patient {
@@ -33,6 +34,9 @@ export class Patient {
   // Vitals
   vitals: Vital[];
 
+  // Medical Appointments
+  medApts: Appointment[];
+
   constructor(id?: string, firstName?: string, lastName?: string) {
     this.id = id ? id : "";
     this.firstName = firstName ? firstName: "";
@@ -48,6 +52,8 @@ export class Patient {
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
+    this.medApts = appointments;
+    
   }
 
   getId() {
@@ -126,6 +132,12 @@ export class Patient {
                         vital.systolic,
                         vital.diastolic,
                         vital.deleted);
+    })
+
+    this.medApts = this.medApts.map((apt) => {
+      return new Appointment(apt.medID,
+                              apt.startDate,
+                              apt.endDate);
     })
   }
 }
