@@ -1,23 +1,37 @@
 export class Medication {
-  id: string;
-  name: string;
-  route: string;
+  private _id: string;
+  private _name: string;
+  private _route: string;
 
   constructor(id?: string, name?: string, route?: string) {
-    this.id = id ? id : "";
-    this.name = name ? name : "";
-    this.route = route ? route : "";
+    this._id = id ? id : "";
+    this._name = name ? name : "";
+    this._route = route ? route : "";
   }
 
-  getId(): string {
-    return this.id;
+  public get id(): string {
+    return this._id;
   }
 
-  getName(): string {
-    return this.name;
+  public get name(): string {
+    return this._name;
   }
 
-  getRoute(): string {
-    return this.route;
+  public get route(): string {
+    return this._route;
   }
+  
+  public set id(newId: string) {
+    this._id = newId;
+  }
+
+  public set name(newName: string) {
+    this._name = newName;
+  }
+
+  public set route(newRoute: string) {
+    this._route = newRoute;
+  }
+
+
 }

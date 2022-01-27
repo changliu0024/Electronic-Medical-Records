@@ -1,9 +1,11 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormOption } from 'src/app/interface/form-option.model';
 import { Medication } from 'src/app/interface/medication.model';
 import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
 import { MedicationService } from 'src/app/services/medication.service';
+import { uniqueEntryValidator } from 'src/app/shared/unique-entry.directive';
 
 @Component({
   selector: 'app-med-dialog',
@@ -12,21 +14,17 @@ import { MedicationService } from 'src/app/services/medication.service';
 })
 export class MedDialogComponent implements OnInit {
 
-  // Specifies the content to render within the dialog
-  type: string = "";
+  @ViewChild('documentEditForm') documentEditForm!: FormGroupDirective; 
 
-  // Title of the dialog box
-  title: string = "";
+  // List of medication ids passed from parent (medication-list) to validate id input
+  ids: string[] = [];
 
-  // Local variable representation of ActionName enum; allows us to use
-  // the enum in the template file
-  action = ActionName;
-
-  // Medication that is being added/edited/deleted
-  med: Medication = new Medication();
-
-  // Boolean for the dialog box's "Cancel" button
-  focusCancel: boolean = false;
+  // Form group for the dialog's form
+  medForm = this.fb.group({
+    name: ['', Validators.required],
+    id: ['', [Validators.required, Validators.minLength(4)]],
+    route: ['', Validators.required],
+  });
 
   // List of medication administration routes
   routes = [
@@ -40,45 +38,91 @@ export class MedDialogComponent implements OnInit {
     new FormOption("topical", "Topical"),
     new FormOption("other", "Other"),
   ]
+  
+  type: string = ""; // Specifies the content to render within the dialog
+  title: string = ""; // Title of the dialog box
+  btnLabel: string = ""; // Text in the form's submit button
+
+  // Local variable representation of ActionName enum; allows us to use
+  // the enum in the template file
+  action = ActionName;
+
+  // Medication that is being added/edited/deleted
+  med: Medication = new Medication();
 
   constructor(
     public dialogRef: MatDialogRef<MedDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private medService: MedicationService
+    private medService: MedicationService,
+    private fb: FormBuilder
   ) { }
 
   // Change title and type depending on what action is passed to the dialog
   ngOnInit(): void {
-    Object.assign(this.med, this.data.data);
+    // Split the passed data into the medication and the list of medication IDs
+    let obj = this.data.data as {medication: Medication, ids: string[]}
+    Object.assign(this.med, obj.medication);
+
+    // Assign the form properties values based on the action
     switch(this.data.action.name) {
       case ActionName.Add: {
         this.type = ActionName.Add;
         this.title = "New Medication";
+        this.btnLabel = "Add";
+        this.ids = obj.ids;
         break;
       }
       case ActionName.Edit: {
         this.type = ActionName.Edit;
         this.title = "Edit Medication";
+        this.btnLabel = "Update";
+        this.medForm.get("id")?.setValue(this.med.id);
+        this.medForm.get("name")?.setValue(this.med.name);
+        this.medForm.get("route")?.setValue(this.med.route);
         break;
       }
       case ActionName.Delete: {
-        this.focusCancel = true;
         this.type = ActionName.Delete;
         this.title = "Delete Medication";
+        this.btnLabel = "Delete";
         break;
       }
       default: {
         this.title = "Error";
       }
     }
+
+    // Add validator to medication id to ensure it is unique
+    this.medForm.controls['id'].addValidators([uniqueEntryValidator(this.ids)]);
+  }
+
+  onSubmit(): void {
+    switch(this.type) {
+      case ActionName.Add:
+        this.addMedication();
+        break;
+      case ActionName.Edit:
+        this.updateMedication();
+        break;
+      case ActionName.Delete:
+        this.deleteMedication();
+        break;
+      default:
+        console.error("MedDialog error: No action specified!")
+    }
   }
 
   addMedication(): void {
+    this.med.id = this.medForm.get('id')?.value
+    this.med.name = this.medForm.get('name')?.value
+    this.med.route = this.medForm.get('route')?.value
     this.medService.createMedication(this.med)
     this.dialogRef.close();
   }
 
   updateMedication(): void {
+    this.med.name = this.medForm.get('name')?.value
+    this.med.route = this.medForm.get('route')?.value
     this.medService.updateMedication(this.med);
     this.dialogRef.close();
   }

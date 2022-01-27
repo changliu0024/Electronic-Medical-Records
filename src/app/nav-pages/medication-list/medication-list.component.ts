@@ -15,6 +15,7 @@ import { MedicationService } from 'src/app/services/medication.service';
 export class MedicationListComponent extends PageComponent implements OnInit {
 
   medications: Medication[] = [];
+  ids: string[] = [];
 
   // Local variable representation of ActionName enum; allows us to use
   // the enum in the template file
@@ -23,11 +24,11 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   // Medication table configurations
   columns: TableColumn[] = [
     new TableColumn("Name", "name",
-      (element: Medication) => element.getName()),
+      (element: Medication) => element.name),
     new TableColumn("ID", "id",
-    (element: Medication) => element.getId()),
+    (element: Medication) => element.id),
     new TableColumn("Route", "route",
-    (element: Medication) => element.getRoute()),
+    (element: Medication) => element.route),
   ];
 
   actions: TableAction[] = [
@@ -55,7 +56,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         return med;
       })
       // Sort medications by name
-      this.medications.sort((a, b) => a.name.localeCompare(b.name))
+      this.medications.sort((a, b) => a.name.localeCompare(b.name));
+
+      this.ids = this.medications.map(med => med.id);
       
       this.isLoading = false;
     })
@@ -70,10 +73,16 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     // If event was not specified, assume action is an "Add medication"
     if(!event) {
       // Create new Table Event for "Add medication" operation
+      // Pass a new medication and the list of IDs for validation
       event = new TableEvent(
         new TableAction("Add", "add"),
-        new Medication()
+        {medication: new Medication(), ids: this.ids}
       )
+    }
+    // If the event is specified (edit or delete), don't pass any ids since
+    // they are not needed
+    else {
+      event.data = {medication: event.data, ids: []}
     }
 
     const dialogRef = this.dialog.open(MedDialogComponent, {

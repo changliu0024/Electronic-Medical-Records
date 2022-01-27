@@ -35,8 +35,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
   ngOnInit(): void {
     super.ngOnInit();
     onAuthStateChanged(getAuth(), (user) => {
+      // User login
       if (user) {
         this.getCurrentUser(user.uid)
+      }
+
+      // Guest login
+      else {
+        this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
       }
     })
   }
