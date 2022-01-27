@@ -21,6 +21,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import {MatDialogModule} from '@angular/material/dialog';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -68,6 +69,10 @@ import { GenitourinaryFormComponent } from './component/genitourinary-form/genit
 import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
 import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
 import { RespiratoryFormComponent } from './component/respiratory-form/respiratory-form.component';
+import { MedicationListComponent } from './nav-pages/medication-list/medication-list.component';
+import { MedicationService } from './services/medication.service';
+import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
+import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -113,6 +118,7 @@ initializeApp(firebaseConfig);
     MatExpansionModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    MatDialogModule,
     // FlexLayoutModule,
     DxSchedulerModule
   ],
@@ -147,12 +153,16 @@ initializeApp(firebaseConfig);
     MusculoskeletalFormComponent,
     GastrointestinalFormComponent,
     RespiratoryFormComponent,
+    MedicationListComponent,
+    MedDialogComponent,
+    UniqueEntryValidatorDirective
   ],
   providers: [
     AuthService,
     AuthGuard,
     LoginGuard,
     PatientService,
+    MedicationService,
     UserProfileComponent,
   ],
   bootstrap: [AppComponent]

@@ -15,6 +15,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { TableAction, TableEvent } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
 
 @Component({
@@ -24,11 +25,16 @@ import { TableColumn } from 'src/app/interface/table-column.model';
 })
 export class EmrTableComponent implements OnInit {
 
-  public tableDataSource = new MatTableDataSource(([] as any[]));
-  public displayedColumns: string[] = [];
+  tableDataSource = new MatTableDataSource(([] as any[]));
+  displayedColumns: string[] = [];
 
+  // Specifies the tables columns
   @Input() tableColumns: TableColumn[] = [];
-  @Input() tableActions: string[] = [];
+
+  // Specifies the tables buttons in the actions column - actions should be handled
+  //  by the parent component (see emitRowAction function for more detail)
+  @Input() tableActions: TableAction[] = [];
+
   @Input() set tableData(data: any[]) {
     this.setTableDataSource(data);
   }
@@ -41,8 +47,12 @@ export class EmrTableComponent implements OnInit {
    * vitals: numbers outside of specified range are red
    */
   @Input() tableType: string = "none"
-  @Input() buttonAction: Function = () => {}
 
+  // This input references the function to be called if a table row is clicked
+  //  (only if the table type is "patient-list")
+  @Input() onRowClick: Function = () => {}
+
+  // Event emitter to emit something to the parent component.
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
 
   /**
@@ -56,6 +66,7 @@ export class EmrTableComponent implements OnInit {
   ngOnInit(): void {
     this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
 
+    // Display an "Actions" column if the table is passed a non-empty array of TableActions
     if (this.tableActions.length > 0) {
       this.displayedColumns = [...this.displayedColumns, "actions"]
     } 
@@ -66,12 +77,11 @@ export class EmrTableComponent implements OnInit {
     this.tableDataSource = new MatTableDataSource<any>(data);
   }
 
-  toggleDelete(element: any) {
-    element.deleted = !element.deleted;
-    this.emitRowAction();
-  }
-
-  emitRowAction() {
-    this.rowAction.emit();
+  // Emits a TableAction object containing the action and the data to act on to the 
+  //  parent component. When a button is clicked in the "Actions" column, the type
+  //  of action is sent to the parent component for it to handle - the emr-table
+  //  does not carry out any actions itself.
+  emitRowAction(action: TableAction, data: any) {
+    this.rowAction.emit(new TableEvent(action, data));
   }
 }

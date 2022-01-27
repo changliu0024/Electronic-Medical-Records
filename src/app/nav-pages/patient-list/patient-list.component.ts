@@ -6,6 +6,7 @@ import { PageComponent } from 'src/app/base/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';
+import { onAuthStateChanged, getAuth } from 'firebase/auth';
 
 @Component({
   selector: 'app-patient-list',
@@ -18,7 +19,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   patients: Patient[] = []
 
   // Provider order table configurations
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
@@ -33,15 +34,25 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.getCurrentUser();
+    onAuthStateChanged(getAuth(), (user) => {
+      // User login
+      if (user) {
+        this.getCurrentUser(user.uid)
+      }
+
+      // Guest login
+      else {
+        this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
+      }
+    })
   }
 
   gotoPatient(patientId: string) {
     this.router.navigate(['/patient', patientId]);
   }
 
-  getCurrentUser() {
-    this.userService.getUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")
+  getCurrentUser(uid: string) {
+    this.userService.getUser(uid)
       .subscribe(
         // Success
         (res) => {
@@ -55,7 +66,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getPatients() {
-    this.currentUser.patients.forEach((patient) =>
+    this.currentUser.patients.forEach((patient) => {
       this.patientService.getPatient(patient.id)
         .subscribe(
           // Success
@@ -70,7 +81,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
           // Completion Handler
           () => {}
         )
-    )
+    })
   }
 
   setCurrentUser(res: any) {
@@ -80,7 +91,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.toJSObject();
 
     // Get each patient that the user has
-    this.getPatients()
+    if(this.currentUser.patients.length > 0) {
+      this.getPatients();
+    }
+    else {
+      this.isLoading = false;
+    }
   }
 
   addPatient(res: any) {

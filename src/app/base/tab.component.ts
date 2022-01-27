@@ -9,6 +9,7 @@
 
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
+import { TableAction } from '../interface/table-action.model';
 import { Update } from '../services/update';
 
 @Component({
@@ -29,6 +30,22 @@ export class TabComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  /**
+   * toggleDelete
+   * 
+   * @param obj an object containing the property 'deleted' (which must be a boolean value)
+   * 
+   * Toggles the 'deleted' property between true and false.
+   */
+  toggleDelete(obj: any) {
+    if(obj.hasOwnProperty("deleted")) {
+      obj.deleted = !obj.deleted;
+    }
+    else{
+      console.error("Object ", obj, " has no 'deleted' property!")
+    }
   }
 
   /**

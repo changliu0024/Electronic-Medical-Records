@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TabComponent } from 'src/app/base/tab.component';
+import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Vital } from 'src/app/interface/vitals.model';
 import { Update } from 'src/app/services/update';
@@ -11,12 +12,12 @@ import { Update } from 'src/app/services/update';
 })
 export class VitalsTabComponent extends TabComponent implements OnInit {
 
-  // Provider order table configurations
+  // Vitals table configurations
   // The TableColumn configurations for Vitals is different - the "cell" function returns an object
   // containing the vital value and a boolean indicating whether that vital is within a normal range
   // or not. The emr-table component uses this information to decide whether to display the vital
   // in red or not. 
-  public columns: TableColumn[] = [
+  columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Vital) => {
         return {vital: element.date.toDate(), normal: true}
@@ -36,13 +37,17 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
       (element: Vital) => { return {vital: element.diastolic, normal: element.isDiastolicWithinNormalRange()} }),
     ];
 
-  public actions: string[] = ["edit", "delete"];
-  public viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
+  actions: TableAction[] = [
+    new TableAction("Edit", "edit"),
+    new TableAction("Delete", "delete"),
+  ];
+  
+  viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
 
   @Input() vitals: Vital[] = [];
 
-  constructor() { 
-    super()
+  constructor() {
+    super();
   }
 
   ngOnInit(): void {
@@ -50,7 +55,22 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   addVital(vital: Vital) {
     this.vitals.push(vital);
-    this.updateVitals()
+    this.updateVitals();
+  }
+
+  editVital() {
+    console.log("Edit")
+  }
+
+  onActionClick(event: TableEvent) {
+    if(event.action.name == ActionName.Edit) {
+      // TODO: implement dialog to edit
+    }
+    else if(event.action.name == ActionName.Delete) {
+      this.toggleDelete(event.data as Vital);
+    }
+
+    this.updateVitals();
   }
 
   updateVitals(): void {

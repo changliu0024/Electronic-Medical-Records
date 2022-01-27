@@ -11,7 +11,7 @@
       [tableData]="vitals"
       [tableColumns]="columns"
       [tableActions]="actions"
-      (rowAction)="updateVitals()">
+      (rowAction)="onActionClick($event)">
     </app-emr-table>
   </div>
   <div class="vitals-chart">

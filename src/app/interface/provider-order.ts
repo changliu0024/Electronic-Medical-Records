@@ -1,11 +1,18 @@
 import { Timestamp } from "@firebase/firestore"
 
 export class ProviderOrder {
-  constructor(
-    public date: Timestamp,
-    public orders: string,
-    public signature: string,
-    public verified: boolean,
-    public deleted: boolean
-  ) { }
+  date: Timestamp;
+  orders: string;
+  signature: string;
+  verified: boolean;
+  deleted: boolean;
+
+  constructor(date: Timestamp, orders: string, signature: string, verified: boolean, deleted: boolean
+  ) { 
+    this.date = date ? date : Timestamp.fromDate(new Date());
+    this.orders = orders ? orders : "";
+    this.signature = signature ? signature : ""
+    this.verified = verified != null ? verified : false;
+    this.deleted = deleted != null ? deleted : false;
+  }
 }

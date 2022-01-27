@@ -41,7 +41,7 @@ export class AuthService {
     const result = signInWithEmailAndPassword(auth, email, password)
 
     result.then(value => {
-      console.log('Nice, it worked!');
+      console.log('User logged in successfully.');
       this.isLoggedIn = true;
       this.router.navigateByUrl('/patients');
     })
