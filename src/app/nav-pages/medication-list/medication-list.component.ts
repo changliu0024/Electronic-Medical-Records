@@ -46,7 +46,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     this.getMedications();
   }
 
-  // Read all medications from Firestore
+  /**
+   * getMedications
+   * 
+   * Gets all objects from the "medications" collection in Firestore and converts
+   * them into Medication objects. Sorts the medications by name and assigns the
+   * 'id' property an array of medication ids (for use in the dialog form validation).
+   */
   getMedications(): void {
     this.medService.getMedications().subscribe(actionArray => {
       this.medications = actionArray.map(item => {
@@ -68,6 +74,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * openMedDialog
    * 
    * @param event Specifies the action to carry out and the Medication object to act upon
+   * 
+   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog. 
+   * The TableEvent object contains:
+   *    o A TableAction object
+   *    o An object containing a Medication object and an array of ids
+   * The array of ids is used to in the "Add" action to check an inputted medication ID
+   * against currently existing medication IDs.
    */
   public openMedDialog(event?: TableEvent) {
     // If event was not specified, assume action is an "Add medication"

@@ -57,13 +57,16 @@ export class MedDialogComponent implements OnInit {
     private fb: FormBuilder
   ) { }
 
-  // Change title and type depending on what action is passed to the dialog
+  /**
+   * ngOnInit
+   * 
+   * Assigns the dialog's properties values based on the action passed to it.
+   */
   ngOnInit(): void {
     // Split the passed data into the medication and the list of medication IDs
     let obj = this.data.data as {medication: Medication, ids: string[]}
     Object.assign(this.med, obj.medication);
 
-    // Assign the form properties values based on the action
     switch(this.data.action.name) {
       case ActionName.Add: {
         this.type = ActionName.Add;
@@ -96,6 +99,11 @@ export class MedDialogComponent implements OnInit {
     this.medForm.controls['id'].addValidators([uniqueEntryValidator(this.ids)]);
   }
 
+  /**
+   * onSubmit
+   * 
+   * Calls an add/update/delete function based on the type of dialog that is open.
+   */
   onSubmit(): void {
     switch(this.type) {
       case ActionName.Add:
@@ -112,6 +120,13 @@ export class MedDialogComponent implements OnInit {
     }
   }
 
+  /**
+   * addMedication
+   * 
+   * Sets the empty Medication object's properties to the current values
+   * in the form group and passes the updated object to the MedicationService.
+   * Closes the dialog.
+   */
   addMedication(): void {
     this.med.id = this.medForm.get('id')?.value
     this.med.name = this.medForm.get('name')?.value
@@ -120,6 +135,15 @@ export class MedDialogComponent implements OnInit {
     this.dialogRef.close();
   }
 
+
+  /**
+   * updateMedication
+   * 
+   * Sets the (nonempty) Medication object's properties to the current values
+   * in the form group and passes the updated object to the MedicationService.
+   * The ID is not changed, since we want to update and not create a new object.
+   * Closes the dialog.
+   */
   updateMedication(): void {
     this.med.name = this.medForm.get('name')?.value
     this.med.route = this.medForm.get('route')?.value
@@ -127,6 +151,13 @@ export class MedDialogComponent implements OnInit {
     this.dialogRef.close();
   }
 
+
+  /**
+   * deleteMedication
+   * 
+   * Passes the current medication's ID to the MedicationService for deletion.
+   * Closes the dialog.
+   */
   deleteMedication(): void {
     this.medService.deleteMedication(this.med.id);
     this.dialogRef.close();

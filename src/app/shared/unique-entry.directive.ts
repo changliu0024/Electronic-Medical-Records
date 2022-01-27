@@ -1,3 +1,10 @@
+/**
+ * unique-entry.directive.ts
+ * 
+ * A validator directive that takes a list to check if a given input is present in the
+ * list or not. Raises a validation error if the given input is already in the list.
+ */
+
 import { Directive, Input } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator, ValidatorFn } from '@angular/forms';
 
@@ -7,6 +14,7 @@ import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator, ValidatorF
 })
 export class UniqueEntryValidatorDirective implements Validator {
 
+  // The list to check the input against
   @Input('uniqueEntry') list: string[] = [];
 
   constructor() { }

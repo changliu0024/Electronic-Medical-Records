@@ -1,7 +1,13 @@
+/**
+ * Medication class
+ * 
+ * Class used to represent a medication.
+ */
+
 export class Medication {
   private _id: string;
   private _name: string;
-  private _route: string;
+  private _route: string; // method of intake
 
   constructor(id?: string, name?: string, route?: string) {
     this._id = id ? id : "";
