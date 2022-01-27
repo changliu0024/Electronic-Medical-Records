@@ -3,7 +3,7 @@
 <div mat-dialog-content>
   <!-- Add/edit medication -->
   <form *ngIf="type == action.Add || type == action.Edit; else deleteMed"
-  [formGroup]="medForm" (ngSubmit)="onSubmit()" id="medForm" #documentEditForm="ngForm">
+  [formGroup]="medForm" (ngSubmit)="onSubmit()" id="medForm" #documentEditForm="ngForm" autocomplete="off">
     <mat-form-field *ngIf="type == action.Add" appearance="fill">
       <mat-label for="id">Medication ID</mat-label>
       <input matInput id="id" name="id" formControlName="id">
