@@ -13,6 +13,8 @@ export class MarTabComponent extends TabComponent implements OnInit {
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
   currentDate : string|number|Date = new Date();
+  showCurrentTimeIndicator : boolean = true;
+  shadeUntilCurrentTime : boolean = true;
 
   constructor() { 
     super();
