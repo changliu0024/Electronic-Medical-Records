@@ -1,12 +1,13 @@
 /**
  * ActionName enumeration
- * 
+ *
  * Provides a enumerations for common actions used in the emr-table
  */
 export enum ActionName {
   Add = "Add",
   Edit = "Edit",
   Delete = "Delete",
+  Navigate = "Navigate",
 }
 
 export class TableEvent {

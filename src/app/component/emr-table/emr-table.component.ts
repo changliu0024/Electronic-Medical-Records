@@ -35,6 +35,8 @@ export class EmrTableComponent implements OnInit {
   //  by the parent component (see emitRowAction function for more detail)
   @Input() tableActions: TableAction[] = [];
 
+  navAction: TableAction = new TableAction("Navigate", "navigate_next");
+
   @Input() set tableData(data: any[]) {
     this.setTableDataSource(data);
   }
@@ -47,10 +49,6 @@ export class EmrTableComponent implements OnInit {
    * vitals: numbers outside of specified range are red
    */
   @Input() tableType: string = "none"
-
-  // This input references the function to be called if a table row is clicked
-  //  (only if the table type is "patient-list")
-  @Input() onRowClick: Function = () => {}
 
   // Event emitter to emit something to the parent component.
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();

@@ -7,6 +7,7 @@ import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
+import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
 
 @Component({
   selector: 'app-patient-list',
@@ -47,8 +48,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
   }
 
-  gotoPatient(patientId: string) {
-    this.router.navigate(['/patient', patientId]);
+  goToPatient(event: TableEvent) {
+    if(event.action.name == ActionName.Navigate) {
+      let patientId = event.data  // id is passed from emr-table
+      this.router.navigate(['/patient', patientId]);
+    }
+    else{
+      console.error("Error in navigating to patient: event is not category 'Navigate")
+    }
   }
 
   getCurrentUser(uid: string) {
