@@ -42,4 +42,28 @@ export class PatientService {
       console.log(e);
     }
   }
+
+  createStudentPatient(patient: Patient) {
+    // Convert Patient object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+
+    this.db.collection('studentPatients').add(obj)
+    .then(res => {
+        console.log(res);
+    })
+    .catch(e => {
+        console.log(e);
+    })
+  }
+
+  async setStudentPatient(id: string, data: any) {
+    try {
+      const res = await this.db
+        .collection("studentPatients")
+        .doc(id)
+        .update(data);
+    } catch (e) {
+      console.log(e);
+    }
+  }
 }

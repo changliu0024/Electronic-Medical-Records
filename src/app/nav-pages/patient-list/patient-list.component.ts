@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { User } from '../../interface/user.model';
 import { Patient } from '../../interface/patient.model';
 import { UserService } from 'src/app/services/user.service';
@@ -7,6 +7,8 @@ import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
 
 @Component({
@@ -17,19 +19,32 @@ import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
 export class PatientListComponent extends PageComponent implements OnInit {
 
   currentUser = new User();
-  patients: Patient[] = []
+  patients: Patient[] = [];
+  students: User[] = [];
+  // Variable used for accepting return value from modal
+  selectedPatient: string = "";
 
   // Provider order table configurations
-  columns: TableColumn[] = [
+  public patientColumns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
     (element: Patient) => element.getLastFirstMiddle())
   ];
 
+  public studentColumns: TableColumn[] = [
+    new TableColumn("UID", "uid",
+      (element: User) => element.getId()),
+    new TableColumn("Student Name", "studentName",
+      (element: User) => element.getLastFirstMiddle()),
+    new TableColumn("Student ID", "studentId",
+      (element: User) => element.getStudentId())
+  ];
+
   constructor(private router: Router,
               private userService: UserService, 
-              private patientService: PatientService) { 
+              private patientService: PatientService,
+              private dialog: MatDialog) { 
     super();
   }
 
@@ -48,6 +63,21 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
   }
 
+  // Open modal dialog
+  openDialog(): void {
+    const dialogRef = this.dialog.open(PatientListDialogComponent, {
+      width: '500px',
+      data: this.patients
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.assignPatient(result)
+      }
+      console.log('The dialog was closed');
+    });
+  }
+
   goToPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
@@ -64,6 +94,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
         // Success
         (res) => {
           this.setCurrentUser(res);
+          if (this.currentUser.role === "admin") {
+            this.getAllStudents();
+            console.log(this.students)
+          }
         },
         // Error
         (err) => console.error("Error loading user data!"),
@@ -115,4 +149,39 @@ export class PatientListComponent extends PageComponent implements OnInit {
     );
   }
 
+  getAllStudents(){
+    this.userService.getAllUsers().then(
+      (res) => {
+        res.forEach(doc => 
+          {
+            this.addStudent(doc)
+          })
+      },
+      (err) => {
+        console.log(err);
+      }
+    )
+  }
+
+  addStudent(res: any) {
+    let student = new User();
+    Object.assign(student, res.data())
+
+    this.students.push(
+      new User(res.id, student.firstName, student.middleName, student.lastName, student.role, student.userID)
+    )
+  }
+
+  assignPatient(patient: Patient) {
+    /*
+      input: patient object
+      basic description: create studentPatients in the firebase
+    */
+    this.students.forEach(student => {
+      patient.setStudentId(student.userID) // Can use student.getUserId() to use uid value instead of student id number
+      this.patientService.createStudentPatient(patient)
+    })
+
+    console.log("assignPatient works!")
+  }
 }
