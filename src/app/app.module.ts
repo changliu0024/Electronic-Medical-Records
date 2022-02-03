@@ -73,6 +73,9 @@ import { MedicationListComponent } from './nav-pages/medication-list/medication-
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
 import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
+// Drag and Drop
+import {DragDropModule} from '@angular/cdk/drag-drop';
+import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -120,7 +123,8 @@ initializeApp(firebaseConfig);
     MatNativeDateModule,
     MatDialogModule,
     // FlexLayoutModule,
-    DxSchedulerModule
+    DxSchedulerModule,
+    DragDropModule
   ],
   declarations: [
     AppComponent,
@@ -155,7 +159,8 @@ initializeApp(firebaseConfig);
     RespiratoryFormComponent,
     MedicationListComponent,
     MedDialogComponent,
-    UniqueEntryValidatorDirective
+    UniqueEntryValidatorDirective,
+    PatientListDialogComponent
   ],
   providers: [
     AuthService,

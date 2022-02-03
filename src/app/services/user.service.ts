@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
 
 
 @Injectable({
@@ -15,5 +16,25 @@ export class UserService {
                 .collection("users")
                 .doc(id)
                 .get()
+  }
+
+  // Returns query snapshot of all "student" role user in the database
+  async getAllUsers() {
+    const db = getFirestore();
+
+    // query(collectionReference, condition)
+    const q = query(collection(db, "users"), where("role", "==", "student"));
+
+    const querySnapshot = await getDocs(q);
+
+    return querySnapshot
+  }
+
+  async setPatient(id: string, data: any){
+    const db = getFirestore();
+    
+    const ref = doc(db, "users", id);
+
+    await updateDoc(ref, data);
   }
 }

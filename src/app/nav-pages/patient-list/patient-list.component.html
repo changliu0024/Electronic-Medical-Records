@@ -27,7 +27,12 @@
             <span>Create Custom Patient</span>
           </button>
         </mat-menu>
-
+        <button mat-raised-button
+        *ngIf="currentUser.role == 'admin'"
+        (click)="openDialog()"
+        aria-label="Show actions">
+        Assign Patient
+        </button>
         <button mat-raised-button routerLink="/medications"
         aria-label="View list of medications">
         Medication List
@@ -36,12 +41,20 @@
     </div>
 
     <div>
+      <p class="table-subtitle">Patient List</p>
       <app-emr-table
         *ngIf="currentUser.patients.length > 0; else noPatients"
         [tableData]="patients"
-        [tableColumns]="columns"
+        [tableColumns]="patientColumns"
         [tableType]="'patient-list'"
         [onRowClick]="gotoPatient"
+      >  
+      </app-emr-table>
+      <p class="table-subtitle">Student List (temporary)</p>
+      <app-emr-table
+        [tableData]="students"
+        [tableColumns]="studentColumns"
+        [tableType]="'patient-list'"
       >  
       </app-emr-table>
       <ng-template #noPatients>

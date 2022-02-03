@@ -17,6 +17,9 @@ export class Patient {
   dateCreated: Timestamp;
   isVisibleToStudents: boolean;
 
+  // studentPatient identification values
+  studentId: string;
+
   // General info
   generalInfo: GeneralInfo;
 
@@ -37,12 +40,13 @@ export class Patient {
   // Medical Appointments
   medApts: Appointment[];
 
-  constructor(id?: string, firstName?: string, lastName?: string) {
+  constructor(id?: string, firstName?: string, lastName?: string, studentId?: string) {
     this.id = id ? id : "";
     this.firstName = firstName ? firstName: "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = Timestamp.fromDate(new Date());
+    this.studentId = studentId ? studentId : "";
     this.isVisibleToStudents = false;
     this.generalInfo = new GeneralInfo();
     this.interdisciplinaryTeam = [];
@@ -58,6 +62,10 @@ export class Patient {
 
   getId() {
     return this.id;
+  }
+
+  getStudentId() {
+    return this.studentId;
   }
 
   getLastFirstMiddle() {
@@ -104,7 +112,11 @@ export class Patient {
   }
 
   setId(id: string): void {
-    this.id = id
+    this.id = id;
+  }
+
+  setStudentId(sid: string): void {
+    this.studentId = sid;
   }
 
   toJSObject(): void {
