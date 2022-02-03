@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/base/page.component';
+import { FileUploadDialogComponent } from 'src/app/component/file-upload-dialog/file-upload-dialog.component';
 import { MedDialogComponent } from 'src/app/component/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/interface/medication.model';
 import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
@@ -16,6 +17,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
   medications: Medication[] = [];
   ids: string[] = [];
+
+  importedMeds: string = "";
+  importErrors: string[] = [];
 
   // Local variable representation of ActionName enum; allows us to use
   // the enum in the template file
@@ -104,4 +108,60 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     });
   }
 
+  /**
+   * openImportMedDialog
+   * 
+   * Opens a FileUploadDialogComponent.
+   */
+  openImportMedDialog() {
+    this.importErrors = [];
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '500px',
+      data: {title: "Import Medications", fileResult: this.importedMeds}
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((result: string) => {
+      this.createMeds(result);
+    })
+  }
+
+  createMeds(medListString: string) {
+    // Ignore first row, since first row is column headers
+    let newMeds = medListString.split('\r').slice(1);
+    this.isLoading = true;
+    newMeds.forEach((medString) => {
+      // Try to add data; if data is not valid, add to errors array
+      try {
+        let medParams = medString.split(',').filter(x => x != "")
+        // Parameter order: id, name, route
+        let med = new Medication(medParams[2], medParams[0], medParams[1])
+        this.medService.createMedication(med);
+      }
+      catch(e) {
+        this.importErrors.push(medString)
+      }
+    })
+
+    this.isLoading = false;
+
+    // Display errors, if any
+    if(this.importErrors.length > 0) {
+      let errorString = this.importErrors.join("\n")
+      console.error("Could not import the following data:\n", errorString, 
+                    "\nVerify that your file is correctly formatted and that no data is missing.")
+      // TODO: make this a dialog box
+    }
+  }
+
+  deleteAllMeds() {
+    // TODO: add dialog asking "are you sure"
+    // if(this.medications.length > 0) {
+    //   this.isLoading = true;
+    //   this.medications.forEach((med) => {
+    //     this.medService.deleteMedication(med.id);
+    //   })
+    //   this.isLoading = false;
+    // }
+  }
 }

@@ -73,6 +73,7 @@ import { MedicationListComponent } from './nav-pages/medication-list/medication-
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
 import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
+import { FileUploadDialogComponent } from './component/file-upload-dialog/file-upload-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -155,7 +156,8 @@ initializeApp(firebaseConfig);
     RespiratoryFormComponent,
     MedicationListComponent,
     MedDialogComponent,
-    UniqueEntryValidatorDirective
+    UniqueEntryValidatorDirective,
+    FileUploadDialogComponent
   ],
   providers: [
     AuthService,
