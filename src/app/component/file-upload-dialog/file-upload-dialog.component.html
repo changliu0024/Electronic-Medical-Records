@@ -1,0 +1,10 @@
+<h1 mat-dialog-title>{{data.title}}</h1>
+<div mat-dialog-content>
+  <input type="file" accept=".csv" (change)="onFileChange($event)" />
+</div>
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+  <button mat-button [mat-dialog-close]="data.fileResult" [disabled]="!fileSelected">
+    Upload
+  </button>
+</div>

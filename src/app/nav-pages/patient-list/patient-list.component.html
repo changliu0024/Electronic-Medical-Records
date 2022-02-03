@@ -47,7 +47,7 @@
         [tableData]="patients"
         [tableColumns]="patientColumns"
         [tableType]="'patient-list'"
-        [onRowClick]="gotoPatient"
+        (rowAction)="goToPatient($event)"
       >  
       </app-emr-table>
       <p class="table-subtitle">Student List (temporary)</p>

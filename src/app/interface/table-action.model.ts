@@ -7,7 +7,7 @@ export enum ActionName {
   Add = "Add",
   Edit = "Edit",
   Delete = "Delete",
-  Navigate = "Navigate"
+  Navigate = "Navigate",
 }
 
 export class TableEvent {

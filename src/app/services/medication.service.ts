@@ -48,12 +48,11 @@ export class MedicationService {
     this.cleanMedData(med);
     let obj = this.extractMedData(med);
 
+    // Use "set" method, since we separate the ID from the data; ID
+    // is used as the document ID
     this.db.collection('medications')
       .doc(med.id)
       .set(obj)
-      .then(res => {
-          console.log(res);
-      })
       .catch(e => {
           console.log(e);
       });
