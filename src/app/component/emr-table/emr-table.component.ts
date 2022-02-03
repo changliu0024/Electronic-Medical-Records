@@ -41,6 +41,8 @@ export class EmrTableComponent implements OnInit {
     this.setTableDataSource(data);
   }
 
+  @Input() numbered: boolean = false;
+
   /**
    * Table type is a specifier that enables the emr-table to render
    * certain aspects of the table depending on the value.
@@ -63,6 +65,10 @@ export class EmrTableComponent implements OnInit {
 
   ngOnInit(): void {
     this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
+
+    if (this.numbered) {
+      this.displayedColumns = ["index", ...this.displayedColumns];
+    }
 
     // Display an "Actions" column if the table is passed a non-empty array of TableActions
     if (this.tableActions.length > 0) {

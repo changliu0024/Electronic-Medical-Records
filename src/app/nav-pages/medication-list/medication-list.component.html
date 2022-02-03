@@ -13,12 +13,21 @@
       <mat-icon>add</mat-icon>
       <span>New Medication</span>
     </button>
+    <button mat-raised-button (click)="openImportMedDialog()">
+      <mat-icon>upload</mat-icon>
+      <span>Import Medications</span>
+    </button>
+    <button mat-raised-button (click)="deleteAllMeds()">
+      <mat-icon>delete_forever</mat-icon>
+      <span>Delete All Medications</span>
+    </button>
     <app-emr-table
       *ngIf="medications.length > 0; else noMeds"
       [tableData]="medications"
       [tableColumns]="columns"
       [tableActions]="actions"
       (rowAction)="openMedDialog($event)"
+      [numbered]="true"
     >
     </app-emr-table>
     <ng-template #noMeds>
