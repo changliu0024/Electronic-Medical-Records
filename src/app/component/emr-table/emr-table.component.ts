@@ -12,8 +12,9 @@
  * The table assumes that input data is stored in an array [] object.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { TableAction, TableEvent } from 'src/app/interface/table-action.model';
 import { TableColumn } from 'src/app/interface/table-column.model';
@@ -42,6 +43,7 @@ export class EmrTableComponent implements OnInit {
   }
 
   @Input() numbered: boolean = false;
+  @Input() paginated: boolean = false;
 
   /**
    * Table type is a specifier that enables the emr-table to render
@@ -55,6 +57,8 @@ export class EmrTableComponent implements OnInit {
   // Event emitter to emit something to the parent component.
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
 
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
   /**
    * Default constructor
    * 
@@ -66,6 +70,7 @@ export class EmrTableComponent implements OnInit {
   ngOnInit(): void {
     this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
 
+    // Display a "No." column if the table is specified to be numbered
     if (this.numbered) {
       this.displayedColumns = ["index", ...this.displayedColumns];
     }
@@ -74,7 +79,10 @@ export class EmrTableComponent implements OnInit {
     if (this.tableActions.length > 0) {
       this.displayedColumns = [...this.displayedColumns, "actions"]
     } 
+  }
 
+  ngAfterViewInit() {
+    this.tableDataSource.paginator = this.paginator;
   }
 
   setTableDataSource(data: any) {
