@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, SimpleChange } from '@angular/core';
-import { TabComponent } from '../base/tab.component';
-import { Appointment } from '../services/mar.service';
+import { TabComponent } from 'src/app/shared/tab.component';
+import { Appointment } from '../../services/mar.service';
 
 
 @Component({

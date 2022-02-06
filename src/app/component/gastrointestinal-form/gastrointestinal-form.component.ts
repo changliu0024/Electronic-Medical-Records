@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
-import { AssessmentForm } from 'src/app/base/assessment-form.component';
+import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { Gastrointestinal } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
 

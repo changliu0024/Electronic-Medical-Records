@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { PageComponent } from 'src/app/base/page.component';
+import { PageComponent } from 'src/app/shared/page.component';
 import { FileUploadDialogComponent } from 'src/app/component/file-upload-dialog/file-upload-dialog.component';
 import { MedDialogComponent } from 'src/app/component/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/interface/medication.model';

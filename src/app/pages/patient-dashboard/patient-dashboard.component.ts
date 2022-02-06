@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Patient } from '../../interface/patient.model';
 import { PatientService } from '../../services/patient.service';
-import { Update } from 'src/app/services/update';
-import { PageComponent } from 'src/app/base/page.component';
-
+import { Update } from 'src/app/interface/update';
+import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute } from '@angular/router';
 
 import {
