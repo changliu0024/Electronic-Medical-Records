@@ -29,10 +29,10 @@ import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UserLoginComponent } from './admin/user-login/user-login.component';
 import { UserProfileComponent } from './admin/user-profile/user-profile.component';
-import { LoginComponent } from './nav-pages/login/login.component';
-import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
-import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { PatientDashboardComponent } from './nav-pages/patient-dashboard/patient-dashboard.component';
+import { LoginComponent } from './pages/login/login.component';
+import { AboutUsComponent } from './pages/about-us/about-us.component';
+import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
@@ -52,14 +52,14 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
-import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
+import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
-import { PatientListComponent } from './nav-pages/patient-list/patient-list.component';
-import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
-import { MarTabComponent } from './mar-tab/mar-tab.component';
+import { PatientListComponent } from './pages/patient-list/patient-list.component';
+import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
+import { MarTabComponent } from './component/mar-tab/mar-tab.component';
 import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
-import { PageComponent } from './base/page.component';
-import { TabComponent } from './base/tab.component';
+import { PageComponent } from './shared/page.component';
+import { TabComponent } from './shared/tab.component';
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './component/notes-form/note-form.component';
@@ -69,7 +69,7 @@ import { GenitourinaryFormComponent } from './component/genitourinary-form/genit
 import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
 import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
 import { RespiratoryFormComponent } from './component/respiratory-form/respiratory-form.component';
-import { MedicationListComponent } from './nav-pages/medication-list/medication-list.component';
+import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
 import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
@@ -77,6 +77,7 @@ import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 import { FileUploadDialogComponent } from './component/file-upload-dialog/file-upload-dialog.component';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -123,6 +124,7 @@ initializeApp(firebaseConfig);
     MatDatepickerModule,
     MatNativeDateModule,
     MatDialogModule,
+    MatPaginatorModule,
     // FlexLayoutModule,
     DxSchedulerModule,
     DragDropModule

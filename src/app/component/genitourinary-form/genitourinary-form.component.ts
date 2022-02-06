@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { Genitourinary } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
-import { AssessmentForm } from 'src/app/base/assessment-form.component';
+import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 
 class UrineCharacteristics {
   clear: boolean;

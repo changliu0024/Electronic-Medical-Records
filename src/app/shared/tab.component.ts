@@ -10,7 +10,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
 import { TableAction } from '../interface/table-action.model';
-import { Update } from '../services/update';
+import { Update } from '../interface/update';
 
 @Component({
   selector: 'app-base',

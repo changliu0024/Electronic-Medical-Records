@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { User } from '../../interface/user.model';
 import { Patient } from '../../interface/patient.model';
 import { UserService } from 'src/app/services/user.service';
-import { PageComponent } from 'src/app/base/page.component';
+import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { Router } from '@angular/router';

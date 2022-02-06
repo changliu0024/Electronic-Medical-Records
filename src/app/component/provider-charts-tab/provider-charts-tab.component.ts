@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 
 import { ProviderOrder } from '../../interface/provider-order';
-import { TabComponent } from 'src/app/base/tab.component';
+import { TabComponent } from 'src/app/shared/tab.component';
 import { TableColumn } from 'src/app/interface/table-column.model';
 import { ProgressNotes } from 'src/app/interface/progress-notes.model';
 import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';

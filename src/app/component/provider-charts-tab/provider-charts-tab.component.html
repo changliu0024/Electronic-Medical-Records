@@ -9,6 +9,7 @@
         [tableColumns]="columns"
         [tableActions]="actions"
         (rowAction)="onActionClick($event)"
+        [paginated]="true"
       >  
       </app-emr-table>
     </mat-tab>
@@ -22,6 +23,7 @@
         [tableData]="progressNotes"
         [tableColumns]="columnsPN"
         [tableActions]="actions"
+        [paginated]="true"
       >  
       </app-emr-table>
     </mat-tab>
