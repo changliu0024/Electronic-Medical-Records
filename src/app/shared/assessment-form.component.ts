@@ -6,7 +6,8 @@
  *
  */
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
   
 @Component({
   selector: 'app-base',
@@ -18,26 +19,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styles: [
   ]
 })
-export class AssessmentForm<T> implements OnInit {
-  // We assume data is not null - it must be an input for every assessment form
-  //  that inherits this class.
-  @Input() data!: T;
-  @Output() dataChange = new EventEmitter<T>();
+export class AssessmentForm implements OnInit {
+
+  // Assume formGroup will be non-null; it must be passed to any extensions of AssessmentForm
+  @Input() formGroup!: FormGroup;
 
   constructor() { }
 
   ngOnInit(): void {
   }
 
-  /**
-   * updateCheckboxData
-   * 
-   * Function to be overridden to convert form group data to an array.
-   */
-  updateCheckboxData() {
-  }
-
-  updateAssessment() {
-    this.dataChange.emit(this.data);
-  }
 }

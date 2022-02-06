@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Timestamp } from 'firebase/firestore';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { Gastrointestinal } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
@@ -9,10 +7,9 @@ import { FormOption } from 'src/app/interface/form-option.model';
   templateUrl: './gastrointestinal-form.component.html',
   styleUrls: ['./gastrointestinal-form.component.scss']
 })
-export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestinal> implements OnInit {
+export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
 
-  // Used to store the date provided by the DatePicker
-  date: Date = new Date();
+  // Options for DatePicker
   minDate: Date;
   maxDate: Date;
 
@@ -43,14 +40,5 @@ export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestin
   }
 
   ngOnInit(): void {
-  }
-
-  /**
-   * updateTimestampData
-   * 
-   * Converts Angular Date object to Firebase Timestamp object.
-   */
-  setDateAsTimestamp() {
-    this.data.dateLastBM = Timestamp.fromDate(this.date);
   }
 }

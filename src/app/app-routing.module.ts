@@ -18,7 +18,7 @@ import { AuthGuard } from './auth/guard/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 
 // TODO: remove flag
-let devMode = false;
+let devMode = true;
 
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },

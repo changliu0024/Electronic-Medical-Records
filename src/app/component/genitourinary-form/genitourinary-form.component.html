@@ -1,25 +1,25 @@
-<div>
+<div [formGroup]="formGroup">
   <mat-form-field appearance="fill">
     <mat-label>Urine Color</mat-label>
-    <mat-select [(value)]="data.urineColor">
+    <mat-select formControlName="urineColor">
       <mat-option *ngFor="let color of urineColors" [value]="color.value">
         {{color.viewValue}}
       </mat-option>
     </mat-select>
   </mat-form-field>
 
-  <form [formGroup]="urineCharFG">
+  <section formGroupName="urineCharacteristics">
     <h4>Urine Characteristics:</h4>
     <p *ngFor="let char of characteristics">
-      <mat-checkbox formControlName="{{char.value}}" (change)="updateCheckboxData()">
+      <mat-checkbox formControlName="{{char.value}}">
         {{char.viewValue}}
       </mat-checkbox>
     </p>
-  </form>
+  </section>
 
   <mat-form-field appearance="fill">
     <mat-label>Urinary Patterns</mat-label>
-    <mat-select [(value)]="data.urinaryPattern">
+    <mat-select formControlName="urinaryPatterns">
       <mat-option *ngFor="let pattern of urinaryPatterns" [value]="pattern.value">
         {{pattern.viewValue}}
       </mat-option>

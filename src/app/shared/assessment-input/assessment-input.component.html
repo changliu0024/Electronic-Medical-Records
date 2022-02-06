@@ -1,0 +1,24 @@
+<mat-form-field *ngIf="type == 'number'" appearance="fill">
+  <mat-label>{{label}}</mat-label>
+  <input matInput type="number" [min]="min" [max]="max" [formControl]="control">
+</mat-form-field>
+
+<mat-form-field *ngIf="type == 'select'" appearance="fill">
+  <mat-label>{{label}}</mat-label>
+  <mat-select [formControl]="control">
+    <mat-option *ngFor="let option of options" [value]="option.value">
+      {{option.viewValue}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+<!-- <section *ngIf="type == 'checkbox'" formGroupName="groupName">
+  <h4>{{label}}</h4>
+    <p *ngFor="let option of options">
+      <mat-checkbox formControlName="{{option.value}}">
+        {{option.viewValue}}
+      </mat-checkbox>
+    </p>
+</section> -->
+
+<mat-checkbox [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">Within Normal Limits</mat-checkbox>

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { Respiratory } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
@@ -8,7 +7,7 @@ import { FormOption } from 'src/app/interface/form-option.model';
   templateUrl: './respiratory-form.component.html',
   styleUrls: ['./respiratory-form.component.scss']
 })
-export class RespiratoryFormComponent extends AssessmentForm<Respiratory> implements OnInit {
+export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
 
   rhythms = [
     new FormOption("regular", "Regular"),

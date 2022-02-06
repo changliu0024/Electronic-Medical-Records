@@ -11,7 +11,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Assessment } from 'src/app/interface/assessment.model';
 
 @Component({
@@ -21,15 +21,116 @@ import { Assessment } from 'src/app/interface/assessment.model';
 })
 export class AssessmentsTabComponent implements OnInit {
 
-  assessment: Assessment = new Assessment();
+  form = this.fb.group({
+    // Cardiovascular
+    cardiovascular: this.fb.group({
+
+    }),
+
+    // Respiratory
+    respiratory: this.fb.group({
+      rhythm: ['', Validators.required],
+      quality: ['', Validators.required],
+    }),
+
+    // Neurological
+    neurological: this.fb.group({
+
+    }),
+
+    // Musculoskeletal
+    musculoskeletal: this.fb.group({
+      fallScale: ['', Validators.required],
+      mobility: ['', Validators.required],
+      assistiveDevices: this.fb.group({
+        gaitBelt: false,
+        walker: false,
+        cane: false,
+        trapeze: false
+      })
+    }),
+
+    // Gastrointestinal
+    gastrointestinal: this.fb.group({
+      dateLastBM: ['', Validators.required],
+      bowelSounds: ['', Validators.required],
+      emesis: ['', Validators.required],
+      stomaSiteColors: ['', Validators.required],
+    }),
+    
+    // Genitourinary
+    genitourinary: this.fb.group({
+      urineColor: ['', Validators.required],
+      urineCharacteristics: this.fb.group({
+        clear: false,
+        cloudy: false,
+        sediment: false,
+        odor: false
+      }),
+      urinaryPatterns: ['', Validators.required],
+    }),
+
+    // Psychosocial
+    psychosocial: this.fb.group({
+
+    }),
+
+    // Wounds
+    wounds: this.fb.group({
+
+    }),
+
+    // Drains/Tubes
+    drainsAndTubes: this.fb.group({
+
+    }),
+  })
 
   constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
   }
 
-  addAssessment(): void {
-    console.log(this.assessment);
+  onSubmit(): void {
+    this.form.enable();
+    console.log(this.form.value)
+  }
+
+
+  get cardiovascularFormGroup(): FormGroup {
+    return this.form.controls.cardiovascular as FormGroup;
+  }
+
+  get respiratoryFormGroup(): FormGroup {
+    return this.form.controls.respiratory as FormGroup;
+  }
+
+  get neurologicalFormGroup(): FormGroup {
+    return this.form.controls.neurological as FormGroup;
+  }
+
+  get musculoskeletalFormGroup(): FormGroup {
+    return this.form.controls.musculoskeletal as FormGroup;
+  }
+
+  get gastrointestinalFormGroup(): FormGroup {
+    return this.form.controls.gastrointestinal as FormGroup;
+  }
+  
+  get genitourinaryFormGroup(): FormGroup {
+    return this.form.controls.genitourinary as FormGroup;
+  }
+
+  get psychosocialFormGroup(): FormGroup {
+    return this.form.controls.psychosocial as FormGroup;
+  }
+
+  get woundsFormGroup(): FormGroup {
+    return this.form.controls.wounds as FormGroup;
+  }
+
+  get drainsAndTubesFormGroup(): FormGroup {
+    return this.form.controls.drainsAndTubes as FormGroup;
   }
 
 }

@@ -78,6 +78,7 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 import { FileUploadDialogComponent } from './component/file-upload-dialog/file-upload-dialog.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { AssessmentInputComponent } from './shared/assessment-input/assessment-input.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -164,7 +165,8 @@ initializeApp(firebaseConfig);
     MedDialogComponent,
     UniqueEntryValidatorDirective,
     PatientListDialogComponent,
-    FileUploadDialogComponent
+    FileUploadDialogComponent,
+    AssessmentInputComponent
   ],
   providers: [
     AuthService,

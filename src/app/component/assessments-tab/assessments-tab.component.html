@@ -1,3 +1,6 @@
+<form>
+
+</form>
 <mat-accordion>
   <app-expansion-panel
     title="Cardiovascular">
@@ -6,7 +9,7 @@
 
   <app-expansion-panel
     title="Respiratory">
-    <app-respiratory-form [(data)]="assessment.respiratory"></app-respiratory-form>
+    <app-respiratory-form [formGroup]="respiratoryFormGroup"></app-respiratory-form>
   </app-expansion-panel>
 
   <app-expansion-panel
@@ -16,17 +19,17 @@
 
   <app-expansion-panel
     title="Musculoskeletal">
-    <app-musculoskeletal-form [(data)]="assessment.musculoskeletal"></app-musculoskeletal-form>
+    <app-musculoskeletal-form [formGroup]="musculoskeletalFormGroup"></app-musculoskeletal-form>
   </app-expansion-panel>
 
   <app-expansion-panel
     title="Gastrointestinal">
-    <app-gastrointestinal-form [(data)]="assessment.gastrointestinal"></app-gastrointestinal-form>
+    <app-gastrointestinal-form [formGroup]="gastrointestinalFormGroup"></app-gastrointestinal-form>
   </app-expansion-panel>
 
   <app-expansion-panel
     title="Genitourinary">
-    <app-genitourinary-form [(data)]="assessment.genitourinary"></app-genitourinary-form>
+    <app-genitourinary-form [formGroup]="genitourinaryFormGroup"></app-genitourinary-form>
   </app-expansion-panel>
 
   <app-expansion-panel
@@ -44,12 +47,5 @@
     <p>Hello</p>
   </app-expansion-panel>
 
-  <button mat-raised-button color="accent" (click)="addAssessment()">Add Assessment</button>
+  <button mat-raised-button color="accent" (click)="onSubmit()">Add Assessment</button>
 </mat-accordion>
-
-<!-- TODO: delete this -->
-<div>
-  Debug:
-  
-  {{assessment | json}}
-</div>

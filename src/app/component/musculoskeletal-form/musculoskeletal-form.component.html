@@ -1,21 +1,37 @@
-<mat-form-field appearance="fill">
-  <mat-label for="fallScale">Fall Scale</mat-label>
-  <input matInput placeholder="Enter fall scale here" id="fallScale" type="number" 
-    [(ngModel)]="data.fallScale" name="fallScale" [ngModelOptions]="{standalone: true}">
-</mat-form-field>
+<!-- <mat-checkbox (change)="toggleWNL()">All Within Normal Limits</mat-checkbox> -->
 
-<form [formGroup]="formGroup" class="form-container">
-  <mat-form-field appearance="fill">
-    <mat-label>Mobility/Transfers</mat-label>
-    <mat-select [(value)]="data.mobilityTransfers">
-      <mat-option *ngFor="let mt of mobilityTransfers" [value]="mt">
-        {{mt}} assist
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+<mat-checkbox
+  [checked]="allWNL"
+  (change)="setAllWNL($event.checked)">
+  All Within Normal Limits
+</mat-checkbox>
 
-  <section [formGroup]="assistiveDevicesFG">
+<div [formGroup]="formGroup" class="form-container">
+  <assessment-input
+    type="number"
+    label="Fall Scale"
+    [control]="fallScaleFormControl"
+    [default]="50"
+    [(wnl)]="wnlList[0].wnl"
+    >
+  </assessment-input>
+
+  <assessment-input
+    type="select"
+    label="Mobility/Transfers"
+    [control]="mobilityFormControl"
+    [options]="mobilityTransfers"
+    default="None"
+    [(wnl)]="wnlList[1].wnl"
+    >
+  </assessment-input>
+
+  <section formGroupName="assistiveDevices">
     <h4>Assistive Devices:</h4>
-      <p *ngFor="let device of devices"><mat-checkbox formControlName="{{device.value}}" (change)="updateCheckboxData()">{{device.viewValue}}</mat-checkbox></p>
+      <p *ngFor="let device of devices">
+        <mat-checkbox formControlName="{{device.value}}">
+          {{device.viewValue}}
+        </mat-checkbox>
+      </p>
   </section>
-</form>
+</div>
