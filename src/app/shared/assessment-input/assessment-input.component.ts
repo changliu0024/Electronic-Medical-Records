@@ -57,9 +57,8 @@ export class AssessmentInputComponent implements OnInit {
    * 
    * Toggles the wnl property.
    */
-  toggleWNL() {    
-    this.wnlChange.emit(this.wnl)
-
+  toggleWNL() {
+    console.log("Called")
     switch(this.type) {
       case "number": {
         // If within normal limits, disable control and pre-fill value
@@ -103,6 +102,9 @@ export class AssessmentInputComponent implements OnInit {
       default:
         break;
     }
+
+
+    this.wnlChange.emit(this.wnl)
   }
 
 }

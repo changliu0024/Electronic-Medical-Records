@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/interface/form-option.model';
+import { AssessmentInputComponent } from 'src/app/shared/assessment-input/assessment-input.component';
 
 @Component({
   selector: 'app-musculoskeletal-form',
@@ -9,13 +10,6 @@ import { FormOption } from 'src/app/interface/form-option.model';
   styleUrls: ['./musculoskeletal-form.component.scss']
 })
 export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
-
-  allWNL: boolean = false;
-
-  wnlList: {input: string, wnl: boolean}[] = [
-    {input: "mobility", wnl: false},
-    {input: "assistiveDevices", wnl: false},
-  ];
 
   // Options
   mobilityTransfers = [
@@ -33,22 +27,15 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     new FormOption("trapeze", "Trapeze"),
   ]
 
-  constructor() { super() }
+  constructor() { 
+    super();
+    this.wnlList = [
+      {input: "mobility", wnl: false},
+      {input: "assistiveDevices", wnl: false},
+    ];
+  }
 
   ngOnInit(): void { }
-
-  updateAllWNL() {
-    this.allWNL = this.wnlList != null && this.wnlList.every(t => t.wnl);
-  }
-
-  someWNL(): boolean {
-    return this.wnlList.filter(t => t.wnl).length > 0 && !this.allWNL;
-  }
-
-  setAllWNL(checked: boolean) {
-    this.allWNL = checked;
-    this.wnlList.forEach(t => {t.wnl = checked})
-  }
 
   get fallScaleFormControl(): FormControl {
     return this.formGroup.controls.fallScale as FormControl;

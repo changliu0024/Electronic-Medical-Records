@@ -1,7 +1,6 @@
-<!-- <mat-checkbox (change)="toggleWNL()">All Within Normal Limits</mat-checkbox> -->
-
 <mat-checkbox
   [checked]="allWNL"
+  [indeterminate]="someWNL()"
   (change)="setAllWNL($event.checked)">
   All Within Normal Limits
 </mat-checkbox>
@@ -13,6 +12,7 @@
     [control]="fallScaleFormControl"
     [default]="50"
     [(wnl)]="wnlList[0].wnl"
+    (wnlChange)="updateAllWNL()"
     >
   </assessment-input>
 
@@ -23,6 +23,7 @@
     [options]="mobilityTransfers"
     default="None"
     [(wnl)]="wnlList[1].wnl"
+    (wnlChange)="updateAllWNL()"
     >
   </assessment-input>
 
@@ -34,4 +35,7 @@
         </mat-checkbox>
       </p>
   </section>
+</div>
+<div>
+  {{wnlList | json}}
 </div>
