@@ -7,7 +7,7 @@
  * disables the input and fills it with a provided default value.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { FormOption } from 'src/app/interface/form-option.model';
 
@@ -52,13 +52,18 @@ export class AssessmentInputComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log(changes)
+    this.toggleWNL();
+  }
+
+
   /**
    * toggleWNL
    * 
    * Toggles the wnl property.
    */
   toggleWNL() {
-    console.log("Called")
     switch(this.type) {
       case "number": {
         // If within normal limits, disable control and pre-fill value
