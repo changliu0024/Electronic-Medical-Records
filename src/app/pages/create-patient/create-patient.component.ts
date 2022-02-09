@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Patient } from 'src/app/interface/patient.model';
 import { PatientService } from 'src/app/services/patient.service';
 import { Timestamp } from '@firebase/firestore';
+import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
   selector: 'app-create-patient',
@@ -11,22 +12,25 @@ import { Timestamp } from '@firebase/firestore';
 })
 export class CreatePatientComponent implements OnInit {
 
+  minMeasurement: number = 0;
+  maxAge: number = 130;
+  maxWeight: number = 600;
+  maxFeet: number = 10;
+  maxInches: number = 11;
+
   newPatientForm = this.fb.group({
-    firstName: [''],
-    lastName: [''],
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
     middleName: [''],
-    isVisibleToStudents: [''],
 
     // General info
     generalInfo: this.fb.group({
-      codeStatus: [''],
-      dateOfBirth: [''],
-      // need to change "gender" to "sex"
-      gender: [''],
-      weight: [''],
-      heightFeet: [''],
-      heightInches: [''],
-      dateOfDeath: [''],
+      codeStatus: ['', Validators.required],
+      age: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)]],
+      sex: ['', Validators.required],
+      weight: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
+      heightFeet: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)]],
+      heightInches: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)]],
     }),
 
     // Interdisciplinary team
@@ -34,9 +38,21 @@ export class CreatePatientComponent implements OnInit {
     activeMedicalProblems: [''],
     allergies: [''],
   
-    // Provider orders
-    providerOrders: [''],
+    // Profile picture
+    // profilePic: ['']
   })
+
+  codeStatusOptions = [
+    new FormOption("full", "Full"),
+    new FormOption("limited", "Limited"),
+    new FormOption("dnr", "DNR"),
+    new FormOption("comfort", "Comfort Care")
+  ]
+
+  sexOptions = [
+    new FormOption("female", "Female"),
+    new FormOption("male", "Male")
+  ];
 
   constructor(private fb: FormBuilder, 
               private patientService: PatientService) { }
@@ -49,14 +65,47 @@ export class CreatePatientComponent implements OnInit {
     let newPatient = new Patient();
     Object.assign(newPatient, this.newPatientForm.value);
 
-    // Set date created to current date/time
-    newPatient.dateCreated = Timestamp.fromDate(new Date())
-
     // Send formatted patient to PatientService
     this.patientService.createPatient(newPatient);
 
     // Reset form
     this.newPatientForm.reset();
+  }
+
+  get firstNameFormControl(): FormControl {
+    return this.newPatientForm.controls.firstName as FormControl;
+  }
+
+  get middleNameFormControl(): FormControl {
+    return this.newPatientForm.controls.middleName as FormControl;
+  }
+
+  get lastNameFormControl(): FormControl {
+    return this.newPatientForm.controls.lastName as FormControl;
+  }
+
+  get codeStatusFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.codeStatus') as FormControl;
+  }
+
+  get ageFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.age') as FormControl;
+  }
+
+  get sexFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.sex') as FormControl;
+  }
+
+  get weightFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.weight') as FormControl;
+  }
+
+  get heightFeetFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.heightFeet') as FormControl;
+  }
+
+  get heightInchesFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.heightInches') as FormControl;
   }
 
 }

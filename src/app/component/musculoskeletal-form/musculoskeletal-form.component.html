@@ -6,18 +6,20 @@
 </mat-checkbox>
 
 <div [formGroup]="formGroup" class="form-container">
-  <assessment-input
+  <emr-input
     type="number"
+    [assessmentInput]="true"
     label="Fall Scale"
     [control]="fallScaleFormControl"
     [default]="50"
     [(wnl)]="wnlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Mobility/Transfers"
     [control]="mobilityFormControl"
     [options]="mobilityTransfers"
@@ -25,7 +27,7 @@
     [(wnl)]="wnlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
   <section formGroupName="assistiveDevices">
     <h4>Assistive Devices:</h4>

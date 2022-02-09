@@ -12,7 +12,7 @@ import { FormControl } from '@angular/forms';
 import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
-  selector: 'assessment-input',
+  selector: 'emr-input',
   templateUrl: './assessment-input.component.html',
   styleUrls: ['./assessment-input.component.scss']
 })
@@ -22,8 +22,13 @@ export class AssessmentInputComponent implements OnInit {
   // Available options: "number", "select", "checkbox"
   @Input() type: string = "";
 
+  // Boolean to control whether or not to display "WNL" checkbox
+  @Input() assessmentInput: boolean = false;
+
   // Label for user to read what input is for
   @Input() label: string = "";
+
+  @Input() hint?: string;
 
   // Form control to get value for
   @Input() control!: FormControl;
@@ -53,8 +58,10 @@ export class AssessmentInputComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes)
-    this.toggleWNL();
+    if(this.assessmentInput) {
+      console.log(changes)
+      this.toggleWNL();
+    }
   }
 
 
