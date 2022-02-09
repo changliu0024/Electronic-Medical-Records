@@ -94,6 +94,7 @@ export class EmrTableComponent implements OnInit {
   //  of action is sent to the parent component for it to handle - the emr-table
   //  does not carry out any actions itself.
   emitRowAction(action: TableAction, data: any) {
+    console.log(data)
     this.rowAction.emit(new TableEvent(action, data));
   }
 }

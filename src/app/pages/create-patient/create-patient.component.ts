@@ -4,6 +4,7 @@ import { Patient } from 'src/app/interface/patient.model';
 import { PatientService } from 'src/app/services/patient.service';
 import { Timestamp } from '@firebase/firestore';
 import { FormOption } from 'src/app/interface/form-option.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-patient',
@@ -22,6 +23,7 @@ export class CreatePatientComponent implements OnInit {
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     middleName: [''],
+    mrn: ['', Validators.required],
 
     // General info
     generalInfo: this.fb.group({
@@ -54,7 +56,8 @@ export class CreatePatientComponent implements OnInit {
     new FormOption("male", "Male")
   ];
 
-  constructor(private fb: FormBuilder, 
+  constructor(private router: Router,
+              private fb: FormBuilder, 
               private patientService: PatientService) { }
 
   ngOnInit(): void {
@@ -70,6 +73,9 @@ export class CreatePatientComponent implements OnInit {
 
     // Reset form
     this.newPatientForm.reset();
+
+    // Navigate to newly-created patient dashboard
+    // this.router.navigate(['/patient', patientId]);
   }
 
   get firstNameFormControl(): FormControl {
@@ -82,6 +88,10 @@ export class CreatePatientComponent implements OnInit {
 
   get lastNameFormControl(): FormControl {
     return this.newPatientForm.controls.lastName as FormControl;
+  }
+
+  get mrnFormControl(): FormControl {
+    return this.newPatientForm.controls.mrn as FormControl;
   }
 
   get codeStatusFormControl(): FormControl {

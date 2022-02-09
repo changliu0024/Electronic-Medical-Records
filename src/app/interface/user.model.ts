@@ -8,7 +8,7 @@ export class User {
   email: string;
   role: string; // permission level
   userID: string;
-  patients: Patient[]
+  patientIds: string[]
 
   constructor(id?: string, firstName?: string, middleName?: string, lastName?: string,
               role?: string, userID?: string) {
@@ -19,19 +19,11 @@ export class User {
     this.email = "";
     this.role = role ? role : "student";
     this.userID = userID ? userID : "1234123";
-    this.patients = [];
+    this.patientIds = [];
   }
 
   setId(id: string) {
     this.id = id;
-  }
-
-  toJSObject(): void {
-    this.patients = this.patients.map((patient) => {
-      return new Patient(patient.id,
-                          patient.firstName,
-                          patient.lastName)
-    })
   }
 
   getStudentId() {

@@ -21,6 +21,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
+  
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
@@ -79,6 +80,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   goToPatient(event: TableEvent) {
+    console.log(event)
     if(event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
       this.router.navigate(['/patient', patientId]);
@@ -107,13 +109,13 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getPatients() {
-    this.currentUser.patients.forEach((patient) => {
-      this.patientService.getPatient(patient.id)
+    this.currentUser.patientIds.forEach((id) => {
+      this.patientService.getPatient(id)
         .subscribe(
           // Success
           (res) => {
             this.addPatient(res);
-            if(this.patients.length == this.currentUser.patients.length) {
+            if(this.patients.length == this.currentUser.patientIds.length) {
               this.isLoading = false;
             }
           },
@@ -129,10 +131,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
     // Put JSON data into JavaScript object
     Object.assign(this.currentUser, res.data());
     this.currentUser.setId(res.id);
-    this.currentUser.toJSObject();
 
     // Get each patient that the user has
-    if(this.currentUser.patients.length > 0) {
+    if(this.currentUser.patientIds.length > 0) {
       this.getPatients();
     }
     else {
@@ -152,7 +153,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   getAllStudents(){
     this.userService.getAllUsers().then(
       (res) => {
-        res.forEach(doc => 
+        res.forEach((doc: any) => 
           {
             this.addStudent(doc)
           })
