@@ -11,12 +11,12 @@ export class User {
   patientIds: string[]
 
   constructor(id?: string, firstName?: string, middleName?: string, lastName?: string,
-              role?: string, userID?: string) {
+              email?: string, role?: string, userID?: string) {
     this.id = id ? id : "";
     this.firstName = firstName ? firstName : "";
     this.middleName = middleName ? middleName : "";
     this.lastName = lastName ? lastName : "";
-    this.email = "";
+    this.email = email ? email : "";
     this.role = role ? role : "student";
     this.userID = userID ? userID : "1234123";
     this.patientIds = [];

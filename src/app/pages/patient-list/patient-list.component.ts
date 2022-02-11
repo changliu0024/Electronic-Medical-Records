@@ -10,6 +10,10 @@ import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/firestore';
+import 'firebase/compat/auth';
+import 'firebase/compat/functions';
 
 @Component({
   selector: 'app-patient-list',
@@ -184,5 +188,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
 
     console.log("assignPatient works!")
+  }
+
+  openUploadStudentDialog() {
+    const createUser = firebase.functions().httpsCallable('createUser');
+    createUser({
+      user: new User("987659", "HARRY", "", "POTTER", "hp420@calvin.edu"),
+    })
   }
 }
