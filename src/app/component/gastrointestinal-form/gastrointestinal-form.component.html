@@ -1,36 +1,47 @@
-<div class="form-container">
-    <!-- <mat-form-field appearance="fill">
-    <h3>Bowel Sounds</h3>
-    <mat-select [(value)]="data.ruq">
-      <mat-option *ngFor="let bs of bowleSounds" [value]="bs.value">
-        {{bs.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field> -->
+<mat-checkbox
+  [checked]="allWNL"
+  [indeterminate]="someWNL()"
+  (change)="setAllWNL($event.checked)">
+  All Within Normal Limits
+</mat-checkbox>
+
+<div [formGroup]="formGroup" class="form-container">
+  <assessment-input
+    type="select"
+    label="Bowel Sounds"
+    [control]="bowelSoundsFormControl"
+    [options]="bowelSoundsOptions"
+    [default]="bowelSoundsDefault"
+    [(wnl)]="controlList[0].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
 
   <mat-form-field appearance="fill">
     <mat-label>Date of Last Bowel Movement</mat-label>
-    <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="picker" [(ngModel)]="date" name="dateLastBM"
-      [ngModelOptions]="{standalone: true}" (dateChange)="setDateAsTimestamp()">
+    <input matInput formControlName="dateLastBM" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" name="dateLastBM">
     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Emesis</mat-label>
-    <mat-select [(value)]="data.emesis">
-      <mat-option *ngFor="let e of emesisOptions" [value]="e.value">
-        {{e.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+  <assessment-input
+    type="select"
+    label="Emesis"
+    [control]="emesisFormControl"
+    [options]="emesisOptions"
+    [default]="emesisDefault"
+    [(wnl)]="controlList[1].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Stoma Site Color</mat-label>
-    <mat-select [(value)]="data.stomaSiteColor">
-      <mat-option *ngFor="let color of stomaSiteColors" [value]="color.value">
-        {{color.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-</div>
+  <assessment-input
+    type="select"
+    label="Stoma Site Color"
+    [control]="stomaSiteColorFormControl"
+    [options]="stomaSiteColorOptions"
+    [default]="stomaSiteColorDefault"
+    [(wnl)]="controlList[2].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>

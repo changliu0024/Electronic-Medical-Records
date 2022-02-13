@@ -1,25 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { Timestamp } from 'firebase/firestore';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { Gastrointestinal } from 'src/app/interface/assessment.model';
 import { FormOption } from 'src/app/interface/form-option.model';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-gastrointestinal-form',
   templateUrl: './gastrointestinal-form.component.html',
   styleUrls: ['./gastrointestinal-form.component.scss']
 })
-export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestinal> implements OnInit {
+export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
 
-  // Used to store the date provided by the DatePicker
-  date: Date = new Date();
+  // Options for DatePicker
   minDate: Date;
   maxDate: Date;
 
-  bowelSounds = [
+  bowelSoundsOptions = [
     new FormOption("hypoactive", "Hypoactive"),
     new FormOption("hyperactive", "Hyperactive"),
-    new FormOption("absent", "absent"),
+    new FormOption("absent", "Absent"),
   ]
 
   emesisOptions = [
@@ -28,7 +26,7 @@ export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestin
     new FormOption("large", "Large"),
   ]
 
-  stomaSiteColors = [
+  stomaSiteColorOptions = [
     new FormOption("pink", "Pink"),
     new FormOption("beefy red", "Beefy red"),
     new FormOption("pale", "Pale"),
@@ -37,6 +35,13 @@ export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestin
 
   constructor() { 
     super();
+
+    this.controlList = [
+      {control: "bowelSounds", default: "absent", wnl: false},
+      {control: "emesis",default: "medium", wnl: false},
+      {control: "stomaSiteColor", default: "pink", wnl: false},
+    ];
+
     const currentYear = new Date().getFullYear();
     this.minDate = new Date(currentYear - 20, 0, 1);
     this.maxDate = new Date();
@@ -45,12 +50,31 @@ export class GastrointestinalFormComponent extends AssessmentForm<Gastrointestin
   ngOnInit(): void {
   }
 
-  /**
-   * updateTimestampData
-   * 
-   * Converts Angular Date object to Firebase Timestamp object.
-   */
-  setDateAsTimestamp() {
-    this.data.dateLastBM = Timestamp.fromDate(this.date);
+  get bowelSoundsDefault() {
+    return this.controlList[0].default;
+  }
+
+  get emesisDefault() {
+    return this.controlList[1].default;
+  }
+
+  get stomaSiteColorDefault() {
+    return this.controlList[2].default;
+  }
+
+  get bowelSoundsFormControl(): FormControl {
+    return this.formGroup.controls.bowelSounds as FormControl;
+  }
+
+  get dateLastBMFormControl(): FormControl {
+    return this.formGroup.controls.dateLastBM as FormControl;
+  }
+
+  get emesisFormControl(): FormControl {
+    return this.formGroup.controls.emesis as FormControl;
+  }
+
+  get stomaSiteColorFormControl(): FormControl {
+    return this.formGroup.controls.stomaSiteColor as FormControl;
   }
 }
