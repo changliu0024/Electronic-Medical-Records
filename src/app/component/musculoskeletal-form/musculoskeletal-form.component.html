@@ -10,8 +10,8 @@
     type="number"
     label="Fall Scale"
     [control]="fallScaleFormControl"
-    [default]="50"
-    [(wnl)]="wnlList[0].wnl"
+    [default]="fallScaleDefault"
+    [(wnl)]="this.controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
   </assessment-input>
@@ -20,22 +20,19 @@
     type="select"
     label="Mobility/Transfers"
     [control]="mobilityFormControl"
-    [options]="mobilityTransfers"
-    default="None"
-    [(wnl)]="wnlList[1].wnl"
+    [options]="mobilityTransferOptions"
+    default="mobilityDefault"
+    [(wnl)]="this.controlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >
   </assessment-input>
 
   <section formGroupName="assistiveDevices">
     <h4>Assistive Devices:</h4>
-      <p *ngFor="let device of devices">
+      <p *ngFor="let device of deviceOptions">
         <mat-checkbox formControlName="{{device.value}}">
           {{device.viewValue}}
         </mat-checkbox>
       </p>
   </section>
-</div>
-<div>
-  {{wnlList | json}}
 </div>

@@ -1,28 +1,39 @@
+<mat-checkbox
+  [checked]="allWNL"
+  [indeterminate]="someWNL()"
+  (change)="setAllWNL($event.checked)">
+  All Within Normal Limits
+</mat-checkbox>
+
 <div [formGroup]="formGroup">
-  <mat-form-field appearance="fill">
-    <mat-label>Urine Color</mat-label>
-    <mat-select formControlName="urineColor">
-      <mat-option *ngFor="let color of urineColors" [value]="color.value">
-        {{color.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+  <assessment-input
+    type="select"
+    label="Urine Color"
+    [control]="urineColorFormControl"
+    [options]="urineColorOptions"
+    [default]="urineColorDefault"
+    [(wnl)]="controlList[0].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
 
   <section formGroupName="urineCharacteristics">
     <h4>Urine Characteristics:</h4>
-    <p *ngFor="let char of characteristics">
+    <p *ngFor="let char of urineCharacteristicsOptions">
       <mat-checkbox formControlName="{{char.value}}">
         {{char.viewValue}}
       </mat-checkbox>
     </p>
   </section>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Urinary Patterns</mat-label>
-    <mat-select formControlName="urinaryPatterns">
-      <mat-option *ngFor="let pattern of urinaryPatterns" [value]="pattern.value">
-        {{pattern.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+  <assessment-input
+    type="select"
+    label="Urinary Patterns"
+    [control]="urinaryPatternFormControl"
+    [options]="urinaryPatternOptions"
+    [default]="urinaryPatternDefault"
+    [(wnl)]="controlList[1].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
 </div>

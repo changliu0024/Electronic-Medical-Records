@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/interface/form-option.model';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-respiratory-form',
@@ -9,21 +10,43 @@ import { FormOption } from 'src/app/interface/form-option.model';
 })
 export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
 
-  rhythms = [
+  rhythmOptions = [
     new FormOption("regular", "Regular"),
     new FormOption("irregular", "Irregular"),
   ]
 
-  qualities = [
+  qualityOptions = [
     new FormOption("dyspnea", "Dyspnea"),
     new FormOption("tachypnea", "Tachypnea"),
     new FormOption("bradypnea", "Bradypnea"),
     new FormOption("apnea", "Apnea"),
   ]
 
-  constructor() { super() }
+  constructor() { 
+    super() 
+    this.controlList = [
+      {control: "rhythm", default: "regular", wnl: false},
+      {control: "quality", default: "dyspnea", wnl: false}
+    ]
+  }
 
   ngOnInit(): void {
+  }
+
+  get rhythmDefault() {
+    return this.controlList[0].default;
+  }
+
+  get qualityDefault() {
+    return this.controlList[1].default;
+  }
+
+  get rhythmFormControl(): FormControl {
+    return this.formGroup.controls.rhythm as FormControl;
+  }
+
+  get qualityFormControl(): FormControl {
+    return this.formGroup.controls.quality as FormControl;
   }
 
 }

@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/interface/form-option.model';
-import { AssessmentInputComponent } from 'src/app/shared/assessment-input/assessment-input.component';
 
 @Component({
   selector: 'app-musculoskeletal-form',
@@ -12,7 +11,7 @@ import { AssessmentInputComponent } from 'src/app/shared/assessment-input/assess
 export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
 
   // Options
-  mobilityTransfers = [
+  mobilityTransferOptions = [
     new FormOption("None", "No assists"),
     new FormOption("Standby", "Standby assist"),
     new FormOption("One", "One assist"),
@@ -20,7 +19,7 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     new FormOption("Max", "Max assists"),
   ]
 
-  devices = [
+  deviceOptions = [
     new FormOption("gaitBelt", "Gait Belt"),
     new FormOption("walker", "Walker"),
     new FormOption("cane", "Cane"),
@@ -29,13 +28,21 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
 
   constructor() { 
     super();
-    this.wnlList = [
-      {input: "mobility", wnl: false},
-      {input: "assistiveDevices", wnl: false},
+    this.controlList = [
+      {control: "fallScale", default: 0,  wnl: false},
+      {control: "mobility", default: "None" , wnl: false},
     ];
   }
 
   ngOnInit(): void { }
+
+  get fallScaleDefault() {
+    return this.controlList[0].default;
+  }
+
+  get mobilityDefault() {
+    return this.controlList[1].default;
+  }
 
   get fallScaleFormControl(): FormControl {
     return this.formGroup.controls.fallScale as FormControl;
@@ -44,4 +51,5 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
   get mobilityFormControl(): FormControl {
     return this.formGroup.controls.mobility as FormControl;
   }
+
 }
