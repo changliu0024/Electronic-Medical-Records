@@ -36,10 +36,6 @@ export class AssessmentInputComponent implements OnInit {
   // Value that should be entered when "Within Normal Limits" is checked
   @Input() default: any;
 
-  // // The parent FormGroup that is passed; this is needed in order to get the
-  // //  specific FormControl using inputName
-  // @Input() formGroup!: FormGroup;
-
   /* Inputs for "number" type */
   @Input() min: number = 0;
   @Input() max: number = 100;
@@ -50,7 +46,7 @@ export class AssessmentInputComponent implements OnInit {
   // Boolean that is used to toggle whether input is within normal limits (WNL).
   @Input() wnl: boolean = false;
 
-  @Output() wnlChange = new EventEmitter<boolean>();
+  @Output() wnlChange = new EventEmitter<boolean>(true);
 
   constructor() { }
 
@@ -58,10 +54,7 @@ export class AssessmentInputComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.assessmentInput) {
-      console.log(changes)
-      this.toggleWNL();
-    }
+    this.toggleWNL();
   }
 
 
@@ -71,50 +64,20 @@ export class AssessmentInputComponent implements OnInit {
    * Toggles the wnl property.
    */
   toggleWNL() {
-    switch(this.type) {
-      case "number": {
-        // If within normal limits, disable control and pre-fill value
-        if(this.wnl) {
-          this.control.disable();
-          this.control.setValue(this.default);
-          
-        }
-        // If not, enable control and clear it of any value
-        else {
-          this.control.setValue('');
-          this.control.enable();
-        }
-        break;
+    if(this.type === "number" || this.type === "select") {
+      if(this.wnl) {
+        // use {onlySelf: true} to restrict validity checking to the current control,
+        // rather than the entire form
+        this.control.setValue(this.default, {onlySelf: true});
+        this.control.disable({onlySelf: true});
+        
       }
-      case "select": {
-        // If within normal limits, disable control and pre-fill value
-        if(this.wnl) {
-          this.control.disable();
-          this.control.setValue(this.default);
-          
-        }
-        // If not, enable control and clear it of any value
-        else {
-          this.control.setValue('');
-          this.control.enable();
-        }
-        break;
+      // If not, enable control and clear it of any value
+      else {
+        this.control.enable({onlySelf: true});
+        this.control.setValue('', {onlySelf: true});
       }
-      case "checkbox": {
-        // If within normal limits, disable checkboxes; no values are checked
-        if(this.wnl) {
-          this.control.disable();          
-        }
-        // If not, enable checkboxes
-        else {
-          this.control.enable();
-        }
-        break;
-      }
-      default:
-        break;
     }
-
 
     this.wnlChange.emit(this.wnl)
   }

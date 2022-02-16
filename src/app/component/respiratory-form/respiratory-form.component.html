@@ -1,20 +1,32 @@
-<div [formGroup]="formGroup">
-  <h3>Respiratory Pattern</h3>
-  <mat-form-field appearance="fill">
-    <mat-label>Rhythm</mat-label>
-    <mat-select formControlName="rhythm">
-      <mat-option *ngFor="let r of rhythms" [value]="r.value">
-        {{r.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+<mat-checkbox
+  [checked]="allWNL"
+  [indeterminate]="someWNL()"
+  (change)="setAllWNL($event.checked)">
+  All Within Normal Limits
+</mat-checkbox>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Quality</mat-label>
-    <mat-select formControlName="quality">
-      <mat-option *ngFor="let q of qualities" [value]="q.value">
-        {{q.viewValue}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+<div [formGroup]="formGroup">
+    
+  <h3>Respiratory Pattern</h3>
+  <assessment-input
+    type="select"
+    label="Rhythm"
+    [control]="rhythmFormControl"
+    [options]="rhythmOptions"
+    [default]="rhythmDefault"
+    [(wnl)]="this.controlList[0].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
+
+  <assessment-input
+    type="select"
+    label="Quality"
+    [control]="qualityFormControl"
+    [options]="qualityOptions"
+    [default]="qualityDefault"
+    [(wnl)]="this.controlList[1].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </assessment-input>
 </div>

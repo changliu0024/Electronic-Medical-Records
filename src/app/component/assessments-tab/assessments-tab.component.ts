@@ -55,7 +55,7 @@ export class AssessmentsTabComponent implements OnInit {
       dateLastBM: ['', Validators.required],
       bowelSounds: ['', Validators.required],
       emesis: ['', Validators.required],
-      stomaSiteColors: ['', Validators.required],
+      stomaSiteColor: ['', Validators.required],
     }),
     
     // Genitourinary
@@ -67,7 +67,7 @@ export class AssessmentsTabComponent implements OnInit {
         sediment: false,
         odor: false
       }),
-      urinaryPatterns: ['', Validators.required],
+      urinaryPattern: ['', Validators.required],
     }),
 
     // Psychosocial
