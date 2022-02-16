@@ -20,6 +20,7 @@ exports.createUser = functions.https.onCall((data, context) => {
         "only authenticated users can create users"
     );
   }
+
   // Assume an object of User type was passed as data
   if (data.user) {
     // Create the user's account
@@ -27,7 +28,7 @@ exports.createUser = functions.https.onCall((data, context) => {
     admin.auth().createUser({
       uid: data.user.id,
       email: data.user.email,
-      password: data.user.id,
+      password: data.user.email.split("@")[0] + data.user.id,
       displayName: data.user.firstName + " " + data.user.lastName,
       disabled: false,
     }).then((userRecord) => {
@@ -45,6 +46,28 @@ exports.createUser = functions.https.onCall((data, context) => {
     });
   }
 });
+
+// Deletes user account in Firestore
+exports.deleteUser = functions.https.onCall((data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError(
+        "unauthenticated",
+        "only authenticated users can delete users"
+    );
+  }
+
+  // Assume a user's id (string) was passed as data
+  if (data.id) {
+    functions.logger.info("Deleting account for", data.id);
+    admin.auth().deleteUser(data.id)
+        .then(() => {
+          console.log("Successfully deleted user", data.id);
+        }).catch((error) => {
+          console.log("Error deleting user:", error);
+        });
+  }
+});
+
 
 // Trigger for user account deletion - deletes the user's document
 exports.userDeleted = functions.auth.user().onDelete((user) => {

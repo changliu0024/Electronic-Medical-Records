@@ -10,7 +10,9 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  setPersistence,
+  browserSessionPersistence
 } from 'firebase/auth'
 
 import { Observable, of } from 'rxjs';
@@ -39,6 +41,12 @@ export class AuthService {
   login(email:any, password:any): void {
     const auth = getAuth();
     const result = signInWithEmailAndPassword(auth, email, password)
+
+  // Set firebase to remember auth until browser close
+  setPersistence(auth, browserSessionPersistence)
+    .then(() => {
+      return signInWithEmailAndPassword(auth, email, password);
+    })
 
     result.then(value => {
       console.log('User logged in successfully.');

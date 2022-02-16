@@ -133,7 +133,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     newMeds.forEach((medString) => {
       // Try to add data; if data is not valid, add to errors array
       try {
-        let medParams = medString.split(',').filter(x => x != "")
+        let medParams = medString.split(',').filter(x => x != "").map(x => x.trim());
         // Parameter order: id, name, route
         let med = new Medication(medParams[2], medParams[0], medParams[1])
         this.medService.createMedication(med);
