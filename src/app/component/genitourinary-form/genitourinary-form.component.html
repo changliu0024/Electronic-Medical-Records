@@ -6,8 +6,9 @@
 </mat-checkbox>
 
 <div [formGroup]="formGroup">
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Urine Color"
     [control]="urineColorFormControl"
     [options]="urineColorOptions"
@@ -15,7 +16,7 @@
     [(wnl)]="controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
   <section formGroupName="urineCharacteristics">
     <h4>Urine Characteristics:</h4>
@@ -26,8 +27,9 @@
     </p>
   </section>
 
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Urinary Patterns"
     [control]="urinaryPatternFormControl"
     [options]="urinaryPatternOptions"
@@ -35,5 +37,5 @@
     [(wnl)]="controlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 </div>

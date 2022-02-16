@@ -23,7 +23,7 @@
     label="Mobility/Transfers"
     [control]="mobilityFormControl"
     [options]="mobilityTransferOptions"
-    default="mobilityDefault"
+    [default]="mobilityDefault"
     [(wnl)]="this.controlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >

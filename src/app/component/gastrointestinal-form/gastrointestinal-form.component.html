@@ -6,8 +6,9 @@
 </mat-checkbox>
 
 <div [formGroup]="formGroup" class="form-container">
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Bowel Sounds"
     [control]="bowelSoundsFormControl"
     [options]="bowelSoundsOptions"
@@ -15,7 +16,7 @@
     [(wnl)]="controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
   <mat-form-field appearance="fill">
     <mat-label>Date of Last Bowel Movement</mat-label>
@@ -24,8 +25,9 @@
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
 
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Emesis"
     [control]="emesisFormControl"
     [options]="emesisOptions"
@@ -33,10 +35,11 @@
     [(wnl)]="controlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Stoma Site Color"
     [control]="stomaSiteColorFormControl"
     [options]="stomaSiteColorOptions"
@@ -44,4 +47,4 @@
     [(wnl)]="controlList[2].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>

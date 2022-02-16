@@ -1,5 +1,5 @@
 /**
- * AssessmentInputComponent
+ * EMRInputComponent
  * 
  * Customizable input used for the nursing assessments tab. Input can be rendered
  * as a numerical input or select input. This component makes it simple to implement
@@ -13,10 +13,10 @@ import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
   selector: 'emr-input',
-  templateUrl: './assessment-input.component.html',
-  styleUrls: ['./assessment-input.component.scss']
+  templateUrl: './emr-input.component.html',
+  styleUrls: ['./emr-input.component.scss']
 })
-export class AssessmentInputComponent implements OnInit {
+export class EmrInputComponent implements OnInit {
 
   // Type of input control to render
   // Available options: "number", "select", "checkbox"

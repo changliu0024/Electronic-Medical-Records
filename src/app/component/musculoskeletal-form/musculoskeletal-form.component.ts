@@ -12,11 +12,11 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
 
   // Options
   mobilityTransferOptions = [
-    new FormOption("None", "No assists"),
-    new FormOption("Standby", "Standby assist"),
-    new FormOption("One", "One assist"),
-    new FormOption("Two", "Two assists"),
-    new FormOption("Max", "Max assists"),
+    new FormOption("none", "No assists"),
+    new FormOption("standby", "Standby assist"),
+    new FormOption("one", "One assist"),
+    new FormOption("two", "Two assists"),
+    new FormOption("max", "Max assists"),
   ]
 
   deviceOptions = [
@@ -30,7 +30,7 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     super();
     this.controlList = [
       {control: "fallScale", default: 0,  wnl: false},
-      {control: "mobility", default: "None" , wnl: false},
+      {control: "mobility", default: "none" , wnl: false},
     ];
   }
 
