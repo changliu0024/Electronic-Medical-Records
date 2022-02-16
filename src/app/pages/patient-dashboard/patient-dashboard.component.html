@@ -34,7 +34,8 @@
         </mat-card-title>
       </mat-card-header>
       <mat-card-content class="snapshot-content">
-        <p >Code Status: {{ currentPatient.getCodeStatus() }} </p>
+        <p>MRN: {{ currentPatient.getId() }} </p>
+        <p>Code Status: {{ currentPatient.getCodeStatus() }} </p>
         <p>Patient Age: {{ currentPatient.getAge() }}</p>
         <p>Sex: {{ currentPatient.getSex() }}</p>
         <p>Weight: {{ currentPatient.getWeight() }} lbs</p>
