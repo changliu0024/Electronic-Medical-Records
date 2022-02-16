@@ -14,8 +14,6 @@ admin.initializeApp();
 
 // Creates user account and corresponding document in Firestore
 exports.createUser = functions.https.onCall((data, context) => {
-  functions.logger.info(context)
-
   if (!context.auth) {
     throw new functions.https.HttpsError(
         "unauthenticated",
@@ -25,6 +23,7 @@ exports.createUser = functions.https.onCall((data, context) => {
   // Assume an object of User type was passed as data
   if (data.user) {
     // Create the user's account
+    functions.logger.info("Creating account for", data.user);
     admin.auth().createUser({
       uid: data.user.id,
       email: data.user.email,
@@ -33,8 +32,9 @@ exports.createUser = functions.https.onCall((data, context) => {
       disabled: false,
     }).then((userRecord) => {
     // Create the user document
+      functions.logger.info("Creating document for", data.user);
       admin.firestore().collection("users").doc(data.user.id).set({
-        email: data.user.emaiyl,
+        email: data.user.email,
         firstName: data.user.firstName,
         lastName: data.user.lastName,
         patientIds: [],
@@ -48,5 +48,6 @@ exports.createUser = functions.https.onCall((data, context) => {
 
 // Trigger for user account deletion - deletes the user's document
 exports.userDeleted = functions.auth.user().onDelete((user) => {
-  admin.firestore().collection("user").doc(user.uid).delete();
+  functions.logger.info("Deleting document for", user);
+  return admin.firestore().collection("users").doc(user.uid).delete();
 });
