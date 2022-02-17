@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/interface/form-option.model';
+import { FormOption } from 'src/app/type/form-option.type';
 import { FormControl } from '@angular/forms';
 
 @Component({

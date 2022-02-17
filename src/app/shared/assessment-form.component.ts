@@ -45,11 +45,11 @@ export class AssessmentForm implements OnInit {
   }
 
     /**
-   * updateAllWNL
-   * 
-   * Sets allWNL to true if all wnl properties in the controlList are true; otherwise,
-   * allWNL is set to false.
-   */
+     * updateAllWNL
+     * 
+     * Sets allWNL to true if all wnl properties in the controlList are true; otherwise,
+     * allWNL is set to false.
+     */
      updateAllWNL() {
       this.allWNL = this.controlList != null && this.controlList.every(t => t.wnl);
     }

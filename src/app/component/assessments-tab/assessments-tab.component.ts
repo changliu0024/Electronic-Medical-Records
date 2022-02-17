@@ -12,7 +12,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Assessment } from 'src/app/interface/assessment.model';
+import { Assessment } from 'src/app/type/assessment.type';
 
 @Component({
   selector: 'app-assessments-tab',

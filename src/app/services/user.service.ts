@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
-import { User } from '../interface/user.model';
+import { User } from '../type/user.type';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';

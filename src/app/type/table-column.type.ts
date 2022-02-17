@@ -1,4 +1,10 @@
-// Source: https://medium.com/@danilrabizo/reusable-angular-material-table-ac0b02162293
+/**
+ * TableColumn class
+ * 
+ * Source: https://medium.com/@danilrabizo/reusable-angular-material-table-ac0b02162293
+ * 
+ * Used to hold information about columns passed to the emr-table component.
+ */
 
 export class TableColumn {
   name: string;

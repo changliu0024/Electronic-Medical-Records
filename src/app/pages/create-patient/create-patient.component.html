@@ -8,7 +8,7 @@
         <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
         <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
         <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
-        <emr-input type="text" label="Medical Record Number" [control]="mrnFormControl"></emr-input>
+        <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
       </mat-card-content>
     </mat-card>
     <div formGroupName="generalInfo">
@@ -30,6 +30,10 @@
             [control]="heightInchesFormControl" [min]="minMeasurement" [max]="maxInches"></emr-input>
         </mat-card-content>
       </mat-card>
+    </div>
+    <div>
+      <input type="file" id="input" accept="image/*" (change)="onFileChange($event)" />
+      <p><img id="img" width="200" /></p>
     </div>
     <div class="submit-btn-container">
       <button mat-raised-button color="accent" type="submit" [disabled]="!newPatientForm.valid">Create Patient</button>

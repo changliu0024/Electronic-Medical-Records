@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { Patient } from 'src/app/interface/patient.model';
+import { Patient } from 'src/app/type/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 import { Timestamp } from '@firebase/firestore';
-import { FormOption } from 'src/app/interface/form-option.model';
+import { FormOption } from 'src/app/type/form-option.type';
 import { Router } from '@angular/router';
 
 @Component({
@@ -23,7 +23,7 @@ export class CreatePatientComponent implements OnInit {
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     middleName: [''],
-    mrn: ['', Validators.required],
+    id: ['', Validators.required],
 
     // General info
     generalInfo: this.fb.group({
@@ -39,10 +39,9 @@ export class CreatePatientComponent implements OnInit {
     interdisciplinaryTeam: [''],
     activeMedicalProblems: [''],
     allergies: [''],
-  
-    // Profile picture
-    // profilePic: ['']
-  })
+  });
+
+  profilePic?: File;
 
   codeStatusOptions = [
     new FormOption("full", "Full"),
@@ -63,19 +62,31 @@ export class CreatePatientComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  onFileChange(event: any) {
+    // Display image below upload area
+    let image = document.getElementById('img') as HTMLImageElement;
+    if(image) {
+      image.src = URL.createObjectURL(event.target.files[0]);
+    }
+
+    // Convert image to File
+    this.profilePic = event.target.files[0];
+  }
+
   createPatient(): void {
     // Format form as Patient object
     let newPatient = new Patient();
     Object.assign(newPatient, this.newPatientForm.value);
 
     // Send formatted patient to PatientService
-    this.patientService.createPatient(newPatient);
+    this.patientService.createPatient(newPatient, this.profilePic);
 
     // Reset form
     this.newPatientForm.reset();
+    // TODO: reset image div
 
     // Navigate to newly-created patient dashboard
-    // this.router.navigate(['/patient', patientId]);
+    this.router.navigate(['/patient', newPatient.id]);
   }
 
   get firstNameFormControl(): FormControl {
@@ -90,8 +101,8 @@ export class CreatePatientComponent implements OnInit {
     return this.newPatientForm.controls.lastName as FormControl;
   }
 
-  get mrnFormControl(): FormControl {
-    return this.newPatientForm.controls.mrn as FormControl;
+  get idFormControl(): FormControl {
+    return this.newPatientForm.controls.id as FormControl;
   }
 
   get codeStatusFormControl(): FormControl {

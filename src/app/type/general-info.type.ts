@@ -1,4 +1,10 @@
-import { Timestamp } from "@firebase/firestore";
+/**
+ * GeneralInfo class
+ * 
+ * Used to store general information about a patient.
+ * This information is displayed in the patient snapshot on the patient
+ * dashboard.
+ */
 
 export class GeneralInfo {
   codeStatus: string;

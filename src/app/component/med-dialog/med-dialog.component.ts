@@ -1,9 +1,17 @@
+/**
+ * MedDialog component
+ * 
+ * Customizable dialog to use in the Medication List page.
+ * Template renders differently depending on the dialog type (create med, update med, delete med).
+ * Depending on the dialog type, carry out different actions as well.
+ */
+
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { FormOption } from 'src/app/interface/form-option.model';
-import { Medication } from 'src/app/interface/medication.model';
-import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
+import { FormOption } from 'src/app/type/form-option.type';
+import { Medication } from 'src/app/type/medication.type';
+import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { MedicationService } from 'src/app/services/medication.service';
 import { uniqueEntryValidator } from 'src/app/shared/unique-entry.directive';
 
@@ -39,7 +47,17 @@ export class MedDialogComponent implements OnInit {
     new FormOption("other", "Other"),
   ]
   
-  type: string = ""; // Specifies the content to render within the dialog
+  
+  /**
+   * Dialog type
+   * 
+   * Specifies the content to render within the dialog. Three types:
+   *  o Add
+   *  o Edit
+   *  o Delete
+   */
+  
+  type: string = "";
   title: string = ""; // Title of the dialog box
   btnLabel: string = ""; // Text in the form's submit button
 

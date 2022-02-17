@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Patient } from '../../interface/patient.model';
+import { Patient } from '../../type/patient.type';
 import { PatientService } from '../../services/patient.service';
-import { Update } from 'src/app/interface/update';
+import { Update } from 'src/app/type/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute } from '@angular/router';
+import { getStorage, ref, getDownloadURL } from "firebase/storage";
 
 import {
   trigger,
@@ -72,9 +73,34 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   setCurrentPatient(res: any) {
+    // Convert Patient to JS object
     Object.assign(this.currentPatient, res.data());
     this.currentPatient.setId(res.id);
     this.currentPatient.toJSObject();
+
+    // Get profile picture
+    const storage = getStorage();
+    getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
+      .then((url) => {
+        // This can be downloaded directly:
+        const xhr = new XMLHttpRequest();
+        xhr.responseType = 'blob';
+        xhr.onload = (event) => {
+          const blob = xhr.response;
+        };
+        xhr.open('GET', url);
+        xhr.send();
+
+        console.log(url)
+      })
+      .catch((error) => {
+        console.error("Error in loading profile picture:", error);
+      });
+
+
+
+
+
     console.log(this.currentPatient);
   }
 

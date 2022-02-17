@@ -1,10 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 
-import { ProviderOrder } from '../../interface/provider-order';
+import { ProviderOrder } from '../../type/provider-order.type';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { TableColumn } from 'src/app/interface/table-column.model';
-import { ProgressNotes } from 'src/app/interface/progress-notes.model';
-import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
+import { TableColumn } from 'src/app/type/table-column.type';
+import { ProgressNotes } from 'src/app/type/progress-notes.type';
+import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 
 @Component({
   selector: 'app-provider-charts-tab',

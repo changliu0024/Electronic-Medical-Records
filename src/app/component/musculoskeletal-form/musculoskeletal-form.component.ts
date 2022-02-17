@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/interface/form-option.model';
+import { FormOption } from 'src/app/type/form-option.type';
 
 @Component({
   selector: 'app-musculoskeletal-form',
