@@ -39,12 +39,12 @@ export class PatientService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    // this.db.collection('patients')
-    //   .doc(patient.id)
-    //   .set(obj)
-    //   .catch(e => {
-    //       console.log(e);
-    // });
+    this.db.collection('patients')
+      .doc(patient.id)
+      .set(obj)
+      .catch(e => {
+        console.log(e);
+    });
   }
 
   // Update

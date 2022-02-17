@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../type/user.type';
-import { Patient } from '../../type/patient.type';
+import { Patient } from 'src/app/type/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
@@ -83,7 +83,6 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   goToPatient(event: TableEvent) {
-    console.log(event)
     if(event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
       this.router.navigate(['/patient', patientId]);

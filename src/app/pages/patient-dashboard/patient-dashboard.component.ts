@@ -63,7 +63,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
         // Success
         (res) => {
           this.setCurrentPatient(res);
-          this.isLoading = false;
         },
         // Error
         (err) => console.error("Error loading patient data!"),
@@ -82,26 +81,12 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     const storage = getStorage();
     getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
       .then((url) => {
-        // This can be downloaded directly:
-        const xhr = new XMLHttpRequest();
-        xhr.responseType = 'blob';
-        xhr.onload = (event) => {
-          const blob = xhr.response;
-        };
-        xhr.open('GET', url);
-        xhr.send();
-
         console.log(url)
+        this.isLoading = false;
       })
       .catch((error) => {
         console.error("Error in loading profile picture:", error);
       });
-
-
-
-
-
-    console.log(this.currentPatient);
   }
 
   // Assumes update is pre-formatted for Firebase
