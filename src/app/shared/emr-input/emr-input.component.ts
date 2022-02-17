@@ -1,5 +1,5 @@
 /**
- * AssessmentInputComponent
+ * EMRInputComponent
  * 
  * Customizable input used for the nursing assessments tab. Input can be rendered
  * as a numerical input or select input. This component makes it simple to implement
@@ -12,18 +12,23 @@ import { FormControl } from '@angular/forms';
 import { FormOption } from 'src/app/interface/form-option.model';
 
 @Component({
-  selector: 'assessment-input',
-  templateUrl: './assessment-input.component.html',
-  styleUrls: ['./assessment-input.component.scss']
+  selector: 'emr-input',
+  templateUrl: './emr-input.component.html',
+  styleUrls: ['./emr-input.component.scss']
 })
-export class AssessmentInputComponent implements OnInit {
+export class EmrInputComponent implements OnInit {
 
   // Type of input control to render
   // Available options: "number", "select", "checkbox"
   @Input() type: string = "";
 
+  // Boolean to control whether or not to display "WNL" checkbox
+  @Input() assessmentInput: boolean = false;
+
   // Label for user to read what input is for
   @Input() label: string = "";
+
+  @Input() hint?: string;
 
   // Form control to get value for
   @Input() control!: FormControl;

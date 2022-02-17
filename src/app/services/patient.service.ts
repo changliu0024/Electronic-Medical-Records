@@ -22,13 +22,14 @@ export class PatientService {
     // Convert Patient object to a JSON object
     let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
 
-    this.db.collection('patients').add(obj)
-    .then(res => {
-        console.log(res);
-    })
-    .catch(e => {
-        console.log(e);
-    })
+    // Use "set" method, since we separate the ID from the data; ID
+    // is used as the document ID
+    this.db.collection('patients')
+      .doc(patient.id)
+      .set(obj)
+      .catch(e => {
+          console.log(e);
+    });
   }
 
   // Update

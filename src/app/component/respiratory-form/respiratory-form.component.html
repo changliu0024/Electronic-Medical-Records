@@ -8,8 +8,9 @@
 <div [formGroup]="formGroup">
     
   <h3>Respiratory Pattern</h3>
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Rhythm"
     [control]="rhythmFormControl"
     [options]="rhythmOptions"
@@ -17,10 +18,11 @@
     [(wnl)]="this.controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 
-  <assessment-input
+  <emr-input
     type="select"
+    [assessmentInput]="true"
     label="Quality"
     [control]="qualityFormControl"
     [options]="qualityOptions"
@@ -28,5 +30,5 @@
     [(wnl)]="this.controlList[1].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </assessment-input>
+  </emr-input>
 </div>

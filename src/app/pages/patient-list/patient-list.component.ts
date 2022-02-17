@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { User } from '../../interface/user.model';
 import { Patient } from '../../interface/patient.model';
 import { UserService } from 'src/app/services/user.service';
@@ -10,6 +10,7 @@ import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
+import { FileUploadDialogComponent } from 'src/app/component/file-upload-dialog/file-upload-dialog.component';
 
 @Component({
   selector: 'app-patient-list',
@@ -21,6 +22,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
+  
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
@@ -36,10 +38,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("UID", "uid",
       (element: User) => element.getId()),
     new TableColumn("Student Name", "studentName",
-      (element: User) => element.getLastFirstMiddle()),
+      (element: User) => element.getLastFirst()),
     new TableColumn("Student ID", "studentId",
       (element: User) => element.getStudentId())
   ];
+
+  // Used for importing users
+  importedStudents: string[] = [];
+  importErrors: string[] = [];
 
   constructor(private router: Router,
               private userService: UserService, 
@@ -79,6 +85,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   goToPatient(event: TableEvent) {
+    console.log(event)
     if(event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
       this.router.navigate(['/patient', patientId]);
@@ -107,13 +114,13 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   getPatients() {
-    this.currentUser.patients.forEach((patient) => {
-      this.patientService.getPatient(patient.id)
+    this.currentUser.patientIds.forEach((id) => {
+      this.patientService.getPatient(id)
         .subscribe(
           // Success
           (res) => {
             this.addPatient(res);
-            if(this.patients.length == this.currentUser.patients.length) {
+            if(this.patients.length == this.currentUser.patientIds.length) {
               this.isLoading = false;
             }
           },
@@ -129,10 +136,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
     // Put JSON data into JavaScript object
     Object.assign(this.currentUser, res.data());
     this.currentUser.setId(res.id);
-    this.currentUser.toJSObject();
 
     // Get each patient that the user has
-    if(this.currentUser.patients.length > 0) {
+    if(this.currentUser.patientIds.length > 0) {
       this.getPatients();
     }
     else {
@@ -152,7 +158,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   getAllStudents(){
     this.userService.getAllUsers().then(
       (res) => {
-        res.forEach(doc => 
+        res.forEach((doc: any) => 
           {
             this.addStudent(doc)
           })
@@ -168,7 +174,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     Object.assign(student, res.data())
 
     this.students.push(
-      new User(res.id, student.firstName, student.middleName, student.lastName, student.role, student.userID)
+      new User(res.id, student.email, student.firstName, student.lastName, student.role, student.userID)
     )
   }
 
@@ -183,5 +189,51 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
 
     console.log("assignPatient works!")
+  }
+
+  createStudents(studentListString: string) {
+    // Ignore first row, since first row is column headers
+    let newStudents = studentListString.split('\r').slice(1);
+    this.isLoading = true;
+    newStudents.forEach((studentString) => {
+      // Try to add data; if data is not valid, add to errors array
+      try {
+        let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
+        // Parameter order: id, email, first name, last name, role
+        let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
+                                "student");
+        if(!student.hasValidEmail()) {
+          throw new Error();
+        }
+
+        this.userService.createUser(student);
+      }
+      catch(e) {
+        this.importErrors.push(studentString)
+      }
+    })
+
+    this.isLoading = false;
+
+    // Display errors, if any
+    if(this.importErrors.length > 0) {
+      let errorString = this.importErrors.join("\n")
+      console.error("Could not import the following data:", errorString, 
+                    "\nVerify that your file is correctly formatted and that no data is missing.")
+      // TODO: make this a dialog box
+    }
+  }
+
+  openUploadStudentDialog() {
+    this.importErrors = [];
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '500px',
+      data: {title: "Import Students", fileResult: this.importedStudents}
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((result: string) => {
+      this.createStudents(result);
+    })
   }
 }

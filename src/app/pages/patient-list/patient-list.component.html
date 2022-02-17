@@ -37,13 +37,17 @@
         aria-label="View list of medications">
         Medication List
         </button>
+        <button mat-raised-button (click)="openUploadStudentDialog()"
+        aria-label="Upload students">
+        Upload students
+        </button>
       </div>
     </div>
 
     <div>
       <p class="table-subtitle">Patient List</p>
       <app-emr-table
-        *ngIf="currentUser.patients.length > 0; else noPatients"
+        *ngIf="currentUser.patientIds.length > 0; else noPatients"
         [tableData]="patients"
         [tableColumns]="patientColumns"
         [tableType]="'patient-list'"

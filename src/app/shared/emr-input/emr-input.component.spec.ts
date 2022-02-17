@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AssessmentInputComponent } from './assessment-input.component';
+import { AssessmentInputComponent } from './emr-input.component';
 
 describe('AssessmentInputComponent', () => {
   let component: AssessmentInputComponent;

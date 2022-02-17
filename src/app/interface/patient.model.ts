@@ -10,12 +10,11 @@ import { Appointment, appointments } from "../services/mar.service"; //@todo: Re
 
 
 export class Patient {
-  id: string;
+  id: string;           // id is used as MRN throughout app
   firstName: string;
   lastName: string;
   middleName: string | null;
   dateCreated: Timestamp;
-  isVisibleToStudents: boolean;
 
   // studentPatient identification values
   studentId: string;
@@ -47,7 +46,6 @@ export class Patient {
     this.middleName = "";
     this.dateCreated = Timestamp.fromDate(new Date());
     this.studentId = studentId ? studentId : "";
-    this.isVisibleToStudents = false;
     this.generalInfo = new GeneralInfo();
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
@@ -117,6 +115,10 @@ export class Patient {
 
   setStudentId(sid: string): void {
     this.studentId = sid;
+  }
+
+  setHeight(heightInches: number): void {
+    this.generalInfo.heightInches = heightInches;
   }
 
   toJSObject(): void {
