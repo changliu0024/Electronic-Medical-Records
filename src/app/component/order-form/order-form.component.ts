@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ProviderOrder } from '../../interface/provider-order';
+import { ProviderOrder } from '../../type/provider-order.type';
 import { Timestamp } from '@firebase/firestore';
 
 @Component({

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { User } from '../../interface/user.model';
+import { User } from '../../type/user.type';
 import { FormControl, Validators } from '@angular/forms';
 
 import { getFirestore, doc, setDoc } from "firebase/firestore"; //May want to create service for storing info to firestore

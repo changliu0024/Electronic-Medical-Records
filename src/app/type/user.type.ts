@@ -1,4 +1,8 @@
-import { Patient } from "./patient.model";
+/**
+ * User class
+ * 
+ * Represents a user for the application.
+ */
 
 export class User {
   id: string;
@@ -6,17 +10,15 @@ export class User {
   firstName: string;
   lastName: string;
   role: string; // permission level
-  userID: string;
   patientIds: string[]
 
   constructor(id?: string, email?: string, firstName?: string, lastName?: string,
-              role?: string, userID?: string) {
+              role?: string) {
     this.id = id ? id : "";
     this.email = email ? email : "";
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
-    this.role = role ? role : "student";
-    this.userID = userID ? userID : "1234123";
+    this.role = role ? role : "student";      // user objects default to "student" role
     this.patientIds = [];
   }
 
@@ -24,15 +26,11 @@ export class User {
     this.id = id;
   }
 
-  getStudentId() {
-    return this.userID
-  }
-
   getId() {
     return this.id;
   }
 
-  getLastFirst() {
+  getLastFirstName() {
     return this.lastName + ", " + this.firstName;
   }
 

@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { User } from '../../interface/user.model';
-import { Patient } from '../../interface/patient.model';
+import { User } from '../../type/user.type';
+import { Patient } from '../../type/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
-import { TableColumn } from 'src/app/interface/table-column.model';
+import { TableColumn } from 'src/app/type/table-column.type';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableEvent } from 'src/app/interface/table-action.model';
-import { FileUploadDialogComponent } from 'src/app/component/file-upload-dialog/file-upload-dialog.component';
+import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
+import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 
 @Component({
   selector: 'app-patient-list',
@@ -38,9 +38,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("UID", "uid",
       (element: User) => element.getId()),
     new TableColumn("Student Name", "studentName",
-      (element: User) => element.getLastFirst()),
-    new TableColumn("Student ID", "studentId",
-      (element: User) => element.getStudentId())
+      (element: User) => element.getLastFirstName()),
   ];
 
   // Used for importing users
@@ -174,7 +172,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     Object.assign(student, res.data())
 
     this.students.push(
-      new User(res.id, student.email, student.firstName, student.lastName, student.role, student.userID)
+      new User(res.id, student.email, student.firstName, student.lastName, student.role)
     )
   }
 
@@ -184,7 +182,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
       basic description: create studentPatients in the firebase
     */
     this.students.forEach(student => {
-      patient.setStudentId(student.userID) // Can use student.getUserId() to use uid value instead of student id number
+      patient.setStudentId(student.id) // Can use student.getUserId() to use uid value instead of student id number
       this.patientService.createStudentPatient(patient)
     })
 

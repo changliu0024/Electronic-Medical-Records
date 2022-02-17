@@ -1,5 +1,5 @@
 /**
- * emr-table.component.ts
+ * EmrTable component
  * 
  * Inspiration: https://stackblitz.com/edit/angular-reusable-table?file=src%2Fapp%2Fapp.component.ts
  * 
@@ -7,7 +7,7 @@
  *    o Columns
  *    o Data
  *    o Actions
- *    o Pagination (TODO)
+ *    o Pagination
  * 
  * The table assumes that input data is stored in an array [] object.
  */
@@ -16,8 +16,8 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
-import { TableAction, TableEvent } from 'src/app/interface/table-action.model';
-import { TableColumn } from 'src/app/interface/table-column.model';
+import { TableAction, TableEvent } from 'src/app/type/table-action.enum';
+import { TableColumn } from 'src/app/type/table-column.type';
 
 @Component({
   selector: 'app-emr-table',
@@ -28,20 +28,20 @@ export class EmrTableComponent implements OnInit {
 
   tableDataSource = new MatTableDataSource(([] as any[]));
   displayedColumns: string[] = [];
+  navAction: TableAction = new TableAction("Navigate", "navigate_next");
 
-  // Specifies the tables columns
+  // Specifies the table's columns
   @Input() tableColumns: TableColumn[] = [];
 
-  // Specifies the tables buttons in the actions column - actions should be handled
+  // Specifies the table's buttons in the actions column - actions should be handled
   //  by the parent component (see emitRowAction function for more detail)
   @Input() tableActions: TableAction[] = [];
-
-  navAction: TableAction = new TableAction("Navigate", "navigate_next");
 
   @Input() set tableData(data: any[]) {
     this.setTableDataSource(data);
   }
 
+  // Cosmetic inputs
   @Input() numbered: boolean = false;
   @Input() paginated: boolean = false;
 

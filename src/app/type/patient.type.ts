@@ -1,11 +1,18 @@
-import { SimPerson } from "./sim-person.model";
-import { MedicalCondition } from "./medical-condition.model";
-import { ProviderOrder } from "./provider-order";
-import { GeneralInfo } from "./general-info.model";
+/**
+ * Patient class
+ * 
+ * Used to represent a patient. Contains methods that help
+ * programmer interface with Patient object.
+ */
+
+import { SimPerson } from "./sim-person.type";
+import { MedicalCondition } from "./medical-condition.type";
+import { ProviderOrder } from "./provider-order.type";
+import { GeneralInfo } from "./general-info.type";
 import { Timestamp } from "firebase/firestore"; 
-import { Vital } from "./vitals.model";
-import { ProgressNotes } from './progress-notes.model';
-import { Assessment } from "./assessment.model";
+import { Vital } from "./vitals.type";
+import { ProgressNotes } from './progress-notes.type';
+import { Assessment } from "./assessment.type";
 import { Appointment, appointments } from "../services/mar.service"; //@todo: Remove this later
 
 
@@ -38,6 +45,9 @@ export class Patient {
 
   // Medical Appointments
   medApts: Appointment[];
+
+  // Profile picture URL
+  profilePicName?: string;
 
   constructor(id?: string, firstName?: string, lastName?: string, studentId?: string) {
     this.id = id ? id : "";
@@ -109,6 +119,10 @@ export class Patient {
     return "" + feet + "\'" + inches + "\""; 
   }
 
+  getProfilePicURL(): string {
+    return this.id + "/" + this.profilePicName;
+  }
+
   setId(id: string): void {
     this.id = id;
   }
@@ -119,6 +133,17 @@ export class Patient {
 
   setHeight(heightInches: number): void {
     this.generalInfo.heightInches = heightInches;
+  }
+
+  /**
+   * setProfilePicName
+   * 
+   * @param imgName name of the image used for the user's profile picture
+   * @description in Firebase, image paths are of the form <id>/profile.<jpg|png|gif>
+   * 
+   */
+  setProfilePicName(imgName: string) {
+    this.profilePicName = imgName;
   }
 
   toJSObject(): void {

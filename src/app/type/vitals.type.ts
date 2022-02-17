@@ -3,11 +3,11 @@ import { Timestamp } from "@firebase/firestore";
 export class Vital {
   date: Timestamp;    // primary key
   heartRate: number;
-  oxySat: number;
+  oxySat: number;     // oxygen saturation
   respirations: number;
   temp: number;
-  systolic: number;
-  diastolic: number;
+  systolic: number;   // systolic blood pressure
+  diastolic: number;  // diastolic blood pressure
   deleted: boolean;
 
   constructor(date?: Timestamp, heartRate?: number, oxySat?: number, respirations?: number, temp?: number, systolic?: number, diastolic?: number, deleted?: boolean) {

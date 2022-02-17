@@ -1,15 +1,15 @@
 /**
  * EMRInputComponent
  * 
- * Customizable input used for the nursing assessments tab. Input can be rendered
- * as a numerical input or select input. This component makes it simple to implement
- * an input paired with a "Within Normal Limits" checkbox, which when checked,
- * disables the input and fills it with a provided default value.
+ * Customizable input used throughout the app (but mostly for nursing assessments tab). 
+ * Input can be rendered as a numerical input or select input. 
+ * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox, 
+ * which when checked, disables the input and fills it with a provided default value.
  */
 
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { FormOption } from 'src/app/interface/form-option.model';
+import { FormOption } from 'src/app/type/form-option.type';
 
 @Component({
   selector: 'emr-input',
@@ -28,6 +28,7 @@ export class EmrInputComponent implements OnInit {
   // Label for user to read what input is for
   @Input() label: string = "";
 
+  // Hint that appears under the input box
   @Input() hint?: string;
 
   // Form control to get value for
@@ -36,17 +37,18 @@ export class EmrInputComponent implements OnInit {
   // Value that should be entered when "Within Normal Limits" is checked
   @Input() default: any;
 
-  /* Inputs for "number" type */
+  // Inputs for "number" type
   @Input() min: number = 0;
   @Input() max: number = 100;
 
-  /* Inputs for "select" or "checkbox" type */
+  // Option list for "select" or "checkbox" type
   @Input() options: FormOption[] = [];
 
   // Boolean that is used to toggle whether input is within normal limits (WNL).
   @Input() wnl: boolean = false;
 
-  @Output() wnlChange = new EventEmitter<boolean>(true);
+  // Event emitter that emits when the "WNL" checkbox is changed
+  @Output() wnlChange = new EventEmitter<boolean>();
 
   constructor() { }
 
@@ -61,7 +63,8 @@ export class EmrInputComponent implements OnInit {
   /**
    * toggleWNL
    * 
-   * Toggles the wnl property.
+   * Toggles the wnl property. Enables/disables input and autofills/clears
+   * default value depending on value of WNL checkbox.
    */
   toggleWNL() {
     if(this.type === "number" || this.type === "select") {

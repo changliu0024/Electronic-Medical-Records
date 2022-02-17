@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { Patient } from '../interface/patient.model';
+import { Patient } from '../type/patient.type';
+import { getStorage, ref, uploadBytes } from "firebase/storage";
 
 @Injectable({
   providedIn: 'root'
@@ -18,18 +19,32 @@ export class PatientService {
   }
 
   // Create
-  createPatient(patient: Patient) {
+  createPatient(patient: Patient, img?: File) {
     // Convert Patient object to a JSON object
     let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
 
+    if(img) {
+      patient.setProfilePicName(img.name);
+      const storage = getStorage();
+      const storageRef = ref(storage, patient.profilePicName);
+
+      uploadBytes(storageRef, img)
+        .then((snapshot) => {
+          console.log('Image uploaded successfully!');
+        })
+        .catch((error) => {
+          console.error("Error uploading image:", error);
+        });
+    }
+
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection('patients')
-      .doc(patient.id)
-      .set(obj)
-      .catch(e => {
-          console.log(e);
-    });
+    // this.db.collection('patients')
+    //   .doc(patient.id)
+    //   .set(obj)
+    //   .catch(e => {
+    //       console.log(e);
+    // });
   }
 
   // Update
