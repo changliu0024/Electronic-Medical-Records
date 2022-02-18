@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/type/form-option.type';
 
@@ -31,6 +31,7 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     this.controlList = [
       {control: "fallScale", default: 0,  wnl: false},
       {control: "mobility", default: "none" , wnl: false},
+      {control: "assistiveDevices", default: false, wnl: false}
     ];
   }
 
@@ -44,12 +45,20 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.controlList[1].default;
   }
 
+  get assistiveDevicesDefault() {
+    return this.controlList[2].default;
+  }
+
   get fallScaleFormControl(): FormControl {
     return this.formGroup.controls.fallScale as FormControl;
   }
 
   get mobilityFormControl(): FormControl {
     return this.formGroup.controls.mobility as FormControl;
+  }
+
+  get assistiveDevicesFormGroup(): FormGroup {
+    return this.formGroup.controls.assistiveDevices as FormGroup;
   }
 
 }

@@ -35,19 +35,25 @@
   <mat-hint *ngIf="hint">{{hint}}</mat-hint>
 </mat-form-field>
 
-<!-- <section *ngIf="type == 'checkbox'" formGroupName="groupName">
-  <h4>{{label}}</h4>
-    <p *ngFor="let option of options">
-      <mat-checkbox formControlName="{{option.value}}">
-        {{option.viewValue}}
-      </mat-checkbox>
-    </p>
-</section> -->
-
 <mat-form-field *ngIf="type == 'date'" appearance="fill">
   <mat-label>{{label}}</mat-label>
   <input matInput type="date" [formControl]="control">
   <mat-hint *ngIf="hint">{{hint}}</mat-hint>
 </mat-form-field>
 
-<mat-checkbox *ngIf="assessmentInput" [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">Within Normal Limits</mat-checkbox>
+<mat-checkbox *ngIf="assessmentInput && type!='checkbox'" [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">Within Normal Limits</mat-checkbox>
+
+<!-- Checkbox input -->
+<div *ngIf="assessmentInput && type=='checkbox'">
+  <h4>{{label}}:</h4>
+  <p>
+    <mat-checkbox [(ngModel)]="wnl" (ngModelChange)="toggleCheckboxWNL()">{{wnlLabel}}</mat-checkbox>
+  </p>
+    <section *ngIf="type == 'checkbox'" [formGroup]="group">
+    <p *ngFor="let option of options">
+      <mat-checkbox formControlName="{{option.value}}">
+        {{option.viewValue}}
+      </mat-checkbox>
+    </p>
+  </section>
+</div>
