@@ -79,6 +79,7 @@ import { PatientListDialogComponent } from './component/patient-list-dialog/pati
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
+import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -166,7 +167,8 @@ initializeApp(firebaseConfig);
     UniqueEntryValidatorDirective,
     PatientListDialogComponent,
     FileUploadDialogComponent,
-    EmrInputComponent
+    EmrInputComponent,
+    CardiovascularFormComponent
   ],
   providers: [
     AuthService,

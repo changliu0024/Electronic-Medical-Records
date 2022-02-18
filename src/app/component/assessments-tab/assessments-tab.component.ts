@@ -24,7 +24,11 @@ export class AssessmentsTabComponent implements OnInit {
   form = this.fb.group({
     // Cardiovascular
     cardiovascular: this.fb.group({
-
+      heartTones: this.fb.group({
+        pulsePattern: ['', Validators.required],
+        pulseQuality: ['', Validators.required],
+        rhythm: ['', Validators.required],
+      })
     }),
 
     // Respiratory
