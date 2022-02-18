@@ -76,17 +76,18 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     Object.assign(this.currentPatient, res.data());
     this.currentPatient.setId(res.id);
     this.currentPatient.toJSObject();
+    this.isLoading = false;
 
     // Get profile picture
-    const storage = getStorage();
-    getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
-      .then((url) => {
-        console.log(url)
-        this.isLoading = false;
-      })
-      .catch((error) => {
-        console.error("Error in loading profile picture:", error);
-      });
+    // const storage = getStorage();
+    // getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
+    //   .then((url) => {
+    //     console.log(url)
+    //     this.isLoading = false;
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error in loading profile picture:", error);
+    //   });
   }
 
   // Assumes update is pre-formatted for Firebase

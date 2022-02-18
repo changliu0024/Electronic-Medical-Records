@@ -29,8 +29,18 @@ export class AssessmentsTabComponent implements OnInit {
 
     // Respiratory
     respiratory: this.fb.group({
-      rhythm: ['', Validators.required],
-      quality: ['', Validators.required],
+      respiratoryPattern: this.fb.group({
+        rhythm: ['', Validators.required],
+        quality: ['', Validators.required],
+      }),
+      lungSounds: this.fb.group({
+        rul: ['', Validators.required],
+        rll: ['', Validators.required],
+        rml: ['', Validators.required],
+        lul: ['', Validators.required],
+        lll: ['', Validators.required],
+      }),
+      cough: ['', Validators.required],
     }),
 
     // Neurological
@@ -52,10 +62,21 @@ export class AssessmentsTabComponent implements OnInit {
 
     // Gastrointestinal
     gastrointestinal: this.fb.group({
+      bowelSounds: this.fb.group({
+        ruq: ['', Validators.required], // hypoactive, hyperactive, absent
+        rlq: ['', Validators.required],
+        luq: ['', Validators.required],
+        llq: ['', Validators.required],
+      }),
       dateLastBM: ['', Validators.required],
-      bowelSounds: ['', Validators.required],
-      emesis: ['', Validators.required],
-      stomaSiteColor: ['', Validators.required],
+      nausea: ['', Validators.required],  // yes, no
+      emesis: ['', Validators.required],  // small, medium, large
+      bowelControl: ['', Validators.required],  // continence, incontinence
+      ostomy: this.fb.group({
+        stomaSite: ['', Validators.required],  // pink, beefy red, pale, purple
+        output: ['', Validators.required],  // loose, watery, formed
+      }),
+      hemorrhoids: ['', Validators.required], // present, absent
     }),
     
     // Genitourinary

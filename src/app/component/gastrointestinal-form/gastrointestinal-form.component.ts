@@ -26,7 +26,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     new FormOption("large", "Large"),
   ]
 
-  stomaSiteColorOptions = [
+  stomaSiteOptions = [
     new FormOption("pink", "Pink"),
     new FormOption("beefy red", "Beefy red"),
     new FormOption("pale", "Pale"),
@@ -39,7 +39,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     this.controlList = [
       {control: "bowelSounds", default: "absent", wnl: false},
       {control: "emesis",default: "medium", wnl: false},
-      {control: "stomaSiteColor", default: "pink", wnl: false},
+      {control: "stomaSite", default: "pink", wnl: false},
     ];
 
     const currentYear = new Date().getFullYear();
@@ -50,21 +50,21 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   ngOnInit(): void {
   }
 
-  get bowelSoundsDefault() {
-    return this.controlList[0].default;
-  }
+  // get bowelSoundsDefault() {
+  //   return this.controlList[0].default;
+  // }
 
   get emesisDefault() {
     return this.controlList[1].default;
   }
 
-  get stomaSiteColorDefault() {
+  get stomaSiteDefault() {
     return this.controlList[2].default;
   }
 
-  get bowelSoundsFormControl(): FormControl {
-    return this.formGroup.controls.bowelSounds as FormControl;
-  }
+  // get bowelSoundsFormControl(): FormControl {
+  //   return this.formGroup.controls.bowelSounds as FormControl;
+  // }
 
   get dateLastBMFormControl(): FormControl {
     return this.formGroup.controls.dateLastBM as FormControl;
@@ -74,7 +74,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.formGroup.controls.emesis as FormControl;
   }
 
-  get stomaSiteColorFormControl(): FormControl {
-    return this.formGroup.controls.stomaSiteColor as FormControl;
+  get stomaSiteFormControl(): FormControl {
+    return this.formGroup.get('ostomy.stomaSite') as FormControl;
   }
 }
