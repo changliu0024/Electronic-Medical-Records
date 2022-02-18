@@ -89,6 +89,10 @@ export class AssessmentsTabComponent implements OnInit {
         odor: false
       }),
       urinaryPattern: ['', Validators.required],
+      foley: this.fb.group({
+        justification: [''],
+        securement: [''],
+      })
     }),
 
     // Psychosocial

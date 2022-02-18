@@ -28,6 +28,8 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     new FormOption("frequency", "Frequency"),
     new FormOption("nocturia", "Nocturia"),
     new FormOption("dysuria", "Dysuria"),
+    new FormOption("incontinence", "Incontinence"),
+    new FormOption("retention", "Retention"),
   ]
 
   constructor() { 

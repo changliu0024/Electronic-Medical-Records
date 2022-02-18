@@ -37,7 +37,10 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     super();
 
     this.controlList = [
-      {control: "bowelSounds", default: "absent", wnl: false},
+      // {control: "bowelSoundsRuq", default: "absent", wnl: true},
+      // {control: "bowelSoundsRlq", default: "absent", wnl: true},
+      // {control: "bowelSoundsLuq", default: "absent", wnl: true},
+      {control: "bowelSoundsLlq", default: "absent", wnl: true},
       {control: "emesis",default: "medium", wnl: false},
       {control: "stomaSite", default: "pink", wnl: false},
     ];
