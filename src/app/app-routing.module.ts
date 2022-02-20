@@ -10,12 +10,14 @@ import { CreatePatientComponent } from './pages/create-patient/create-patient.co
 
 // Required components for routing services to be activated
 import { LoginComponent } from './pages/login/login.component';
-import { UserProfileComponent } from './admin/user-profile/user-profile.component';
+import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 
 // Import canActivate guards
 import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
+import { ChangePasswordComponent } from './pages/change-password/change-password.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 // TODO: remove flag
 let devMode = false;
@@ -23,6 +25,8 @@ let devMode = false;
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
+    { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
     { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
     { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },

@@ -4,7 +4,7 @@
 <mat-accordion>
   <app-expansion-panel
     title="Cardiovascular">
-    <p>Hello</p>
+    <app-cardiovascular-form [formGroup]="cardiovascularFormGroup"></app-cardiovascular-form>
   </app-expansion-panel>
 
   <app-expansion-panel
@@ -49,3 +49,5 @@
 
   <button mat-raised-button color="accent" (click)="onSubmit()">Add Assessment</button>
 </mat-accordion>
+
+{{ form.value | json }}

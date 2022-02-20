@@ -1,0 +1,57 @@
+/**
+ * Forgot Password page
+ * 
+ * Initially displays a card with an email form. The email form, when submitted,
+ * sends an email containing a link to reset the user's password (if the email)
+ * is linked to an account. After the submit button is clicked, another card will
+ * replace the email form with directions for resetting the password.
+ */
+
+import { Component, OnInit } from '@angular/core';
+import { FormControl, Validators } from '@angular/forms';
+import { getAuth, sendPasswordResetEmail } from "firebase/auth";
+
+@Component({
+  selector: 'app-forgot-password',
+  templateUrl: './forgot-password.component.html',
+  styleUrls: ['./forgot-password.component.scss']
+})
+export class ForgotPasswordComponent implements OnInit {
+
+  email = new FormControl('', [Validators.required, Validators.email]);
+
+  // Boolean for error messages
+  invalidEmail = false;
+
+  // Boolean to control what card is displayed
+  emailSent = false;
+  noEmailExists = false;
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+  onSubmit() {
+    // Check for errors
+    if(!this.email.valid) {
+      this.invalidEmail = true;
+      this.noEmailExists = false;
+    }
+    else {
+      this.sendEmail();
+    }
+  }
+
+  sendEmail() {
+    const auth = getAuth();
+    sendPasswordResetEmail(auth, this.email.value)
+      .then(() => {
+        this.emailSent = true;
+      })
+      .catch((error) => {
+        this.invalidEmail = false;
+        this.noEmailExists = true;
+      });
+  }
+}

@@ -42,11 +42,11 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   }
 
   get rhythmFormControl(): FormControl {
-    return this.formGroup.controls.rhythm as FormControl;
+    return this.formGroup.get("respiratoryPattern.rhythm") as FormControl;
   }
 
   get qualityFormControl(): FormControl {
-    return this.formGroup.controls.quality as FormControl;
+    return this.formGroup.get("respiratoryPattern.quality") as FormControl;
   }
 
 }

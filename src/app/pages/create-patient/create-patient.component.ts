@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Patient } from 'src/app/type/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
-import { Timestamp } from '@firebase/firestore';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Router } from '@angular/router';
 

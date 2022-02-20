@@ -1,3 +1,8 @@
+<p>
+  WDL: No constipation, diarrhea or nausea. BM brown and formed. 
+  BS present and active. Full bowel control. Abdomen not tender to palpation.
+</p>
+
 <mat-checkbox
   [checked]="allWNL"
   [indeterminate]="someWNL()"
@@ -6,7 +11,7 @@
 </mat-checkbox>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
+  <!-- <emr-input
     type="select"
     [assessmentInput]="true"
     label="Bowel Sounds"
@@ -16,7 +21,7 @@
     [(wnl)]="controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
     >
-  </emr-input>
+  </emr-input> -->
 
   <mat-form-field appearance="fill">
     <mat-label>Date of Last Bowel Movement</mat-label>
@@ -40,10 +45,10 @@
   <emr-input
     type="select"
     [assessmentInput]="true"
-    label="Stoma Site Color"
-    [control]="stomaSiteColorFormControl"
-    [options]="stomaSiteColorOptions"
-    [default]="stomaSiteColorDefault"
+    label="Stoma Site"
+    [control]="stomaSiteFormControl"
+    [options]="stomaSiteOptions"
+    [default]="stomaSiteDefault"
     [(wnl)]="controlList[2].wnl"
     (wnlChange)="updateAllWNL()"
     >
