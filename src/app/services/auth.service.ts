@@ -47,7 +47,9 @@ export class AuthService {
 
       result.then((value: UserCredential) => {
         this.isLoggedIn = true;
-        // Route the user to different pages depending on if this is their first sign-in
+
+        // If this is user's first sign-in, route to change-password component.
+        // Otherwise, route to their patient list.
         if(auth.currentUser?.metadata.lastSignInTime) {
           this.router.navigateByUrl('/patients');
         }
@@ -89,18 +91,6 @@ export class AuthService {
     });
   }
 
-  // login(email: string, password: string) {
-  //   const auth = getAuth();
-  //   const result = signInWithEmailAndPassword(auth, email, password)
-
-  //   result.then(value => {
-  //     console.log('Nice, it worked!');
-  //   })
-  //     .catch(err => {
-  //       console.log('Something went wrong: ', err.message);
-  //     });
-  // }
-
   emailSignup(email: string, password: string) {
     const auth = getAuth();
     const result = createUserWithEmailAndPassword(auth, email, password);
@@ -116,27 +106,6 @@ export class AuthService {
       });
   }
 
-  // async googleLogin() {
-  //   const auth = getAuth();
-  //   const provider = new GoogleAuthProvider();
-
-  //   try {
-  //     const value = await signInWithPopup(auth, provider);
-  //     console.log('Success', value),
-  //       this.router.navigateByUrl('/patients');
-  //   } catch (error) {
-  //     console.log('Something went wrong: ', error);
-  //   }
-  // }
-
-  // logout() {
-  //   const auth = getAuth();
-  //   const result = signOut(auth)
-
-  //   result.then(() => {
-  //     this.router.navigate(['/']);
-  //   });
-  // }
 
   // ------ code below from tutorial in Teams, Resources Channel -------------
   // userData: any;
