@@ -17,7 +17,7 @@ import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
-import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 // TODO: remove flag
 let devMode = false;
@@ -25,7 +25,7 @@ let devMode = false;
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-    { path: 'reset-password', component: ResetPasswordComponent },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
     { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
     { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
     { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },

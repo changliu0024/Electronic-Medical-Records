@@ -26,7 +26,7 @@ export class ChangePasswordComponent implements OnInit {
   onSubmit() {
     this.passwordsMatch = this.password.value === this.retypedPassword.value;
 
-    if(this.passwordsMatch) {
+    if(this.passwordsMatch && this.password.valid) {
       // Get current user information
       const auth = getAuth();
       const user = auth.currentUser;

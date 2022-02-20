@@ -79,7 +79,7 @@ import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-uplo
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
 import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
-import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 
 // Firebase DB configuration
@@ -170,7 +170,7 @@ initializeApp(firebaseConfig);
     FileUploadDialogComponent,
     EmrInputComponent,
     CardiovascularFormComponent,
-    ResetPasswordComponent,
+    ForgotPasswordComponent,
     ChangePasswordComponent
   ],
   providers: [

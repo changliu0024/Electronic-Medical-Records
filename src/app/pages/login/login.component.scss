@@ -1,58 +1,43 @@
 .wrapper {
   justify-content: center;
-  // height: calc(100vh - 65px);
 }
 
-.login-text {
+.title-text {
   font-size: large;
 }
+
 mat-card {
-  padding: 10%;
-}
-#login-form {
+  padding: 5%;
+  height: fit-content;
+  width: fit-content;
   text-align: center;
-  justify-content: space-between;
-}
-
-#login-form .mat-form-field {
-  width: 75%;
-  margin-bottom: 2%;
-}
-
-button {
-  padding: 0.5em;
-  width: 51%;
-  cursor: pointer;
-  margin-bottom: 15px;
-  font-size: 1.3em;
-  white-space: pre-wrap !important;
-}
-
-.email {
-  background: #ececec;
-  background-size: 25px;
-}
-
-#create-account-txt {
-  text-align: center;
-  display: block;
-  margin: 15px 0;
-}
-
-.auth-btn {
-  background: #3b8598;
-  color: white;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .error-msg {
   color: red;
 }
 
-// input.input-txt {
-//   background: #fff !important;
-//   padding: 0.5em 1em;
-//   font-size: 1.3em;
-//   border: 1px solid #bbbbbb;
-//   width: 90%;
-//   margin-bottom: 1em;
+button {
+  padding: 0.5em;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-size: 1.3em;
+}
+
+.forgot-password-text {
+  text-align: center;
+  display: block;
+}
+
+
+
+
+// .text {
+//   text-align: center;
+//   display: block;
+//   margin: 15px 0;
 // }

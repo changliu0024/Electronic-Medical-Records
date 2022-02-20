@@ -17,6 +17,8 @@ export class LoginComponent implements OnInit {
   
   constructor(private auth: AuthService) { }
 
+  ngOnInit(): void { }
+
   getEmailErrorMessage() {
     if(this.email.hasError('required')) {
       return 'You must enter an email.';
@@ -29,10 +31,6 @@ export class LoginComponent implements OnInit {
       return 'You must enter a password';
     }
     return "Invalid password."
-  }
-
-  ngOnInit(): void {
-    
   }
 
   guestLogin() {
