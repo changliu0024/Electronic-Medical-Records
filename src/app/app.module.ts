@@ -27,8 +27,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UserLoginComponent } from './admin/user-login/user-login.component';
-import { UserProfileComponent } from './admin/user-profile/user-profile.component';
+import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { LoginComponent } from './pages/login/login.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
@@ -41,7 +40,7 @@ import { OrderFormComponent } from './component/order-form/order-form.component'
 import { DxSchedulerModule } from 'devextreme-angular'; 
 
 // Auth service
-import { AuthService } from "./auth/service/auth.service";
+import { AuthService } from './services/auth.service';
 
 // Import canActivate guards
 import { AuthGuard } from "./auth/guard/auth.guard";
@@ -80,6 +79,8 @@ import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-uplo
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
 import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -92,6 +93,7 @@ const firebaseConfig = {
   appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
   measurementId: "G-RKYF0QG1YN"
 };
+
 // Initialize firebase
 initializeApp(firebaseConfig);
 
@@ -135,7 +137,6 @@ initializeApp(firebaseConfig);
     AppComponent,
     MainNavComponent,
     LoginComponent,
-    UserLoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
     PatientDashboardComponent,
@@ -168,7 +169,9 @@ initializeApp(firebaseConfig);
     PatientListDialogComponent,
     FileUploadDialogComponent,
     EmrInputComponent,
-    CardiovascularFormComponent
+    CardiovascularFormComponent,
+    ResetPasswordComponent,
+    ChangePasswordComponent
   ],
   providers: [
     AuthService,

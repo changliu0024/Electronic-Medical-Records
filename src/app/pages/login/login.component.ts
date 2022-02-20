@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-// import { AuthService } from 'src/app/services/auth.service';
 import { FormControl, Validators } from '@angular/forms';
-import { AuthService } from 'src/app/auth/service/auth.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -9,24 +8,27 @@ import { AuthService } from 'src/app/auth/service/auth.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  constructor(private auth: AuthService) { }
 
   email = new FormControl('', [Validators.required, Validators.email]);
-  password = new FormControl('', [Validators.required, Validators.min(3)]);
+  password = new FormControl('', [Validators.required]);
   hide = true;
 
+  invalidLogin = false;
+  
+  constructor(private auth: AuthService) { }
+
   getEmailErrorMessage() {
-    if (this.email.hasError('required')) {
-      return 'You must enter a value';
+    if(this.email.hasError('required')) {
+      return 'You must enter an email.';
     }
-    return this.email.hasError('email') ? 'Not a valid email' : '';
+    return this.email.hasError('email') ? 'Not a valid email.' : '';
   }
 
   getPasswordErrorMessage() {
     if (this.password.hasError('required')) {
-      return 'You must enter a value';
+      return 'You must enter a password';
     }
-    return this.password.hasError('password') ? 'Not a valid length' : '';
+    return "Invalid password."
   }
 
   ngOnInit(): void {
@@ -34,10 +36,16 @@ export class LoginComponent implements OnInit {
   }
 
   guestLogin() {
-    this.auth.guestLogin();
+    this.auth.login("admin@gmail.com", "111111")
+    .catch((error) => {
+      this.invalidLogin = true;
+    })
   }
 
   login() {
-    this.auth.login(this.email.value, this.password.value);
+    this.auth.login(this.email.value, this.password.value)
+    .catch((error) => {
+      this.invalidLogin = true;
+    })
   }
 }

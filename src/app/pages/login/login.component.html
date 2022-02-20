@@ -19,12 +19,13 @@
           <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
         </button>
       </mat-form-field>
+      <div *ngIf="invalidLogin"><p class="error-msg">Invalid email or password!</p></div>
       <!-- various buttons for logging in -->
-      <button mat-raised-button color="primary" routerLink="/patients" (click)="login()">Login</button>
-      <button mat-flat-button color="accent" routerLink="/patients" (click)="guestLogin()">Login as Guest</button>
+      <button mat-raised-button color="primary" (click)="login()">Login</button>
+      <button mat-flat-button color="accent" (click)="guestLogin()">Login as Guest</button>
       <!-- <button mat-stroked-button color="warn" (click)="login()" class="google">Login or Signup With Google</button> -->
       <a routerLink="/registration" routerLinkActive="active" id="create-account-txt">No account? <strong>Create one here</strong></a>
-      <a routerLink="/password-reset" routerLinkActive="active" id="forgot-password-txt"><strong>Forgot Password</strong></a>
+      <a routerLink="/reset-password" routerLinkActive="active" id="forgot-password-txt"><strong>Forgot Password</strong></a>
     </mat-card>
   </div>
 </div>
