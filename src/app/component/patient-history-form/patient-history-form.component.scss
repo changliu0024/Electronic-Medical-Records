@@ -1,0 +1,17 @@
+mat-panel-title {
+  font-family: Helvetica;
+  font-weight: 600;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: row;
+  // flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+.info-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
