@@ -24,7 +24,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
-  // Provider order table configurations
+  // Patient table configurations
   public patientColumns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
@@ -32,6 +32,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     (element: Patient) => element.getLastFirstMiddle())
   ];
 
+  // Student table configuration
   public studentColumns: TableColumn[] = [
     new TableColumn("UID", "uid",
       (element: User) => element.getId()),
@@ -78,10 +79,35 @@ export class PatientListComponent extends PageComponent implements OnInit {
     });
   }
 
+  // For master patient data
   goToPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
-      this.router.navigate(['/patient', patientId]);
+      this.router.navigate(['/patient', "patients", patientId]);
+    }
+    else{
+      console.error("Error in navigating to patient: event is not category 'Navigate")
+    }
+  }
+
+  // For nurse specific patient
+  goToStudentPatient(event: TableEvent) {
+    if(event.action.name == ActionName.Navigate) {
+      let studentId = event.data  // id is passed from emr-table
+      console.log(studentId)
+
+      // Retrieve patient document linked to the uID
+      this.patientService.getStudentPatientbyId(studentId as any).then(
+        (res) => {
+          res.forEach(doc => 
+            {
+              this.router.navigate(['/patient', "studentPatients", doc.id]);
+            })
+        },
+        (err) => {
+          console.log(err);
+        }
+      )
     }
     else{
       console.error("Error in navigating to patient: event is not category 'Navigate")
@@ -108,7 +134,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   getPatients() {
     this.currentUser.patients.forEach((patient) => {
-      this.patientService.getPatient(patient.id)
+      // TODO: Change hard-coded "patients" to more flexible variable
+      this.patientService.getPatient(patient.id, "patients")
         .subscribe(
           // Success
           (res) => {
@@ -143,9 +170,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
   addPatient(res: any) {
     let patient = new Patient();
     Object.assign(patient, res.data());
+    patient.setId(res.id)
 
     this.patients.push(
-      new Patient(res.id, patient.firstName, patient.lastName)
+      patient
     );
   }
 
@@ -178,8 +206,21 @@ export class PatientListComponent extends PageComponent implements OnInit {
       basic description: create studentPatients in the firebase
     */
     this.students.forEach(student => {
-      patient.setStudentId(student.userID) // Can use student.getUserId() to use uid value instead of student id number
-      this.patientService.createStudentPatient(patient)
+      // Checks for student having a patient assigned before
+      this.patientService.getStudentPatientbyId(student.getId()).then(
+        res => {
+          // If not assigned
+          if(res.empty) {
+            patient.setStudentId(student.getId()) // getStduentId() for studentId, getId() for uid
+            this.patientService.createStudentPatient(patient)
+          }
+          // If assigned 
+          else {
+            alert("student " + student.getLastFirstMiddle() + " already has patient assigned")
+          }
+        }
+      )
+
     })
 
     console.log("assignPatient works!")

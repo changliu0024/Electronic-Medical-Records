@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Patient } from '../interface/patient.model';
+import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
 
 @Injectable({
   providedIn: 'root'
@@ -10,9 +11,10 @@ export class PatientService {
   constructor(private db: AngularFirestore) { }
 
   // Read full patient information
-  getPatient(id: string) {
+  getPatient(id: string, col: string) {
+    // col for specific collections (patients || studentPatients)
     return this.db
-            .collection("patients")
+            .collection(col)
             .doc(id)
             .get()
   }
@@ -41,6 +43,19 @@ export class PatientService {
     } catch (e) {
       console.log(e);
     }
+  }
+
+  // Find studentPatient specific for a student
+  async getStudentPatientbyId(id: string) {
+    const db = getFirestore();
+
+    // query(collectionReference, condition)
+    // Goes through studentpatients collection and find a patient assigned to a specific user
+    const q = query(collection(db, "studentPatients"), where("studentId", "==", id));
+
+    const querySnapshot = await getDocs(q);
+
+    return querySnapshot
   }
 
   createStudentPatient(patient: Patient) {

@@ -24,7 +24,7 @@ const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
     { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
-    { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
+    { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },
     { path: 'medications', component: MedicationListComponent},
     { path: 'registration', component: UserRegistrationComponent},

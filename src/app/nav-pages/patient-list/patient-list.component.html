@@ -55,6 +55,7 @@
         [tableData]="students"
         [tableColumns]="studentColumns"
         [tableType]="'patient-list'"
+        (rowAction)="goToStudentPatient($event)"
       >  
       </app-emr-table>
       <ng-template #noPatients>
