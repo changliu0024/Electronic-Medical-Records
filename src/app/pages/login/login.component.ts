@@ -33,6 +33,12 @@ export class LoginComponent implements OnInit {
     return "Invalid password."
   }
 
+  handleKeyUp(event: any) {
+    if(event.keyCode == 13) {
+      this.login();
+    }
+  }
+
   guestLogin() {
     this.auth.login("admin@gmail.com", "111111")
     .catch((error) => {

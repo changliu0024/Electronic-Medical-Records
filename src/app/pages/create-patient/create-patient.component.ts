@@ -32,6 +32,7 @@ export class CreatePatientComponent implements OnInit {
       weight: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
       heightFeet: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)]],
       heightInches: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)]],
+      isolation: ['', Validators.required]
     }),
 
     // Interdisciplinary team
@@ -126,6 +127,10 @@ export class CreatePatientComponent implements OnInit {
 
   get heightInchesFormControl(): FormControl {
     return this.newPatientForm.get('generalInfo.heightInches') as FormControl;
+  }
+
+  get isolationFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.isolation') as FormControl;
   }
 
 }

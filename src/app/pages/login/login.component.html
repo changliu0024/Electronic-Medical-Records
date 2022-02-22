@@ -4,7 +4,8 @@
     <p class="title-text"><strong>Username</strong></p>
     <mat-form-field appearance="fill">
       <mat-label>Enter your Calvin email</mat-label>
-      <input matInput placeholder="abc123@students.calvin.com" [formControl]="email">
+      <input matInput placeholder="abc123@students.calvin.com" [formControl]="email"
+        (keyup)="handleKeyUp($event)">
       <!-- <mat-error *ngIf="email.invalid">{{getEmailErrorMessage()}}</mat-error> -->
     </mat-form-field>
 
@@ -12,7 +13,8 @@
     <p class="title-text"><strong>Password</strong></p>
     <mat-form-field appearance="fill">
       <mat-label>Enter your password</mat-label>
-      <input matInput [type]="hide ? 'password' : 'text'" [formControl]="password">
+      <input matInput [type]="hide ? 'password' : 'text'" [formControl]="password"
+        (keyup)="handleKeyUp($event)">
       <!-- <mat-error *ngIf="password.invalid">{{getPasswordErrorMessage()}}</mat-error> -->
       <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
         [attr.aria-pressed]="hide">
