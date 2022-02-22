@@ -21,6 +21,13 @@ import { Assessment } from 'src/app/type/assessment.type';
 })
 export class AssessmentsTabComponent implements OnInit {
 
+  /**
+   * Overarching nursing assessment form
+   * 
+   * Notes:
+   *  o Checkbox forms should not include a "WNL" option; the "WNL" option will be
+   *    implemented on its own in the emr-input component.
+   */
   form = this.fb.group({
     // Cardiovascular
     cardiovascular: this.fb.group({
@@ -87,7 +94,6 @@ export class AssessmentsTabComponent implements OnInit {
     genitourinary: this.fb.group({
       urineColor: ['', Validators.required],
       urineCharacteristics: this.fb.group({
-        clear: false,
         cloudy: false,
         sediment: false,
         odor: false

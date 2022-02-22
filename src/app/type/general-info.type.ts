@@ -12,6 +12,7 @@ export class GeneralInfo {
   sex: string;
   weight: number;
   heightInches: number;
+  isolation: string;
 
   constructor() {
     this.codeStatus = "";
@@ -19,5 +20,6 @@ export class GeneralInfo {
     this.sex = "";
     this.weight = 0;
     this.heightInches = 0;
+    this.isolation = "";
   }
 }

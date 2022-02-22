@@ -113,6 +113,10 @@ export class Patient {
     };
   }
 
+  getIsolation(): string {
+    return this.generalInfo.isolation;
+  }
+
   getHeightString(): string {
     let feet = Math.floor(this.generalInfo.heightInches / 12);
     let inches = this.generalInfo.heightInches % feet;
