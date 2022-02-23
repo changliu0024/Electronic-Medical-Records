@@ -14,7 +14,6 @@ export class MainNavComponent implements OnInit {
   }
 
   logout() {
-    // this.auth.googleLogin();
     this.auth.logout();
   }
 }

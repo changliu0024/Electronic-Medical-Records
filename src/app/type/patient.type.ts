@@ -13,7 +13,7 @@ import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
 import { Assessment } from "./assessment.type";
-import { Appointment, appointments } from "../services/mar.service"; //@todo: Remove this later
+import { Appointment } from "./appointment.type";
 
 
 export class Patient {
@@ -64,8 +64,7 @@ export class Patient {
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
-    this.medApts = appointments;
-    
+    this.medApts = [];
   }
 
   getId() {
@@ -76,7 +75,7 @@ export class Patient {
     return this.studentId;
   }
 
-  getLastFirstMiddle() {
+  getLastFirstMiddleName() {
     return this.middleName ? 
             this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
             this.lastName + ", " + this.firstName;
@@ -178,9 +177,7 @@ export class Patient {
     })
 
     this.medApts = this.medApts.map((apt) => {
-      return new Appointment(apt.medID,
-                              apt.startDate,
-                              apt.endDate);
+      return new Appointment(apt.medId, apt.dosage, apt.startDate as Timestamp, apt.endDate as Timestamp);
     })
   }
 }

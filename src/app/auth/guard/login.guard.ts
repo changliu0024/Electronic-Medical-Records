@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
 export class LoginGuard implements CanActivate {
 
   constructor(
-    public authService: AuthService,
+    public auth: AuthService,
     public router: Router
   ) { }
 
@@ -22,17 +22,11 @@ export class LoginGuard implements CanActivate {
     return this.checkLogin(url);
   }
 
-  // TODO: ensure user cannot see login page if they are signed in; we should
-  // redirect to the PatientList screen
   checkLogin(url: string): boolean | UrlTree {
-    if (this.authService.isLoggedIn) { return false; }
+    if (this.auth.isLoggedIn) { 
+      return false; 
+    }
     return true;
-
-    // Store the attempted URL for redirecting
-    this.authService.redirectUrl = url;
-
-    // Redirect to the PatientList page
-    return this.router.parseUrl('/patients');
   }
   
 }

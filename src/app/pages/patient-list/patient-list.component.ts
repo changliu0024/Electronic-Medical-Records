@@ -31,7 +31,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
-    (element: Patient) => element.getLastFirstMiddle())
+    (element: Patient) => element.getLastFirstMiddleName())
   ];
 
   public studentColumns: TableColumn[] = [

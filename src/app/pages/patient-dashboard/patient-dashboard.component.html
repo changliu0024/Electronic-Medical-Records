@@ -32,7 +32,7 @@
         <div class="patient-headshot">
         </div>
         <img src="" id="profile"/>
-        <mat-card-title>{{ currentPatient.getLastFirstMiddle() }}
+        <mat-card-title>{{ currentPatient.getLastFirstMiddleName() }}
         </mat-card-title>
       </mat-card-header>
       <mat-card-content class="snapshot-content">
@@ -89,6 +89,9 @@
         </mat-tab>
         <mat-tab label="MAR"><app-mar-tab
           [apts]="currentPatient.medApts"
+          userRole="student"
+          [patientName]="currentPatient.getLastFirstMiddleName()"
+          [patientId]="currentPatient.id"
           (updatePatientEvent)="updateCurrentPatient($event)"
           >
         </app-mar-tab></mat-tab>

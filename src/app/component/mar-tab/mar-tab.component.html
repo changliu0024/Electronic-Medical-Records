@@ -1,35 +1,57 @@
-<!-- <table mat-table [dataSource]="data">
-    <ng-container matColumnDef="drug">
-        <th mat-header-cell *matHeaderCellDef> Medication Name </th>
-        <td mat-cell *matCellDef="let datum">{{datum.medicationName}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="info">
-        <th mat-header-cell *matHeaderCellDef> Dosage </th>
-        <td mat-cell *matCellDef="let datum">{{datum.dosage}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="doctor">
-        <th mat-header-cell *matHeaderCellDef> Prescribing Physician </th>
-        <td mat-cell *matCellDef="let datum">{{datum.phys}}</td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="columns"></tr>
-    <tr mat-row *matRowDef="let row; columns: columns"></tr>
-</table> -->
 <div class="mar-wrapper">
-    <dx-scheduler id="scheduler"
+
+  <!-- <button mat-raised-button (click)="openDialog()">Verify Patient</button> -->
+  <!-- for student views -->
+  <dx-scheduler *ngIf="true" id="scheduler"
     [dataSource]="apts"
-        textExpr="medID"
-        allDayExpr="dayLong"
-        recurrenceRuleExpr="recurrence"
+    textExpr="medID"
+    allDayExpr="dayLong"
+    recurrenceRuleExpr="recurrence"
     [startDayHour]="7"
     [(currentDate)]="currentDate"
-        currentView="week"
+    currentView="week"
     [showCurrentTimeIndicator]="showCurrentTimeIndicator"
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
-        >
-        <!-- Configuration goes here -->
-    </dx-scheduler>
-</div>
+    (onAppointmentClick)="overrideDefaultStudentPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultStudentPopup($event)"
+  >
+    <!-- Configuration goes here -->
+    <dxo-editing
+      #editingOptions
+      [allowAdding]="false"
+      [allowDeleting]="false"
+      [allowUpdating]="false"
+      [allowResizing]="false"
+      [allowDragging]="false"
+    ></dxo-editing>
+  </dx-scheduler>
 
+  <!-- admin view -->
+  <dx-scheduler *ngIf="false" id="scheduler"
+    [dataSource]="apts"
+    textExpr="medID"
+    allDayExpr="dayLong"
+    recurrenceRuleExpr="recurrence"
+    [startDayHour]="7"
+    [(currentDate)]="currentDate"
+    currentView="week"
+    [showCurrentTimeIndicator]="showCurrentTimeIndicator"
+    [shadeUntilCurrentTime]="shadeUntilCurrentTime"
+    (onAppointmentClick)="overrideDefaultAdminPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultAdminPopup($event)"
+  >
+    <!-- Configuration goes here -->
+    <dxo-editing
+        #editingOptions
+        [allowAdding]="true"
+        [allowDeleting]="true"
+        [allowUpdating]="true"
+        [allowResizing]="true"
+        [allowDragging]="true"
+    ></dxo-editing>
+    <div *dxTemplate="let model of 'appointment-template'">
+        <!--in theory, you start customizing what goes in the scheduler here. It's all listed in the tutorials.
+            Here's a link to the exact one we were using: https://js.devexpress.com/Demos/WidgetsGallery/Demo/Scheduler/CustomTemplates/Angular/Light/-->
+    </div>
+  </dx-scheduler>
+</div>
