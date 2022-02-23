@@ -22,6 +22,13 @@ export class Appointment {
     this.administered = true;
   }
 
+  getBackgroundColor() {
+    if(this.administered) {
+      return "#DDDDDD"
+    }
+    return "#3F51B5"
+  }
+
   fromFirebase() {
     this.startDate = (this.startDate as Timestamp).toDate();
     this.endDate = (this.endDate as Timestamp).toDate();

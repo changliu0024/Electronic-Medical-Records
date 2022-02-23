@@ -1,10 +1,17 @@
 <div class="mar-wrapper">
 
+  <mat-progress-spinner
+    *ngIf="isLoading"
+    class="loading-indicator"
+    [mode]="mode"
+    [value]="value">
+  </mat-progress-spinner>
+
   <!-- <button mat-raised-button (click)="openDialog()">Verify Patient</button> -->
   <!-- for student views -->
-  <dx-scheduler *ngIf="true" id="scheduler"
+  <dx-scheduler *ngIf="true && !isLoading" id="scheduler"
     [dataSource]="apts"
-    textExpr="medID"
+    textExpr="medId"
     allDayExpr="dayLong"
     recurrenceRuleExpr="recurrence"
     [startDayHour]="7"
@@ -14,6 +21,7 @@
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
     (onAppointmentClick)="overrideDefaultStudentPopup($event)"
     (onAppointmentDblClick)="overrideDefaultStudentPopup($event)"
+    (onAppointmentRendered)="renderAppointment($event)"
   >
     <!-- Configuration goes here -->
     <dxo-editing
@@ -29,7 +37,7 @@
   <!-- admin view -->
   <dx-scheduler *ngIf="false" id="scheduler"
     [dataSource]="apts"
-    textExpr="medID"
+    textExpr="medId"
     allDayExpr="dayLong"
     recurrenceRuleExpr="recurrence"
     [startDayHour]="7"

@@ -22,6 +22,7 @@ export class Patient {
   lastName: string;
   middleName: string | null;
   dateCreated: Timestamp;
+  currentDate: Timestamp; // used to build all other times around a set time
 
   // studentPatient identification values
   studentId: string;
@@ -55,6 +56,7 @@ export class Patient {
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = Timestamp.fromDate(new Date());
+    this.currentDate = Timestamp.fromDate(new Date());
     this.studentId = studentId ? studentId : "";
     this.generalInfo = new GeneralInfo();
     this.interdisciplinaryTeam = [];
@@ -79,6 +81,14 @@ export class Patient {
     return this.middleName ? 
             this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
             this.lastName + ", " + this.firstName;
+  }
+
+  getCurrentDateAsDate(): Date {
+    return this.currentDate.toDate();
+  }
+
+  getCurrentDateAsTimestamp(): Timestamp {
+    return this.currentDate;
   }
 
   getCodeStatus(): string {

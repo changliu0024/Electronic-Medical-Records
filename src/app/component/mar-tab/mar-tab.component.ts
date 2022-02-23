@@ -10,6 +10,7 @@ import { Medication } from 'src/app/type/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
 import { VerifyPatientDialog } from 'src/app/shared/verify-patient-dialog/verify-patient-dialog.component';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 export interface DialogData {
   patientName: string;
@@ -25,14 +26,18 @@ export interface DialogData {
 })
 export class MarTabComponent extends TabComponent implements OnInit {
 
-  // currentDate is s|n|D because there will be compilation errors
-  // if it is only Date. No idea why; maybe TypeScript issue?
-  currentDate : string|number|Date = new Date();
+  isLoading = true;
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
+
   showCurrentTimeIndicator : boolean = true;
   shadeUntilCurrentTime : boolean = true;
 
   medications: Medication[] = [];
 
+  // currentDate is s|n|D because there will be compilation errors
+  // if it is only Date. No idea why; maybe TypeScript issue?
+  @Input() currentDate : string|number|Date = new Date();
   @Input() apts: Appointment[] = [];
   @Input() userRole: string = "";
   @Input() patientName: string = ""
@@ -61,6 +66,39 @@ export class MarTabComponent extends TabComponent implements OnInit {
     })
   }
 
+  ngOnChanges() {
+    this.isLoading = false;
+  }
+  
+  renderAppointment(event: any) {
+    console.log(event)
+    // Set background color of appointment
+    event.appointmentElement.style.backgroundColor = (event.appointmentData as Appointment).getBackgroundColor();  
+
+    // Get medication name associated with ID
+    let apt = event.appointmentData as Appointment
+    let med = this.medications.filter((med) => med.getId() == apt.medId)[0] as Medication
+
+    // Build appointment box HTML contents
+    let title = med.name;
+
+    let start = apt.startDate as Date;
+    let end = apt.endDate as Date;
+    let timeRange = start.getHours() + ":" + start.getMinutes() + " - " +
+                      end.getHours() + ":" + end.getMinutes()
+
+    let innerHTML = "<div class=\"dx-item-content dx-scheduler-appointment-content\">" + 
+                      "<div class=\"dx-scheduler-appointment-title\">" + title + "</div>" +
+                      "<div class=\"dx-scheduler-appointment-content-details\">" +
+                        "<div class=\"dx-scheduler-appointment-content-date\">" + timeRange + "</div>" +
+                      "</div>" +
+                    "</div>"
+
+    if(med) {
+      event.appointmentElement.innerHTML = innerHTML
+    }
+  }
+
   overrideDefaultAdminPopup(event: any) {
     if (event.appointmentData) {  
       // Cancel the default popup that dx-scheduler creates
@@ -72,12 +110,16 @@ export class MarTabComponent extends TabComponent implements OnInit {
   }
 
   overrideDefaultStudentPopup(aptEvent: any) {
-    if (aptEvent.appointmentData) {  
+    let apt = aptEvent.appointmentData as Appointment;
+
+    if(apt) {  
       // Cancel the default popup that dx-scheduler creates
       aptEvent.cancel = true;
       
-      // Open custom dialog
-      this.openVerifyDialog(aptEvent, this.patientName, this.patientId, (aptEvent.appointmentData as Appointment).medId)
+      // Open custom dialog if med hasn't been administered yet
+      if(!apt.administered) {
+        this.openVerifyDialog(aptEvent, this.patientName, this.patientId, apt.medId)
+      }
     }
   }
 
@@ -93,6 +135,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
         // appointment directly, we will just set administered to true.
         (aptEvent.appointmentData as Appointment).medAdministered();
         // TODO: update firebase
+
+        // Re-render the appointment to change color
+        this.renderAppointment(aptEvent);
       }
     });
   }

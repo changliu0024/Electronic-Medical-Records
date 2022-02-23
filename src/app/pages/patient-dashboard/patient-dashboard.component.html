@@ -88,6 +88,7 @@
           ></app-vitals-tab>
         </mat-tab>
         <mat-tab label="MAR"><app-mar-tab
+          [currentDate]="currentPatient.getCurrentDateAsDate()"
           [apts]="currentPatient.medApts"
           userRole="student"
           [patientName]="currentPatient.getLastFirstMiddleName()"
