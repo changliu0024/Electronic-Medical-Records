@@ -1,22 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
-import { Genitourinary } from 'src/app/interface/assessment.model';
-import { FormOption } from 'src/app/interface/form-option.model';
-import { AssessmentForm } from 'src/app/base/assessment-form.component';
-
-class UrineCharacteristics {
-  clear: boolean;
-  cloudy: boolean;
-  sediment: boolean;
-  odor: boolean;
-
-  constructor() {
-    this.clear = false;
-    this.cloudy = false;
-    this.sediment = false;
-    this.odor = false;
-  }
-}
+import { FormControl } from '@angular/forms';
+import { FormOption } from 'src/app/type/form-option.type';
+import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 
 @Component({
   selector: 'app-genitourinary-form',
@@ -24,57 +9,53 @@ class UrineCharacteristics {
   styleUrls: ['./genitourinary-form.component.scss']
 })
 
-export class GenitourinaryFormComponent extends AssessmentForm<Genitourinary> implements OnInit {
+export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {
 
-  urineCharFG = this.fb.group({
-    clear: false,
-    cloudy: false,
-    sediment: false,
-    odor: false
-  });
-
-  urineColors = [
+  urineColorOptions = [
     new FormOption("yellow", "Yellow"),
     new FormOption("dark yellow", "Dark Yellow"),
     new FormOption("blood tinged", "Blood Tinged"),
   ]
 
-  urinaryPatterns = [
-    new FormOption("frequency", "Frequency"),
-    new FormOption("nocturia", "Nocturia"),
-    new FormOption("dysuria", "Dysuria"),
-  ]
-
-  characteristics = [
+  urineCharacteristicsOptions = [
     new FormOption("clear", "Clear"),
     new FormOption("cloudy", "Cloudy"),
     new FormOption("sediment", "Sediment"),
     new FormOption("odor", "Odor"),
   ]
 
-  constructor(private fb: FormBuilder) { super() }
+  urinaryPatternOptions = [
+    new FormOption("frequency", "Frequency"),
+    new FormOption("nocturia", "Nocturia"),
+    new FormOption("dysuria", "Dysuria"),
+    new FormOption("incontinence", "Incontinence"),
+    new FormOption("retention", "Retention"),
+  ]
+
+  constructor() { 
+    super()
+    this.controlList = [
+      {control: "urineColor", default: "yellow", wnl: false},
+      {control: "urinaryPattern", default: "frequency", wnl: false},
+    ]
+  }
 
   ngOnInit(): void {
   }
 
-  /**
-   * updateCheckboxData
-   * 
-   * Converts urine characteristics form group object to array of characteristics.
-   */
-  updateCheckboxData() {
-    let fgObject: UrineCharacteristics = new UrineCharacteristics();
-    let characteristics: string[] = [];
+  get urineColorDefault() {
+    return this.controlList[0].default;
+  }
 
-    Object.assign(fgObject, this.urineCharFG.value);
+  get urinaryPatternDefault() {
+    return this.controlList[1].default;
+  }
 
-    // Get only the characteristics that are checked
-    Object.keys(fgObject).forEach((key: string) => {
-      if(fgObject[key as keyof UrineCharacteristics] == true) {
-        characteristics.push(key);
-      }
-    })
+  get urineColorFormControl(): FormControl {
+    return this.formGroup.controls.urineColor as FormControl;
+  }
 
-    this.data.urineCharacteristics = characteristics;
+  get urinaryPatternFormControl(): FormControl {
+    return this.formGroup.controls.urinaryPattern as FormControl;
   }
 }

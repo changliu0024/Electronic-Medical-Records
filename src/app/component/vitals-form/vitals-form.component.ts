@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Timestamp } from 'firebase/firestore';
-import { Vital } from 'src/app/interface/vitals.model';
+import { Vital } from 'src/app/type/vitals.type';
 
 @Component({
   selector: 'app-vitals-form',
@@ -44,6 +44,30 @@ export class VitalsFormComponent implements OnInit {
 
     // Emit the new vital to vitals-tab, which calls addVital(newVital)
     this.newVitalEvent.emit(newVital);
+  }
+
+  get heartRateFormControl(): FormControl {
+    return this.vitalsForm.controls.heartRate as FormControl;
+  }
+
+  get oxySatFormControl(): FormControl {
+    return this.vitalsForm.controls.oxySat as FormControl;
+  }
+
+  get respirationsFormControl(): FormControl {
+    return this.vitalsForm.controls.respirations as FormControl;
+  }
+
+  get temperatureFormControl(): FormControl {
+    return this.vitalsForm.controls.temperature as FormControl;
+  }
+
+  get systolicFormControl(): FormControl {
+    return this.vitalsForm.controls.systolic as FormControl;
+  }
+
+  get diastolicFormControl(): FormControl {
+    return this.vitalsForm.controls.diastolic as FormControl;
   }
 
 }

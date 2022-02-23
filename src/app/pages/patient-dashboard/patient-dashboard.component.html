@@ -1,0 +1,97 @@
+<!-- Main content -->
+<div class="wrapper">
+  <!-- Loading indicator -->
+  <mat-progress-spinner
+  *ngIf="isLoading"
+  class="loading-indicator"
+  [mode]="mode"
+  [value]="value">
+  </mat-progress-spinner>
+
+  <!-- Tab that shows up when snapshot is closed -->
+  <div *ngIf="! isLoading && !isSnapshotOpen" [@openCloseSnapshot]>
+    <mat-card class="open-snapshot">
+      <button mat-icon-button aria-label="Open snapshot"
+        (click)="toggleSnapshot()">
+        <mat-icon>keyboard_arrow_right</mat-icon>
+      </button>
+    </mat-card>
+  </div>
+
+  <!-- Patient snapshot panel -->
+  <div *ngIf="! isLoading && isSnapshotOpen" class="snapshot" [@openCloseSnapshot]>
+    <mat-card class="snapshot-container">
+      <!-- Button to close/open patient snapshot panel -->
+      <button mat-icon-button aria-label="Close snapshot"
+        (click)="toggleSnapshot()">
+        <mat-icon>keyboard_arrow_left</mat-icon>
+      </button>
+
+      <!-- Patient snapshot panel header -->
+      <mat-card-header class="snapshot-header">
+        <div class="patient-headshot">
+        </div>
+        <img src="" id="profile"/>
+        <mat-card-title>{{ currentPatient.getLastFirstMiddle() }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="snapshot-content">
+        <p>MRN: {{ currentPatient.getId() }} </p>
+        <p>Code Status: {{ currentPatient.getCodeStatus() }} </p>
+        <p>Patient Age: {{ currentPatient.getAge() }}</p>
+        <p>Sex: {{ currentPatient.getSex() }}</p>
+        <p>Weight: {{ currentPatient.getWeight() }} lbs</p>
+        <p>Height: {{ currentPatient.getHeightString() }}</p>
+        <p>BMI: {{ currentPatient.getBMI() }}</p>
+        
+        <p>Interdisciplinary Team Members</p>
+        <ul class="team-members">
+          <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
+            <span>{{ member.title }}: {{ member.name }}</span>
+            <span *ngIf=" member.status != '' "> ({{ member.status }})</span>
+          </li>
+        </ul>
+        <p>Allergies:</p>
+        <ul class="allergies">
+          <li *ngFor="let allergy of currentPatient.allergies">
+            <span>{{ allergy.name }}</span> <span *ngIf=" allergy.altName "> ({{ allergy.altName }})</span>
+          </li>
+        </ul>
+        <p>Current Active Medical Problems:</p>
+        <ul class="active-medical-problems">
+          <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
+            <span>{{ medProb.name }}</span> <span *ngIf=" medProb.altName "> ({{ medProb.altName }})</span>
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div *ngIf="! isLoading" class="other-info">
+    <mat-card class="other-info-container">
+      <mat-tab-group mat-align-tabs="center">
+        <mat-tab label="Patient Charting">
+          <app-assessments-tab
+          ></app-assessments-tab>
+        </mat-tab>
+        <mat-tab label="Provider Charts">
+          <app-provider-charts-tab
+            [providerOrders]="currentPatient.providerOrders"
+            [progressNotes]="currentPatient.progressNotes"
+            (updatePatientEvent)="updateCurrentPatient($event)"
+          ></app-provider-charts-tab>
+        </mat-tab>
+        <mat-tab label="Vital Signs">
+          <app-vitals-tab
+            [vitals]="currentPatient.vitals"
+            (updatePatientEvent)="updateCurrentPatient($event)"
+          ></app-vitals-tab>
+        </mat-tab>
+        <mat-tab label="MAR"><app-mar-tab
+          [apts]="currentPatient.medApts"
+          (updatePatientEvent)="updateCurrentPatient($event)"
+          >
+        </app-mar-tab></mat-tab>
+      </mat-tab-group>
+    </mat-card>
+  </div>
+</div>

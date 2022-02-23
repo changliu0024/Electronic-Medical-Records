@@ -1,33 +1,28 @@
 <form [formGroup]="vitalsForm" (ngSubmit)="addNewVital()" autocomplete="off">
-  <mat-form-field appearance="fill">
-    <mat-label for="heartRate">Heart Rate</mat-label>
-    <input matInput placeholder="Enter heart rate here" id="heart-rate" type="number" formControlName="heartRate">
-  </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-label for="oxySat">Oxygen Saturation</mat-label>
-    <input matInput placeholder="Enter oxygen saturation here" id="oxy-sat" type="number" formControlName="oxySat">
-  </mat-form-field>
+  <emr-input type="number" label="Heart Rate" [control]="heartRateFormControl"
+    [min]="0" [max]="150">
+  </emr-input>
 
-  <mat-form-field appearance="fill">
-    <mat-label for="respirations">Respirations</mat-label>
-    <input matInput placeholder="Enter respirations here" id="respirations" type="number" formControlName="respirations">
-  </mat-form-field>
+  <emr-input type="number" label="Oxygen Saturation" [control]="oxySatFormControl"
+    [min]="0" [max]="100">
+  </emr-input>
 
-  <mat-form-field appearance="fill">
-    <mat-label for="temperature">Temperature</mat-label>
-    <input matInput placeholder="Enter temperature here" id="temperature" type="number" formControlName="temperature">
-  </mat-form-field>
+  <emr-input type="number" label="Respirations" [control]="respirationsFormControl"
+    [min]="0" [max]="50">
+  </emr-input>
 
-  <mat-form-field appearance="fill">
-    <mat-label for="systolic">Systolic Blood Pressure</mat-label>
-    <input matInput placeholder="Enter systolic blood pressure here" id="systolic" type="number" formControlName="systolic">
-  </mat-form-field>
+  <emr-input type="number" label="Temperature" [control]="temperatureFormControl"
+    [min]="0" [max]="150">
+  </emr-input>
 
-  <mat-form-field appearance="fill">
-    <mat-label for="diastolic">Diastolic Blood Pressure</mat-label>
-    <input matInput placeholder="Enter diastolic blood pressure here" id="diastolic" type="number" formControlName="diastolic">
-  </mat-form-field>
+  <emr-input type="number" label="Systolic Blood Pressure" [control]="systolicFormControl"
+    [min]="0" [max]="250">
+  </emr-input>
+
+  <emr-input type="number" label="Diastolic Blood Pressure" [control]="diastolicFormControl"
+    [min]="0" [max]="250">
+  </emr-input>
 
   <div class="submit-btn-container">
     <button mat-raised-button color="accent" type="submit" [disabled]="!vitalsForm.valid">Add Vital</button>

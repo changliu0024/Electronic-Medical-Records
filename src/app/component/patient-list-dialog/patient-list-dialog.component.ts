@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Patient } from 'src/app/interface/patient.model';
+import { Patient } from 'src/app/type/patient.type';
 
 @Component({
   selector: 'app-patient-list-dialog',

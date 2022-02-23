@@ -1,21 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AboutUsComponent } from './nav-pages/about-us/about-us.component';
-import { PageNotFoundComponent } from './nav-pages/page-not-found/page-not-found.component';
-import { UserRegistrationComponent } from './nav-pages/user-registration/user-registration.component';
-import { PatientDashboardComponent } from './nav-pages/patient-dashboard/patient-dashboard.component';
-import { PatientListComponent } from './nav-pages/patient-list/patient-list.component';
-import { CreatePatientComponent } from './nav-pages/create-patient/create-patient.component';
+import { AboutUsComponent } from './pages/about-us/about-us.component';
+import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
+import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
+import { PatientListComponent } from './pages/patient-list/patient-list.component';
+import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
 
 
 // Required components for routing services to be activated
-import { LoginComponent } from './nav-pages/login/login.component';
-import { UserProfileComponent } from './admin/user-profile/user-profile.component';
+import { LoginComponent } from './pages/login/login.component';
+import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 
 // Import canActivate guards
 import { LoginGuard } from './auth/guard/login.guard';
 import { AuthGuard } from './auth/guard/auth.guard';
-import { MedicationListComponent } from './nav-pages/medication-list/medication-list.component';
+import { MedicationListComponent } from './pages/medication-list/medication-list.component';
+import { ChangePasswordComponent } from './pages/change-password/change-password.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 // TODO: remove flag
 let devMode = false;
@@ -23,6 +25,8 @@ let devMode = false;
 const appRoutes: Routes = !devMode ? [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
+    { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
     { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
     { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
     { path: 'create-patient', component: CreatePatientComponent },

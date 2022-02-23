@@ -1,6 +1,11 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
+import { User } from '../type/user.type';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/firestore';
+import 'firebase/compat/auth';
+import 'firebase/compat/functions';
 
 
 @Injectable({
@@ -36,5 +41,14 @@ export class UserService {
     const ref = doc(db, "users", id);
 
     await updateDoc(ref, data);
+  }
+
+  // Admin create user
+  createUser(user: User) {
+    console.log(user)
+    const createUser = firebase.functions().httpsCallable('createUser');
+    createUser({
+      user: user,
+    })
   }
 }

@@ -1,0 +1,42 @@
+<div class="wrapper">
+  <form [formGroup]="newPatientForm" (ngSubmit)="createPatient()" autocomplete="off">
+    <mat-card class="mat-elevation-z4">
+      <mat-card-title>
+        Create Patient
+      </mat-card-title>
+      <mat-card-content>
+        <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
+        <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
+        <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
+        <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
+      </mat-card-content>
+    </mat-card>
+    <div formGroupName="generalInfo">
+      <mat-card class="mat-elevation-z4">
+        <mat-card-title>
+          General Information
+        </mat-card-title>
+        <mat-card-content>
+          <emr-input type="select" label="Code Status"
+            [control]="codeStatusFormControl" [options]="codeStatusOptions"></emr-input>
+          <emr-input type="number" label="Age" hint="Number from 0-130"
+            [control]="ageFormControl" [min]="minMeasurement" [max]="maxAge"></emr-input>
+          <emr-input type="select" label="Sex" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+          <emr-input type="number" label="Weight" hint="Number from 0-600"
+            [control]="weightFormControl" [min]="minMeasurement" [max]="maxWeight"></emr-input>
+          <emr-input type="number" label="Height (Feet)" hint="Number from 0-10"
+            [control]="heightFeetFormControl" [min]="minMeasurement" [max]="maxFeet"></emr-input>
+          <emr-input type="number" label="Height (Inches)" hint="Number from 0-11"
+            [control]="heightInchesFormControl" [min]="minMeasurement" [max]="maxInches"></emr-input>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div>
+      <input type="file" id="input" accept="image/*" (change)="onFileChange($event)" />
+      <p><img id="img" width="200" /></p>
+    </div>
+    <div class="submit-btn-container">
+      <button mat-raised-button color="accent" type="submit" [disabled]="!newPatientForm.valid">Create Patient</button>
+    </div>
+  </form>
+</div>

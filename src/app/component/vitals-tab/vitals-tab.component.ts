@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TabComponent } from 'src/app/base/tab.component';
-import { ActionName, TableAction, TableEvent } from 'src/app/interface/table-action.model';
-import { TableColumn } from 'src/app/interface/table-column.model';
-import { Vital } from 'src/app/interface/vitals.model';
-import { Update } from 'src/app/services/update';
+import { TabComponent } from 'src/app/shared/tab.component';
+import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
+import { TableColumn } from 'src/app/type/table-column.type';
+import { Vital } from 'src/app/type/vitals.type';
+import { Update } from 'src/app/type/update.type';
 
 @Component({
   selector: 'app-vitals-tab',
