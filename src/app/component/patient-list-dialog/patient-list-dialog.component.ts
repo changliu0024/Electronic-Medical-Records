@@ -31,6 +31,7 @@ export class PatientListDialogComponent implements OnInit {
   selectPatient(row: Patient, index: number): void {
     // Information in clicked row gets stored in 'selectedPatient'
     Object.assign(this.selectedPatient, row);
+    console.log(row)
     // Stores clicked row number for highlighting
     this.selectedRow = index
   }
