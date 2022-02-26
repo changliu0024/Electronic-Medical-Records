@@ -22,6 +22,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import {MatDialogModule} from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -131,7 +132,7 @@ initializeApp(firebaseConfig);
     MatNativeDateModule,
     MatDialogModule,
     MatPaginatorModule,
-    // FlexLayoutModule,
+    MatAutocompleteModule,
     DxSchedulerModule,
     DragDropModule
   ],

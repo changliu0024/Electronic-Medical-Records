@@ -1,10 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 
-import { ProviderOrder } from '../../type/provider-order.type';
 import { TabComponent } from 'src/app/shared/tab.component';
+import { ProviderOrder } from 'src/app/type/provider-order.type';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
+import { elementEventFullName } from '@angular/compiler/src/view_compiler/view_compiler';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -17,11 +18,25 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: ProviderOrder) => {
-        return element.date.toDate()
+        return element.currentDate.toDate()
       }
     ),
-    new TableColumn("Orders", "orders",
-      (element: ProviderOrder) => element.orders),
+    new TableColumn("Medication", "medId",
+    (element: ProviderOrder) => element.medId),
+    new TableColumn("Dosage", "dosage",
+    (element: ProviderOrder) => element.dosage),
+    new TableColumn("Order", "order",
+      (element: ProviderOrder) => element.order),
+    new TableColumn("When to Give", "startDate",
+      (element: ProviderOrder) => {
+        return element.startDate.toDate()
+      }
+    ),
+    new TableColumn("Latest to Give", "endDate",
+    (element: ProviderOrder) => {
+      return element.endDate.toDate()
+    }
+  ),
     new TableColumn("Signature", "signature", 
       (element: ProviderOrder) => element.signature),
     new TableColumn("Verified", "verified",
