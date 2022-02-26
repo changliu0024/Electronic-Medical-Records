@@ -7,9 +7,8 @@
     [value]="value">
   </mat-progress-spinner>
 
-  <!-- <button mat-raised-button (click)="openDialog()">Verify Patient</button> -->
   <!-- for student views -->
-  <dx-scheduler *ngIf="true && !isLoading" id="scheduler"
+  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
     [dataSource]="apts"
     textExpr="medId"
     allDayExpr="dayLong"
@@ -35,7 +34,7 @@
   </dx-scheduler>
 
   <!-- admin view -->
-  <dx-scheduler *ngIf="false" id="scheduler"
+  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
     [dataSource]="apts"
     textExpr="medId"
     allDayExpr="dayLong"
@@ -47,6 +46,7 @@
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
     (onAppointmentClick)="overrideDefaultAdminPopup($event)"
     (onAppointmentDblClick)="overrideDefaultAdminPopup($event)"
+    (onAppointmentRendered)="renderAppointment($event)"
   >
     <!-- Configuration goes here -->
     <dxo-editing
@@ -57,9 +57,5 @@
         [allowResizing]="true"
         [allowDragging]="true"
     ></dxo-editing>
-    <div *dxTemplate="let model of 'appointment-template'">
-        <!--in theory, you start customizing what goes in the scheduler here. It's all listed in the tutorials.
-            Here's a link to the exact one we were using: https://js.devexpress.com/Demos/WidgetsGallery/Demo/Scheduler/CustomTemplates/Angular/Light/-->
-    </div>
   </dx-scheduler>
 </div>

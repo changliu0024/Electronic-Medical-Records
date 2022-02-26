@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Patient } from '../../type/patient.type';
 import { PatientService } from '../../services/patient.service';
 import { Update } from 'src/app/type/update.type';
@@ -13,6 +13,11 @@ import {
   animate,
   transition,
 } from '@angular/animations';
+import { MatTabChangeEvent } from '@angular/material/tabs';
+import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
+import { UserService } from 'src/app/services/user.service';
+import { getAuth } from 'firebase/auth';
+import { User } from 'src/app/type/user.type';
 
 
 @Component({
@@ -34,6 +39,7 @@ import {
 })
 export class PatientDashboardComponent extends PageComponent implements OnInit {
 
+  // Stores current patient information
   currentPatient = new Patient();
   patientId = "";
 
@@ -41,8 +47,16 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   isSnapshotOpen = true;
   snapshotStyle = "snapshot-open";
 
+  // Stores current user's role to vary what is displayed on frontend
+  userRole: string = "student";
+
+  // Needed to repaint the MAR scheduler so that it loads correctly on the first open
+  @ViewChild(MarTabComponent, {static: false}) mar!: MarTabComponent;
+  repainted = false;
+
   constructor(private route: ActivatedRoute,
-              private patientService: PatientService) { 
+              private patientService: PatientService,
+              private userService: UserService) { 
     super()
   }
 
@@ -55,6 +69,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
 
     this.getCurrentPatient(this.patientId);
+    this.getUserRole();
   }
 
   getCurrentPatient(patientId: string) {
@@ -95,7 +110,32 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     this.patientService.setPatient(this.patientId, {[update.field]: update.data});
   }
 
+  getUserRole() {
+    let user = getAuth().currentUser;
+    if(user) {
+      this.userService.getUser(user.uid).subscribe((res) => {
+        this.userRole = (res.data() as User).role;
+      })
+    }
+  }
+
   toggleSnapshot() {
     this.isSnapshotOpen = !this.isSnapshotOpen;
+  }
+
+  /**
+   * tabClick
+   * 
+   * @param event MatTabChange event containing the tab clicked
+   * 
+   * Runs when the user first clicks the MAR tab; repaints the scheduler
+   * in the MAR so that it loads normally. Without this, appointments do
+   * not load on first opening the MAR.
+   */
+  tabClick(event: MatTabChangeEvent) {
+    if(event.tab.textLabel == "MAR" && !this.repainted) {
+      this.mar.repaint();
+      this.repainted = true;
+    }
   }
 }

@@ -187,7 +187,7 @@ export class Patient {
     })
 
     this.medApts = this.medApts.map((apt) => {
-      return new Appointment(apt.medId, apt.dosage, apt.startDate as Timestamp, apt.endDate as Timestamp);
+      return new Appointment(apt.medId, apt.dosage, apt.startDate as Timestamp, apt.endDate as Timestamp, apt.administered);
     })
   }
 }

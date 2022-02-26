@@ -18,7 +18,6 @@ export interface DialogData {
   medId: string; 
 }
 
-
 @Component({
   selector: 'app-mar-tab',
   templateUrl: './mar-tab.component.html',
@@ -43,6 +42,8 @@ export class MarTabComponent extends TabComponent implements OnInit {
   @Input() patientName: string = ""
   @Input() patientId: string = ""; 
 
+  @ViewChild(DxSchedulerComponent, {static: false}) scheduler!: DxSchedulerComponent;
+
   // --- constructor from matdialogm, and devex tutorial
   constructor(public dialog: MatDialog,
     private medService: MedicationService){
@@ -64,14 +65,29 @@ export class MarTabComponent extends TabComponent implements OnInit {
     this.apts.forEach((apt) => {
       apt.fromFirebase();
     })
-  }
 
-  ngOnChanges() {
     this.isLoading = false;
   }
+
+  /**
+   * repaint
+   * 
+   * Repaints the dx-scheduler so that the appointments render correctly.
+   */
+  repaint() {
+    this.scheduler.instance.repaint();
+  }
   
+  /**
+   * renderAppointment
+   * 
+   * @param event object containing information about the appointment that is being rendered, including
+   *  the Appointment object and the appointment styling.
+   * 
+   * Sets the background color of the current appointment, and formats the subject line to contain
+   * the medication name and time to administer.
+   */
   renderAppointment(event: any) {
-    console.log(event)
     // Set background color of appointment
     event.appointmentElement.style.backgroundColor = (event.appointmentData as Appointment).getBackgroundColor();  
 
@@ -82,10 +98,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     // Build appointment box HTML contents
     let title = med.name;
 
-    let start = apt.startDate as Date;
-    let end = apt.endDate as Date;
-    let timeRange = start.getHours() + ":" + start.getMinutes() + " - " +
-                      end.getHours() + ":" + end.getMinutes()
+    let timeRange = this.getTimeRange(apt.startDate as Date, apt.endDate as Date);
 
     let innerHTML = "<div class=\"dx-item-content dx-scheduler-appointment-content\">" + 
                       "<div class=\"dx-scheduler-appointment-title\">" + title + "</div>" +
@@ -99,12 +112,16 @@ export class MarTabComponent extends TabComponent implements OnInit {
     }
   }
 
-  overrideDefaultAdminPopup(event: any) {
-    if (event.appointmentData) {  
+  overrideDefaultAdminPopup(aptEvent: any) {
+    let apt = aptEvent.appointmentData as Appointment;
+
+    if (apt) {
       // Cancel the default popup that dx-scheduler creates
-      event.cancel = true
+      aptEvent.cancel = true
       
       // Open custom dialog
+
+
       // this.openVerifyDialog(this.patientName, this.patientId, (event.appointmentData as Appointment).medId)
     }
   }
@@ -125,7 +142,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   openVerifyDialog(aptEvent: any, patientName: string, patientId: string, medId: string): void {
     const dialogRef = this.dialog.open(VerifyPatientDialog, {
-      width: '250px',
+      width: '400px',
       data: {patientName: patientName, patientId: patientId, medId: medId},
     });
 
@@ -134,38 +151,48 @@ export class MarTabComponent extends TabComponent implements OnInit {
         // Set 'administered' to true for the specific appointment; since we can access the
         // appointment directly, we will just set administered to true.
         (aptEvent.appointmentData as Appointment).medAdministered();
-        // TODO: update firebase
 
         // Re-render the appointment to change color
         this.renderAppointment(aptEvent);
+
+        // Update appointments in Firebase
+        this.updateMar();
       }
     });
   }
 
   updateMar(): void {
-    // Merge vitals array with empty array - this triggers the
-    //  ngOnChanges() in the emr-table component, since pushing to an
-    //  array is not seen as a change by onChanges()
-    this.apts = ([] as any[]).concat(this.apts);
-    this.updatePatient("medApts", this.apts);
-  }
-  
-  updatePatient(field: string, data: any[]): void {
+    // Reformat dates in data to Timestamp; create a copy to work separately
+    // from the dx-scheduler
+    let updateApts = this.apts.map(x => Object.assign(new Appointment(), x));
+    updateApts.forEach((apt: Appointment) => {
+      apt.toFirebase();
+    });
+
     // Create new update object
-    let update = new Update(field, data);
+    let update = new Update("medApts", updateApts);
 
     // Reformat update to JSON
     update = JSON.parse(JSON.stringify(update))
 
-    // Reformat datestrings in data to Timestamp
-    update.data.forEach((apt: Appointment) => {
-      console.log(apt)
-      // apt.toFirebase();
+    // Convert dates in JSON to Timestamps
+    update.data.forEach((apt: any) => {
+      apt.startDate = Timestamp.fromMillis(apt.startDate.seconds * 1000);
+      apt.endDate = Timestamp.fromMillis(apt.endDate.seconds * 1000);
     });
 
-    console.log(update);
+    this.updatePatientEvent.emit(update);
+  }
 
-    // this.updatePatientEvent.emit(update);
+  getTimeRange(start: Date, end: Date): string {
+    let extraZeroStart = start.getMinutes() < 10 ? "0" : "";
+    let extraZeroEnd = end.getMinutes() < 10 ? "0" : "";
+    return start.getHours() + ":" + extraZeroStart + start.getMinutes() + " - " +
+                      end.getHours() + ":" + extraZeroEnd + end.getMinutes()
+  }
+
+  get isAdmin(): boolean {
+    return this.userRole == "admin" ? true : false;
   }
 
 }

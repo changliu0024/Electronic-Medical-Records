@@ -69,7 +69,7 @@
   </div>
   <div *ngIf="! isLoading" class="other-info">
     <mat-card class="other-info-container">
-      <mat-tab-group mat-align-tabs="center">
+      <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)">
         <mat-tab label="Patient Charting">
           <app-assessments-tab
           ></app-assessments-tab>
@@ -90,7 +90,7 @@
         <mat-tab label="MAR"><app-mar-tab
           [currentDate]="currentPatient.getCurrentDateAsDate()"
           [apts]="currentPatient.medApts"
-          userRole="student"
+          [userRole]="userRole"
           [patientName]="currentPatient.getLastFirstMiddleName()"
           [patientId]="currentPatient.id"
           (updatePatientEvent)="updateCurrentPatient($event)"

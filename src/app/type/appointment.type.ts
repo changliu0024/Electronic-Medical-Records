@@ -6,15 +6,15 @@ export class Appointment {
   startDate: Timestamp | Date; // scheduled date on when to give the patient meds
   endDate: Timestamp | Date;   // ending boundary on when to give the patient meds
   givenDate?: Date;            // date/time when the med was given to the patient
-  administered: Boolean;
+  administered: boolean;
   recurrence?: string;
 
-  constructor(medId: string, dosage: string, startDate: Timestamp | Date, endDate: Timestamp | Date) {
-    this.medId = medId;
-    this.dosage = dosage;
-    this.startDate = startDate;
-    this.endDate = endDate;
-    this.administered = false;
+  constructor(medId?: string, dosage?: string, startDate?: Timestamp | Date, endDate?: Timestamp | Date, administered?: boolean) {
+    this.medId = medId ? medId : "";
+    this.dosage = dosage ? dosage : "";
+    this.startDate = startDate ? startDate : Timestamp.now();
+    this.endDate = endDate ? endDate : Timestamp.now();
+    this.administered = administered != null ? administered : false;
     // this.givenDate = givenDate ? givenDate : new Date(); // might not need this
   }
 
@@ -24,19 +24,28 @@ export class Appointment {
 
   getBackgroundColor() {
     if(this.administered) {
-      return "#DDDDDD"
+      return "#999999"
     }
     return "#3F51B5"
   }
 
   fromFirebase() {
-    this.startDate = (this.startDate as Timestamp).toDate();
-    this.endDate = (this.endDate as Timestamp).toDate();
+    if(this.startDate instanceof Timestamp) {
+      this.startDate = (this.startDate as Timestamp).toDate();
+    }
+    if(this.endDate instanceof Timestamp) {
+      this.endDate = (this.endDate as Timestamp).toDate();
+    }
   }
 
   toFirebase() {
-    this.startDate = Timestamp.fromDate(this.startDate as Date);
-    this.endDate = Timestamp.fromDate(this.endDate as Date);
+    if(this.startDate instanceof Date) {
+      console.log(this.startDate)
+      this.startDate = Timestamp.fromDate(this.startDate);
+    }
+    if(this.endDate instanceof Date) {
+      this.endDate = Timestamp.fromDate(this.endDate);
+    }
   }
 }
 
