@@ -8,9 +8,9 @@
   </mat-progress-spinner>
 
   <!-- for student views -->
-  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
-    [dataSource]="apts"
-    textExpr="medId"
+  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
+    [dataSource]="aptsCopy"
+    textExpr="medName"
     allDayExpr="dayLong"
     recurrenceRuleExpr="recurrence"
     [startDayHour]="7"
@@ -34,8 +34,8 @@
   </dx-scheduler>
 
   <!-- admin view -->
-  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
-    [dataSource]="apts"
+  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
+    [dataSource]="aptsCopy"
     textExpr="medId"
     allDayExpr="dayLong"
     recurrenceRuleExpr="recurrence"

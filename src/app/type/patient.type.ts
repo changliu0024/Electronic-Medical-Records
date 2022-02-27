@@ -7,13 +7,12 @@
 
 import { SimPerson } from "./sim-person.type";
 import { MedicalCondition } from "./medical-condition.type";
-import { ProviderOrder } from "./provider-order.type";
 import { GeneralInfo } from "./general-info.type";
 import { Timestamp } from "firebase/firestore"; 
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
 import { Assessment } from "./assessment.type";
-import { Appointment } from "./appointment.type";
+import { Order } from "./appointment.type";
 
 
 export class Patient {
@@ -35,7 +34,7 @@ export class Patient {
   allergies: MedicalCondition[];
   
   // Provider orders
-  providerOrders: ProviderOrder[];
+  providerOrders: Order[];
   progressNotes: ProgressNotes[];
 
   // Nursing Assessment
@@ -43,9 +42,6 @@ export class Patient {
   
   // Vitals
   vitals: Vital[];
-
-  // Medical Appointments
-  medApts: Appointment[];
 
   // Profile picture URL
   profilePicName?: string;
@@ -66,7 +62,6 @@ export class Patient {
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
-    this.medApts = [];
   }
 
   getId() {
@@ -161,37 +156,37 @@ export class Patient {
 
   toJSObject(): void {
     this.providerOrders = this.providerOrders.map((provOrder) => {
-      return new ProviderOrder( 
+      return new Order( 
         provOrder.medId,
+        provOrder.medName,
         provOrder.dosage,
         provOrder.order,
         provOrder.signature,
         provOrder.startDate,
         provOrder.endDate,
         provOrder.verified,
-        provOrder.deleted);
+        provOrder.administered,
+        provOrder.dateCreated);
     })
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNotes(note.date,
+      return new ProgressNotes(
+        note.date,
         note.notes,
         note.signature,
         note.deleted);
     })
 
     this.vitals = this.vitals.map((vital) => {
-      return new Vital(vital.date,
-                        vital.heartRate,
-                        vital.oxySat,
-                        vital.respirations,
-                        vital.temp,
-                        vital.systolic,
-                        vital.diastolic,
-                        vital.deleted);
-    })
-
-    this.medApts = this.medApts.map((apt) => {
-      return new Appointment(apt.medId, apt.dosage, apt.startDate as Timestamp, apt.endDate as Timestamp, apt.administered);
+      return new Vital(
+        vital.date,
+        vital.heartRate,
+        vital.oxySat,
+        vital.respirations,
+        vital.temp,
+        vital.systolic,
+        vital.diastolic,
+        vital.deleted);
     })
   }
 }

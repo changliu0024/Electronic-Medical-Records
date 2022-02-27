@@ -39,7 +39,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   actions: TableAction[] = [
     new TableAction("Edit", "edit"),
-    new TableAction("Delete", "delete"),
+    new TableAction("Delete", "delete", "Undo Delete", "undo"),
   ];
   
   viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];

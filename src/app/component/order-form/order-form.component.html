@@ -42,11 +42,11 @@
       </mat-form-field>
       <mat-form-field class="date-input" appearance="fill">
         <mat-label>Start date and time:</mat-label>
-        <input matInput type="datetime-local">
+        <input matInput type="datetime-local" formControlName="startDate">
       </mat-form-field>
       <mat-form-field class="date-input" appearance="fill">
         <mat-label>End date and time:</mat-label>
-        <input matInput type="datetime-local">
+        <input matInput type="datetime-local" formControlName="endDate">
       </mat-form-field>
     </div>
     <h3>Any additional orders or instructions:</h3>
@@ -80,7 +80,7 @@
         mat-raised-button
         color="accent"
         type="submit"
-        [disabled]="providerOrderForm.valid"
+        [disabled]="!providerOrderForm.valid"
       >
         Add Order
       </button>

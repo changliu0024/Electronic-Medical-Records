@@ -134,8 +134,11 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    */
   tabClick(event: MatTabChangeEvent) {
     if(event.tab.textLabel == "MAR" && !this.repainted) {
-      this.mar.repaint();
+      this.mar.refresh();
       this.repainted = true;
+    }
+    if(event.index == 0) {
+      console.log(this.currentPatient);
     }
   }
 }

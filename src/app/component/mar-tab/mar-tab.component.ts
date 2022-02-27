@@ -5,7 +5,7 @@ import { DxSchedulerModule, DxSchedulerComponent,
 import { serverTimestamp, Timestamp } from 'firebase/firestore';
 
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Appointment } from 'src/app/type/appointment.type';
+import { Order } from 'src/app/type/appointment.type';
 import { Medication } from 'src/app/type/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
@@ -33,11 +33,12 @@ export class MarTabComponent extends TabComponent implements OnInit {
   shadeUntilCurrentTime : boolean = true;
 
   medications: Medication[] = [];
+  aptsCopy: any[] = []; // array for passing appointment data into dx-scheduler
 
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
   @Input() currentDate : string|number|Date = new Date();
-  @Input() apts: Appointment[] = [];
+  @Input() apts: Order[] = [];
   @Input() userRole: string = "";
   @Input() patientName: string = ""
   @Input() patientId: string = ""; 
@@ -61,12 +62,10 @@ export class MarTabComponent extends TabComponent implements OnInit {
       })
     })
 
-    // Format the Timestamp objects in each Appointment to Date objects
-    this.apts.forEach((apt) => {
-      apt.fromFirebase();
-    })
+    this.copyApts();
 
     this.isLoading = false;
+    console.log(this.aptsCopy)
   }
 
   /**
@@ -74,8 +73,28 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * 
    * Repaints the dx-scheduler so that the appointments render correctly.
    */
-  repaint() {
+  refresh() {
+    this.copyApts();
     this.scheduler.instance.repaint();
+  }
+
+  copyApts() {
+    // Format the Timestamp objects in each Appointment to Date objects
+    this.aptsCopy = [];
+    this.apts.forEach((apt) => {
+      this.aptsCopy.push({
+        medId: apt.medId,
+        medName: apt.medName,
+        dosage: apt.dosage,
+        order: apt.order,
+        signature: apt.signature,
+        startDate: apt.startDate.toDate(),
+        endDate: apt.endDate.toDate(),
+        verified: apt.verified,
+        administered: apt.administered,
+        dateCreated: apt.dateCreated.toDate(),
+      })
+    })
   }
   
   /**
@@ -89,45 +108,25 @@ export class MarTabComponent extends TabComponent implements OnInit {
    */
   renderAppointment(event: any) {
     // Set background color of appointment
-    event.appointmentElement.style.backgroundColor = (event.appointmentData as Appointment).getBackgroundColor();  
-
-    // Get medication name associated with ID
-    let apt = event.appointmentData as Appointment
-    let med = this.medications.filter((med) => med.getId() == apt.medId)[0] as Medication
-
-    // Build appointment box HTML contents
-    let title = med.name;
-
-    let timeRange = this.getTimeRange(apt.startDate as Date, apt.endDate as Date);
-
-    let innerHTML = "<div class=\"dx-item-content dx-scheduler-appointment-content\">" + 
-                      "<div class=\"dx-scheduler-appointment-title\">" + title + "</div>" +
-                      "<div class=\"dx-scheduler-appointment-content-details\">" +
-                        "<div class=\"dx-scheduler-appointment-content-date\">" + timeRange + "</div>" +
-                      "</div>" +
-                    "</div>"
-
-    if(med) {
-      event.appointmentElement.innerHTML = innerHTML
-    }
+    event.appointmentElement.style.backgroundColor = this.getBackgroundColor(event.appointmentData);  
   }
 
   overrideDefaultAdminPopup(aptEvent: any) {
-    let apt = aptEvent.appointmentData as Appointment;
+    let apt = aptEvent.appointmentData as Order;
 
     if (apt) {
       // Cancel the default popup that dx-scheduler creates
       aptEvent.cancel = true
       
       // Open custom dialog
-
+      
 
       // this.openVerifyDialog(this.patientName, this.patientId, (event.appointmentData as Appointment).medId)
     }
   }
 
   overrideDefaultStudentPopup(aptEvent: any) {
-    let apt = aptEvent.appointmentData as Appointment;
+    let apt = aptEvent.appointmentData as Order;
 
     if(apt) {  
       // Cancel the default popup that dx-scheduler creates
@@ -141,6 +140,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   }
 
   openVerifyDialog(aptEvent: any, patientName: string, patientId: string, medId: string): void {
+    let aptData = aptEvent.appointmentData;
     const dialogRef = this.dialog.open(VerifyPatientDialog, {
       width: '400px',
       data: {patientName: patientName, patientId: patientId, medId: medId},
@@ -150,7 +150,11 @@ export class MarTabComponent extends TabComponent implements OnInit {
       if(administered) {
         // Set 'administered' to true for the specific appointment; since we can access the
         // appointment directly, we will just set administered to true.
-        (aptEvent.appointmentData as Appointment).medAdministered();
+        aptData.administered = true;
+        let actualApt = this.apts.find(apt => apt.medId == aptData.medId);
+        if(actualApt) {
+          actualApt.administered = true;
+        }
 
         // Re-render the appointment to change color
         this.renderAppointment(aptEvent);
@@ -164,10 +168,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   updateMar(): void {
     // Reformat dates in data to Timestamp; create a copy to work separately
     // from the dx-scheduler
-    let updateApts = this.apts.map(x => Object.assign(new Appointment(), x));
-    updateApts.forEach((apt: Appointment) => {
-      apt.toFirebase();
-    });
+    let updateApts = this.apts.map(x => Object.assign(new Order(), x));
 
     // Create new update object
     let update = new Update("medApts", updateApts);
@@ -177,6 +178,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
     // Convert dates in JSON to Timestamps
     update.data.forEach((apt: any) => {
+      apt.dateCreated = Timestamp.fromMillis(apt.dateCreated.seconds * 1000)
       apt.startDate = Timestamp.fromMillis(apt.startDate.seconds * 1000);
       apt.endDate = Timestamp.fromMillis(apt.endDate.seconds * 1000);
     });
@@ -189,6 +191,13 @@ export class MarTabComponent extends TabComponent implements OnInit {
     let extraZeroEnd = end.getMinutes() < 10 ? "0" : "";
     return start.getHours() + ":" + extraZeroStart + start.getMinutes() + " - " +
                       end.getHours() + ":" + extraZeroEnd + end.getMinutes()
+  }
+
+  getBackgroundColor(apt: any) {
+    if(apt.administered) {
+      return "#999999"
+    }
+    return "#3F51B5"
   }
 
   get isAdmin(): boolean {

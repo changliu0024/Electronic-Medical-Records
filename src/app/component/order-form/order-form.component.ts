@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ProviderOrder } from 'src/app/type/provider-order.type';
+import { Order } from 'src/app/type/appointment.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/type/medication.type';
@@ -22,6 +22,8 @@ export class OrderFormComponent implements OnInit {
   providerOrderForm = this.fb.group({
     medication: ['', Validators.required],
     dosage: ['', Validators.required],
+    startDate: ['', Validators.required],
+    endDate: ['', Validators.required],
     order: ['', Validators.required],
     signature: ['', Validators.required]
   });
@@ -58,27 +60,30 @@ export class OrderFormComponent implements OnInit {
     return [];
   }
 
-  @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
+  @Output() newOrderEvent = new EventEmitter<Order>();
 
   addNewOrder() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
-    let newOrder = new ProviderOrder(
-      this.providerOrderForm.value.medication.split(" ")[-1].replace(/[\[\]']+/g, ''),
+    let medInfo = this.providerOrderForm.controls.medication.value.split(" ")
+    let medId = medInfo.pop().replace(/[\(\)]+/g, "");
+    let medName = medInfo.join(" ");
+
+    let newOrder = new Order(
+      medId,
+      medName,
       this.providerOrderForm.value.dosage,
       this.providerOrderForm.value.order,
       this.providerOrderForm.value.signature,
-      this.providerOrderForm.value.startDate,
-      this.providerOrderForm.value.endDate, 
+      Timestamp.fromDate(new Date(this.providerOrderForm.value.startDate)),
+      Timestamp.fromDate(new Date(this.providerOrderForm.value.endDate)),
       true, 
       false);
-
-    console.log(this.providerOrderForm.value)
 
     this.providerOrderForm.reset();
 
     // Emit the new provider order to provider-charts-tab, which calls addOrder(newOrder)
-    // this.newOrderEvent.emit(newOrder);
+    this.newOrderEvent.emit(newOrder);
   }
 
   get medRoute(){

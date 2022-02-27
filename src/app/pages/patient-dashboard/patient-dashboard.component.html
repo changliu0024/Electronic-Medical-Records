@@ -89,7 +89,7 @@
         </mat-tab>
         <mat-tab label="MAR"><app-mar-tab
           [currentDate]="currentPatient.getCurrentDateAsDate()"
-          [apts]="currentPatient.medApts"
+          [apts]="currentPatient.providerOrders"
           [userRole]="userRole"
           [patientName]="currentPatient.getLastFirstMiddleName()"
           [patientId]="currentPatient.id"
