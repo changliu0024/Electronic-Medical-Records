@@ -29,10 +29,19 @@
         </mat-menu>
         <button mat-raised-button
         *ngIf="currentUser.role == 'admin'"
-        (click)="openDialog()"
+        [matMenuTriggerFor]="addPtMenu"
         aria-label="Show actions">
-        Assign Patient
+          <mat-icon>add</mat-icon>
+          <span>Assign Patient</span>
         </button>
+        <mat-menu #addPtMenu="matMenu">
+          <button mat-menu-item (click)="openDialog()">
+            <span>Add patient to students</span>
+          </button>
+          <button mat-menu-item (click)="openDialog()">
+            <span>Remove patient from students</span>
+          </button>
+        </mat-menu>
         <button mat-raised-button routerLink="/medications"
         aria-label="View list of medications">
         Medication List

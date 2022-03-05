@@ -209,7 +209,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     */
     this.students.forEach(student => {
       // Checks for student having a patient assigned before
-      this.patientService.getStudentPatientbyId(student.getId()).then(
+      this.patientService.patientDuplicateCheck(student.getId(), patient.getId(), "studentPatients").then(
         res => {
           // If not assigned
           if(res.empty) {
@@ -222,10 +222,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
           }
         }
       )
-
     })
 
     console.log("assignPatient works!")
+  }
+
+  //TODO
+  deletePatients(): void {
+    console.log("deletePatients work!")
   }
 
   createStudents(studentListString: string) {

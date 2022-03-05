@@ -3,6 +3,7 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
 import { Patient } from '../type/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
+import { deleteDoc } from 'firebase/firestore';
 
 @Injectable({
   providedIn: 'root'
@@ -50,15 +51,27 @@ export class PatientService {
   }
 
   // Update
-  async setPatient(id: string, data: any) {
+  async setPatient(id: string, data: any, col: string) {
     try {
       const res = await this.db
-        .collection("patients")
+        .collection(col)
         .doc(id)
         .update(data);
     } catch (e) {
       console.log(e);
     }
+  }
+
+  async patientDuplicateCheck(id: string, patientId:string, col: string) {
+    const db = getFirestore();
+
+    // query(collectionReference, condition)
+    // Goes through studentpatients collection and find a patient assigned to a specific user
+    const q = query(collection(db, col), where("studentId", "==", id), where("id", "==", patientId));
+
+    const querySnapshot = await getDocs(q);
+
+    return querySnapshot
   }
 
   // Find studentPatient specific for a student
@@ -73,6 +86,17 @@ export class PatientService {
 
     return querySnapshot
   }
+
+  // async deleteStudentPatientbyId(id: string, patientId: string) {
+  //   const db = getFirestore();
+
+  //   const querySnapshot = await getDocs(this.patientQuery(id, patientId, "studentPatients"))
+
+  //   querySnapshot.forEach(document => {
+  //       deleteDoc(doc(db, "studentPatient", document.id))
+  //     }
+  //   )
+  // }
 
   createStudentPatient(patient: Patient) {
     // Convert Patient object to a JSON object

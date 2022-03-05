@@ -95,7 +95,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {
-    this.patientService.setPatient(this.patientId, {[update.field]: update.data});
+    this.patientService.setPatient(this.patientId, {[update.field]: update.data}, this.collection);
   }
 
   toggleSnapshot() {

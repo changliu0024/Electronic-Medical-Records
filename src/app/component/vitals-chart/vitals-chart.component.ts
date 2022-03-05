@@ -41,7 +41,7 @@ export class VitalsChartComponent implements OnInit {
       let filteredVitals = this.chartData.filter((vital) => !vital.deleted)
 
       // Get dates for x-axis
-      let dates = filteredVitals.map((vital) => vital.date.toDate().toDateString())
+      let dates = filteredVitals.map((vital) => new Date(vital.date.seconds * 1000).toDateString())
 
       // Default vital to view is heart rate
       let currentVital = "heartRate";
