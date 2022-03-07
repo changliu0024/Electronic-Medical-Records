@@ -87,16 +87,29 @@ export class PatientService {
     return querySnapshot
   }
 
-  // async deleteStudentPatientbyId(id: string, patientId: string) {
-  //   const db = getFirestore();
-
-  //   const querySnapshot = await getDocs(this.patientQuery(id, patientId, "studentPatients"))
-
-  //   querySnapshot.forEach(document => {
-  //       deleteDoc(doc(db, "studentPatient", document.id))
-  //     }
-  //   )
-  // }
+  /*
+   * @parameter: studentList: string[], patientId: string, col: string
+   *
+   * @Description: Delete patients/studentPatients document based on student id and patient id
+   */
+  deleteStudentPatient(studentList: string[], patientId: string, col: string) {
+    const db = getFirestore();
+    // If no student
+    if (studentList.length < 1) {
+      console.log("no student was selected to perform deletion")
+    } else {
+      // Check if document for student and patient exists
+      studentList.forEach(
+        student => this.patientDuplicateCheck(student, patientId, col).then(
+          patientuid => {
+            patientuid.forEach(document => deleteDoc(doc(db, col, document.id)))
+          }
+        )
+      )
+      
+      console.log("deleteStudentPatientsbyId working!")
+    }
+  }
 
   createStudentPatient(patient: Patient) {
     // Convert Patient object to a JSON object

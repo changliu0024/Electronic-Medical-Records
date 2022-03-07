@@ -81,6 +81,7 @@ import { EmrInputComponent } from './shared/emr-input/emr-input.component';
 import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
+import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -171,7 +172,8 @@ initializeApp(firebaseConfig);
     EmrInputComponent,
     CardiovascularFormComponent,
     ForgotPasswordComponent,
-    ChangePasswordComponent
+    ChangePasswordComponent,
+    StudentPatientSelectDialogComponent
   ],
   providers: [
     AuthService,

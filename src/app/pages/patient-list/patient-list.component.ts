@@ -11,6 +11,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
+import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 
 @Component({
   selector: 'app-patient-list',
@@ -83,6 +84,13 @@ export class PatientListComponent extends PageComponent implements OnInit {
     });
   }
 
+  openStudentPatientSelectDialog(studentPatients: any[]): void {
+    const dialogRef = this.dialog.open(StudentPatientSelectDialogComponent, {
+      width: '500px',
+      data: studentPatients
+    });
+  }
+
   // For master patient data
   goToPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
@@ -98,15 +106,16 @@ export class PatientListComponent extends PageComponent implements OnInit {
   goToStudentPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let studentId = event.data  // id is passed from emr-table
-      console.log(studentId)
+      let tempData: any[] = []
 
       // Retrieve patient document linked to the uID
       this.patientService.getStudentPatientbyId(studentId as any).then(
         (res) => {
           res.forEach(doc => 
             {
-              this.router.navigate(['/patient', "studentPatients", doc.id]);
+              tempData.push({name: doc.get("firstName") + " " + doc.get("middleName") + " " + doc.get("lastName"), uid: doc.id})
             })
+          this.openStudentPatientSelectDialog(tempData)
         },
         (err) => {
           console.log(err);
@@ -223,12 +232,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
         }
       )
     })
-
     console.log("assignPatient works!")
   }
 
-  //TODO
-  deletePatients(): void {
+  deletePatients(patientUid: string, studentList: string[], col: string): void {
+    // TODO: May need to add forEach to extract id from studentList
+    this.patientService.deleteStudentPatient(studentList, patientUid, col)
     console.log("deletePatients work!")
   }
 
