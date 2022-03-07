@@ -8,7 +8,7 @@
   </mat-progress-spinner>
 
   <!-- for student views -->
-  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
+  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
     [dataSource]="aptsCopy"
     textExpr="medName"
     allDayExpr="dayLong"
@@ -34,7 +34,7 @@
   </dx-scheduler>
 
   <!-- admin view -->
-  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
+  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
     [dataSource]="aptsCopy"
     textExpr="medId"
     allDayExpr="dayLong"

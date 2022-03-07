@@ -76,7 +76,7 @@
       />
     </mat-form-field>
     <div class="submit-btn-container">
-      <button
+      <button *ngIf="!isPrefilled"
         mat-raised-button
         color="accent"
         type="submit"

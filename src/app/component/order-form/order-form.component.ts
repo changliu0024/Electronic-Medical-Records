@@ -15,6 +15,20 @@ import {map, startWith} from 'rxjs/operators';
   styleUrls: ['./order-form.component.scss']
 })
 export class OrderFormComponent implements OnInit {
+
+  @Input() order?: {
+    medId: string, 
+    medName: string, 
+    dosage: string,
+    order: string,
+    signature: string,
+    startDate: Date,
+    endDate: Date,
+    verified: boolean,
+    administered: boolean,
+    dateCreated: Timestamp
+  };
+
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
   filteredOptions!: Observable<string[]>; // TODO: scrumbag needs to remove "!"
@@ -46,6 +60,41 @@ export class OrderFormComponent implements OnInit {
       map(value => this._filter(value)),
     );
     // --- end autcomplete tutorial ---
+
+    if(this.isPrefilled) {
+      let start = this.order?.startDate.toLocaleDateString("en-CA", {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday:"long",
+        hour: '2-digit', 
+        hour12: false, 
+        minute:'2-digit'})      // "Saturday, 2022-02-26, 19:23"       
+      .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
+      .slice(1)                 // ["2022-02-26", "19:23"]
+      .join("T");               // "2022-02-26T19:23"
+
+      let end = this.order?.endDate.toLocaleDateString("en-CA", {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday:"long",
+        hour: '2-digit', 
+        hour12: false, 
+        minute:'2-digit'})     
+      .split(", ")
+      .slice(1)
+      .join("T");
+
+      this.providerOrderForm.setValue({
+        medication: this.order?.medName + " (" + this.order?.medId + ")",
+        dosage: this.order?.dosage,
+        startDate: start,
+        endDate: end,
+        order: this.order?.order,
+        signature: this.order?.signature
+      })
+    }
   }
 
   private _filter(value: string): string[] {
@@ -97,5 +146,9 @@ export class OrderFormComponent implements OnInit {
       }
     }
     return "N/A"
+  }
+
+  get isPrefilled() {
+    return this.order != null;
   }
 }

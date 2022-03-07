@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DialogData } from 'src/app/component/mar-tab/mar-tab.component';
+import { VerifyPatientDialogData } from 'src/app/component/mar-tab/mar-tab.component';
 
 @Component({
   selector: 'app-verify-patient-dialog',
@@ -20,7 +20,7 @@ export class VerifyPatientDialog implements OnInit {
   error: string = "";
 
   constructor(public dialogRef: MatDialogRef<VerifyPatientDialog>,
-              @Inject(MAT_DIALOG_DATA) public data: DialogData,
+              @Inject(MAT_DIALOG_DATA) public data: VerifyPatientDialogData,
               private fb: FormBuilder) { }
 
   ngOnInit(): void {

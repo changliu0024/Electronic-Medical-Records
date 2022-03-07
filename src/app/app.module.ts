@@ -84,6 +84,7 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
 import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
+import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -177,6 +178,7 @@ initializeApp(firebaseConfig);
     ChangePasswordComponent,
     PatientHistoryFormComponent,
     VerifyPatientDialog,
+    MarAdminDialogComponent,
   ],
   providers: [
     AuthService,
