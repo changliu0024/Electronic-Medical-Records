@@ -17,6 +17,8 @@
             <div class="info-col">
               <p><b>ALLERGIES: </b>{{current_visit[3]}}</p>
               <p><b>FAMILY HISTORY: </b>{{current_visit[4]}}</p>
+              <p><b>SOCIAL HISTORY: </b>{{med_history[3]}}</p>
+
             </div>
       </div>
     </mat-expansion-panel>
@@ -34,9 +36,7 @@
         <div class="info-col">
             <p><b>PREVIOUS ILLNESSES: </b>{{med_history[0]}}</p>
             <p><b>INJURIES OR TRAUMA: </b>{{med_history[1]}}</p>
-            <p><b>DIETARY HISTORY: </b>{{med_history[2]}}</p>
-            <p><b>SOCIAL HISTORY: </b>{{med_history[3]}}</p>
-            
+            <p><b>DIETARY HISTORY: </b>{{med_history[2]}}</p>            
         </div>
         <div class="info-col">
           <p><b>CONTAGIOUS DISEASES: </b>{{med_history[4]}}</p>
@@ -58,20 +58,19 @@
       </mat-expansion-panel-header>
       <div class="info-row">
         <div class="info-col">
+            <p><b>H.E.E.N.T.: </b>{{body_sys[6]}}</p>
+            <p><b>LYMPHATIC: </b>{{body_sys[11]}}</p>
             <p><b>INTEGUMENT: </b>{{body_sys[0]}}</p>
+            <p><b>RESPIRATORY: </b>{{body_sys[7]}}</p>
             <p><b>CARDIOVASCULAR: </b>{{body_sys[1]}}</p>
-            <p><b>GASTROINTESTINAL: </b>{{body_sys[2]}}</p>
             <p><b>MUSCULOSKELETAL: </b>{{body_sys[3]}}</p>
-            <p><b>DEVELOPMENTAL: </b>{{body_sys[4]}}</p>
-            <p><b>GENITALIA: </b>{{body_sys[5]}}</p>
         </div>
         <div class="info-col">
-          <p><b>H.E.E.N.T.: </b>{{body_sys[6]}}</p>
-          <p><b>RESPIRATORY: </b>{{body_sys[7]}}</p>
-          <p><b>GENITOURINARY: </b>{{body_sys[8]}}</p>
+          <p><b>GASTROINTESTINAL: </b>{{body_sys[2]}}</p>
+          <p><b>DEVELOPMENTAL: </b>{{body_sys[4]}}</p>
           <p><b>NEUROLOGIC: </b>{{body_sys[9]}}</p>
           <p><b>ENDOCRINE: </b>{{body_sys[10]}}</p>
-          <p><b>LYMPHATIC: </b>{{body_sys[11]}}</p>
+          <p><b>GENITOURINARY (G/U): </b>{{body_sys[8]}}</p>
         </div>
       </div>
     </mat-expansion-panel>
