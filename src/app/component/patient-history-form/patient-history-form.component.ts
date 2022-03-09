@@ -1,11 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 
+// code below from patient-dashboard.component.ts
+import { Patient } from '../../type/patient.type';
+import { PatientService } from '../../services/patient.service';
+import { ActivatedRoute } from '@angular/router';
+import { PageComponent } from 'src/app/shared/page.component';
+import { Update } from 'src/app/type/update.type';
+
+
 @Component({
   selector: 'app-patient-history-form',
   templateUrl: './patient-history-form.component.html',
   styleUrls: ['./patient-history-form.component.scss']
 })
-export class PatientHistoryFormComponent implements OnInit {
+export class PatientHistoryFormComponent extends PageComponent implements OnInit {
   panelOpenState = false;
   current_visit = ["Mother/Patient", "I partied too much",
 "I was at a party and then I woke up here", "NKDA", "Not significant"]
@@ -24,9 +32,58 @@ export class PatientHistoryFormComponent implements OnInit {
   "Denies tender or swollen lymph nodes."
 
 ]
-  constructor() { }
+currentPatient = new Patient();
+patientId = "";
+
+// Styles for the snapshot (general info) container
+isSnapshotOpen = true;
+snapshotStyle = "snapshot-open";
+
+constructor(private route: ActivatedRoute,
+            private patientService: PatientService) { 
+  super()
+}
 
   ngOnInit(): void {
+    super.ngOnInit();
+
+    // Get id from the router URL, set from PatientList component
+    let pId = this.route.snapshot.paramMap.get('id');
+    // TODO: change default patient or make "patient not loaded" page
+    this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
+
+    this.getCurrentPatient(this.patientId);
+  }
+
+  getCurrentPatient(patientId: string) {
+    this.patientService.getPatient(patientId)
+      .subscribe(
+        // Success
+        (res) => {
+          this.setCurrentPatient(res);
+        },
+        // Error
+        (err) => console.error("Error loading patient data!"),
+        // Completion Handler
+        () => console.log("Patient loaded successfully!")
+      );
+  }
+
+  setCurrentPatient(res: any) {
+    // Convert Patient to JS object
+    Object.assign(this.currentPatient, res.data());
+    this.currentPatient.setId(res.id);
+    this.currentPatient.toJSObject();
+    this.isLoading = false;
+  }
+
+  // Assumes update is pre-formatted for Firebase
+  updateCurrentPatient(update: Update) {
+    this.patientService.setPatient(this.patientId, {[update.field]: update.data});
+  }
+
+  toggleSnapshot() {
+    this.isSnapshotOpen = !this.isSnapshotOpen;
   }
 
 }
