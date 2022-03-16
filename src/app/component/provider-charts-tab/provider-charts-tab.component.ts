@@ -5,6 +5,8 @@ import { TabComponent } from 'src/app/shared/tab.component';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
+import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
+import { Patient } from 'src/app/type/patient.type';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -48,6 +50,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   @Input() providerOrders: ProviderOrder[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
+  @Input() historyAndPhysical: Patient = new Patient();
 
   constructor() { 
     super();

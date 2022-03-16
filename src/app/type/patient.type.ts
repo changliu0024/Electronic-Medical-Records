@@ -126,7 +126,7 @@ export class Patient {
     let inches = this.generalInfo.heightInches % feet;
     return "" + feet + "\'" + inches + "\""; 
   }
-
+  
   // start getters for history and physical information
   getAllergies(): string { return this.historyAndPhysical.allergies ;}
   getCardiovascular(): string { return this.historyAndPhysical.cardiovascular ;}
@@ -156,7 +156,6 @@ export class Patient {
   getRespiratory(): string { return this.historyAndPhysical.respiratory ;}
   getSocialHistory(): string { return this.historyAndPhysical.socialHistory ;}
   getSurgicalHistory(): string { return this.historyAndPhysical.surgicalHistory ;}
-  
   // end getters for hist and phy info
   getProfilePicURL(): string {
     return this.id + "/" + this.profilePicName;

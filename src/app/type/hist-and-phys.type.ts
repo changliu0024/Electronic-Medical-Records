@@ -67,4 +67,34 @@ export class HistoryAndPhysical {
     this.socialHistory = "";
     this.surgicalHistory = "";
   }
+  // start getters for history and physical information
+  getAllergies(): string { return this.allergies ;}
+  getCardiovascular(): string { return this.cardiovascular ;}
+  getChiefComplaint(): string { return this.chiefComplaint ;}
+  getContagiousDiseases(): string { return this.contagiousDiseases ;}
+  getCurrentMeds(): string { return this.currentMeds ;}
+  getDevelopmental(): string { return this.developmental ;}
+  getDietHistory(): string { return this.dietHistory ;}
+  getEndocrine(): string { return this.endocrine ;}
+  getFamilyHistory(): string { return this.familyHistory ;}
+  getGastrointestinal(): string { return this.gastrointestinal ;}
+  getGenitoUrinary(): string { return this.genitourinary ;}
+  getHEENT(): string { return this.heent ;}
+  getHistOfCurrProb(): string { return this.histOfCurrProb ;}
+  getImpressions(): string { return this.impressions ;}
+  getImpressionsDay(): string { return this.impressionsDay ;}
+  getInformant(): string { return this.informant ;}
+  getInjuries(): string { return this.injuries ;}
+  getIntegument(): string { return this.integument ;}
+  getLymphatic(): string { return this.lymphatic ;}
+  getMusculoskeletal(): string { return this.musculoskeletal ;}
+  getNeurologic(): string { return this.neurologic ;}
+  getOtherPastMedHist(): string { return this.otherPastMedHist ;}
+  getPlan(): string { return this.plan ;}
+  getPreviousIllnesses(): string { return this.previousIllnesses ;}
+  getProvSignature(): string { return this.provSignature ;}
+  getRespiratory(): string { return this.respiratory ;}
+  getSocialHistory(): string { return this.socialHistory ;}
+  getSurgicalHistory(): string { return this.surgicalHistory ;}
 }
+

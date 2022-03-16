@@ -4,6 +4,10 @@
   justify-content: center;
 }
 
+.file-input {
+  display: none;
+}
+
 .patient-list-container {
   flex-direction: column;
   align-items: center;
@@ -41,5 +45,5 @@ ol {
 }
 
 .table-subtitle {
-  margin-top:15px;
+  margin-top: 15px;
 }
