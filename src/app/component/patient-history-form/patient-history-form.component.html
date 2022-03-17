@@ -10,13 +10,14 @@
       </mat-expansion-panel-header>
       <div class="info-row">
             <div class="info-col">
-                <p><b>CHIEF INFORMANT: </b>{{current_visit[0]}}</p>
-                <p><b>CHIEF COMPLAINT: </b>{{current_visit[1]}}</p>
-                <p><b>HISTORY OF CURRENT PROBLEM: </b>{{current_visit[2]}}</p>
+                <p><b>CHIEF INFORMANT: </b>{{currentPatient.getInformant()}}</p>
+                <p><b>CHIEF COMPLAINT: </b>{{currentPatient.getChiefComplaint()}}</p>
+                <p><b>HISTORY OF CURRENT PROBLEM: </b>{{currentPatient.getHistOfCurrProb()}}
             </div>
             <div class="info-col">
-              <p><b>ALLERGIES: </b>{{current_visit[3]}}</p>
-              <p><b>FAMILY HISTORY: </b>{{current_visit[4]}}</p>
+              <p><b>ALLERGIES: </b>{{currentPatient.getAllergies()}}</p>
+              <p><b>FAMILY HISTORY: </b>{{currentPatient.getFamilyHistory()}}</p>
+              <p><b>SOCIAL HISTORY: </b>{{currentPatient.getSocialHistory()}}</p>
             </div>
       </div>
     </mat-expansion-panel>
@@ -32,17 +33,15 @@
       </mat-expansion-panel-header>
       <div class="info-row">
         <div class="info-col">
-            <p><b>PREVIOUS ILLNESSES: </b>{{med_history[0]}}</p>
-            <p><b>INJURIES OR TRAUMA: </b>{{med_history[1]}}</p>
-            <p><b>DIETARY HISTORY: </b>{{med_history[2]}}</p>
-            <p><b>SOCIAL HISTORY: </b>{{med_history[3]}}</p>
-            
+            <p><b>PREVIOUS ILLNESSES: </b>{{currentPatient.getPreviousIllnesses()}}</p>
+            <p><b>INJURIES OR TRAUMA: </b>{{currentPatient.getInjuries()}}</p>
+            <p><b>DIETARY HISTORY: </b>{{currentPatient.getDietHistory()}}</p>
+            <p><b>CURRENT MEDICATIONS: </b>{{currentPatient.getCurrentMeds()}}</p>            
         </div>
         <div class="info-col">
-          <p><b>CONTAGIOUS DISEASES: </b>{{med_history[4]}}</p>
-          <p><b>SURGICAL HISTORY: </b>{{med_history[5]}}</p>
-          <p><b>OTHER: </b>{{med_history[6]}}</p>
-          <p><b>CURRENT MEDICATIONS: </b>{{med_history[7]}}</p>
+          <p><b>CONTAGIOUS DISEASES: </b>{{currentPatient.getContagiousDiseases()}}</p>
+          <p><b>SURGICAL HISTORY: </b>{{currentPatient.getSurgicalHistory()}}</p>
+          <p><b>OTHER: </b>{{currentPatient.getOtherPastMedHist()}}</p>
         </div>
       </div>
     </mat-expansion-panel>
@@ -58,20 +57,69 @@
       </mat-expansion-panel-header>
       <div class="info-row">
         <div class="info-col">
-            <p><b>INTEGUMENT: </b>{{body_sys[0]}}</p>
-            <p><b>CARDIOVASCULAR: </b>{{body_sys[1]}}</p>
-            <p><b>GASTROINTESTINAL: </b>{{body_sys[2]}}</p>
-            <p><b>MUSCULOSKELETAL: </b>{{body_sys[3]}}</p>
-            <p><b>DEVELOPMENTAL: </b>{{body_sys[4]}}</p>
-            <p><b>GENITALIA: </b>{{body_sys[5]}}</p>
+            <p><b>H.E.E.N.T.: </b>{{currentPatient.getHEENT()}}</p>
+            <p><b>LYMPHATIC: </b>{{currentPatient.getLymphatic()}}</p>
+            <p><b>INTEGUMENT: </b>{{currentPatient.getIntegument()}}</p>
+            <p><b>RESPIRATORY: </b>{{currentPatient.getRespiratory()}}</p>
+            <p><b>CARDIOVASCULAR: </b>{{currentPatient.getCardiovascular()}}</p>
+            <p><b>MUSCULOSKELETAL: </b>{{currentPatient.getMusculoskeletal()}}</p>
         </div>
         <div class="info-col">
-          <p><b>H.E.E.N.T.: </b>{{body_sys[6]}}</p>
-          <p><b>RESPIRATORY: </b>{{body_sys[7]}}</p>
-          <p><b>GENITOURINARY: </b>{{body_sys[8]}}</p>
-          <p><b>NEUROLOGIC: </b>{{body_sys[9]}}</p>
-          <p><b>ENDOCRINE: </b>{{body_sys[10]}}</p>
-          <p><b>LYMPHATIC: </b>{{body_sys[11]}}</p>
+          <p><b>GASTROINTESTINAL: </b>{{currentPatient.getGastrointestinal()}}</p>
+          <p><b>DEVELOPMENTAL: </b>{{currentPatient.getDevelopmental()}}</p>
+          <p><b>NEUROLOGIC: </b>{{currentPatient.getNeurologic()}}</p>
+          <p><b>ENDOCRINE: </b>{{currentPatient.getEndocrine()}}</p>
+          <p><b>GENITOURINARY (G/U): </b>{{currentPatient.getGenitoUrinary()}}</p>
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel (opened)="panelOpenState = true"
+                         (closed)="panelOpenState = false">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Physical Examination
+        </mat-panel-title>
+        <mat-panel-description>
+          General, Vital Signs, Integument, etc.
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <!-- TODO: PHYSICAL EXAM SECTION IS STILL A WIP. NEED TO WORK ON FIREBASE TOO -->
+      <div class="info-row">
+        <div class="info-col">
+            <p><b>GENERAL: </b>{{currentPatient.getPreviousIllnesses()}}</p>
+            <p><b>VITAL SIGNS: </b>{{currentPatient.getInjuries()}}</p>
+            <p><b>SKIN: </b>{{currentPatient.getDietHistory()}}</p>
+            <p><b>H.E.E.N.T.: </b>{{currentPatient.getCurrentMeds()}}</p>            
+            <p><b>CARDIOVASCULAR: </b>{{currentPatient.getCurrentMeds()}}</p>            
+            <p><b>RESPIRATORY </b>{{currentPatient.getCurrentMeds()}}</p>            
+            <p><b>GASTROINTESTINAL: </b>{{currentPatient.getCurrentMeds()}}</p>            
+        </div>
+        <div class="info-col">
+          <p><b>GENITOURINARY: </b>{{currentPatient.getContagiousDiseases()}}</p>
+          <p><b>MUSCULOSKELETAL: </b>{{currentPatient.getSurgicalHistory()}}</p>
+          <p><b>NEUROLOGIC: </b>{{currentPatient.getOtherPastMedHist()}}</p>
+          <p><b>DEVELOPMENTAL: </b>{{currentPatient.getCurrentMeds()}}</p>            
+          <p><b>ENDOCRINE: </b>{{currentPatient.getCurrentMeds()}}</p>            
+          <p><b>LYMPHATIC: </b>{{currentPatient.getCurrentMeds()}}</p>            
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel (opened)="panelOpenState = true"
+                         (closed)="panelOpenState = false">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Impressions
+        </mat-panel-title>
+        <mat-panel-description>
+          Plan, Provider Signature, Day
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <div class="info-row">
+        <div class="info-col">
+            <p><b>IMPRESSIONS: </b>{{currentPatient.getImpressions()}}</p>
+            <p><b>PLAN: </b>{{currentPatient.getPlan()}}</p>
+            <p><b>PROVIDER SIGNATURE: </b>{{currentPatient.getProvSignature()}}</p>
+            <p><b>DAY: </b>{{currentPatient.getImpressionsDay()}}</p>                    
         </div>
       </div>
     </mat-expansion-panel>

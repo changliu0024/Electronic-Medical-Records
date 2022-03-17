@@ -9,6 +9,7 @@ import { SimPerson } from "./sim-person.type";
 import { MedicalCondition } from "./medical-condition.type";
 import { ProviderOrder } from "./provider-order.type";
 import { GeneralInfo } from "./general-info.type";
+import { HistoryAndPhysical } from './hist-and-phys.type';
 import { Timestamp } from "firebase/firestore"; 
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
@@ -33,6 +34,8 @@ export class Patient {
   activeMedicalProblems: MedicalCondition[];
   allergies: MedicalCondition[];
   
+  // History and Physical Information
+  historyAndPhysical: HistoryAndPhysical;
   // Provider orders
   providerOrders: ProviderOrder[];
   progressNotes: ProgressNotes[];
@@ -57,6 +60,7 @@ export class Patient {
     this.dateCreated = Timestamp.fromDate(new Date());
     this.studentId = studentId ? studentId : "";
     this.generalInfo = new GeneralInfo();
+    this.historyAndPhysical = new HistoryAndPhysical();
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
     this.allergies = [];
@@ -122,7 +126,37 @@ export class Patient {
     let inches = this.generalInfo.heightInches % feet;
     return "" + feet + "\'" + inches + "\""; 
   }
-
+  
+  // start getters for history and physical information
+  getAllergies(): string { return this.historyAndPhysical.allergies ;}
+  getCardiovascular(): string { return this.historyAndPhysical.cardiovascular ;}
+  getChiefComplaint(): string { return this.historyAndPhysical.chiefComplaint ;}
+  getContagiousDiseases(): string { return this.historyAndPhysical.contagiousDiseases ;}
+  getCurrentMeds(): string { return this.historyAndPhysical.currentMeds ;}
+  getDevelopmental(): string { return this.historyAndPhysical.developmental ;}
+  getDietHistory(): string { return this.historyAndPhysical.dietHistory ;}
+  getEndocrine(): string { return this.historyAndPhysical.endocrine ;}
+  getFamilyHistory(): string { return this.historyAndPhysical.familyHistory ;}
+  getGastrointestinal(): string { return this.historyAndPhysical.gastrointestinal ;}
+  getGenitoUrinary(): string { return this.historyAndPhysical.genitourinary ;}
+  getHEENT(): string { return this.historyAndPhysical.heent ;}
+  getHistOfCurrProb(): string { return this.historyAndPhysical.histOfCurrProb ;}
+  getImpressions(): string { return this.historyAndPhysical.impressions ;}
+  getImpressionsDay(): string { return this.historyAndPhysical.impressionsDay ;}
+  getInformant(): string { return this.historyAndPhysical.informant ;}
+  getInjuries(): string { return this.historyAndPhysical.injuries ;}
+  getIntegument(): string { return this.historyAndPhysical.integument ;}
+  getLymphatic(): string { return this.historyAndPhysical.lymphatic ;}
+  getMusculoskeletal(): string { return this.historyAndPhysical.musculoskeletal ;}
+  getNeurologic(): string { return this.historyAndPhysical.neurologic ;}
+  getOtherPastMedHist(): string { return this.historyAndPhysical.otherPastMedHist ;}
+  getPlan(): string { return this.historyAndPhysical.plan ;}
+  getPreviousIllnesses(): string { return this.historyAndPhysical.previousIllnesses ;}
+  getProvSignature(): string { return this.historyAndPhysical.provSignature ;}
+  getRespiratory(): string { return this.historyAndPhysical.respiratory ;}
+  getSocialHistory(): string { return this.historyAndPhysical.socialHistory ;}
+  getSurgicalHistory(): string { return this.historyAndPhysical.surgicalHistory ;}
+  // end getters for hist and phy info
   getProfilePicURL(): string {
     return this.id + "/" + this.profilePicName;
   }
