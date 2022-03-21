@@ -11,6 +11,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
+import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 
 @Component({
   selector: 'app-patient-list',
@@ -19,11 +20,10 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 })
 export class PatientListComponent extends PageComponent implements OnInit {
 
-  histAndPhysFileName = ''; // for uploading History and Physical files
-
   currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
+  histAndPhysForm = new HistoryAndPhysical();
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
@@ -46,6 +46,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
   // Used for importing users
   importedStudents: string[] = [];
   importErrors: string[] = [];
+
+  // Used for importing history and physical form
+  importedPatientHistory: string[] = [];
 
   constructor(private router: Router,
               private userService: UserService, 
@@ -235,6 +238,54 @@ export class PatientListComponent extends PageComponent implements OnInit {
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((result: string) => {
       this.createStudents(result);
+    })
+  }
+
+  // ----  operations for uploading History and Physical Form ----
+
+  createPatientHistory(studentListString: string) {
+    console.log("Create Patient History Test 1...Passed!");
+    // // Ignore first row, since first row is column headers
+    // let newStudents = studentListString.split('\r').slice(1);
+    // this.isLoading = true;
+    // newStudents.forEach((studentString) => {
+    //   // Try to add data; if data is not valid, add to errors array
+    //   try {
+    //     let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
+    //     // Parameter order: id, email, first name, last name, role
+    //     let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
+    //                             "student");
+    //     if(!student.hasValidEmail()) {
+    //       throw new Error();
+    //     }
+
+    //     this.userService.createUser(student);
+    //   }
+    //   catch(e) {
+    //     this.importErrors.push(studentString)
+    //   }
+    // })
+
+    // this.isLoading = false;
+
+    // // Display errors, if any
+    // if(this.importErrors.length > 0) {
+    //   let errorString = this.importErrors.join("\n")
+    //   console.error("Could not import the following data:", errorString, 
+    //                 "\nVerify that your file is correctly formatted and that no data is missing.")
+    //   // TODO: make this a dialog box
+    // }
+  }
+  openUploadPatientHistoryDialog() {
+    this.importErrors = [];
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '500px',
+      data: {title: "Import History and Physical", fileResult: this.importedPatientHistory}
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((result: string) => {
+      this.createPatientHistory(result);
     })
   }
 }

@@ -1,0 +1,9 @@
+::ng-deep .note {
+  font-size: 10pt;
+  color: #484848;
+  margin-left: 9px;
+}
+
+::ng-deep .note > span {
+  font-weight: 700;
+}

@@ -1,10 +1,44 @@
 <h1 mat-dialog-title>{{data.title}}</h1>
-<div mat-dialog-content>
-  <input type="file" accept=".csv" (change)="onFileChange($event)" />
+<!-- <div mat-dialog-content>
+  <input type="file" accept=".csv,.xlsx" (change)="onFileChange($event)" />
 </div>
 <div mat-dialog-actions>
   <button mat-button mat-dialog-close>Close</button>
   <button mat-button [mat-dialog-close]="data.fileResult" [disabled]="!fileSelected">
     Upload
   </button>
+</div> -->
+
+<div class="widget-container">
+  <dx-file-uploader
+    #fileUploader
+    [multiple]="false"
+    accept=".csv,.xlsx"
+    [allowedFileExtensions]="['.csv', '.xlsx']"
+    [(value)]="value"
+    uploadMode="useButtons"
+    uploadUrl="/patients"
+    [maxFileSize]="1500000"
+    (onUploaded)="onUploaded($event)"
+  ></dx-file-uploader>
+  <span class="note">Allowed file extensions: <span>.csv, .xlsx</span>.</span>
+  <span class="note">Maximum file size: <span>1.5 MB</span>.</span>
+  <div class="content">
+    <div *ngIf="value.length > 0">
+      <h4>Selected Files</h4>
+    </div>
+    <div *ngFor="let file of value">
+      <div class="selected-item">
+        Name:
+        <span>{{ file.name }}</span
+        ><br />
+        Size: <span>{{ file.size }}</span
+        >bytes<br />
+        Type: <span>{{ file.type }}</span
+        ><br />
+        Last Modified Date:
+        <span>{{ file.lastModifiedDate }}</span>
+      </div>
+    </div>
+  </div>
 </div>

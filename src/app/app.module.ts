@@ -37,7 +37,7 @@ import { ProviderChartsTabComponent } from './component/provider-charts-tab/prov
 import { OrderFormComponent } from './component/order-form/order-form.component';
 
 // DevExtreme: Scheduler
-import { DxSchedulerModule } from 'devextreme-angular'; 
+import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular'; 
 
 // Auth service
 import { AuthService } from './services/auth.service';
@@ -132,6 +132,7 @@ initializeApp(firebaseConfig);
     MatPaginatorModule,
     // FlexLayoutModule,
     DxSchedulerModule,
+    DxFileUploaderModule,
     DragDropModule
   ],
   declarations: [
