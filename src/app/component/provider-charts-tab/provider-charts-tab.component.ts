@@ -57,11 +57,10 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: ProgressNotes) => element.signature)
   ];
 
-  actions: TableAction[] = [
-    new TableAction("Edit", "edit"),
-    new TableAction("Delete", "delete", "Undo Delete", "undo"),
-  ];
+  actions: TableAction[] = [];
+    
 
+  @Input() userRole: string = "";
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
 
@@ -70,6 +69,13 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // EMR table only has actions if user is admin
+    if(this.isAdmin) {
+      this.actions = [
+        new TableAction("Edit", "edit"),
+        new TableAction("Delete", "delete", "Undo Delete", "undo"),
+      ]
+    }
   }
 
   addOrder(order: Order) {
@@ -91,7 +97,9 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       // TODO: implement dialog to edit
     }
     else if(event.action.name == ActionName.Delete) {
-      this.toggleDelete(event.data as Order);
+      this.providerOrders = this.providerOrders.filter((order) => {
+        return order != event.data as Order;
+      })
     }
 
     this.updateProviderOrders();
@@ -128,5 +136,9 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     });
 
     this.updatePatientEvent.emit(update);
+  }
+
+  get isAdmin() {
+    return this.userRole == "admin";
   }
 }

@@ -36,7 +36,7 @@
   <!-- admin view -->
   <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
     [dataSource]="aptsCopy"
-    textExpr="medId"
+    textExpr="medName"
     allDayExpr="dayLong"
     recurrenceRuleExpr="recurrence"
     [startDayHour]="7"

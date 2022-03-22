@@ -35,6 +35,7 @@ export class OrderFormComponent implements OnInit {
   // --- end autcomplete tutorial ---
   providerOrderForm = this.fb.group({
     medication: ['', Validators.required],
+    route: ['', Validators.required],
     dosage: ['', Validators.required],
     startDate: ['', Validators.required],
     endDate: ['', Validators.required],
@@ -135,14 +136,14 @@ export class OrderFormComponent implements OnInit {
     this.newOrderEvent.emit(newOrder);
   }
 
-  get medRoute(){
+  get medRoutes(){
     let medName = this.providerOrderForm.controls.medication.value
     if(medName != null) {
       let name = medName.split("(")[0];
       let medIndex = this.medications.findIndex(med => med.name.trim() == name.trim())
       let med = this.medications[medIndex] as Medication
       if(med) {
-        return med.route;
+        return med.getRoutes();
       }
     }
     return "N/A"

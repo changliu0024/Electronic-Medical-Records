@@ -11,6 +11,8 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
+import { map } from 'rxjs/operators';
+
 
 @Component({
   selector: 'app-patient-list',
@@ -126,6 +128,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
           // Completion Handler
           () => {}
         )
+        
     })
   }
 

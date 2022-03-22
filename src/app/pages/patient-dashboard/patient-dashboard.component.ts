@@ -51,8 +51,8 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   userRole: string = "student";
 
   // Needed to repaint the MAR scheduler so that it loads correctly on the first open
+  // and reloads each time thereafter
   @ViewChild(MarTabComponent, {static: false}) mar!: MarTabComponent;
-  repainted = false;
 
   constructor(private route: ActivatedRoute,
               private patientService: PatientService,
@@ -62,14 +62,13 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   ngOnInit(): void {
     super.ngOnInit();
+    this.getUserRole();
 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');
     // TODO: change default patient or make "patient not loaded" page
     this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
-
     this.getCurrentPatient(this.patientId);
-    this.getUserRole();
   }
 
   getCurrentPatient(patientId: string) {
@@ -133,12 +132,8 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * not load on first opening the MAR.
    */
   tabClick(event: MatTabChangeEvent) {
-    if(event.tab.textLabel == "MAR" && !this.repainted) {
+    if(event.tab.textLabel == "MAR") {
       this.mar.refresh();
-      this.repainted = true;
-    }
-    if(event.index == 0) {
-      console.log(this.currentPatient);
     }
   }
 }

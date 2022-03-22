@@ -7,13 +7,18 @@
  */
 
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroupDirective, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Medication } from 'src/app/type/medication.type';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { MedicationService } from 'src/app/services/medication.service';
 import { uniqueEntryValidator } from 'src/app/shared/unique-entry.directive';
+
+export interface RouteForm {
+  routeName: string;
+  otherName: string;
+}
 
 @Component({
   selector: 'app-med-dialog',
@@ -31,7 +36,7 @@ export class MedDialogComponent implements OnInit {
   medForm = this.fb.group({
     name: ['', Validators.required],
     id: ['', [Validators.required, Validators.minLength(4)]],
-    route: ['', Validators.required],
+    routes: this.fb.array([], [Validators.required, Validators.minLength(1)]),
   });
 
   // List of medication administration routes
@@ -99,7 +104,7 @@ export class MedDialogComponent implements OnInit {
         this.btnLabel = "Update";
         this.medForm.get("id")?.setValue(this.med.id);
         this.medForm.get("name")?.setValue(this.med.name);
-        this.medForm.get("route")?.setValue(this.med.route);
+        // this.medForm.get("route")?.setValue(this.med.route);
         break;
       }
       case ActionName.Delete: {
@@ -115,6 +120,48 @@ export class MedDialogComponent implements OnInit {
 
     // Add validator to medication id to ensure it is unique
     this.medForm.controls['id'].addValidators([uniqueEntryValidator(this.ids)]);
+
+    // Add a route to routes FormArray
+    this.addRoute();
+  }
+
+  addRoute() {
+    const routeForm = this.fb.group({ 
+      routeName: ['', Validators.required],
+      otherName: [{value: '', disabled: true}, ]
+    });
+    this.routesFormArray.push(routeForm);
+  }
+
+  deleteRoute(routeIndex: number) {
+    this.routesFormArray.removeAt(routeIndex);
+  }
+
+  /**
+   * 
+   * routeChanged
+   * 
+   * @param fg FormGroup passed from template (assumed to be the FormGroups added to routes FormArray)
+   * 
+   * Enables the secondary input if user selects "Other" as the route.
+   */
+  routeChanged(fg: AbstractControl) {
+    if(this.isOther(fg)) {
+      fg.get('otherName')?.enable();
+    }
+    else {
+      fg.get('otherName')?.disable();
+      fg.get('otherName')?.setValue('');
+    }
+  }
+
+  /**
+   * 
+   * @param fg FormGroup (assumed to be the FormGroups added to routes FormArray)
+   * @returns true if routeName control is "Other"; false otherwise
+   */
+  isOther(fg: AbstractControl) {
+    return fg.get('routeName')?.value == "Other";
   }
 
   /**
@@ -148,7 +195,20 @@ export class MedDialogComponent implements OnInit {
   addMedication(): void {
     this.med.id = this.medForm.get('id')?.value
     this.med.name = this.medForm.get('name')?.value
-    this.med.route = this.medForm.get('route')?.value
+    let routeObjs = this.medForm.get('routes')?.value
+    let routeStr = "";
+    let routes: string[] = []
+
+    routeObjs.forEach((obj: RouteForm) => {
+      routeStr = obj.routeName;
+      if(routeStr == "Other") {
+        routeStr += " - " + obj.otherName
+      }
+      routes.push(routeStr);
+    })
+
+    this.med.routes = routes;
+
     this.medService.createMedication(this.med)
     this.dialogRef.close();
   }
@@ -164,7 +224,7 @@ export class MedDialogComponent implements OnInit {
    */
   updateMedication(): void {
     this.med.name = this.medForm.get('name')?.value
-    this.med.route = this.medForm.get('route')?.value
+    // this.med.route = this.medForm.get('route')?.value
     this.medService.updateMedication(this.med);
     this.dialogRef.close();
   }
@@ -179,5 +239,9 @@ export class MedDialogComponent implements OnInit {
   deleteMedication(): void {
     this.medService.deleteMedication(this.med.id);
     this.dialogRef.close();
+  }
+
+  get routesFormArray(): FormArray {
+    return this.medForm.controls["routes"] as FormArray;
   }
 }

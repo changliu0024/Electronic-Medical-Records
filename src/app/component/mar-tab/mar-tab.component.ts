@@ -11,7 +11,6 @@ import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
 import { VerifyPatientDialog } from 'src/app/shared/verify-patient-dialog/verify-patient-dialog.component';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import { MarAdminDialogComponent } from 'src/app/shared/mar-admin-dialog/mar-admin-dialog.component';
 
 export interface VerifyPatientDialogData {
   patientName: string;
@@ -57,11 +56,10 @@ export class MarTabComponent extends TabComponent implements OnInit {
   @Input() apts: Order[] = [];
   @Input() userRole: string = "";
   @Input() patientName: string = ""
-  @Input() patientId: string = ""; 
+  @Input() patientId: string = "";
 
   @ViewChild(DxSchedulerComponent, {static: false}) scheduler!: DxSchedulerComponent;
 
-  // --- constructor from matdialogm, and devex tutorial
   constructor(public dialog: MatDialog,
     private medService: MedicationService){
     super();
@@ -138,37 +136,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     if (apt) {
       // Cancel the default popup that dx-scheduler creates
       aptEvent.cancel = true
-      
-      // Open custom dialog
-      this.openEditOrderDialog(aptEvent);
     }
-  }
-
-  openEditOrderDialog(aptEvent: any) {
-    let order = aptEvent.appointmentData;
-    console.log(order)
-    const dialogRef = this.dialog.open(MarAdminDialogComponent, {
-      width: '800px',
-      data: {order: order},
-    });
-
-    dialogRef.afterClosed().subscribe((administered: boolean) => {
-      // if(administered) {
-      //   // Set 'administered' to true for the specific appointment; since we can access the
-      //   // appointment directly, we will just set administered to true.
-      //   aptData.administered = true;
-      //   let actualApt = this.apts.find(apt => apt.medId == aptData.medId);
-      //   if(actualApt) {
-      //     actualApt.administered = true;
-      //   }
-
-      //   // Re-render the appointment to change color
-      //   this.renderAppointment(aptEvent);
-
-      //   // Update appointments in Firebase
-      //   this.updateMar();
-      // }
-    });
   }
 
   /**
@@ -288,7 +256,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userRole == "admin" ? true : false;
+    return this.userRole == "admin";
   }
 
 }

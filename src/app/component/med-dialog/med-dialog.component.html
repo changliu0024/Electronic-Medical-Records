@@ -29,22 +29,50 @@
       <input matInput id="name" name="name" formControlName="name">
     </mat-form-field>
 
-    <mat-form-field appearance="fill">
-      <mat-label for="route">Administration Route</mat-label>
+    <!-- <mat-form-field appearance="fill">
+      <mat-label for="route">Administration Route</mat-label> -->
+      <!-- <button mat-mini-fab (click)="addRoute()">
+        <mat-icon>add</mat-icon>
+      </button>
       <mat-select formControlName="route">
         <mat-option *ngFor="let route of routes" [value]="route.viewValue">
           {{route.viewValue}}
         </mat-option>
       </mat-select>
-    </mat-form-field>
+    </mat-form-field> -->
+    <h3>Administration Routes</h3>
+      <ng-container formArrayName="routes">
+        <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+          <div class="route-form-row">
+            <mat-form-field appearance="fill">
+              <mat-label for="route">Route {{i + 1}}</mat-label>
+              <mat-select formControlName="routeName" (selectionChange)="routeChanged(routeFormGroup)">
+                <mat-option *ngFor="let route of routes" [value]="route.viewValue">
+                  {{route.viewValue}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+              <mat-label for="otherName">Enter other route name</mat-label>
+              <input matInput id="otherName" name="otherName" formControlName="otherName">
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="deleteRoute(i)">
+              <mat-icon>delete_forever</mat-icon>
+            </button>
+          </div>
+        </ng-container>
+        <button mat-mini-fab type="button" (click)="addRoute()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </ng-container>
   </form>
 
   <!-- Delete medication -->
   <ng-template #deleteMed>
     <p>Are you sure you would like to delete the following medication?</p>
-    <p>ID: <b>{{med.id}}</b></p>
-    <p>Name: <b>{{med.name}}</b></p>
-    <p>Adminstration route: <b>{{med.route}}</b></p>
+    <p>ID: <b>{{med.getId()}}</b></p>
+    <p>Name: <b>{{med.getName()}}</b></p>
+    <p>Adminstration routes: <b>{{med.getRoutesAsCSV()}}</b></p>
   </ng-template>
 
   <div mat-dialog-actions>

@@ -13,9 +13,9 @@ export class PatientService {
   // Read full patient information
   getPatient(id: string) {
     return this.db
-            .collection("patients")
-            .doc(id)
-            .get()
+      .collection("patients")
+      .doc(id)
+      .get();
   }
 
   // Create

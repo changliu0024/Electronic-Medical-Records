@@ -7,12 +7,12 @@
 export class Medication {
   id: string;
   name: string;
-  route: string;  // method of intake
+  routes: string[];  // methods of intake
 
-  constructor(id?: string, name?: string, route?: string) {
+  constructor(id?: string, name?: string, routes?: string[]) {
     this.id = id ? id : "";
     this.name = name ? name : "";
-    this.route = route ? route : "";
+    this.routes = routes ? routes : [];
   }
 
   getId(): string {
@@ -23,7 +23,11 @@ export class Medication {
     return this.name;
   }
 
-  getRoute(): string {
-    return this.route;
+  getRoutes(): string[] {
+    return this.routes
+  }
+
+  getRoutesAsCSV(): string {
+    return this.routes.join(', ')
   }
 }

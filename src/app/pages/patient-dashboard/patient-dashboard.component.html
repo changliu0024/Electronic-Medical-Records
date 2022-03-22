@@ -76,6 +76,7 @@
         </mat-tab>
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
+            [userRole]="userRole"
             [providerOrders]="currentPatient.providerOrders"
             [progressNotes]="currentPatient.progressNotes"
             (updatePatientEvent)="updateCurrentPatient($event)"
