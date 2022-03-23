@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Patient } from 'src/app/type/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Router } from '@angular/router';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-create-patient',
@@ -57,7 +58,8 @@ export class CreatePatientComponent implements OnInit {
 
   constructor(private router: Router,
               private fb: FormBuilder, 
-              private patientService: PatientService) { }
+              private patientService: PatientService,
+              private userService: UserService) { }
 
   ngOnInit(): void {
   }
@@ -76,7 +78,13 @@ export class CreatePatientComponent implements OnInit {
   createPatient(): void {
     // Format form as Patient object
     let newPatient = new Patient();
+
+    // Change height in feet to height in inches, store only inches in patient
+    let heightInches = (this.heightFeetFormControl.value * 12) + this.heightInchesFormControl.value;
+    (this.newPatientForm.get('generalInfo') as FormGroup).removeControl('heightFeet');
+
     Object.assign(newPatient, this.newPatientForm.value);
+    newPatient.setHeight(heightInches);
 
     // Send formatted patient to PatientService
     this.patientService.createPatient(newPatient, this.profilePic);
@@ -84,6 +92,9 @@ export class CreatePatientComponent implements OnInit {
     // Reset form
     this.newPatientForm.reset();
     // TODO: reset image div
+
+    // Add patient to user's patient list
+    
 
     // Navigate to newly-created patient dashboard
     this.router.navigate(['/patient', newPatient.id]);

@@ -11,6 +11,8 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
+import { finalize, map } from 'rxjs/operators';
+
 
 @Component({
   selector: 'app-patient-list',
@@ -33,7 +35,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
-    (element: Patient) => element.getLastFirstMiddle())
+    (element: Patient) => element.getLastFirstMiddleName())
   ];
 
   public studentColumns: TableColumn[] = [
@@ -118,17 +120,17 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id)
         .subscribe(
-          // Success
-          (res) => {
-            this.addPatient(res);
+          (action) => {
+            let patient = new Patient();
+            let obj = { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
             if(this.patients.length == this.currentUser.patientIds.length) {
-              this.isLoading = false;
+              this.stopLoading();
             }
           },
-          // Error
-          (err) => console.error("Error loading user data!"),
-          // Completion Handler
-          () => {}
+          (err) => console.error("Error loading patient data!"),
         )
     })
   }
@@ -145,15 +147,6 @@ export class PatientListComponent extends PageComponent implements OnInit {
     else {
       this.isLoading = false;
     }
-  }
-
-  addPatient(res: any) {
-    let patient = new Patient();
-    Object.assign(patient, res.data());
-
-    this.patients.push(
-      new Patient(res.id, patient.firstName, patient.lastName)
-    );
   }
 
   getAllStudents(){

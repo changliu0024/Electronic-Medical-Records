@@ -33,7 +33,14 @@ export class LoginComponent implements OnInit {
     return "Invalid password."
   }
 
+  /**
+   * 
+   * @param event Object passed by (keyup) property of input tag
+   * 
+   * Calls the login function when the "Enter/Return" key is pressed.
+   */
   handleKeyUp(event: any) {
+    // keyCode == 13 stands for the return key
     if(event.keyCode == 13) {
       this.login();
     }

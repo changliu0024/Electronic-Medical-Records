@@ -11,6 +11,17 @@ form {
   padding-right: 3rem;
 }
 
+.med-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+#med-input {
+  margin-right: 10px;
+  flex: 2;
+}
+
 textarea {
   resize: none;
 }
@@ -31,4 +42,9 @@ textarea {
 
 .submit-btn {
   height: 50%;
+}
+
+.date-input {
+  flex: 2;
+  margin-left: 10px;
 }

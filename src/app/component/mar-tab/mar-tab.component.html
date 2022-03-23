@@ -1,35 +1,61 @@
-<!-- <table mat-table [dataSource]="data">
-    <ng-container matColumnDef="drug">
-        <th mat-header-cell *matHeaderCellDef> Medication Name </th>
-        <td mat-cell *matCellDef="let datum">{{datum.medicationName}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="info">
-        <th mat-header-cell *matHeaderCellDef> Dosage </th>
-        <td mat-cell *matCellDef="let datum">{{datum.dosage}}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="doctor">
-        <th mat-header-cell *matHeaderCellDef> Prescribing Physician </th>
-        <td mat-cell *matCellDef="let datum">{{datum.phys}}</td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="columns"></tr>
-    <tr mat-row *matRowDef="let row; columns: columns"></tr>
-</table> -->
 <div class="mar-wrapper">
-    <dx-scheduler id="scheduler"
-    [dataSource]="apts"
-        textExpr="medID"
-        allDayExpr="dayLong"
-        recurrenceRuleExpr="recurrence"
+
+  <mat-progress-spinner
+    *ngIf="isLoading"
+    class="loading-indicator"
+    [mode]="mode"
+    [value]="value">
+  </mat-progress-spinner>
+
+  <!-- for student views -->
+  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
+    [dataSource]="aptsCopy"
+    textExpr="medName"
+    allDayExpr="dayLong"
+    recurrenceRuleExpr="recurrence"
     [startDayHour]="7"
     [(currentDate)]="currentDate"
-        currentView="week"
+    currentView="week"
     [showCurrentTimeIndicator]="showCurrentTimeIndicator"
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
-        >
-        <!-- Configuration goes here -->
-    </dx-scheduler>
-</div>
+    (onAppointmentClick)="overrideDefaultStudentPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultStudentPopup($event)"
+    (onAppointmentRendered)="renderAppointment($event)"
+  >
+    <!-- Configuration goes here -->
+    <dxo-editing
+      #editingOptions
+      [allowAdding]="false"
+      [allowDeleting]="false"
+      [allowUpdating]="false"
+      [allowResizing]="false"
+      [allowDragging]="false"
+    ></dxo-editing>
+  </dx-scheduler>
 
+  <!-- admin view -->
+  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
+    [dataSource]="aptsCopy"
+    textExpr="medName"
+    allDayExpr="dayLong"
+    recurrenceRuleExpr="recurrence"
+    [startDayHour]="7"
+    [(currentDate)]="currentDate"
+    currentView="week"
+    [showCurrentTimeIndicator]="showCurrentTimeIndicator"
+    [shadeUntilCurrentTime]="shadeUntilCurrentTime"
+    (onAppointmentClick)="overrideDefaultAdminPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultAdminPopup($event)"
+    (onAppointmentRendered)="renderAppointment($event)"
+  >
+    <!-- Configuration goes here -->
+    <dxo-editing
+        #editingOptions
+        [allowAdding]="true"
+        [allowDeleting]="true"
+        [allowUpdating]="true"
+        [allowResizing]="true"
+        [allowDragging]="true"
+    ></dxo-editing>
+  </dx-scheduler>
+</div>

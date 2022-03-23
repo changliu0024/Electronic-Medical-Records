@@ -57,13 +57,20 @@
       </button>
       <mat-menu #menu="matMenu">
         <!-- The ngFor below renders one button for each TableAction object in the
-              tableActions array. Note that each button's action is the function contained
-              in the TableAction object, and that this function is passed the object
-              that is represented by the the row the button was pressed in. -->
+              tableActions array. Note that each button comes with a label; when a button
+              is pressed, it's label is passed back to the parent so that the parent can
+              take action depending on the button pressed. -->
         <button mat-menu-item *ngFor="let tableAction of tableActions"
           (click)="emitRowAction(tableAction, element)">
-          <mat-icon>{{tableAction.icon}}</mat-icon>
-          <span>{{tableAction.name}}</span>
+          <!-- Handles the action of switching "Delete" and "Undo Delete" actions -->
+          <div *ngIf="!element.deleted || tableAction.name != 'Delete'; else undoDelete">
+            <mat-icon>{{tableAction.icon}}</mat-icon>
+            <span>{{tableAction.name}}</span>
+          </div>
+          <ng-template #undoDelete>
+            <mat-icon>{{tableAction.altIcon}}</mat-icon>
+            <span>{{tableAction.altName}}</span>
+          </ng-template>
         </button>
       </mat-menu>
     </td>

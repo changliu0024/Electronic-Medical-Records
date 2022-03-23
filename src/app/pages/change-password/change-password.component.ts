@@ -21,7 +21,7 @@ export class ChangePasswordComponent implements OnInit {
   hideRetypedPassword = true;
 
   // Boolean for error messages
-  typing = true;      // true if the user is on their first attempt for changing passwords
+  submitted = false;      // false if the user is not clicking the submit button
 
   // Error message to display on client end
   error: string = "";
@@ -30,11 +30,10 @@ export class ChangePasswordComponent implements OnInit {
               private router: Router) { }
 
   ngOnInit(): void {
-    // Set typing to true whenever the form's value changes;
+    // Set submitted to false whenever the form's value changes;
     // this gets rid of any error messages when the user starts typing
     this.passwordForm.valueChanges.subscribe(() => {
-      this.typing = true;
-      this.error = this.getError();
+      this.submitted = false;
     })
   }
 
@@ -57,7 +56,7 @@ export class ChangePasswordComponent implements OnInit {
     }
     // If password is not valid, display any error messages
     else {
-      this.typing = false;
+      this.submitted = true;
     }
   }
 

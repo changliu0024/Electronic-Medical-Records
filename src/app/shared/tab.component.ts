@@ -56,6 +56,9 @@ export class TabComponent implements OnInit {
    *  
    * Assumes that data is in an array object.
    * Assumes that each data element contains a date property.
+   * 
+   * Children of the Tab component should override this function if
+   * objects do not have a "date" property
    */ 
   updatePatient(field: string, data: any[]): void {
     // Create new update object
@@ -65,8 +68,8 @@ export class TabComponent implements OnInit {
     update = JSON.parse(JSON.stringify(update))
 
     // Reformat datestrings in data to Timestamp
-    update.data.forEach((order: any) => {
-      order.date = Timestamp.fromMillis(order.date.seconds * 1000)
+    update.data.forEach((obj: any) => {
+      obj.date = Timestamp.fromMillis(obj.date.seconds * 1000)
     });
 
     this.updatePatientEvent.emit(update);
