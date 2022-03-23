@@ -78,6 +78,7 @@
           <app-provider-charts-tab
             [userRole]="userRole"
             [providerOrders]="currentPatient.providerOrders"
+            [historyAndPhysical]="currentPatient"
             [progressNotes]="currentPatient.progressNotes"
             (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-provider-charts-tab>

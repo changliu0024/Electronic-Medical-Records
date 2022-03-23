@@ -14,7 +14,8 @@
       </app-emr-table>
     </mat-tab>
     <mat-tab label="History and Physical">
-      <app-patient-history-form>
+      <app-patient-history-form 
+        [currentPatient]="historyAndPhysical">
       </app-patient-history-form>
     </mat-tab>
     <mat-tab label="Progress Notes">

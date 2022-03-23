@@ -21,6 +21,8 @@ import { finalize, map } from 'rxjs/operators';
 })
 export class PatientListComponent extends PageComponent implements OnInit {
 
+  histAndPhysFileName = ''; // for uploading History and Physical files
+
   currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
@@ -50,7 +52,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
   constructor(private router: Router,
               private userService: UserService, 
               private patientService: PatientService,
-              private dialog: MatDialog) { 
+              private dialog: MatDialog,
+              // private http: HttpClient
+              ) { 
     super();
   }
 

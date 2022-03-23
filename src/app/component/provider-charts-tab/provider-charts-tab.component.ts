@@ -7,6 +7,8 @@ import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { Update } from 'src/app/type/update.type';
 import { Timestamp } from 'firebase/firestore';
+import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
+import { Patient } from 'src/app/type/patient.type';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -63,6 +65,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   @Input() userRole: string = "";
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
+  @Input() historyAndPhysical: Patient = new Patient();
 
   constructor() { 
     super();

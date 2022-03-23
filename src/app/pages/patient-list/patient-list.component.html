@@ -28,18 +28,22 @@
           </button>
         </mat-menu>
         <button mat-raised-button
-        *ngIf="currentUser.role == 'admin'"
-        (click)="openDialog()"
-        aria-label="Show actions">
-        Assign Patient
+          *ngIf="currentUser.role == 'admin'"
+          (click)="openDialog()"
+          aria-label="Show actions">
+          Assign Patient
         </button>
         <button mat-raised-button routerLink="/medications"
-        aria-label="View list of medications">
-        Medication List
+          aria-label="View list of medications">
+          Medication List
+        </button> 
+        <button mat-raised-button (click)="openUploadStudentDialog()"
+          aria-label="Upload students">
+          Upload students
         </button>
         <button mat-raised-button (click)="openUploadStudentDialog()"
-        aria-label="Upload students">
-        Upload students
+          aria-label="Upload History and Physical">
+          Upload History and Physical
         </button>
       </div>
     </div>
