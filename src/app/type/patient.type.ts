@@ -159,6 +159,7 @@ export class Patient {
       return new Order( 
         provOrder.medId,
         provOrder.medName,
+        provOrder.route,
         provOrder.dosage,
         provOrder.order,
         provOrder.signature,

@@ -27,8 +27,8 @@
       <mat-form-field appearance="fill"> 
         <mat-label>Route:</mat-label>
         <mat-select formControlName="route">
-          <mat-option *ngFor="let route of medRoutes" [value]="route.viewValue">
-            {{route.viewValue}}
+          <mat-option *ngFor="let route of medRoutes" [value]="route">
+            {{route}}
           </mat-option>
         </mat-select>
       </mat-form-field>

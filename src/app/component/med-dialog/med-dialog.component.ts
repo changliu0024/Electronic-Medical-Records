@@ -41,13 +41,13 @@ export class MedDialogComponent implements OnInit {
 
   // List of medication administration routes
   routes = [
-    new FormOption("im", "IM (Intramuscular)"),
+    new FormOption("im", "IM"),
     new FormOption("inhalation", "Inhalation"),
-    new FormOption("iv", "IV (Intravenous)"),
-    new FormOption("ns", "NS (Sublingual)"),
+    new FormOption("iv", "IV"),
+    new FormOption("ns", "NS"),
     new FormOption("oral", "Oral"),
-    new FormOption("sl", "SL (Sublingual)"),
-    new FormOption("sq", "SQ (Subcutaneous)"),
+    new FormOption("sl", "SL"),
+    new FormOption("sq", "SQ"),
     new FormOption("topical", "Topical"),
     new FormOption("other", "Other"),
   ]
@@ -96,6 +96,7 @@ export class MedDialogComponent implements OnInit {
         this.title = "New Medication";
         this.btnLabel = "Add";
         this.ids = obj.ids;
+        this.addRoute();    // Add a route to routes FormArray
         break;
       }
       case ActionName.Edit: {
@@ -104,7 +105,12 @@ export class MedDialogComponent implements OnInit {
         this.btnLabel = "Update";
         this.medForm.get("id")?.setValue(this.med.id);
         this.medForm.get("name")?.setValue(this.med.name);
-        // this.medForm.get("route")?.setValue(this.med.route);
+
+        // Set route controls
+        this.med.getRoutes().forEach((route) => {
+          this.addRoute(route);
+        })
+
         break;
       }
       case ActionName.Delete: {
@@ -120,19 +126,54 @@ export class MedDialogComponent implements OnInit {
 
     // Add validator to medication id to ensure it is unique
     this.medForm.controls['id'].addValidators([uniqueEntryValidator(this.ids)]);
-
-    // Add a route to routes FormArray
-    this.addRoute();
   }
 
-  addRoute() {
+  /**
+   * 
+   * addRoute
+   * 
+   * @param name route name as string
+   * 
+   * Adds a route FormControl to the routes FormArray. Default values are empty strings,
+   * but if name is specified, the FormControls will be pre-filled based on the name.
+   * If name is "Other - ...", with the "..." being a custom route string, then the 
+   * otherName FormControl will be set to whatever "..." is.
+   */
+  addRoute(name?: string) {
+    // Defaults for a route that has not been filled in
+    let rName = "";
+    let oName = "";
+    let disabled = true;
+
+    // Get route name; if route name is "Other", get other name as well
+    if(name) {
+      let routeNames = name.split(' - ');
+      rName = routeNames[0];
+
+      if(rName == "Other") {
+        if(routeNames.length > 1) {
+          oName = routeNames[1];
+        }
+        disabled = false;
+      } 
+    }
+
+    // Create form group to push to form array
     const routeForm = this.fb.group({ 
-      routeName: ['', Validators.required],
-      otherName: [{value: '', disabled: true}, ]
+      routeName: [rName, Validators.required],
+      otherName: [{value: oName, disabled: disabled}]
     });
     this.routesFormArray.push(routeForm);
   }
 
+  /**
+   * 
+   * deleteRoute
+   * 
+   * @param routeIndex the index of the route FormControl in the FormArray
+   * 
+   * Deletes the FormControl at the specified index.
+   */
   deleteRoute(routeIndex: number) {
     this.routesFormArray.removeAt(routeIndex);
   }
@@ -186,6 +227,33 @@ export class MedDialogComponent implements OnInit {
   }
 
   /**
+   * 
+   * getRoutes
+   * 
+   * @returns array of routes as strings
+   * 
+   * Gets the RouteForm objects from the routes FormArray and
+   * transforms them into strings.
+   * If the route name is "Other" and the other route name is "...",
+   * then they will be combined into one string: "Other - ..."
+   */
+  getRoutes(): string[] {
+    let routeObjs = this.medForm.get('routes')?.value
+    let routeStr = "";
+    let routes: string[] = []
+
+    routes = routeObjs.map((obj: RouteForm) => {
+      routeStr = obj.routeName;
+      if(routeStr == "Other") {
+        routeStr += " - " + obj.otherName
+      }
+      return routeStr;
+    })
+
+    return routes;
+  }
+
+  /**
    * addMedication
    * 
    * Sets the empty Medication object's properties to the current values
@@ -195,19 +263,7 @@ export class MedDialogComponent implements OnInit {
   addMedication(): void {
     this.med.id = this.medForm.get('id')?.value
     this.med.name = this.medForm.get('name')?.value
-    let routeObjs = this.medForm.get('routes')?.value
-    let routeStr = "";
-    let routes: string[] = []
-
-    routeObjs.forEach((obj: RouteForm) => {
-      routeStr = obj.routeName;
-      if(routeStr == "Other") {
-        routeStr += " - " + obj.otherName
-      }
-      routes.push(routeStr);
-    })
-
-    this.med.routes = routes;
+    this.med.routes = this.getRoutes();
 
     this.medService.createMedication(this.med)
     this.dialogRef.close();
@@ -224,7 +280,7 @@ export class MedDialogComponent implements OnInit {
    */
   updateMedication(): void {
     this.med.name = this.medForm.get('name')?.value
-    // this.med.route = this.medForm.get('route')?.value
+    this.med.routes = this.getRoutes();
     this.medService.updateMedication(this.med);
     this.dialogRef.close();
   }

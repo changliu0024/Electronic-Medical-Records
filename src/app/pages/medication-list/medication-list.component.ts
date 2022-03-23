@@ -34,8 +34,8 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       (element: Medication) => element.getName()),
     new TableColumn("ID", "id",
     (element: Medication) => element.getId()),
-    new TableColumn("Route", "route",
-    (element: Medication) => element.getRoutes()),
+    new TableColumn("Routes", "routes",
+    (element: Medication) => element.getRoutesAsCSV()),
   ];
 
   actions: TableAction[] = [
@@ -137,8 +137,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       // Try to add data; if data is not valid, add to errors array
       try {
         let medParams = medString.split(',').filter(x => x != "").map(x => x.trim());
+        let routes = medParams[1].split('/').sort((a, b) => a.localeCompare(b))
+
         // Parameter order: id, name, route
-        let med = new Medication(medParams[2], medParams[0], medParams[1].split(','))
+        let med = new Medication(medParams[2], medParams[0], routes)
         this.medService.createMedication(med);
       }
       catch(e) {

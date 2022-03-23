@@ -15,7 +15,7 @@ export class PatientService {
     return this.db
       .collection("patients")
       .doc(id)
-      .get();
+      .snapshotChanges();
   }
 
   // Create

@@ -74,23 +74,28 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   getCurrentPatient(patientId: string) {
     this.patientService.getPatient(patientId)
       .subscribe(
-        // Success
-        (res) => {
-          this.setCurrentPatient(res);
-        },
-        // Error
-        (err) => console.error("Error loading patient data!"),
-        // Completion Handler
-        () => console.log("Patient loaded successfully!")
-      );
-  }
+        (action) => {
+          let patient = new Patient();
+          let obj = { id: action.payload.id, ...action.payload.data() as object };
+          Object.assign(patient, obj)
+          this.currentPatient = patient;
+          this.currentPatient.toJSObject();
 
-  setCurrentPatient(res: any) {
-    // Convert Patient to JS object
-    Object.assign(this.currentPatient, res.data());
-    this.currentPatient.setId(res.id);
-    this.currentPatient.toJSObject();
-    this.isLoading = false;
+          this.stopLoading();
+        },
+        (err) => console.error("Error loading patient data!"),
+      )
+      // .subscribe(
+      //   // Success
+      //   (res) => {
+      //     this.setCurrentPatient(res);
+      //   },
+      //   // Error
+      //   (err) => console.error("Error loading patient data!"),
+      //   // Completion Handler
+      //   () => console.log("Patient loaded successfully!")
+      // );
+  }
 
     // Get profile picture
     // const storage = getStorage();
@@ -102,7 +107,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     //   .catch((error) => {
     //     console.error("Error in loading profile picture:", error);
     //   });
-  }
 
   // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {

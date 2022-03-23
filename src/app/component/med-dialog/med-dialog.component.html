@@ -29,17 +29,6 @@
       <input matInput id="name" name="name" formControlName="name">
     </mat-form-field>
 
-    <!-- <mat-form-field appearance="fill">
-      <mat-label for="route">Administration Route</mat-label> -->
-      <!-- <button mat-mini-fab (click)="addRoute()">
-        <mat-icon>add</mat-icon>
-      </button>
-      <mat-select formControlName="route">
-        <mat-option *ngFor="let route of routes" [value]="route.viewValue">
-          {{route.viewValue}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field> -->
     <h3>Administration Routes</h3>
       <ng-container formArrayName="routes">
         <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">

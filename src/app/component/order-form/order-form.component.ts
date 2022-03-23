@@ -122,6 +122,7 @@ export class OrderFormComponent implements OnInit {
     let newOrder = new Order(
       medId,
       medName,
+      this.providerOrderForm.value.route,
       this.providerOrderForm.value.dosage,
       this.providerOrderForm.value.order,
       this.providerOrderForm.value.signature,
@@ -146,7 +147,7 @@ export class OrderFormComponent implements OnInit {
         return med.getRoutes();
       }
     }
-    return "N/A"
+    return []
   }
 
   get isPrefilled() {

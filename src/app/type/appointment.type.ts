@@ -3,6 +3,7 @@ import { Timestamp } from "firebase/firestore";
 export class Order {
   medId: string;
   medName: string;
+  route: string;
   dosage: string;
   order: string;
   signature: string;
@@ -14,11 +15,12 @@ export class Order {
   // recurrence?: string;
   dateCreated: Timestamp;
 
-  constructor(medId?: string, medName?: string, dosage?: string, order?: string, signature?: string, 
+  constructor(medId?: string, medName?: string, route?: string, dosage?: string, order?: string, signature?: string, 
               startDate?: Timestamp, endDate?: Timestamp, verified?: boolean,
               administered?: boolean, dateCreated?: Timestamp) {
     this.medId = medId ? medId : "";
     this.medName = medName ? medName : "";
+    this.route = route ? route : "";
     this.dosage = dosage ? dosage : "";
     this.order = order ? order : "";
     this.signature = signature ? signature : "";
