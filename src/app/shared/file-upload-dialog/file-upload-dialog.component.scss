@@ -7,3 +7,45 @@
 ::ng-deep .note > span {
   font-weight: 700;
 }
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.mat-dialog-actions {
+  display: flex;
+  justify-content: right;
+}
+#file-upload {
+  display: none;
+}
+
+.custom-file-upload {
+  height: 30px;
+  width: 100px;
+  border-radius: 3px;
+  position: relative;
+  margin: 5px;
+  margin-bottom: 15px;
+  padding: 5px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  // credit to @ste_baker
+  box-shadow: rgba(0, 0, 0, 0.18) 0px 2px 4px;
+  overflow: hidden;
+  background-image: linear-gradient(to top, #f3cd00 50%, white 50%);
+  background-size: 100% 200%;
+  transition: all 0.5s;
+  color: black;
+  font-size: 13px;
+
+  &:hover {
+    background-position: 0 -100%;
+    color: black;
+    cursor: pointer;
+  }
+}

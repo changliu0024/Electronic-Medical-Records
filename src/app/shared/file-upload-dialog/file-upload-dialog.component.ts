@@ -1,6 +1,5 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { DxCheckBoxModule, DxFileUploaderModule, DxSelectBoxModule } from 'devextreme-angular';
 
 export interface FileUploadDialogData {
   title: string;
@@ -15,8 +14,11 @@ export interface FileUploadDialogData {
 export class FileUploadDialogComponent implements OnInit {
 
   file: Blob | null = null;
+  fileName: string = "No file selected.";
+  lastModifiedDate: string = "N/A";
+  lastModifiedTime: string = "";
+  fileSize: number = 0;
   fileSelected: boolean = false;
-  value: any[] = [];
   constructor(
     public dialogRef: MatDialogRef<FileUploadDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: FileUploadDialogData
@@ -28,6 +30,10 @@ export class FileUploadDialogComponent implements OnInit {
   // commented out Zach's code (changed name of function)
   onFileChange(event: any) {
     this.file = event.target.files[0];
+    this.fileName = event.target.files[0].name;
+    this.lastModifiedDate = event.target.files[0].lastModifiedDate.toDateString();
+    this.lastModifiedTime = event.target.files[0].lastModifiedDate.toTimeString().substring(0, 8)
+    this.fileSize = Math.round(event.target.files[0].size / 1000)
 
     if (this.file) {
       let fileReader = new FileReader();
@@ -38,18 +44,4 @@ export class FileUploadDialogComponent implements OnInit {
       fileReader.readAsText(this.file);
     }
   }
-
-  // --- changed name of Zach's function ---
-  // onUploaded(event: any) {
-  //   this.file = event.target.files[0];
-
-  //   if (this.file) {
-  //     let fileReader = new FileReader();
-  //     fileReader.onload = (e) => {
-  //       this.data.fileResult = e.target?.result as string;
-  //       this.fileSelected = this.file ? true : false;
-  //     }
-  //     fileReader.readAsText(this.file);
-  //   }
-  // }
 }
