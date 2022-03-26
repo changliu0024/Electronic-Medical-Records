@@ -9,18 +9,20 @@
 
   <div class="med-list-container" *ngIf="! isLoading">
     <h1>Medication List</h1>
-    <button mat-raised-button (click)="openMedDialog()">
-      <mat-icon>add</mat-icon>
-      <span>New Medication</span>
-    </button>
-    <button mat-raised-button (click)="openImportMedDialog()">
-      <mat-icon>upload</mat-icon>
-      <span>Import Medications</span>
-    </button>
-    <button mat-raised-button (click)="deleteAllMeds()">
-      <mat-icon>delete_forever</mat-icon>
-      <span>Delete All Medications</span>
-    </button>
+    <div class="btn-container">
+      <button mat-raised-button (click)="openMedDialog()">
+        <mat-icon>add</mat-icon>
+        <span>New Medication</span>
+      </button>
+      <button mat-raised-button (click)="openImportMedDialog()">
+        <mat-icon>upload</mat-icon>
+        <span>Import Medications</span>
+      </button>
+      <button mat-raised-button (click)="deleteAllMeds()">
+        <mat-icon>delete_forever</mat-icon>
+        <span>Delete All Medications</span>
+      </button>
+    </div>
     <app-emr-table
       *ngIf="medications.length > 0; else noMeds"
       [tableData]="medications"

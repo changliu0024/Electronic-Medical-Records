@@ -40,5 +40,9 @@ export class PageComponent implements OnInit {
     this.isLoading = true;
   }
 
+  stopLoading(): void {
+    this.isLoading = false;
+  }
+
 }
  

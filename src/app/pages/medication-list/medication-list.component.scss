@@ -5,6 +5,13 @@
   padding-top: 65px;
 }
 
-.med-list-container {
+.btn-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 1rem;
+}
 
+button {
+  margin-right: 1rem;
 }

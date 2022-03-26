@@ -1,16 +1,18 @@
 <div class="wrapper">
   <form [formGroup]="newPatientForm" (ngSubmit)="createPatient()" autocomplete="off">
-    <mat-card class="mat-elevation-z4">
-      <mat-card-title>
-        Create Patient
-      </mat-card-title>
-      <mat-card-content>
-        <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
-        <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
-        <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
-        <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
-      </mat-card-content>
-    </mat-card>
+    <div>
+      <mat-card class="mat-elevation-z4">
+        <mat-card-title>
+          Create Patient
+        </mat-card-title>
+        <mat-card-content>
+          <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
+          <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
+          <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
+          <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
+        </mat-card-content>
+      </mat-card>
+    </div>
     <div formGroupName="generalInfo">
       <mat-card class="mat-elevation-z4">
         <mat-card-title>

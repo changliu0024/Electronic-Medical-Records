@@ -1,7 +1,19 @@
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .error-msg {
   color: red;
 }
 
 .warn-msg {
   color: #666;
+}
+
+.route-form-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }

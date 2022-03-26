@@ -35,6 +35,10 @@ export class UserService {
     return querySnapshot
   }
 
+  // addPatient() {
+
+  // }
+
   async setPatient(id: string, data: any){
     const db = getFirestore();
     

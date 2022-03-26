@@ -22,6 +22,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import {MatDialogModule} from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -82,6 +83,9 @@ import { CardiovascularFormComponent } from './component/cardiovascular-form/car
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
+import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
+import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
+import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -130,7 +134,7 @@ initializeApp(firebaseConfig);
     MatNativeDateModule,
     MatDialogModule,
     MatPaginatorModule,
-    // FlexLayoutModule,
+    MatAutocompleteModule,
     DxSchedulerModule,
     DxFileUploaderModule,
     DragDropModule
@@ -174,7 +178,10 @@ initializeApp(firebaseConfig);
     CardiovascularFormComponent,
     ForgotPasswordComponent,
     ChangePasswordComponent,
-    PatientHistoryFormComponent
+    PatientHistoryFormComponent,
+    VerifyPatientDialog,
+    MarAdminDialogComponent,
+    ConfirmationDialogComponent,
   ],
   providers: [
     AuthService,

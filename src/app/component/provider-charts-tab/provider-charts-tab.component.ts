@@ -1,10 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 
-import { ProviderOrder } from '../../type/provider-order.type';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { TableColumn } from 'src/app/type/table-column.type';
+import { Order } from 'src/app/type/appointment.type';
 import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
+import { Update } from 'src/app/type/update.type';
+import { Timestamp } from 'firebase/firestore';
 import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { Patient } from 'src/app/type/patient.type';
 
@@ -18,16 +20,30 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   // Provider order table configurations
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
-      (element: ProviderOrder) => {
-        return element.date.toDate()
+      (element: Order) => {
+        return element.dateCreated.toDate()
       }
     ),
-    new TableColumn("Orders", "orders",
-      (element: ProviderOrder) => element.orders),
+    new TableColumn("Medication", "medName",
+    (element: Order) => element.medName),
+    new TableColumn("Dosage", "dosage",
+    (element: Order) => element.dosage),
+    new TableColumn("Order", "order",
+      (element: Order) => element.order),
+    new TableColumn("When to Give", "startDate",
+      (element: Order) => {
+        return element.startDate.toDate();
+      }
+    ),
+    new TableColumn("Latest to Give", "endDate",
+    (element: Order) => {
+      return element.endDate.toDate();
+    }
+  ),
     new TableColumn("Signature", "signature", 
-      (element: ProviderOrder) => element.signature),
+      (element: Order) => element.signature),
     new TableColumn("Verified", "verified",
-      (element: ProviderOrder) => element.verified),
+      (element: Order) => element.verified),
   ];
 
   // Progress Notes tab (PN = Progress Notes)
@@ -43,12 +59,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: ProgressNotes) => element.signature)
   ];
 
-  actions: TableAction[] = [
-    new TableAction("Edit", "edit"),
-    new TableAction("Delete", "delete"),
-  ];
+  actions: TableAction[] = [];
+    
 
-  @Input() providerOrders: ProviderOrder[] = [];
+  @Input() userRole: string = "";
+  @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
@@ -57,9 +72,16 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // EMR table only has actions if user is admin
+    if(this.isAdmin) {
+      this.actions = [
+        new TableAction("Edit", "edit"),
+        new TableAction("Delete", "delete", "Undo Delete", "undo"),
+      ]
+    }
   }
 
-  addOrder(order: ProviderOrder) {
+  addOrder(order: Order) {
     this.providerOrders.push(order);
     this.updateProviderOrders()
   }
@@ -78,7 +100,9 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       // TODO: implement dialog to edit
     }
     else if(event.action.name == ActionName.Delete) {
-      this.toggleDelete(event.data as ProviderOrder);
+      this.providerOrders = this.providerOrders.filter((order) => {
+        return order != event.data as Order;
+      })
     }
 
     this.updateProviderOrders();
@@ -98,5 +122,26 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     //  array is not seen as a change by onChanges()
     this.progressNotes = ([] as any[]).concat(this.progressNotes);
     this.updatePatient("progressNotes", this.progressNotes);
+  }
+
+  updatePatient(field: string, data: any[]): void {
+    // Create new update object
+    let update = new Update(field, data);
+
+    // Reformat update to JSON
+    update = JSON.parse(JSON.stringify(update))
+
+    // Reformat datestrings in data to Timestamp
+    update.data.forEach((obj: any) => {
+      obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000)
+      obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
+      obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
+    });
+
+    this.updatePatientEvent.emit(update);
+  }
+
+  get isAdmin() {
+    return this.userRole == "admin";
   }
 }

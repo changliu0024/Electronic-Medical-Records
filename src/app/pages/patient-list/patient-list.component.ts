@@ -24,7 +24,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   patients: Patient[] = [];
   students: User[] = [];
   histAndPhysForm = new HistoryAndPhysical();
-  
+
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
@@ -33,7 +33,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
-    (element: Patient) => element.getLastFirstMiddle())
+      (element: Patient) => element.getLastFirstMiddleName())
   ];
 
   public studentColumns: TableColumn[] = [
@@ -51,11 +51,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   importedPatientHistory: string[] = [];
 
   constructor(private router: Router,
-              private userService: UserService, 
-              private patientService: PatientService,
-              private dialog: MatDialog,
-              // private http: HttpClient
-              ) { 
+    private userService: UserService,
+    private patientService: PatientService,
+    private dialog: MatDialog,
+    // private http: HttpClient
+  ) {
     super();
   }
 
@@ -90,11 +90,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   goToPatient(event: TableEvent) {
-    if(event.action.name == ActionName.Navigate) {
+    if (event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
       this.router.navigate(['/patient', patientId]);
     }
-    else{
+    else {
       console.error("Error in navigating to patient: event is not category 'Navigate")
     }
   }
@@ -121,17 +121,17 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id)
         .subscribe(
-          // Success
-          (res) => {
-            this.addPatient(res);
-            if(this.patients.length == this.currentUser.patientIds.length) {
-              this.isLoading = false;
+          (action) => {
+            let patient = new Patient();
+            let obj = { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
+            if (this.patients.length == this.currentUser.patientIds.length) {
+              this.stopLoading();
             }
           },
-          // Error
-          (err) => console.error("Error loading user data!"),
-          // Completion Handler
-          () => {}
+          (err) => console.error("Error loading patient data!"),
         )
     })
   }
@@ -142,7 +142,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.setId(res.id);
 
     // Get each patient that the user has
-    if(this.currentUser.patientIds.length > 0) {
+    if (this.currentUser.patientIds.length > 0) {
       this.getPatients();
     }
     else {
@@ -150,22 +150,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
-  addPatient(res: any) {
-    let patient = new Patient();
-    Object.assign(patient, res.data());
-
-    this.patients.push(
-      new Patient(res.id, patient.firstName, patient.lastName)
-    );
-  }
-
-  getAllStudents(){
+  getAllStudents() {
     this.userService.getAllUsers().then(
       (res) => {
-        res.forEach((doc: any) => 
-          {
-            this.addStudent(doc)
-          })
+        res.forEach((doc: any) => {
+          this.addStudent(doc)
+        })
       },
       (err) => {
         console.log(err);
@@ -205,14 +195,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
         let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
         // Parameter order: id, email, first name, last name, role
         let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-                                "student");
-        if(!student.hasValidEmail()) {
+          "student");
+        if (!student.hasValidEmail()) {
           throw new Error();
         }
 
         this.userService.createUser(student);
       }
-      catch(e) {
+      catch (e) {
         this.importErrors.push(studentString)
       }
     })
@@ -220,10 +210,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.isLoading = false;
 
     // Display errors, if any
-    if(this.importErrors.length > 0) {
+    if (this.importErrors.length > 0) {
       let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString, 
-                    "\nVerify that your file is correctly formatted and that no data is missing.")
+      console.error("Could not import the following data:", errorString,
+        "\nVerify that your file is correctly formatted and that no data is missing.")
       // TODO: make this a dialog box
     }
   }
@@ -232,7 +222,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import Students", fileResult: this.importedStudents}
+      data: { title: "Import Students", fileResult: this.importedStudents }
     })
 
     // result is string, since fileReader returns string after parsing file
@@ -271,7 +261,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     // // Display errors, if any
     // if(this.importErrors.length > 0) {
     //   let errorString = this.importErrors.join("\n")
-    //   console.error("Could not import the following data:", errorString, 
+    //   console.error("Could not import the following data:", errorString,
     //                 "\nVerify that your file is correctly formatted and that no data is missing.")
     //   // TODO: make this a dialog box
     // }
@@ -280,7 +270,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import History and Physical", fileResult: this.importedPatientHistory}
+      data: { title: "Import History and Physical", fileResult: this.importedPatientHistory }
     })
 
     // result is string, since fileReader returns string after parsing file

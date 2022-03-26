@@ -25,6 +25,7 @@
     "devextreme-angular": "^21.2.5",
     "echarts": "^5.2.2",
     "firebase": "^9.0.0",
+    "jsbarcode": "^3.11.5",
     "ngx-echarts": "^7.0.2",
     "rxfire": "^6.0.0",
     "rxjs": "^6.6.7",

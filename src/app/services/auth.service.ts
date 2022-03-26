@@ -12,7 +12,8 @@ import {
   setPersistence,
   browserSessionPersistence,
   getAdditionalUserInfo,
-  UserCredential
+  UserCredential,
+  browserLocalPersistence
 } from 'firebase/auth'
 
 
@@ -25,41 +26,41 @@ import {
 export class AuthService {
 
   // ------ modified code below from https://angular.io/guide/router-tutorial-toh#milestone-5-route-guards -------
-  isLoggedIn = false;
+  isLoggedIn: boolean;
 
   // store the URL so we can redirect after logging in
   redirectUrl: string | null = null;
 
-  constructor(private router: Router,
-              private db: AngularFirestore
-              ) { }
+  constructor(private router: Router, private db: AngularFirestore) { 
+    this.isLoggedIn = false;
+  }
 
   // TODO: modify login() so it's dynamic with Firebase, etc.
   login(email: string, password: string) {
     const auth = getAuth();
-    const result = signInWithEmailAndPassword(auth, email, password)
+    const result = signInWithEmailAndPassword(auth, email, password);
 
-    // Set firebase to remember auth until browser close
-    setPersistence(auth, browserSessionPersistence)
-      .then(() => {
-        return result;
-      })
+    // // Set firebase to remember auth until browser close
+    // setPersistence(auth, browserLocalPersistence)
+    //   .then(() => {
+    //     return result;
+    //   })
 
-      result.then((value: UserCredential) => {
-        this.isLoggedIn = true;
+    result.then((value: UserCredential) => {
+      this.isLoggedIn = true;
 
-        // If this is user's first sign-in, route to change-password component.
-        // Otherwise, route to their patient list.
-        if(auth.currentUser?.metadata.lastSignInTime) {
-          this.router.navigateByUrl('/patients');
-        }
-        else {
-          this.router.navigateByUrl('/change-password')
-        }
-      })
-      .catch(err => {
-        console.log('Something went wrong: ', err.message);
-      }); 
+      // If this is user's first sign-in, route to change-password component.
+      // Otherwise, route to their patient list.
+      if(auth.currentUser?.metadata.lastSignInTime) {
+        this.router.navigateByUrl('/patients');
+      }
+      else {
+        this.router.navigateByUrl('/change-password')
+      }
+    })
+    .catch(err => {
+      console.log('Something went wrong: ', err.message);
+    });
 
     return result;
   }
@@ -70,6 +71,7 @@ export class AuthService {
     // Retrieve user's uid to use it for creating user document
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        this.isLoggedIn = true;
         return this.db
         .collection("users")
         .doc(user.uid)
