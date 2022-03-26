@@ -26,23 +26,10 @@ export class FileUploadDialogComponent implements OnInit {
   }
 
   // commented out Zach's code (changed name of function)
-  // onFileChange(event: any) {
-  //   this.file = event.target.files[0];
-
-  //   if(this.file) {
-  //     let fileReader = new FileReader();
-  //     fileReader.onload = (e) => {
-  //       this.data.fileResult = e.target?.result as string;
-  //       this.fileSelected = this.file ? true : false;
-  //     }
-  //     fileReader.readAsText(this.file);
-  //   }
-  // }
-
-  onUploaded(event: any) {
+  onFileChange(event: any) {
     this.file = event.target.files[0];
 
-    if(this.file) {
+    if (this.file) {
       let fileReader = new FileReader();
       fileReader.onload = (e) => {
         this.data.fileResult = e.target?.result as string;
@@ -51,4 +38,18 @@ export class FileUploadDialogComponent implements OnInit {
       fileReader.readAsText(this.file);
     }
   }
+
+  // --- changed name of Zach's function ---
+  // onUploaded(event: any) {
+  //   this.file = event.target.files[0];
+
+  //   if (this.file) {
+  //     let fileReader = new FileReader();
+  //     fileReader.onload = (e) => {
+  //       this.data.fileResult = e.target?.result as string;
+  //       this.fileSelected = this.file ? true : false;
+  //     }
+  //     fileReader.readAsText(this.file);
+  //   }
+  // }
 }

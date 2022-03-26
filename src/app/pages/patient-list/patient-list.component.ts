@@ -233,38 +233,54 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   // ----  operations for uploading History and Physical Form ----
 
-  createPatientHistory(studentListString: string) {
-    console.log("Create Patient History Test 1...Passed!");
-    // // Ignore first row, since first row is column headers
-    // let newStudents = studentListString.split('\r').slice(1);
-    // this.isLoading = true;
-    // newStudents.forEach((studentString) => {
-    //   // Try to add data; if data is not valid, add to errors array
-    //   try {
-    //     let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
-    //     // Parameter order: id, email, first name, last name, role
-    //     let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-    //                             "student");
-    //     if(!student.hasValidEmail()) {
-    //       throw new Error();
-    //     }
+  createPatientHistory(patientHistoryList: string) {
+    console.log(patientHistoryList);
+    console.log("Create Patient History Test 1 - Load Data...Passed!");
+    // Ignore first row, since first row is column headers
+    let newPatientHistory = patientHistoryList.split('\r').slice(1);
+    // element 0 is the MRN, and element 1 is the date of when the form was created
+    // start at element 0 and remove the MRN and Date from the remaining array
+    let mrn = newPatientHistory.splice(0, 2)[0]
+      .split(',')
+      .filter(x => x != "")
+      .map(x => x.trim())[1]; // the 0th element is key "mrn" and element 1 is the value to "mrn"
 
-    //     this.userService.createUser(student);
-    //   }
-    //   catch(e) {
-    //     this.importErrors.push(studentString)
-    //   }
-    // })
+    this.isLoading = true;
+    console.log("Create Patient History Test 2 - Assign MRN and remove date...Passed!");
 
-    // this.isLoading = false;
+    // now, newPatientHistory should only have keys starting from "allergies"
+    // get values from "values" column in .csv
+    let histAndPhysVal: string[] = newPatientHistory.map(
+      (string) => string.split(",")
+        .map(x => x.trim())[1] // the value is element in position 1
+    );
 
-    // // Display errors, if any
-    // if(this.importErrors.length > 0) {
-    //   let errorString = this.importErrors.join("\n")
-    //   console.error("Could not import the following data:", errorString,
-    //                 "\nVerify that your file is correctly formatted and that no data is missing.")
-    //   // TODO: make this a dialog box
-    // }
+    let histAndPhysForm = new HistoryAndPhysical();
+    console.log("Create Patient History Test 3 - created histAndPhysForm...Passed!");
+
+    // assign values from .csv to attributes in the histAndPhysForm Object
+    Object.keys(histAndPhysForm).forEach((key: string, index: number) => {
+      histAndPhysForm[key] = histAndPhysVal[index];
+    })
+    console.log(histAndPhysForm);
+    console.log("Create Patient History Test 4 - Mapped key-value pairs...Passed!");
+    console.log(mrn)
+    console.log("Create Patient History Test 5 - Retrieved MRN...Passed!")
+    // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)))
+    this.patientService.setPatient(mrn, { "historyAndPhysical": obj });
+    console.log("Create Patient History Test 6 - Pushing to firebase...Passed!")
+
+    // Try to add data; if data is not valid, add to errors array
+    this.isLoading = false;
+
+    // Display errors, if any
+    if (this.importErrors.length > 0) {
+      let errorString = this.importErrors.join("\n")
+      console.error("Could not import the following data:", errorString,
+        "\nVerify that your file is correctly formatted and that no data is missing.")
+      // TODO: make this a dialog box
+    }
   }
   openUploadPatientHistoryDialog() {
     this.importErrors = [];
