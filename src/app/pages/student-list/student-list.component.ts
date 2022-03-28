@@ -127,17 +127,17 @@ export class StudentListComponent extends PageComponent implements OnInit {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id, "patients")
         .subscribe(
-          // Success
-          (res) => {
-            this.addPatient(res);
+          (action) => {
+            let patient = new Patient();
+            let obj = { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
             if(this.patients.length == this.currentUser.patientIds.length) {
-              this.isLoading = false;
+              this.stopLoading();
             }
           },
-          // Error
-          (err) => console.error("Error loading user data!"),
-          // Completion Handler
-          () => {}
+          (err) => console.error("Error loading patient data!"),
         )
     })
   }
@@ -157,6 +157,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   addPatient(res: any) {
+    console.log("res: ", res.getData())
     let patient = new Patient();
     Object.assign(patient, res.data());
     patient.setId(res.id)

@@ -7,7 +7,6 @@ import { Medication } from 'src/app/type/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-
 import * as JsBarcode from 'jsbarcode';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
