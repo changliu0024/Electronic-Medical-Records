@@ -107,11 +107,14 @@ export class MarTabComponent extends TabComponent implements OnInit {
         dosage: apt.dosage,
         order: apt.order,
         signature: apt.signature,
-        startDate: apt.startDate.toDate(),
-        endDate: apt.endDate.toDate(),
+        startDate: new Date(apt.startDate.seconds * 1000),
+        // startDate: apt.startDate.toDate(),
+        endDate: new Date(apt.endDate.seconds * 1000),
+        // endDate: apt.endDate.toDate(),
         verified: apt.verified,
         administered: apt.administered,
-        dateCreated: apt.dateCreated.toDate(),
+        dateCreated: new Date(apt.dateCreated.seconds * 1000),
+        // dateCreated: apt.dateCreated.toDate(),
       })
     })
   }

@@ -22,7 +22,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
   currentUser = new User();
   patients: Patient[] = [];
   students: any[] = [];
-  studentList: string[] = []
+
+  // // Variable used to temporarily store "checked" students
+  // studentList: string[] = []
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
@@ -48,12 +50,13 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   ngOnInit(): void {
     super.ngOnInit();
+    // Checks for login status
     onAuthStateChanged(getAuth(), (user) => {
-      // User login
+      // User is logged in
       if (user) {
         this.getCurrentUser(user.uid)
       }
-      // Guest login
+      // User is not logged in (Currently used for guest login)
       else {
         this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
       }
@@ -62,18 +65,18 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Get logged in user data from the firebase based on user's id.
    * 
-   * @param uid 
+   * @param uid
    */
   getCurrentUser(uid: string) {
+    // Get logged in user data from the firebase
     this.userService.getUser(uid)
       .subscribe(
         // Success
         (res) => {
           this.setCurrentUser(res);
-          if (this.currentUser.role === "admin") {
-            this.getAllStudents();
-          }
+          this.getAllStudents();
         },
         // Error
         (err) => console.error("Error loading user data!"),
@@ -83,16 +86,17 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Flip boolean state of students after clicking checkbox
+   * Flip "checked" boolean value of the student after clicking the checkbox
    * 
    * @param event 
    */
   studentCheckToggle(event: any) {
+    // Get the index value of checked student row
     let index = this.students.findIndex(obj => obj.user.getId() == event);
     this.students[index].checked = this.students[index].checked? false : true;
   }
 
-  // For accessing patient data specific to individual student
+  // For accessing patient data specific to the individual student
   goToStudentPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let studentId = event.data  // id is passed from emr-table
@@ -122,7 +126,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
-
+  /**
+   *  Get all "patient" documents linked to logged in user
+   */
   getPatients() {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id, "patients")
@@ -154,17 +160,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     else {
       this.isLoading = false;
     }
-  }
-
-  addPatient(res: any) {
-    console.log("res: ", res.getData())
-    let patient = new Patient();
-    Object.assign(patient, res.data());
-    patient.setId(res.id)
-
-    this.patients.push(
-      patient
-    );
   }
 
   getAllStudents(){
@@ -285,6 +280,13 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * 
+   * 
+   * @param patientUid 
+   * @param studentList 
+   * @param col 
+   */
   deletePatients(patientUid: string, studentList: string[], col: string): void {
     // Check if any student is selected
     if(studentList.length) {
@@ -296,6 +298,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     console.log("deletePatients work!")
   }
 
+  // Open dialog for selecting studentPatient 
   openStudentPatientSelectDialog(studentPatients: any[]): void {
     const dialogRef = this.dialog.open(StudentPatientSelectDialogComponent, {
       width: '500px',
