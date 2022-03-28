@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/type/form-option.type';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 
@@ -18,13 +18,13 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   ]
 
   urineCharacteristicsOptions = [
-    new FormOption("clear", "Clear"),
     new FormOption("cloudy", "Cloudy"),
     new FormOption("sediment", "Sediment"),
     new FormOption("odor", "Odor"),
   ]
 
   urinaryPatternOptions = [
+    new FormOption("wnl", "WNL"),
     new FormOption("frequency", "Frequency"),
     new FormOption("nocturia", "Nocturia"),
     new FormOption("dysuria", "Dysuria"),
@@ -36,7 +36,8 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     super()
     this.controlList = [
       {control: "urineColor", default: "yellow", wnl: false},
-      {control: "urinaryPattern", default: "frequency", wnl: false},
+      {control: "urineCharacteristics", default: false, wnl: false},
+      {control: "urinaryPattern", default: "wnl", wnl: false},
     ]
   }
 
@@ -47,12 +48,20 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     return this.controlList[0].default;
   }
 
-  get urinaryPatternDefault() {
+  get urineCharacteristicsDefault() {
     return this.controlList[1].default;
+  }
+
+  get urinaryPatternDefault() {
+    return this.controlList[2].default;
   }
 
   get urineColorFormControl(): FormControl {
     return this.formGroup.controls.urineColor as FormControl;
+  }
+
+  get urineCharacteristicsFormGroup(): FormGroup {
+    return this.formGroup.controls.urineCharacteristics as FormGroup;
   }
 
   get urinaryPatternFormControl(): FormControl {

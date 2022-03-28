@@ -1,0 +1,23 @@
+<h1 mat-dialog-title class="dialog-title">Administering Medication For: {{data.patientName}}</h1>
+<div mat-dialog-content class="dialog-content">
+
+  <p>Please scan the patient's wristband.</p>
+  <mat-form-field appearance="fill">
+    <mat-label>Patient ID:</mat-label>
+    <input matInput [formControl]="patientIdFormControl">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Medication ID</mat-label>
+    <input matInput [formControl]="medIdFormControl">
+  </mat-form-field>
+</div>
+
+<div *ngIf="submitted" class="error-container">
+  <p class="error-msg">{{error}}</p>
+</div>
+
+<div mat-dialog-actions class="dialog-actions" align="end">
+  <button mat-button (click)="onCancelClick()">Cancel</button>
+  <button mat-button (click)="onSubmit()" cdkFocusInitial>Administer</button>
+</div>

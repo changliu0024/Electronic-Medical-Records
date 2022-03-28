@@ -32,7 +32,7 @@
         <div class="patient-headshot">
         </div>
         <img src="" id="profile"/>
-        <mat-card-title>{{ currentPatient.getLastFirstMiddle() }}
+        <mat-card-title>{{ currentPatient.getLastFirstMiddleName() }}
         </mat-card-title>
       </mat-card-header>
       <mat-card-content class="snapshot-content">
@@ -43,6 +43,7 @@
         <p>Weight: {{ currentPatient.getWeight() }} lbs</p>
         <p>Height: {{ currentPatient.getHeightString() }}</p>
         <p>BMI: {{ currentPatient.getBMI() }}</p>
+        <p>Isolation: {{ currentPatient.getIsolation() }}</p>
         
         <p>Interdisciplinary Team Members</p>
         <ul class="team-members">
@@ -68,14 +69,16 @@
   </div>
   <div *ngIf="! isLoading" class="other-info">
     <mat-card class="other-info-container">
-      <mat-tab-group mat-align-tabs="center">
+      <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)">
         <mat-tab label="Patient Charting">
           <app-assessments-tab
           ></app-assessments-tab>
         </mat-tab>
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
+            [userRole]="userRole"
             [providerOrders]="currentPatient.providerOrders"
+            [historyAndPhysical]="currentPatient"
             [progressNotes]="currentPatient.progressNotes"
             (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-provider-charts-tab>
@@ -87,7 +90,11 @@
           ></app-vitals-tab>
         </mat-tab>
         <mat-tab label="MAR"><app-mar-tab
-          [apts]="currentPatient.medApts"
+          [currentDate]="currentPatient.getCurrentDateAsDate()"
+          [apts]="currentPatient.providerOrders"
+          [userRole]="userRole"
+          [patientName]="currentPatient.getLastFirstMiddleName()"
+          [patientId]="currentPatient.id"
           (updatePatientEvent)="updateCurrentPatient($event)"
           >
         </app-mar-tab></mat-tab>

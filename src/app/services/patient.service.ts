@@ -16,9 +16,9 @@ export class PatientService {
   getPatient(id: string, col: string) {
     // col for specific collections (patients || studentPatients)
     return this.db
-            .collection(col)
-            .doc(id)
-            .get()
+      .collection(col)
+      .doc(id)
+      .snapshotChanges();
   }
 
   // Create

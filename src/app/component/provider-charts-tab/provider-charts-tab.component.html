@@ -1,7 +1,7 @@
 <div>
   <mat-tab-group mat-align-tabs="start">
     <mat-tab label="Provider Orders">
-      <app-order-form
+      <app-order-form *ngIf="isAdmin"
         (newOrderEvent)="addOrder($event)">
       </app-order-form>
       <app-emr-table
@@ -13,9 +13,13 @@
       >  
       </app-emr-table>
     </mat-tab>
-    <mat-tab label="History and Physical">History and Physical</mat-tab>
+    <mat-tab label="History and Physical">
+      <app-patient-history-form 
+        [currentPatient]="historyAndPhysical">
+      </app-patient-history-form>
+    </mat-tab>
     <mat-tab label="Progress Notes">
-      <app-note-form
+      <app-note-form *ngIf="isAdmin"
         (newNoteEvent)="addNote($event)">
       </app-note-form>
       <!-- TODO: fix rowAction for provider notes sub-tab -->

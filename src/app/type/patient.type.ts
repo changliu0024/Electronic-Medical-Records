@@ -7,13 +7,13 @@
 
 import { SimPerson } from "./sim-person.type";
 import { MedicalCondition } from "./medical-condition.type";
-import { ProviderOrder } from "./provider-order.type";
 import { GeneralInfo } from "./general-info.type";
+import { HistoryAndPhysical } from './hist-and-phys.type';
 import { Timestamp } from "firebase/firestore"; 
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
 import { Assessment } from "./assessment.type";
-import { Appointment, appointments } from "../services/mar.service"; //@todo: Remove this later
+import { Order } from "./appointment.type";
 
 
 export class Patient {
@@ -22,6 +22,7 @@ export class Patient {
   lastName: string;
   middleName: string | null;
   dateCreated: Timestamp;
+  currentDate: Timestamp; // used to build all other times around a set time
 
   // studentPatient identification values
   studentId: string;
@@ -33,8 +34,10 @@ export class Patient {
   activeMedicalProblems: MedicalCondition[];
   allergies: MedicalCondition[];
   
+  // History and Physical Information
+  historyAndPhysical: HistoryAndPhysical;
   // Provider orders
-  providerOrders: ProviderOrder[];
+  providerOrders: Order[];
   progressNotes: ProgressNotes[];
 
   // Nursing Assessment
@@ -42,9 +45,6 @@ export class Patient {
   
   // Vitals
   vitals: Vital[];
-
-  // Medical Appointments
-  medApts: Appointment[];
 
   // Profile picture URL
   profilePicName?: string;
@@ -55,8 +55,10 @@ export class Patient {
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
     this.dateCreated = Timestamp.fromDate(new Date());
+    this.currentDate = Timestamp.fromDate(new Date());
     this.studentId = studentId ? studentId : "";
     this.generalInfo = new GeneralInfo();
+    this.historyAndPhysical = new HistoryAndPhysical();
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
     this.allergies = [];
@@ -64,8 +66,6 @@ export class Patient {
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
-    this.medApts = appointments;
-    
   }
 
   getId() {
@@ -76,10 +76,18 @@ export class Patient {
     return this.studentId;
   }
 
-  getLastFirstMiddle() {
+  getLastFirstMiddleName() {
     return this.middleName ? 
             this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
             this.lastName + ", " + this.firstName;
+  }
+
+  getCurrentDateAsDate(): Date {
+    return this.currentDate.toDate();
+  }
+
+  getCurrentDateAsTimestamp(): Timestamp {
+    return this.currentDate;
   }
 
   getCodeStatus(): string {
@@ -113,12 +121,46 @@ export class Patient {
     };
   }
 
+  getIsolation(): string {
+    return this.generalInfo.isolation;
+  }
+
   getHeightString(): string {
     let feet = Math.floor(this.generalInfo.heightInches / 12);
     let inches = this.generalInfo.heightInches % feet;
     return "" + feet + "\'" + inches + "\""; 
   }
-
+  
+  // start getters for history and physical information
+  getAllergies(): string { return this.historyAndPhysical.allergies ;}
+  getCardiovascular(): string { return this.historyAndPhysical.cardiovascular ;}
+  getChiefComplaint(): string { return this.historyAndPhysical.chiefComplaint ;}
+  getContagiousDiseases(): string { return this.historyAndPhysical.contagiousDiseases ;}
+  getCurrentMeds(): string { return this.historyAndPhysical.currentMeds ;}
+  getDevelopmental(): string { return this.historyAndPhysical.developmental ;}
+  getDietHistory(): string { return this.historyAndPhysical.dietHistory ;}
+  getEndocrine(): string { return this.historyAndPhysical.endocrine ;}
+  getFamilyHistory(): string { return this.historyAndPhysical.familyHistory ;}
+  getGastrointestinal(): string { return this.historyAndPhysical.gastrointestinal ;}
+  getGenitoUrinary(): string { return this.historyAndPhysical.genitourinary ;}
+  getHEENT(): string { return this.historyAndPhysical.heent ;}
+  getHistOfCurrProb(): string { return this.historyAndPhysical.histOfCurrProb ;}
+  getImpressions(): string { return this.historyAndPhysical.impressions ;}
+  getImpressionsDay(): string { return this.historyAndPhysical.impressionsDay ;}
+  getInformant(): string { return this.historyAndPhysical.informant ;}
+  getInjuries(): string { return this.historyAndPhysical.injuries ;}
+  getIntegument(): string { return this.historyAndPhysical.integument ;}
+  getLymphatic(): string { return this.historyAndPhysical.lymphatic ;}
+  getMusculoskeletal(): string { return this.historyAndPhysical.musculoskeletal ;}
+  getNeurologic(): string { return this.historyAndPhysical.neurologic ;}
+  getOtherPastMedHist(): string { return this.historyAndPhysical.otherPastMedHist ;}
+  getPlan(): string { return this.historyAndPhysical.plan ;}
+  getPreviousIllnesses(): string { return this.historyAndPhysical.previousIllnesses ;}
+  getProvSignature(): string { return this.historyAndPhysical.provSignature ;}
+  getRespiratory(): string { return this.historyAndPhysical.respiratory ;}
+  getSocialHistory(): string { return this.historyAndPhysical.socialHistory ;}
+  getSurgicalHistory(): string { return this.historyAndPhysical.surgicalHistory ;}
+  // end getters for hist and phy info
   getProfilePicURL(): string {
     return this.id + "/" + this.profilePicName;
   }
@@ -147,36 +189,39 @@ export class Patient {
   }
 
   toJSObject(): void {
-    this.providerOrders = this.providerOrders.map((order) => {
-      return new ProviderOrder(order.date,
-                                order.orders,
-                                order.signature,
-                                order.verified,
-                                order.deleted);
+    this.providerOrders = this.providerOrders.map((provOrder) => {
+      return new Order( 
+        provOrder.medId,
+        provOrder.medName,
+        provOrder.route,
+        provOrder.dosage,
+        provOrder.order,
+        provOrder.signature,
+        provOrder.startDate,
+        provOrder.endDate,
+        provOrder.verified,
+        provOrder.administered,
+        provOrder.dateCreated);
     })
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNotes(note.date,
+      return new ProgressNotes(
+        note.date,
         note.notes,
         note.signature,
         note.deleted);
     })
 
     this.vitals = this.vitals.map((vital) => {
-      return new Vital(vital.date,
-                        vital.heartRate,
-                        vital.oxySat,
-                        vital.respirations,
-                        vital.temp,
-                        vital.systolic,
-                        vital.diastolic,
-                        vital.deleted);
-    })
-
-    this.medApts = this.medApts.map((apt) => {
-      return new Appointment(apt.medID,
-                              apt.startDate,
-                              apt.endDate);
+      return new Vital(
+        vital.date,
+        vital.heartRate,
+        vital.oxySat,
+        vital.respirations,
+        vital.temp,
+        vital.systolic,
+        vital.diastolic,
+        vital.deleted);
     })
   }
 }

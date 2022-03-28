@@ -8,6 +8,9 @@ import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.e
 import { TableColumn } from 'src/app/type/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
+import * as JsBarcode from 'jsbarcode';
+import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
+
 @Component({
   selector: 'app-medication-list',
   templateUrl: './medication-list.component.html',
@@ -28,11 +31,11 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   // Medication table configurations
   columns: TableColumn[] = [
     new TableColumn("Name", "name",
-      (element: Medication) => element.name),
+      (element: Medication) => element.getName()),
     new TableColumn("ID", "id",
-    (element: Medication) => element.id),
-    new TableColumn("Route", "route",
-    (element: Medication) => element.route),
+    (element: Medication) => element.getId()),
+    new TableColumn("Routes", "routes",
+    (element: Medication) => element.getRoutesAsCSV()),
   ];
 
   actions: TableAction[] = [
@@ -103,7 +106,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     }
 
     const dialogRef = this.dialog.open(MedDialogComponent, {
-      width: '250px',
+      width: '500px',
       data: event,
     });
   }
@@ -134,8 +137,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       // Try to add data; if data is not valid, add to errors array
       try {
         let medParams = medString.split(',').filter(x => x != "").map(x => x.trim());
+        let routes = medParams[1].split('/').sort((a, b) => a.localeCompare(b))
+
         // Parameter order: id, name, route
-        let med = new Medication(medParams[2], medParams[0], medParams[1])
+        let med = new Medication(medParams[2], medParams[0], routes)
         this.medService.createMedication(med);
       }
       catch(e) {
@@ -155,13 +160,20 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   deleteAllMeds() {
-    // TODO: add dialog asking "are you sure"
-    // if(this.medications.length > 0) {
-    //   this.isLoading = true;
-    //   this.medications.forEach((med) => {
-    //     this.medService.deleteMedication(med.id);
-    //   })
-    //   this.isLoading = false;
-    // }
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '400px',
+      data: {title: "Delete All Medications", body: "Are you sure you want to delete all medications?"}
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
+      if(deleteMeds && this.medications.length > 0) {
+        this.isLoading = true;
+        this.medications.forEach((med) => {
+          this.medService.deleteMedication(med.id);
+        })
+        this.isLoading = false;
+      }
+    })
   }
 }

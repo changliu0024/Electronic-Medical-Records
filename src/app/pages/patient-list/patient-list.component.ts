@@ -9,12 +9,15 @@ import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 
+
 @Component({
   selector: 'app-patient-list',
   templateUrl: './patient-list.component.html',
   styleUrls: ['./patient-list.component.scss']
 })
 export class PatientListComponent extends PageComponent implements OnInit {
+
+  histAndPhysFileName = ''; // for uploading History and Physical files
 
   currentUser = new User();
   patients: Patient[] = [];
@@ -28,7 +31,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
-    (element: Patient) => element.getLastFirstMiddle())
+    (element: Patient) => element.getLastFirstMiddleName())
   ];
 
   // Used for importing users
@@ -99,17 +102,17 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id, "patients")
         .subscribe(
-          // Success
-          (res) => {
-            this.addPatient(res);
+          (action) => {
+            let patient = new Patient();
+            let obj = { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
             if(this.patients.length == this.currentUser.patientIds.length) {
-              this.isLoading = false;
+              this.stopLoading();
             }
           },
-          // Error
-          (err) => console.error("Error loading user data!"),
-          // Completion Handler
-          () => {}
+          (err) => console.error("Error loading patient data!"),
         )
     })
   }
