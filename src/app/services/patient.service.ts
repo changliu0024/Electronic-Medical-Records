@@ -50,6 +50,21 @@ export class PatientService {
     });
   }
 
+  createStudentPatient(patient: Patient) {
+    // Convert Patient object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+
+    // Use "add" method to create unique ID as 
+    // patient ID cannot be used for the document ID
+    this.db.collection('studentPatients').add(obj)
+    .then(res => {
+        console.log(res);
+    })
+    .catch(e => {
+        console.log(e);
+    })
+  }
+
   // Update
   async setPatient(id: string, data: any, col: string) {
     try {
@@ -62,6 +77,8 @@ export class PatientService {
     }
   }
 
+  // Check both student id and patient id and returns querySnapshot of document that fits condition
+  // Used 
   async patientDuplicateCheck(id: string, patientId:string, col: string) {
     const db = getFirestore();
 
@@ -88,50 +105,34 @@ export class PatientService {
   }
 
   /*
-   * @parameter: studentList: string[], patientId: string, col: string
+   * @parameter: studentList: string, patientId: string, col: string
    *
    * @Description: Delete patients/studentPatients document based on student id and patient id
    */
-  deleteStudentPatient(studentList: string[], patientId: string, col: string) {
+  deleteStudentPatient(studentId: string, patientuid: string, col: string) {
     const db = getFirestore();
-    // If no student
-    if (studentList.length < 1) {
-      console.log("no student was selected to perform deletion")
-    } else {
-      // Check if document for student and patient exists
-      studentList.forEach(
-        student => this.patientDuplicateCheck(student, patientId, col).then(
-          patientuid => {
-            patientuid.forEach(document => deleteDoc(doc(db, col, document.id)))
-          }
-        )
-      )
-      
-      console.log("deleteStudentPatientsbyId working!")
-    }
-  }
-
-  createStudentPatient(patient: Patient) {
-    // Convert Patient object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
-
-    this.db.collection('studentPatients').add(obj)
-    .then(res => {
-        console.log(res);
-    })
-    .catch(e => {
-        console.log(e);
-    })
-  }
-
-  async setStudentPatient(id: string, data: any) {
-    try {
-      const res = await this.db
-        .collection("studentPatients")
-        .doc(id)
-        .update(data);
-    } catch (e) {
-      console.log(e);
-    }
+    let counter = 0;
+    let deleted = true;
+    
+    // Retrieve document(s) that matches provided arguments
+    this.patientDuplicateCheck(studentId, patientuid, col).then(
+      patientuid => {
+        console.log("size: ", patientuid.size)
+        counter++;
+        if(!patientuid.empty){
+          // Delete all matching document(s)
+          patientuid.forEach(document => deleteDoc(doc(db, col, document.id)));
+        }
+        // When delete failed at any point
+        else if(counter >= (patientuid.size - 1) && !deleted) {
+          alert("Deletion failed for one or more student(s)")
+        }
+        else{
+          deleted = false;
+          console.log("deleteStudentPatient: ", patientuid, " does not exist");
+        }
+      }
+    )
+    console.log("deleteStudentPatient working!");
   }
 }

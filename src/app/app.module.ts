@@ -82,6 +82,7 @@ import { CardiovascularFormComponent } from './component/cardiovascular-form/car
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentListComponent } from './pages/student-list/student-list.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -173,7 +174,8 @@ initializeApp(firebaseConfig);
     CardiovascularFormComponent,
     ForgotPasswordComponent,
     ChangePasswordComponent,
-    StudentPatientSelectDialogComponent
+    StudentPatientSelectDialogComponent,
+    StudentListComponent
   ],
   providers: [
     AuthService,

@@ -27,29 +27,9 @@
             <span>Create Custom Patient</span>
           </button>
         </mat-menu>
-        <button mat-raised-button
-        *ngIf="currentUser.role == 'admin'"
-        [matMenuTriggerFor]="addPtMenu"
-        aria-label="Show actions">
-          <mat-icon>add</mat-icon>
-          <span>Assign Patient</span>
-        </button>
-        <mat-menu #addPtMenu="matMenu">
-          <button mat-menu-item (click)="openDialog()">
-            <span>Add patient to students</span>
-          </button>
-          <!-- TODO: Change it to deletePatient later -->
-          <button mat-menu-item (click)="openDialog()">
-            <span>Remove patient from students</span>
-          </button>
-        </mat-menu>
         <button mat-raised-button routerLink="/medications"
         aria-label="View list of medications">
         Medication List
-        </button>
-        <button mat-raised-button (click)="openUploadStudentDialog()"
-        aria-label="Upload students">
-        Upload students
         </button>
       </div>
     </div>
@@ -64,14 +44,7 @@
         (rowAction)="goToPatient($event)"
       >  
       </app-emr-table>
-      <p class="table-subtitle">Student List (temporary)</p>
-      <app-emr-table
-        [tableData]="students"
-        [tableColumns]="studentColumns"
-        [tableType]="'patient-list'"
-        (rowAction)="goToStudentPatient($event)"
-      >  
-      </app-emr-table>
+
       <ng-template #noPatients>
         <h3>You currently have no patients.</h3>
       </ng-template>
