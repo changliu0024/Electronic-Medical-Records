@@ -268,7 +268,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     console.log("Create Patient History Test 5 - Retrieved MRN...Passed!")
     // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
     let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)))
-    // this.patientService.setPatient(mrn, { "historyAndPhysical": obj }); // for testing purposes
+    this.patientService.setPatient(mrn, { "historyAndPhysical": obj }); // upload to firebase
     console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
     alert("Your history and physical form has been uploaded!");
     // Try to add data; if data is not valid, add to errors array
