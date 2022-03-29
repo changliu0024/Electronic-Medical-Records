@@ -28,6 +28,8 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: Order) => element.medName),
     new TableColumn("Dosage", "dosage",
       (element: Order) => element.dosage),
+    new TableColumn("Route", "route",
+      (element: Order) => element.route),
     new TableColumn("Order", "order",
       (element: Order) => element.order),
     new TableColumn("When to Give", "startDate",
@@ -63,7 +65,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   actions: TableAction[] = [];
 
 
-  @Input() userRole: string = "";
+  @Input() userRole!: string;
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
@@ -72,7 +74,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     super();
   }
 
-  ngOnInit(): void {
+  ngOnChanges(): void {
     // EMR table only has actions if user is admin
     if (this.isAdmin) {
       this.actions = [
@@ -80,6 +82,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
         new TableAction("Delete", "delete", "Undo Delete", "undo"),
       ]
     }
+    else {
+      this.actions = []
+    }
+    
+    this.stopLoading();
   }
 
   addOrder(order: Order) {

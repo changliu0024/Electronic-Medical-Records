@@ -9,7 +9,7 @@
   </mat-progress-spinner>
 
   <!-- Tab that shows up when snapshot is closed -->
-  <div *ngIf="! isLoading && !isSnapshotOpen" [@openCloseSnapshot]>
+  <div *ngIf="!isLoading && !isSnapshotOpen" [@openCloseSnapshot]>
     <mat-card class="open-snapshot">
       <button mat-icon-button aria-label="Open snapshot"
         (click)="toggleSnapshot()">
@@ -19,13 +19,16 @@
   </div>
 
   <!-- Patient snapshot panel -->
-  <div *ngIf="! isLoading && isSnapshotOpen" class="snapshot" [@openCloseSnapshot]>
+  <div *ngIf="!isLoading && isSnapshotOpen" class="snapshot" [@openCloseSnapshot]>
     <mat-card class="snapshot-container">
       <!-- Button to close/open patient snapshot panel -->
-      <button mat-icon-button aria-label="Close snapshot"
-        (click)="toggleSnapshot()">
-        <mat-icon>keyboard_arrow_left</mat-icon>
-      </button>
+      <div class="btn-container">
+        <button mat-icon-button aria-label="Close snapshot"
+          (click)="toggleSnapshot()">
+          <mat-icon>keyboard_arrow_left</mat-icon>
+        </button>
+        <button mat-button class="qr-btn" (click)="downloadQR()">Get QR Code</button>
+      </div>
 
       <!-- Patient snapshot panel header -->
       <mat-card-header class="snapshot-header">

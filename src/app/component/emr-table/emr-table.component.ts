@@ -12,7 +12,7 @@
  * The table assumes that input data is stored in an array [] object.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
@@ -88,6 +88,19 @@ export class EmrTableComponent implements OnInit {
     if (this.tableActions.length > 0) {
       this.displayedColumns = [...this.displayedColumns, "actions"]
     } 
+  }
+
+  /**
+   * Needed to re-render table if actions are passed based on user's role
+   */
+  ngOnChanges() {
+    // Display an "Actions" column if the table is passed a non-empty array of TableActions
+    if (this.tableActions.length > 0) {
+      this.displayedColumns = [...this.displayedColumns, "actions"]
+    }
+    else {
+      this.displayedColumns.pop();    // remove the "actions" from the columns array
+    }
   }
 
   ngAfterViewInit() {

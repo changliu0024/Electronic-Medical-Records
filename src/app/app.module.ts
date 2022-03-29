@@ -36,6 +36,7 @@ import { PatientDashboardComponent } from './pages/patient-dashboard/patient-das
 import { EmrTableComponent } from './component/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
+import { saveAs } from 'file-saver';
 
 // DevExtreme: Scheduler
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular'; 

@@ -7,6 +7,10 @@
   [value]="value">
   </mat-progress-spinner>
 
+  <div>
+    <canvas id="barcode"></canvas>
+  </div>
+
   <div class="med-list-container" *ngIf="! isLoading">
     <h1>Medication List</h1>
     <div class="btn-container">
@@ -18,6 +22,10 @@
         <mat-icon>upload</mat-icon>
         <span>Import Medications</span>
       </button>
+      <button mat-raised-button (click)="downloadAllBarcodes()">
+        <mat-icon>get_app</mat-icon>
+        <span>Download All Barcodes</span>
+      </button>
       <button mat-raised-button (click)="deleteAllMeds()">
         <mat-icon>delete_forever</mat-icon>
         <span>Delete All Medications</span>
@@ -28,7 +36,7 @@
       [tableData]="medications"
       [tableColumns]="columns"
       [tableActions]="actions"
-      (rowAction)="openMedDialog($event)"
+      (rowAction)="handleAction($event)"
       [numbered]="true"
     >
     </app-emr-table>

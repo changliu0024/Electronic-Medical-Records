@@ -28,6 +28,11 @@
   color: white;
 }
 
+.btn-container {
+  display: flex;
+  justify-content: space-between;
+}
+
 .snapshot-header {
   text-align: center;
   flex-direction: column-reverse;
@@ -41,6 +46,11 @@
   border: 5px solid #fff;
   align-self: center;
   margin: 1vh auto;
+}
+
+.qr-btn {
+  color: black;
+  background-color: white;
 }
 
 .snapshot-content {

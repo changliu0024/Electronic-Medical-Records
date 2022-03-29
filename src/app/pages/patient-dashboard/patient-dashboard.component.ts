@@ -5,6 +5,8 @@ import { Update } from 'src/app/type/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from "firebase/storage";
+import * as QRCode from 'qrcode';
+import { saveAs } from 'file-saver';
 
 import {
   trigger,
@@ -89,16 +91,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
         },
         (err) => console.error("Error loading patient data!"),
       )
-      // .subscribe(
-      //   // Success
-      //   (res) => {
-      //     this.setCurrentPatient(res);
-      //   },
-      //   // Error
-      //   (err) => console.error("Error loading patient data!"),
-      //   // Completion Handler
-      //   () => console.log("Patient loaded successfully!")
-      // );
   }
 
     // Get profile picture
@@ -120,9 +112,12 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   getUserRole() {
     let user = getAuth().currentUser;
     if(user) {
-      this.userService.getUser(user.uid).subscribe((res) => {
-        this.userRole = (res.data() as User).role;
-      })
+      this.userService.getUser(user.uid).subscribe(
+        (action) => {
+          this.userRole = (action.payload.data() as User).role
+        },
+        (err) => console.error("Error loading patient data!"),
+      )
     }
   }
 
@@ -143,5 +138,11 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     if(event.tab.textLabel == "MAR") {
       this.mar.refresh();
     }
+  }
+
+  downloadQR() {
+    QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {
+      saveAs(url, this.currentPatient.getId() + ".png");
+    })
   }
 }
