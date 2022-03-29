@@ -62,7 +62,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   actions: TableAction[] = [];
 
 
-  @Input() userRole: string = "";
+  @Input() userRole!: string;
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
@@ -72,6 +72,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log(this.userRole)
     // EMR table only has actions if user is admin
     if (this.isAdmin) {
       this.actions = [

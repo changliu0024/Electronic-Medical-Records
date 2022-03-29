@@ -39,11 +39,6 @@ export interface MarAdminDialogData {
   styleUrls: ['./mar-tab.component.scss'],
 })
 export class MarTabComponent extends TabComponent implements OnInit {
-
-  isLoading = true;
-  mode: ProgressSpinnerMode = 'indeterminate';
-  value = 50;
-
   showCurrentTimeIndicator : boolean = true;
   shadeUntilCurrentTime : boolean = true;
 
@@ -54,7 +49,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   // if it is only Date. No idea why; maybe TypeScript issue?
   @Input() currentDate : string|number|Date = new Date();
   @Input() apts: Order[] = [];
-  @Input() userRole: string = "";
+  @Input() userRole!: string;
   @Input() patientName: string = ""
   @Input() patientId: string = "";
 
@@ -67,6 +62,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   // Get medications that will be used in the "Create Appointment" dialog
   ngOnInit(): void {
+    console.log(this.userRole)
     this.medService.getMedications().subscribe(res => {
       this.medications = res.map(item => {
         let med = new Medication();
@@ -78,7 +74,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
     this.copyApts();
 
-    this.isLoading = false;
+    this.stopLoading();
   }
 
   /**

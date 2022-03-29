@@ -1,4 +1,4 @@
-<div>
+<div *ngIf="!isLoading">
   <mat-tab-group mat-align-tabs="start">
     <mat-tab label="Provider Orders">
       <app-order-form *ngIf="isAdmin"
