@@ -18,9 +18,9 @@ export class UserService {
   // Read
   getUser(id: string) {
     return this.db
-                .collection("users")
-                .doc(id)
-                .get()
+      .collection("users")
+      .doc(id)
+      .snapshotChanges();
   }
 
   // Returns query snapshot of all "student" role user in the database
@@ -34,10 +34,6 @@ export class UserService {
 
     return querySnapshot
   }
-
-  // addPatient() {
-
-  // }
 
   async setPatient(id: string, data: any){
     const db = getFirestore();

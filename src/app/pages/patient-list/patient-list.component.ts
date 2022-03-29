@@ -102,19 +102,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   getCurrentUser(uid: string) {
     this.userService.getUser(uid)
       .subscribe(
-        // Success
-        (res) => {
-          this.setCurrentUser(res);
-          if (this.currentUser.role === "admin") {
-            this.getAllStudents();
-            console.log(this.students)
-          }
+        (action) => {
+          this.setCurrentUser(action)
         },
-        // Error
-        (err) => console.error("Error loading user data!"),
-        // Completion Handler
-        () => console.log("User loaded successfully!")
-      );
+        (err) => console.error("Error loading patient data!"),
+      )
   }
 
   getPatients() {
@@ -136,10 +128,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
   }
 
-  setCurrentUser(res: any) {
+  setCurrentUser(action: any) {
     // Put JSON data into JavaScript object
-    Object.assign(this.currentUser, res.data());
-    this.currentUser.setId(res.id);
+    let obj = { id: action.payload.id, ...action.payload.data() as object };
+    Object.assign(this.currentUser, obj)
 
     // Get each patient that the user has
     if (this.currentUser.patientIds.length > 0) {

@@ -69,7 +69,7 @@ export class CreatePatientComponent implements OnInit {
    * is never 0. Set the ID form control to this value.
    */
   generateMRN() {
-    let mrn = Math.floor(100000 + Math.random() * 900000);
+    let mrn = Math.floor(1000000000 + Math.random() * 9000000000);
     this.idFormControl.setValue(mrn);
   }
 

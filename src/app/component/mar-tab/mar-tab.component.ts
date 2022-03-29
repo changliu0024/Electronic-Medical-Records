@@ -62,7 +62,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   // Get medications that will be used in the "Create Appointment" dialog
   ngOnInit(): void {
-    console.log(this.userRole)
     this.medService.getMedications().subscribe(res => {
       this.medications = res.map(item => {
         let med = new Medication();
