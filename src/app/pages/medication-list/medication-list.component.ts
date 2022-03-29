@@ -7,8 +7,6 @@ import { Medication } from 'src/app/type/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-
-import * as JsBarcode from 'jsbarcode';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
@@ -33,9 +31,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     new TableColumn("Name", "name",
       (element: Medication) => element.getName()),
     new TableColumn("ID", "id",
-    (element: Medication) => element.getId()),
+      (element: Medication) => element.getId()),
     new TableColumn("Routes", "routes",
-    (element: Medication) => element.getRoutesAsCSV()),
+      (element: Medication) => element.getRoutesAsCSV()),
   ];
 
   actions: TableAction[] = [
@@ -44,7 +42,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   ]
 
   constructor(private medService: MedicationService,
-              public dialog: MatDialog) { 
+    public dialog: MatDialog) {
     super();
   }
 
@@ -55,7 +53,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
   /**
    * getMedications
-   * 
+   *
    * Gets all objects from the "medications" collection in Firestore and converts
    * them into Medication objects. Sorts the medications by name and assigns the
    * 'id' property an array of medication ids (for use in the dialog form validation).
@@ -72,17 +70,17 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       this.medications.sort((a, b) => a.name.localeCompare(b.name));
 
       this.ids = this.medications.map(med => med.id);
-      
+
       this.isLoading = false;
     })
   }
 
   /**
    * openMedDialog
-   * 
+   *
    * @param event Specifies the action to carry out and the Medication object to act upon
-   * 
-   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog. 
+   *
+   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
    * The TableEvent object contains:
    *    o A TableAction object
    *    o An object containing a Medication object and an array of ids
@@ -91,18 +89,18 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   public openMedDialog(event?: TableEvent) {
     // If event was not specified, assume action is an "Add medication"
-    if(!event) {
+    if (!event) {
       // Create new Table Event for "Add medication" operation
       // Pass a new medication and the list of IDs for validation
       event = new TableEvent(
         new TableAction("Add", "add"),
-        {medication: new Medication(), ids: this.ids}
+        { medication: new Medication(), ids: this.ids }
       )
     }
     // If the event is specified (edit or delete), don't pass any ids since
     // they are not needed
     else {
-      event.data = {medication: event.data, ids: []}
+      event.data = { medication: event.data, ids: [] }
     }
 
     const dialogRef = this.dialog.open(MedDialogComponent, {
@@ -113,14 +111,14 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
   /**
    * openImportMedDialog
-   * 
+   *
    * Opens a FileUploadDialogComponent.
    */
   openImportMedDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import Medications", fileResult: this.importedMeds}
+      data: { title: "Import Medications", fileResult: this.importedMeds }
     })
 
     // result is string, since fileReader returns string after parsing file
@@ -143,7 +141,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         let med = new Medication(medParams[2], medParams[0], routes)
         this.medService.createMedication(med);
       }
-      catch(e) {
+      catch (e) {
         this.importErrors.push(medString)
       }
     })
@@ -151,10 +149,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     this.isLoading = false;
 
     // Display errors, if any
-    if(this.importErrors.length > 0) {
+    if (this.importErrors.length > 0) {
       let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:\n", errorString, 
-                    "\nVerify that your file is correctly formatted and that no data is missing.")
+      console.error("Could not import the following data:\n", errorString,
+        "\nVerify that your file is correctly formatted and that no data is missing.")
       // TODO: make this a dialog box
     }
   }
@@ -162,12 +160,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   deleteAllMeds() {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
-      data: {title: "Delete All Medications", body: "Are you sure you want to delete all medications?"}
+      data: { title: "Delete All Medications", body: "Are you sure you want to delete all medications?" }
     })
 
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
-      if(deleteMeds && this.medications.length > 0) {
+      if (deleteMeds && this.medications.length > 0) {
         this.isLoading = true;
         this.medications.forEach((med) => {
           this.medService.deleteMedication(med.id);

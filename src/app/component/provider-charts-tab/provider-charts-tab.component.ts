@@ -25,9 +25,9 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       }
     ),
     new TableColumn("Medication", "medName",
-    (element: Order) => element.medName),
+      (element: Order) => element.medName),
     new TableColumn("Dosage", "dosage",
-    (element: Order) => element.dosage),
+      (element: Order) => element.dosage),
     new TableColumn("Order", "order",
       (element: Order) => element.order),
     new TableColumn("When to Give", "startDate",
@@ -36,11 +36,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       }
     ),
     new TableColumn("Latest to Give", "endDate",
-    (element: Order) => {
-      return element.endDate.toDate();
-    }
-  ),
-    new TableColumn("Signature", "signature", 
+      (element: Order) => {
+        return element.endDate.toDate();
+      }
+    ),
+    new TableColumn("Signature", "signature",
       (element: Order) => element.signature),
     new TableColumn("Verified", "verified",
       (element: Order) => element.verified),
@@ -55,25 +55,25 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     ),
     new TableColumn("Notes", "notes",
       (element: ProgressNotes) => element.notes),
-    new TableColumn("Signature", "signature", 
+    new TableColumn("Signature", "signature",
       (element: ProgressNotes) => element.signature)
   ];
 
   actions: TableAction[] = [];
-    
+
 
   @Input() userRole: string = "";
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
-  constructor() { 
+  constructor() {
     super();
   }
 
   ngOnInit(): void {
     // EMR table only has actions if user is admin
-    if(this.isAdmin) {
+    if (this.isAdmin) {
       this.actions = [
         new TableAction("Edit", "edit"),
         new TableAction("Delete", "delete", "Undo Delete", "undo"),
@@ -96,10 +96,10 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   onActionClick(event: TableEvent) {
-    if(event.action.name == ActionName.Edit) {
+    if (event.action.name == ActionName.Edit) {
       // TODO: implement dialog to edit
     }
-    else if(event.action.name == ActionName.Delete) {
+    else if (event.action.name == ActionName.Delete) {
       this.providerOrders = this.providerOrders.filter((order) => {
         return order != event.data as Order;
       })

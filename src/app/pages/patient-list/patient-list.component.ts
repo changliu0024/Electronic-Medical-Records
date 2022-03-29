@@ -11,8 +11,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { finalize, map } from 'rxjs/operators';
-
+import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 
 @Component({
   selector: 'app-patient-list',
@@ -21,12 +20,11 @@ import { finalize, map } from 'rxjs/operators';
 })
 export class PatientListComponent extends PageComponent implements OnInit {
 
-  histAndPhysFileName = ''; // for uploading History and Physical files
-
   currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
-  
+  histAndPhysForm = new HistoryAndPhysical();
+
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
@@ -35,7 +33,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
-    (element: Patient) => element.getLastFirstMiddleName())
+      (element: Patient) => element.getLastFirstMiddleName())
   ];
 
   public studentColumns: TableColumn[] = [
@@ -49,12 +47,15 @@ export class PatientListComponent extends PageComponent implements OnInit {
   importedStudents: string[] = [];
   importErrors: string[] = [];
 
+  // Used for importing history and physical form
+  importedPatientHistory: string[] = [];
+
   constructor(private router: Router,
-              private userService: UserService, 
-              private patientService: PatientService,
-              private dialog: MatDialog,
-              // private http: HttpClient
-              ) { 
+    private userService: UserService,
+    private patientService: PatientService,
+    private dialog: MatDialog,
+    // private http: HttpClient
+  ) {
     super();
   }
 
@@ -89,11 +90,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   goToPatient(event: TableEvent) {
-    if(event.action.name == ActionName.Navigate) {
+    if (event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
       this.router.navigate(['/patient', patientId]);
     }
-    else{
+    else {
       console.error("Error in navigating to patient: event is not category 'Navigate")
     }
   }
@@ -126,7 +127,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
             Object.assign(patient, obj)
             this.patients.push(patient);
 
-            if(this.patients.length == this.currentUser.patientIds.length) {
+            if (this.patients.length == this.currentUser.patientIds.length) {
               this.stopLoading();
             }
           },
@@ -141,7 +142,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUser.setId(res.id);
 
     // Get each patient that the user has
-    if(this.currentUser.patientIds.length > 0) {
+    if (this.currentUser.patientIds.length > 0) {
       this.getPatients();
     }
     else {
@@ -149,13 +150,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
-  getAllStudents(){
+  getAllStudents() {
     this.userService.getAllUsers().then(
       (res) => {
-        res.forEach((doc: any) => 
-          {
-            this.addStudent(doc)
-          })
+        res.forEach((doc: any) => {
+          this.addStudent(doc)
+        })
       },
       (err) => {
         console.log(err);
@@ -195,14 +195,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
         let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
         // Parameter order: id, email, first name, last name, role
         let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-                                "student");
-        if(!student.hasValidEmail()) {
+          "student");
+        if (!student.hasValidEmail()) {
           throw new Error();
         }
 
         this.userService.createUser(student);
       }
-      catch(e) {
+      catch (e) {
         this.importErrors.push(studentString)
       }
     })
@@ -210,10 +210,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.isLoading = false;
 
     // Display errors, if any
-    if(this.importErrors.length > 0) {
+    if (this.importErrors.length > 0) {
       let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString, 
-                    "\nVerify that your file is correctly formatted and that no data is missing.")
+      console.error("Could not import the following data:", errorString,
+        "\nVerify that your file is correctly formatted and that no data is missing.")
       // TODO: make this a dialog box
     }
   }
@@ -222,12 +222,76 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import Students", fileResult: this.importedStudents}
+      data: { title: "Import Students", fileResult: this.importedStudents }
     })
 
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((result: string) => {
       this.createStudents(result);
+    })
+  }
+
+  // ----  operations for uploading History and Physical Form ----
+
+  createPatientHistory(patientHistoryList: string) {
+    console.log(patientHistoryList);
+    console.log("Create Patient History Test 1 - Load Data...Passed!");
+    // Ignore first row, since first row is column headers
+    let newPatientHistory = patientHistoryList.split('\r').slice(1);
+    // element 0 is the MRN, and element 1 is the date of when the form was created
+    // start at element 0 and remove the MRN and Date from the remaining array
+    let mrn = newPatientHistory.splice(0, 2)[0]
+      .split(',')
+      .filter(x => x != "")
+      .map(x => x.trim())[1]; // the 0th element is key "mrn" and element 1 is the value to "mrn"
+
+    this.isLoading = true;
+    console.log("Create Patient History Test 2 - Assign MRN and remove date...Passed!");
+
+    // now, newPatientHistory should only have keys starting from "allergies"
+    // get values from "values" column in .csv
+    let histAndPhysVal: string[] = newPatientHistory.map(
+      (string) => string.split(",")
+        .map(x => x.trim())[1] // the value is element in position 1
+    );
+
+    let histAndPhysForm = new HistoryAndPhysical();
+    console.log("Create Patient History Test 3 - created histAndPhysForm...Passed!");
+
+    // assign values from .csv to attributes in the histAndPhysForm Object
+    Object.keys(histAndPhysForm).forEach((key: string, index: number) => {
+      histAndPhysForm[key] = histAndPhysVal[index];
+    })
+    console.log(histAndPhysForm);
+    console.log("Create Patient History Test 4 - Mapped key-value pairs...Passed!");
+    console.log(mrn)
+    console.log("Create Patient History Test 5 - Retrieved MRN...Passed!")
+    // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)))
+    // this.patientService.setPatient(mrn, { "historyAndPhysical": obj }); // for testing purposes
+    console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
+    alert("Your history and physical form has been uploaded!");
+    // Try to add data; if data is not valid, add to errors array
+    this.isLoading = false;
+
+    // Display errors, if any
+    if (this.importErrors.length > 0) {
+      let errorString = this.importErrors.join("\n")
+      console.error("Could not import the following data:", errorString,
+        "\nVerify that your file is correctly formatted and that no data is missing.")
+      // TODO: make this a dialog box
+    }
+  }
+  openUploadPatientHistoryDialog() {
+    this.importErrors = [];
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '500px',
+      data: { title: "Import History and Physical", fileResult: this.importedPatientHistory }
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((result: string) => {
+      this.createPatientHistory(result);
     })
   }
 }

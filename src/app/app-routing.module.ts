@@ -23,35 +23,35 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
 let devMode = false;
 
 const appRoutes: Routes = !devMode ? [
-    { path: '', redirectTo: '/login', pathMatch: 'full' },
-    { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-    { path: 'forgot-password', component: ForgotPasswordComponent },
-    { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
-    { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
-    { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
-    { path: 'create-patient', component: CreatePatientComponent },
-    { path: 'medications', component: MedicationListComponent},
-    { path: 'registration', component: UserRegistrationComponent},
-    { path: 'profile', component: UserProfileComponent},
-    { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
-    { path: 'about-us', component: AboutUsComponent },
-    { path: '**', component: PageNotFoundComponent }
-] :
-[
-  { path: '', redirectTo: '/patients', pathMatch: 'full' },
-  { path: 'login', component: PatientListComponent},
-  { path: 'patients', component: PatientListComponent},
-  { path: 'patient/:id', component: PatientDashboardComponent},
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
+  { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
+  { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
   { path: 'create-patient', component: CreatePatientComponent },
-  { path: 'medications', component: MedicationListComponent},
-  { path: 'user-profile', component: UserProfileComponent},
+  { path: 'medications', component: MedicationListComponent },
+  { path: 'registration', component: UserRegistrationComponent },
+  { path: 'profile', component: UserProfileComponent },
+  { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
   { path: 'about-us', component: AboutUsComponent },
-  { path: 'registration', component: UserRegistrationComponent},
-  { path: 'profile', component: UserProfileComponent},
   { path: '**', component: PageNotFoundComponent }
-]
+] :
+  [
+    { path: '', redirectTo: '/patients', pathMatch: 'full' },
+    { path: 'login', component: PatientListComponent },
+    { path: 'patients', component: PatientListComponent },
+    { path: 'patient/:id', component: PatientDashboardComponent },
+    { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'medications', component: MedicationListComponent },
+    { path: 'user-profile', component: UserProfileComponent },
+    { path: 'about-us', component: AboutUsComponent },
+    { path: 'registration', component: UserRegistrationComponent },
+    { path: 'profile', component: UserProfileComponent },
+    { path: '**', component: PageNotFoundComponent }
+  ]
 
-;
+  ;
 
 @NgModule({
   imports: [RouterModule.forRoot(appRoutes)],

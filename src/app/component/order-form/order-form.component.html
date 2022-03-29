@@ -1,30 +1,17 @@
-<form
-  [formGroup]="providerOrderForm"
-  (ngSubmit)="addNewOrder()"
-  autocomplete="off"
->
+<form [formGroup]="providerOrderForm" (ngSubmit)="addNewOrder()" autocomplete="off">
   <div class="order-container">
     <div class="med-container">
       <mat-form-field id="med-input" appearance="fill">
         <mat-label>Medication</mat-label>
-        <input
-          type="text"
-          placeholder="Select Medication"
-          aria-label="Medication"
-          matInput
-          formControlName="medication"
-          [matAutocomplete]="auto"
-        />
+        <input type="text" placeholder="Select Medication" aria-label="Medication" matInput formControlName="medication"
+          [matAutocomplete]="auto" />
         <mat-autocomplete #auto="matAutocomplete">
-          <mat-option
-            *ngFor="let option of filteredOptions | async"
-            [value]="option"
-          >
+          <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
             {{ option }}
           </mat-option>
         </mat-autocomplete>
       </mat-form-field>
-      <mat-form-field appearance="fill"> 
+      <mat-form-field appearance="fill">
         <mat-label>Route:</mat-label>
         <mat-select formControlName="route">
           <mat-option *ngFor="let route of medRoutes" [value]="route">
@@ -37,12 +24,7 @@
     <div class="med-container">
       <mat-form-field appearance="fill">
         <mat-label for="dosage">Dosage</mat-label>
-        <input
-          matInput
-          placeholder="Enter dosage here"
-          type="text"
-          formControlName="dosage"
-        />
+        <input matInput placeholder="Enter dosage here" type="text" formControlName="dosage" />
       </mat-form-field>
       <mat-form-field class="date-input" appearance="fill">
         <mat-label>Start date and time:</mat-label>
@@ -56,36 +38,18 @@
     <h3>Any additional orders or instructions:</h3>
     <mat-form-field appearance="fill">
       <mat-label for="order">Order</mat-label>
-      <textarea
-        cdkTextareaAutosize
-        matInput
-        placeholder="Enter order here"
-        id="order"
-        type="text"
-        cols="40"
-        formControlName="order"
-      ></textarea>
+      <textarea cdkTextareaAutosize matInput placeholder="Enter order here" id="order" type="text" cols="40"
+        formControlName="order"></textarea>
     </mat-form-field>
   </div>
 
   <div class="sign-order-container">
     <mat-form-field appearance="fill">
       <mat-label for="signature">Sign here</mat-label>
-      <input
-        matInput
-        placeholder="Enter your signature"
-        id="signature"
-        type="text"
-        formControlName="signature"
-      />
+      <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature" />
     </mat-form-field>
     <div class="submit-btn-container">
-      <button *ngIf="!isPrefilled"
-        mat-raised-button
-        color="accent"
-        type="submit"
-        [disabled]="!providerOrderForm.valid"
-      >
+      <button *ngIf="!isPrefilled" mat-raised-button color="accent" type="submit" [disabled]="!providerOrderForm.valid">
         Add Order
       </button>
     </div>
