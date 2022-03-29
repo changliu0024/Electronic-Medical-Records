@@ -20,7 +20,11 @@
       </ng-container>
   
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="test(row)"></mat-row>
+      <mat-row 
+        *matRowDef="let row; columns: displayedColumns; let i = index" 
+        (click)="selectPatient(row, i)" 
+        [ngClass] = "{'row-selected': i === selectedRow}">
+      </mat-row>
     </mat-table>
 
 </div>

@@ -42,6 +42,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Stores current patient information
   currentPatient = new Patient();
   patientId = "";
+  collection = "";
 
   // Styles for the snapshot (general info) container
   isSnapshotOpen = true;
@@ -66,13 +67,16 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');
+    let col = this.route.snapshot.paramMap.get('collection')
     // TODO: change default patient or make "patient not loaded" page
     this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
-    this.getCurrentPatient(this.patientId);
+    this.collection = col ? col : "patients"
+
+    this.getCurrentPatient(this.patientId, this.collection);
   }
 
-  getCurrentPatient(patientId: string) {
-    this.patientService.getPatient(patientId)
+  getCurrentPatient(patientId: string, collection: string) {
+    this.patientService.getPatient(patientId, collection)
       .subscribe(
         (action) => {
           let patient = new Patient();
@@ -110,7 +114,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {
-    this.patientService.setPatient(this.patientId, {[update.field]: update.data});
+    this.patientService.setPatient(this.patientId, {[update.field]: update.data}, this.collection);
   }
 
   getUserRole() {

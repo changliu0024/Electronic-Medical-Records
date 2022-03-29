@@ -21,7 +21,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Order) => {
-        return element.dateCreated.toDate()
+        return new Date(element.dateCreated.seconds * 1000)
       }
     ),
     new TableColumn("Medication", "medName",
@@ -32,15 +32,15 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: Order) => element.order),
     new TableColumn("When to Give", "startDate",
       (element: Order) => {
-        return element.startDate.toDate();
+        return new Date(element.startDate.seconds * 1000)
       }
     ),
     new TableColumn("Latest to Give", "endDate",
-      (element: Order) => {
-        return element.endDate.toDate();
-      }
-    ),
-    new TableColumn("Signature", "signature",
+    (element: Order) => {
+      return new Date(element.endDate.seconds * 1000)
+    }
+  ),
+    new TableColumn("Signature", "signature", 
       (element: Order) => element.signature),
     new TableColumn("Verified", "verified",
       (element: Order) => element.verified),
@@ -50,7 +50,8 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   columnsPN: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: ProgressNotes) => {
-        return element.date.toDate()
+        // return element.date.toDate()
+        return new Date(element.date.seconds * 1000)
       }
     ),
     new TableColumn("Notes", "notes",

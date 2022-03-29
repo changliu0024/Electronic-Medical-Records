@@ -83,7 +83,8 @@ export class Patient {
   }
 
   getCurrentDateAsDate(): Date {
-    return this.currentDate.toDate();
+    return new Date(this.currentDate.seconds * 1000)
+    // return this.currentDate.toDate();
   }
 
   getCurrentDateAsTimestamp(): Timestamp {

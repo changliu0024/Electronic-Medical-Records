@@ -5,6 +5,7 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
 import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
+import { StudentListComponent } from './pages/student-list/student-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
 
 
@@ -23,25 +24,26 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
 let devMode = false;
 
 const appRoutes: Routes = !devMode ? [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-  { path: 'forgot-password', component: ForgotPasswordComponent },
-  { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
-  { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
-  { path: 'patient/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
-  { path: 'create-patient', component: CreatePatientComponent },
-  { path: 'medications', component: MedicationListComponent },
-  { path: 'registration', component: UserRegistrationComponent },
-  { path: 'profile', component: UserProfileComponent },
-  { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
-  { path: 'about-us', component: AboutUsComponent },
-  { path: '**', component: PageNotFoundComponent }
-] :
-  [
+    { path: '', redirectTo: '/login', pathMatch: 'full' },
+    { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
+    { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
+    { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
+    { path: 'users', component: StudentListComponent, canActivate: [AuthGuard]},
+    { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
+    { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'medications', component: MedicationListComponent},
+    { path: 'registration', component: UserRegistrationComponent},
+    { path: 'profile', component: UserProfileComponent},
+    { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
+    { path: 'about-us', component: AboutUsComponent },
+    { path: '**', component: PageNotFoundComponent }
+    ] :
+    [
     { path: '', redirectTo: '/patients', pathMatch: 'full' },
-    { path: 'login', component: PatientListComponent },
-    { path: 'patients', component: PatientListComponent },
-    { path: 'patient/:id', component: PatientDashboardComponent },
+    { path: 'login', component: PatientListComponent},
+    { path: 'patients', component: PatientListComponent},
+    { path: 'patient/:collection/:id', component: PatientDashboardComponent},
     { path: 'create-patient', component: CreatePatientComponent },
     { path: 'medications', component: MedicationListComponent },
     { path: 'user-profile', component: UserProfileComponent },

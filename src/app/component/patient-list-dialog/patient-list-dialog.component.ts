@@ -10,8 +10,9 @@ import { Patient } from 'src/app/type/patient.type';
 export class PatientListDialogComponent implements OnInit {
 
   displayedColumns: string[] = ["id", "name"];
-  dataSource: Patient[] = []
-  selectedPatient: Patient = new Patient()
+  dataSource: Patient[] = [];
+  selectedPatient: Patient = new Patient();
+  selectedRow:number = -1;
 
   constructor(
       public dialogRef: MatDialogRef<PatientListDialogComponent>,
@@ -20,16 +21,18 @@ export class PatientListDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.dataSource = this.data;
-    console.log(this.dataSource);
-    console.log(this.data);
   }
 
+  // Quits dialog without assigning patient to the student
   onNoClick(): void {
     this.dialogRef.close();
   }
 
-  test(row: Patient): void {
+  selectPatient(row: Patient, index: number): void {
+    // Information in clicked row gets stored in 'selectedPatient'
     Object.assign(this.selectedPatient, row);
-    console.log(this.selectedPatient);
+    console.log(row)
+    // Stores clicked row number for highlighting
+    this.selectedRow = index
   }
 }
