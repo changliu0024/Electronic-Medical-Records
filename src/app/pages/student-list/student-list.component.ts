@@ -22,9 +22,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
   currentUser = new User();
   patients: Patient[] = [];
   students: any[] = [];
-
-  // // Variable used to temporarily store "checked" students
-  // studentList: string[] = []
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
