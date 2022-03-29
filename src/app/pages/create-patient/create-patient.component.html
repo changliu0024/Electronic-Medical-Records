@@ -10,6 +10,7 @@
           <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
           <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
           <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
+          <button mat-stroked-button type="button" color="primary" (click)="generateMRN()">Generate MRN</button>
         </mat-card-content>
       </mat-card>
     </div>

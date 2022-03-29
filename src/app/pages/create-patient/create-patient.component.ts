@@ -64,6 +64,15 @@ export class CreatePatientComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * @description Generate a random 6-digit number, where the first digit
+   * is never 0. Set the ID form control to this value.
+   */
+  generateMRN() {
+    let mrn = Math.floor(100000 + Math.random() * 900000);
+    this.idFormControl.setValue(mrn);
+  }
+
   onFileChange(event: any) {
     // Display image below upload area
     let image = document.getElementById('img') as HTMLImageElement;

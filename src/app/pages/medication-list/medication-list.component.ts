@@ -61,7 +61,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   /**
    * getMedications
    *
-   * Gets all objects from the "medications" collection in Firestore and converts
+   * @description Gets all objects from the "medications" collection in Firestore and converts
    * them into Medication objects. Sorts the medications by name and assigns the
    * 'id' property an array of medication ids (for use in the dialog form validation).
    */
@@ -82,6 +82,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
   }
 
+  /**
+   * 
+   * @param event Specifies the action to carry out and the Medication object to act upon
+   * 
+   * @description Interprets the event passed by the user clicking a button in the table by calling
+   * a specific function based on the button pressed.
+   */
   handleAction(event?: TableEvent) {
     if(event?.action.name == "Download Barcode") {
       this.downloadBarcode(event.data as Medication);
@@ -91,6 +98,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * 
+   * @param med 
+   * @returns HTMLCanvasElement of the generated barcode
+   * 
+   */
   generateHTMLCanvasElement(med: Medication): HTMLCanvasElement {
     JsBarcode("#barcode", med.getId(), {
       width: 1,
@@ -101,6 +114,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     return document.getElementById('barcode') as HTMLCanvasElement;
   }
 
+  /**
+   * 
+   * @param med Medication to download barcode for
+   * 
+   * @description Saves a .png of a barcode to the user's Downloads folder
+   */
   public downloadBarcode(med: Medication) {
     let barcode = this.generateHTMLCanvasElement(med);
     barcode.toBlob(function(blob) {
@@ -113,27 +132,33 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     });
   }
 
+  /**
+   * downloadAllBarcodes
+   * 
+   * @description Downloads all barcodes in the medication list in a PDF.
+   * Reference: https://github.com/parallax/jsPDF
+   */
   public downloadAllBarcodes() {
-    const pdf = new jsPDF();
-
-    let pageHeight= pdf.internal.pageSize.height;
-
-    let y = 10;
+    const pdf = new jsPDF();  // create PDF object
+    let pageHeight= pdf.internal.pageSize.height; // get default page height (in mm)
+    let x = 10;   // barcodes will all be 10mm to the right of the page
+    let y = 10;   // starting point of page will be 10mm from the top edge
     this.medications.forEach((med) => {
-      let barcode = this.generateHTMLCanvasElement(med);
-      let w = barcode.width / 4;
-      let h = barcode.height / 4;
+      let barcode = this.generateHTMLCanvasElement(med);  // generate barcode for each medication
+      let w = barcode.width / 4;                          // since barcodes tend to be large, scale by
+      let h = barcode.height / 4;                         //  1/4 of original size
 
+      // Check if the barcode will go off the page; if so, add a new page
       if (y + h >= pageHeight) {
         pdf.addPage();
         y = 10 // Restart height position
       }
 
-      pdf.addImage(barcode, 'png', 10, y, w, h);
-      y += h + 10;
+      pdf.addImage(barcode, 'png', x, y, w, h);
+      y += h + 10;  // will make the next barcode 10mm below the current one
     })
 
-
+    // Save the PDF to the user's downloads folder.
     pdf.save("barcodes.pdf");
   }
 
@@ -141,8 +166,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * openMedDialog
    *
    * @param event Specifies the action to carry out and the Medication object to act upon
-   *
-   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
+   * @description Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
    * The TableEvent object contains:
    *    o A TableAction object
    *    o An object containing a Medication object and an array of ids
@@ -174,7 +198,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   /**
    * openImportMedDialog
    *
-   * Opens a FileUploadDialogComponent.
+   * @description Opens a FileUploadDialogComponent.
    */
   openImportMedDialog() {
     this.importErrors = [];
@@ -189,6 +213,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
   }
 
+  /**
+   * 
+   * @param medListString string of the list of medications imported from a CSV
+   * @description Function that is called when user imports medications via CSV.
+   * Cleans and creates new medications based on the data.
+   * Errors are put into the "importErrors" array.
+   */
   createMeds(medListString: string) {
     // Ignore first row, since first row is column headers
     let newMeds = medListString.split('\r').slice(1);
@@ -219,6 +250,11 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * deleteAllMeds
+   * 
+   * @description Deletes all medications within the medication list from the backend.
+   */
   deleteAllMeds() {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
       width: '400px',
