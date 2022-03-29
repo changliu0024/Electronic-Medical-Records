@@ -85,16 +85,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
         },
         (err) => console.error("Error loading patient data!"),
       )
-      // .subscribe(
-      //   // Success
-      //   (res) => {
-      //     this.setCurrentPatient(res);
-      //   },
-      //   // Error
-      //   (err) => console.error("Error loading patient data!"),
-      //   // Completion Handler
-      //   () => console.log("Patient loaded successfully!")
-      // );
   }
 
     // Get profile picture

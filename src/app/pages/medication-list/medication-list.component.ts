@@ -9,6 +9,12 @@ import { TableColumn } from 'src/app/type/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
+// To download barcodes
+import * as JsBarcode from 'jsbarcode';
+import { saveAs } from 'file-saver';
+import { jsPDF } from 'jspdf';
+
+
 @Component({
   selector: 'app-medication-list',
   templateUrl: './medication-list.component.html',
@@ -37,6 +43,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   ];
 
   actions: TableAction[] = [
+    new TableAction("Download Barcode", "get_app"),
     new TableAction("Edit", "edit"),
     new TableAction("Delete", "delete"),
   ]
@@ -73,6 +80,61 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
       this.isLoading = false;
     })
+  }
+
+  handleAction(event?: TableEvent) {
+    if(event?.action.name == "Download Barcode") {
+      this.downloadBarcode(event.data as Medication);
+    }
+    else {
+      this.openMedDialog(event);
+    }
+  }
+
+  generateHTMLCanvasElement(med: Medication): HTMLCanvasElement {
+    JsBarcode("#barcode", med.getId(), {
+      width: 1,
+      height: 40,
+    });
+
+    // Reference: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob
+    return document.getElementById('barcode') as HTMLCanvasElement;
+  }
+
+  public downloadBarcode(med: Medication) {
+    let barcode = this.generateHTMLCanvasElement(med);
+    barcode.toBlob(function(blob) {
+      if(blob) {
+        saveAs(blob, med.getId() + '_barcode.png');
+      }
+      else {
+        console.log("Error: unable to download barcode!")
+      }
+    });
+  }
+
+  public downloadAllBarcodes() {
+    const pdf = new jsPDF();
+
+    let pageHeight= pdf.internal.pageSize.height;
+
+    let y = 10;
+    this.medications.forEach((med) => {
+      let barcode = this.generateHTMLCanvasElement(med);
+      let w = barcode.width / 4;
+      let h = barcode.height / 4;
+
+      if (y + h >= pageHeight) {
+        pdf.addPage();
+        y = 10 // Restart height position
+      }
+
+      pdf.addImage(barcode, 'png', 10, y, w, h);
+      y += h + 10;
+    })
+
+
+    pdf.save("barcodes.pdf");
   }
 
   /**
