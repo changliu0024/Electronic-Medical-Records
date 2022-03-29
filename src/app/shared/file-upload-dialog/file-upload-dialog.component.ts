@@ -14,8 +14,11 @@ export interface FileUploadDialogData {
 export class FileUploadDialogComponent implements OnInit {
 
   file: Blob | null = null;
+  fileName: string = "No file selected.";
+  lastModifiedDate: string = "N/A";
+  lastModifiedTime: string = "";
+  fileSize: number = 0;
   fileSelected: boolean = false;
-
   constructor(
     public dialogRef: MatDialogRef<FileUploadDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: FileUploadDialogData
@@ -24,10 +27,15 @@ export class FileUploadDialogComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  // commented out Zach's code (changed name of function)
   onFileChange(event: any) {
     this.file = event.target.files[0];
+    this.fileName = event.target.files[0].name;
+    this.lastModifiedDate = event.target.files[0].lastModifiedDate.toDateString();
+    this.lastModifiedTime = event.target.files[0].lastModifiedDate.toTimeString().substring(0, 8)
+    this.fileSize = Math.round(event.target.files[0].size / 1000)
 
-    if(this.file) {
+    if (this.file) {
       let fileReader = new FileReader();
       fileReader.onload = (e) => {
         this.data.fileResult = e.target?.result as string;

@@ -38,22 +38,22 @@ const appRoutes: Routes = !devMode ? [
     { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
     { path: 'about-us', component: AboutUsComponent },
     { path: '**', component: PageNotFoundComponent }
-] :
-[
-  { path: '', redirectTo: '/patients', pathMatch: 'full' },
-  { path: 'login', component: PatientListComponent},
-  { path: 'patients', component: PatientListComponent},
-  { path: 'patient/:collection/:id', component: PatientDashboardComponent},
-  { path: 'create-patient', component: CreatePatientComponent },
-  { path: 'medications', component: MedicationListComponent},
-  { path: 'user-profile', component: UserProfileComponent},
-  { path: 'about-us', component: AboutUsComponent },
-  { path: 'registration', component: UserRegistrationComponent},
-  { path: 'profile', component: UserProfileComponent},
-  { path: '**', component: PageNotFoundComponent }
-]
+    ] :
+    [
+    { path: '', redirectTo: '/patients', pathMatch: 'full' },
+    { path: 'login', component: PatientListComponent},
+    { path: 'patients', component: PatientListComponent},
+    { path: 'patient/:collection/:id', component: PatientDashboardComponent},
+    { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'medications', component: MedicationListComponent },
+    { path: 'user-profile', component: UserProfileComponent },
+    { path: 'about-us', component: AboutUsComponent },
+    { path: 'registration', component: UserRegistrationComponent },
+    { path: 'profile', component: UserProfileComponent },
+    { path: '**', component: PageNotFoundComponent }
+  ]
 
-;
+  ;
 
 @NgModule({
   imports: [RouterModule.forRoot(appRoutes)],
