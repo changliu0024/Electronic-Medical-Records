@@ -7,11 +7,10 @@ import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
-import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-patient-list',
@@ -28,19 +27,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
-  // Provider order table configurations
+  // Patient table configurations
   public patientColumns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getId()),
     new TableColumn("Patient Name", "patientName",
       (element: Patient) => element.getLastFirstMiddleName())
-  ];
-
-  public studentColumns: TableColumn[] = [
-    new TableColumn("UID", "uid",
-      (element: User) => element.getId()),
-    new TableColumn("Student Name", "studentName",
-      (element: User) => element.getLastFirstName()),
   ];
 
   // Used for importing users
@@ -51,11 +43,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
   importedPatientHistory: string[] = [];
 
   constructor(private router: Router,
-    private userService: UserService,
-    private patientService: PatientService,
-    private dialog: MatDialog,
-    // private http: HttpClient
-  ) {
+              private userService: UserService, 
+              private patientService: PatientService,
+              private dialog: MatDialog) { 
     super();
   }
 
@@ -74,25 +64,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
   }
 
-  // Open modal dialog
-  openDialog(): void {
-    const dialogRef = this.dialog.open(PatientListDialogComponent, {
-      width: '500px',
-      data: this.patients
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.assignPatient(result)
-      }
-      console.log('The dialog was closed');
-    });
-  }
-
+  // For accessing template patient data
   goToPatient(event: TableEvent) {
     if (event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
-      this.router.navigate(['/patient', patientId]);
+      this.router.navigate(['/patient', "patients", patientId]);
     }
     else {
       console.error("Error in navigating to patient: event is not category 'Navigate")
@@ -109,25 +85,6 @@ export class PatientListComponent extends PageComponent implements OnInit {
       )
   }
 
-  getPatients() {
-    this.currentUser.patientIds.forEach((id) => {
-      this.patientService.getPatient(id)
-        .subscribe(
-          (action) => {
-            let patient = new Patient();
-            let obj = { id: action.payload.id, ...action.payload.data() as object };
-            Object.assign(patient, obj)
-            this.patients.push(patient);
-
-            if (this.patients.length == this.currentUser.patientIds.length) {
-              this.stopLoading();
-            }
-          },
-          (err) => console.error("Error loading patient data!"),
-        )
-    })
-  }
-
   setCurrentUser(action: any) {
     // Put JSON data into JavaScript object
     let obj = { id: action.payload.id, ...action.payload.data() as object };
@@ -142,85 +99,33 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
-  getAllStudents() {
-    this.userService.getAllUsers().then(
-      (res) => {
-        res.forEach((doc: any) => {
-          this.addStudent(doc)
-        })
-      },
-      (err) => {
-        console.log(err);
-      }
-    )
+  getPatients() {
+    this.currentUser.patientIds.forEach((id) => {
+      this.patientService.getPatient(id, "patients")
+        .subscribe(
+          (action) => {
+            let patient = new Patient();
+            let obj = { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
+            if(this.patients.length == this.currentUser.patientIds.length) {
+              this.stopLoading();
+            }
+          },
+          (err) => console.error("Error loading patient data!"),
+        )
+    })
   }
 
-  addStudent(res: any) {
-    let student = new User();
-    Object.assign(student, res.data())
+  addPatient(res: any) {
+    let patient = new Patient();
+    Object.assign(patient, res.data());
+    patient.setId(res.id)
 
-    this.students.push(
-      new User(res.id, student.email, student.firstName, student.lastName, student.role)
-    )
-  }
-
-  assignPatient(patient: Patient) {
-    /*
-      input: patient object
-      basic description: create studentPatients in the firebase
-    */
-    this.students.forEach(student => {
-      patient.setStudentId(student.id) // Can use student.getUserId() to use uid value instead of student id number
-      this.patientService.createStudentPatient(patient)
-    })
-
-    console.log("assignPatient works!")
-  }
-
-  createStudents(studentListString: string) {
-    // Ignore first row, since first row is column headers
-    let newStudents = studentListString.split('\r').slice(1);
-    this.isLoading = true;
-    newStudents.forEach((studentString) => {
-      // Try to add data; if data is not valid, add to errors array
-      try {
-        let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
-        // Parameter order: id, email, first name, last name, role
-        let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-          "student");
-        if (!student.hasValidEmail()) {
-          throw new Error();
-        }
-
-        this.userService.createUser(student);
-      }
-      catch (e) {
-        this.importErrors.push(studentString)
-      }
-    })
-
-    this.isLoading = false;
-
-    // Display errors, if any
-    if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString,
-        "\nVerify that your file is correctly formatted and that no data is missing.")
-      // TODO: make this a dialog box
-    }
-  }
-
-  openUploadStudentDialog() {
-    this.importErrors = [];
-    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-      width: '500px',
-      data: { title: "Import Students", fileResult: this.importedStudents }
-    })
-
-    // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: string) => {
-      this.createStudents(result);
-    })
+    this.patients.push(
+      patient
+    );
   }
 
   // ----  operations for uploading History and Physical Form ----
@@ -260,7 +165,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     console.log("Create Patient History Test 5 - Retrieved MRN...Passed!")
     // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
     let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)))
-    // this.patientService.setPatient(mrn, { "historyAndPhysical": obj }); // for testing purposes
+    this.patientService.setPatient(mrn, { "historyAndPhysical": obj }, "patients"); // upload to firebase
     console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
     alert("Your history and physical form has been uploaded!");
     // Try to add data; if data is not valid, add to errors array

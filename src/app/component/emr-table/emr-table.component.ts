@@ -42,6 +42,7 @@ export class EmrTableComponent implements OnInit {
   }
 
   // Cosmetic inputs
+  @Input() checked: boolean = false;
   @Input() numbered: boolean = false;
   @Input() paginated: boolean = false;
 
@@ -54,8 +55,12 @@ export class EmrTableComponent implements OnInit {
    */
   @Input() tableType: string = "none"
 
+  // Place checkbox next to tablerow
+  @Input() checkbox: boolean = false;
+
   // Event emitter to emit something to the parent component.
   @Output() rowAction: EventEmitter<any> = new EventEmitter<any>();
+  @Output() checkboxAction: EventEmitter<any> = new EventEmitter<any>();
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -71,6 +76,10 @@ export class EmrTableComponent implements OnInit {
     this.displayedColumns = this.tableColumns.map((tableColumn: TableColumn) => tableColumn.name);
 
     // Display a "No." column if the table is specified to be numbered
+    if (this.checked) {
+      this.displayedColumns = ["check", ...this.displayedColumns]
+    }
+
     if (this.numbered) {
       this.displayedColumns = ["index", ...this.displayedColumns];
     }
@@ -102,11 +111,21 @@ export class EmrTableComponent implements OnInit {
     this.tableDataSource = new MatTableDataSource<any>(data);
   }
 
+  // Used to stop emitRowAction from affecting columns that need another click function
+  stopPropagate(e: Event) {
+    e.stopPropagation();
+  }
+
+  emitCheckboxAction(data: any) {
+    this.checkboxAction.emit(data)
+  }
+
   // Emits a TableAction object containing the action and the data to act on to the 
   //  parent component. When a button is clicked in the "Actions" column, the type
   //  of action is sent to the parent component for it to handle - the emr-table
   //  does not carry out any actions itself.
   emitRowAction(action: TableAction, data: any) {
+    console.log("emitRowAction: ", data)
     this.rowAction.emit(new TableEvent(action, data));
   }
 }

@@ -83,6 +83,8 @@ import { EmrInputComponent } from './shared/emr-input/emr-input.component';
 import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
+import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentListComponent } from './pages/student-list/student-list.component';
 import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
 import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
 import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
@@ -179,6 +181,8 @@ initializeApp(firebaseConfig);
     CardiovascularFormComponent,
     ForgotPasswordComponent,
     ChangePasswordComponent,
+    StudentPatientSelectDialogComponent,
+    StudentListComponent,
     PatientHistoryFormComponent,
     VerifyPatientDialog,
     MarAdminDialogComponent,

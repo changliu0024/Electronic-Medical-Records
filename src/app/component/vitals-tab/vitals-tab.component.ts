@@ -20,7 +20,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Vital) => {
-        return {vital: element.date.toDate(), normal: true}
+        return {vital: new Date(element.date.seconds * 1000), normal: true}
       }
     ),
     new TableColumn("Heart Rate", "heartRate",

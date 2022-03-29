@@ -1,0 +1,52 @@
+<div class="wrapper">
+    <!-- Loading indicator -->
+    <mat-progress-spinner
+    *ngIf="isLoading"
+    class="loading-indicator"
+    [mode]="mode"
+    [value]="value">
+    </mat-progress-spinner>
+
+    <div class="patient-list-container" *ngIf="! isLoading">
+        <h1>{{currentUser.firstName}}'s Patient List</h1>
+        <div class="patient-list-header">
+          <div *ngIf="currentUser.role == 'admin'">
+            <button mat-raised-button
+            *ngIf="currentUser.role == 'admin'"
+            [matMenuTriggerFor]="addPtMenu"
+            aria-label="Show actions">
+              <mat-icon>add</mat-icon>
+              <span>Patient Management</span>
+            </button>
+            <mat-menu #addPtMenu="matMenu">
+              <button mat-menu-item (click)="openDialog('assign')">
+                <span>Add patient to students</span>
+              </button>
+              <!-- TODO: Change it to deletePatient later -->
+              <button mat-menu-item (click)="openDialog('delete')">
+                <span>Remove patient from students</span>
+              </button>
+            </mat-menu>
+            <button mat-raised-button (click)="openUploadStudentDialog()"
+            aria-label="Upload students">
+            Upload students
+            </button>
+          </div>
+        </div>
+
+        <p class="table-subtitle">Student List (temporary)</p>
+        <app-emr-table
+        [tableData]="students"
+        [tableColumns]="studentColumns"
+        [tableType]="'student-list'"
+        [checked]="true"
+        (rowAction)="goToStudentPatient($event)"
+        (checkboxAction)="studentCheckToggle($event)"
+        >  
+
+        <ng-template #noStudents>
+            <h3>You currently have no Student.</h3>
+          </ng-template>
+        </app-emr-table>
+    </div>
+</div>
