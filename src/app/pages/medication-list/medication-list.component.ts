@@ -122,7 +122,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   public downloadBarcode(med: Medication) {
     let barcode = this.generateHTMLCanvasElement(med);
-    barcode.toBlob(function(blob) {
+    barcode.toBlob((blob) => {
       if(blob) {
         saveAs(blob, med.getId() + '_barcode.png');
       }

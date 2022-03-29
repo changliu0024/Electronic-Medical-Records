@@ -137,8 +137,8 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   downloadQR() {
-    QRCode.toDataURL(this.currentPatient.id, function (err, url) {
-      saveAs(url, "hello" + ".png");
+    QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {
+      saveAs(url, this.currentPatient.getId() + ".png");
     })
   }
 }
