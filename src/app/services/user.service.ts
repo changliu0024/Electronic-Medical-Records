@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
+import { getFirestore, collection, query, where, getDocs, doc, updateDoc, arrayUnion } from '@angular/fire/firestore'
 import { User } from '../type/user.type';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
+import { Patient } from '../type/patient.type';
 
 
 @Injectable({
@@ -13,7 +14,21 @@ import 'firebase/compat/functions';
 })
 export class UserService {
 
+  userCollection: string = "users"
+  currentUserId: string = "";
+
   constructor(private db: AngularFirestore) { }
+
+  setUser(id: string) {
+    this.currentUserId = id;
+  }
+
+  addPatientId(id: string) {
+    const updateRef = this.db.collection(this.userCollection).doc(this.currentUserId);
+    updateRef.update({
+      patientIds: arrayUnion(id)
+    });
+  }
 
   // Read
   getUser(id: string) {

@@ -40,6 +40,9 @@ export class CreatePatientComponent implements OnInit {
     interdisciplinaryTeam: [''],
     activeMedicalProblems: [''],
     allergies: [''],
+
+    // profile pic name
+    profilePicName: ['']
   });
 
   profilePic?: File;
@@ -69,7 +72,7 @@ export class CreatePatientComponent implements OnInit {
    * is never 0. Set the ID form control to this value.
    */
   generateMRN() {
-    let mrn = Math.floor(1000000000 + Math.random() * 9000000000);
+    let mrn = "" + Math.floor(1000000000 + Math.random() * 9000000000);
     this.idFormControl.setValue(mrn);
   }
 
@@ -82,6 +85,7 @@ export class CreatePatientComponent implements OnInit {
 
     // Convert image to File
     this.profilePic = event.target.files[0];
+    this.profilePicNameFormControl.setValue(this.profilePic?.name);
   }
 
   createPatient(): void {
@@ -90,23 +94,25 @@ export class CreatePatientComponent implements OnInit {
 
     // Change height in feet to height in inches, store only inches in patient
     let heightInches = (this.heightFeetFormControl.value * 12) + this.heightInchesFormControl.value;
-    (this.newPatientForm.get('generalInfo') as FormGroup).removeControl('heightFeet');
 
-    Object.assign(newPatient, this.newPatientForm.value);
+    // Remove heightFeet from the object, since we converted it to inches
+    let formValue = this.newPatientForm.value;
+    delete formValue.heightFeet;
+
+    Object.assign(newPatient, formValue);
     newPatient.setHeight(heightInches);
 
-    // Send formatted patient to PatientService
-    this.patientService.createPatient(newPatient, this.profilePic);
-
-    // Reset form
-    this.newPatientForm.reset();
-    // TODO: reset image div
-
     // Add patient to user's patient list
-    
+    this.userService.addPatientId(newPatient.getId());
 
-    // Navigate to newly-created patient dashboard
-    this.router.navigate(['/patient', newPatient.id]);
+    // Send formatted patient to PatientService
+    this.patientService.createPatient(newPatient, this.profilePic, () => {
+      // Navigate to newly-created patient dashboard
+      this.router.navigate(['/patient/patients', newPatient.id]);
+
+      // Reset form
+      this.newPatientForm.reset();
+    })
   }
 
   get firstNameFormControl(): FormControl {
@@ -123,6 +129,10 @@ export class CreatePatientComponent implements OnInit {
 
   get idFormControl(): FormControl {
     return this.newPatientForm.controls.id as FormControl;
+  }
+
+  get generalInfoFormGroup(): FormGroup {
+    return this.newPatientForm.get('generalInfo') as FormGroup;
   }
 
   get codeStatusFormControl(): FormControl {
@@ -151,6 +161,10 @@ export class CreatePatientComponent implements OnInit {
 
   get isolationFormControl(): FormControl {
     return this.newPatientForm.get('generalInfo.isolation') as FormControl;
+  }
+
+  get profilePicNameFormControl(): FormControl {
+    return this.newPatientForm.controls.profilePicName as FormControl;
   }
 
 }
