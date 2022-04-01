@@ -14,6 +14,10 @@ import {
   style,
   animate,
   transition,
+  query,
+  stagger,
+  sequence,
+  group,
 } from '@angular/animations';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
@@ -28,27 +32,83 @@ import { User } from 'src/app/type/user.type';
   styleUrls: ['./patient-dashboard.component.scss'],
   animations: [
     trigger('openCloseSnapshot', [
-      state('open', style({ transform: 'translateX(0)' })),
       transition(':enter', [
         style({ transform: 'translateX(-100%)' }),
         animate('1s ease-in-out')
       ]),
       transition(':leave', [
-        animate('1s ease-in-out', style({ transform: 'translateX(-100%)' }))
+        animate('1s ease-in-out', style({ transform: 'translateX(-150%)' })),
       ])
+    ]),
+
+    // trigger('openCloseSnapshot', [
+    //   state('open', style({ opacity: '100%' })),
+    //   state('closed', style({ opacity: '50%' })),
+    //   transition('closed => open', [
+    //     group([
+    //       animate('1s ease-in-out',
+    //         style({ backgroundColor: 'red' })
+    //       ),
+    //       query(':enter', [
+    //         style({ transform: 'translateX(-100%)' }),
+    //         animate('1s ease-in-out'),
+    //       ]),
+    //     ])
+    //   ]),
+    //   transition('open => closed', [
+    //     group([
+    //       query(':leave', [
+    //         style({ transform: 'translateX(-150%)' }),
+    //         animate('1s ease-in-out'),
+    //       ]),
+    //     ])
+    //   ]),
+    // ]),
+
+      // transition(':enter', [
+      //   query('.arrow', [
+      //     style({ transform: 'translateX(-100%)' }),
+      //     animate('1s ease-in-out')
+      //   ]),
+      //   query('.snapshot', [
+      //     style({ transform: 'translateX(-100%)' }),
+      //     animate('1s ease-in-out')
+      //   ])
+      // ]),
+      // transition(':leave', [
+      //   stagger(100, [
+      //     query('.arrow', [
+      //       style({ transform: 'translateX(-100%)' }),
+      //       animate('1s ease-in-out')
+      //     ]),
+      //     query('.snapshot', [
+      //       style({ transform: 'translateX(-100%)' }),
+      //       animate('1s ease-in-out')
+      //     ])
+      //   ])
+      // ])
+    // ])
+
+    trigger('expandMainDiv', [
+      state('open', style({ flex: '3', backgroundColor: 'white' })),
+      state('closed', style({ flex: '10', backgroundColor: 'white' })),
+      transition('open <=> closed', [
+        animate('1s ease-in-out')
+      ]),
     ])
   ]
 })
+
 export class PatientDashboardComponent extends PageComponent implements OnInit {
 
   // Stores current patient information
   currentPatient = new Patient();
   patientId = "";
   collection = "";
+  profilePicSrc = "";
 
   // Styles for the snapshot (general info) container
   isSnapshotOpen = true;
-  snapshotStyle = "snapshot-open";
 
   // Stores current user's role to vary what is displayed on frontend
   userRole: string = "student";
@@ -87,22 +147,21 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
           this.currentPatient = patient;
           this.currentPatient.toJSObject();
 
-          this.stopLoading();
+          // Get profile picture
+          const storage = getStorage();
+          console.log(this.currentPatient.getProfilePicURL())
+          getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
+            .then((url) => {
+              this.profilePicSrc = url;
+              this.stopLoading();
+            })
+            .catch((error) => {
+              console.error("Error in loading profile picture:", error);
+            });
         },
         (err) => console.error("Error loading patient data!"),
       )
   }
-
-    // Get profile picture
-    // const storage = getStorage();
-    // getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
-    //   .then((url) => {
-    //     console.log(url)
-    //     this.isLoading = false;
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error in loading profile picture:", error);
-    //   });
 
   // Assumes update is pre-formatted for Firebase
   updateCurrentPatient(update: Update) {
