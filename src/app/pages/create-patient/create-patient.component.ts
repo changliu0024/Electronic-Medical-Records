@@ -19,6 +19,9 @@ export class CreatePatientComponent implements OnInit {
   maxFeet: number = 10;
   maxInches: number = 11;
 
+  profilePic?: File;
+  defaultProfileURL = "blank-profile.webp"
+
   newPatientForm = this.fb.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
@@ -42,10 +45,8 @@ export class CreatePatientComponent implements OnInit {
     allergies: [''],
 
     // profile pic name
-    profilePicName: ['']
+    profilePicName: [this.defaultProfileURL]
   });
-
-  profilePic?: File;
 
   codeStatusOptions = [
     new FormOption("full", "Full"),
@@ -79,8 +80,16 @@ export class CreatePatientComponent implements OnInit {
   onFileChange(event: any) {
     // Display image below upload area
     let image = document.getElementById('img') as HTMLImageElement;
+    let file = event.target.files[0];
     if(image) {
-      image.src = URL.createObjectURL(event.target.files[0]);
+      if(file) {
+        image.height = 200;
+        image.src = URL.createObjectURL(event.target.files[0]);
+      }
+      else {
+        image.height = 0;
+        image.src = "";
+      }
     }
 
     // Convert image to File
