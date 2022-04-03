@@ -19,6 +19,23 @@ emr-input {
   margin-right: 1vw;
 }
 
+.med-info-form-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+}
+
+.med-info {
+  margin-bottom: 4vh;
+  h2 {
+    margin-top: 5vh;
+  }
+}
+
+.condition-name {
+  margin-right: 1rem;
+}
+
 .img-upload {
   display: flex;
   flex-direction: row;

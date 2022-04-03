@@ -96,7 +96,10 @@ export class EmrTableComponent implements OnInit {
   ngOnChanges() {
     // Display an "Actions" column if the table is passed a non-empty array of TableActions
     if (this.tableActions.length > 0) {
-      this.displayedColumns = [...this.displayedColumns, "actions"]
+      // Check if table already has an "actions column"
+      if(this.displayedColumns.indexOf("actions") == -1) {
+        this.displayedColumns = [...this.displayedColumns, "actions"];
+      }
     }
     else {
       this.displayedColumns.pop();    // remove the "actions" from the columns array
