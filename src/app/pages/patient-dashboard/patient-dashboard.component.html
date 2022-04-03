@@ -51,8 +51,8 @@
         <p>Interdisciplinary Team Members</p>
         <ul class="team-members">
           <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
-            <span>{{ member.title }}: {{ member.name }}</span>
-            <span *ngIf=" member.status != '' "> ({{ member.status }})</span>
+            <span>{{ member.specialization }}: {{ member.name }}</span>
+            <span *ngIf=" member.title || member.title != '' "> ({{ member.title }})</span>
           </li>
         </ul>
         <p>Allergies:</p>

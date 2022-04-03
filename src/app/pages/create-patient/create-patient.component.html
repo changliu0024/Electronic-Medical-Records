@@ -34,7 +34,7 @@
       </mat-card>
     </div>
     <div class="medical-info">
-      <mat-card>
+      <mat-card class="mat-elevation-z4">
         <mat-card-title>Medical Information</mat-card-title>
         <mat-card-content>
           <div class="med-info">
@@ -43,16 +43,16 @@
               <ng-container *ngFor="let providerFormGroup of teamFormArray.controls; let i = index" [formGroupName]="i">
                 <div class="med-info-form-row">
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="provider">Provider {{i + 1}} Title</mat-label>
-                    <input matInput id="title" name="title" formControlName="title">
+                    <mat-label for="provider">Provider {{i + 1}} Specialization</mat-label>
+                    <input matInput id="specialization" name="specialization" formControlName="specialization">
                   </mat-form-field>
                   <mat-form-field class="condition-name" appearance="fill">
                     <mat-label for="provider">Provider {{i + 1}} Name</mat-label>
                     <input matInput id="name" name="name" formControlName="name">
                   </mat-form-field>
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="provider">Provider {{i + 1}} Status</mat-label>
-                    <input matInput id="status" name="status" formControlName="status">
+                    <mat-label for="provider">Provider {{i + 1}} Title</mat-label>
+                    <input matInput id="title" name="title" formControlName="title">
                   </mat-form-field>
                   <button mat-icon-button type="button" (click)="deleteFormGroup(i, 'team')">
                     <mat-icon>delete_forever</mat-icon>

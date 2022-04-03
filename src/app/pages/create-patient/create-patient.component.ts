@@ -12,9 +12,9 @@ export interface MedicalConditionForm {
 }
 
 export interface InterdisciplinaryTeamForm {
-  title: string;
+  specialization: string;
   name: string;
-  status: string;
+  title: string;
 }
 
 @Component({
@@ -105,9 +105,9 @@ export class CreatePatientComponent implements OnInit {
       switch(type.toLocaleLowerCase()) {
         case "team": {
           formGroup = this.fb.group({ 
-            title: ['', Validators.required],
+            specialization: ['', Validators.required],
             name: ['', Validators.required],
-            status: ['']
+            title: ['']
           });
           formArray = this.teamFormArray;
           break;
