@@ -71,8 +71,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
     this.userService.getUser(uid)
       .subscribe(
         // Success
-        (res) => {
-          this.setCurrentUser(res);
+        (action) => {
+          this.setCurrentUser(action);
           this.getAllStudents();
         },
         // Error
@@ -147,8 +147,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   setCurrentUser(res: any) {
     // Put JSON data into JavaScript object
-    Object.assign(this.currentUser, res.data());
-    this.currentUser.setId(res.id);
+    Object.assign(this.currentUser, res.payload.data());
+    this.currentUser.setId(res.payload.id);
 
     // Get each patient that the user has
     if(this.currentUser.patientIds.length > 0) {
