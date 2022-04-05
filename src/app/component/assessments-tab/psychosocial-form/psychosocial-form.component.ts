@@ -6,7 +6,7 @@ import { FormOption } from 'src/app/type/form-option.type';
 @Component({
   selector: 'app-psychosocial-form',
   templateUrl: './psychosocial-form.component.html',
-  styleUrls: ['./psychosocial-form.component.scss']
+  styleUrls: ['./psychosocial-form.component.scss', '../assessments-tab.component.scss']
 })
 export class PsychosocialFormComponent extends AssessmentForm implements OnInit {
 
@@ -18,11 +18,16 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     new FormOption("flat", "Flat"),
   ]
 
+  suicidalOptions = [
+    new FormOption("no", "No"),
+    new FormOption("yes", "Yes")
+  ]
+
   constructor() { 
     super();
     this.controlList = [
       {control: "mood", default: false,  wnl: false},
-      {control: "suicidal", default: false, wnl: false},
+      {control: "suicidal", default: "no", wnl: false},
     ];
   }
 

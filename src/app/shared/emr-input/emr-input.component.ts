@@ -53,7 +53,7 @@ export class EmrInputComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.isCheckboxType()) { this.toggleCheckboxWNL(); }
+    if(this.isCheckbox) { this.toggleCheckboxWNL(); }
     else {
       this.toggleWNL();
     }
@@ -86,7 +86,7 @@ export class EmrInputComponent implements OnInit {
   }
 
   toggleCheckboxWNL() {
-    if(this.type === "checkbox") {
+    if(this.type === "checkbox" || this.type === "yes-no") {
       if(this.wnl) {
         Object.keys(this.group.controls).forEach(key => {
           this.group.controls[key].setValue(this.default, {onlySelf: true});
@@ -104,7 +104,7 @@ export class EmrInputComponent implements OnInit {
     this.wnlChange.emit(this.wnl)
   }
 
-  isCheckboxType() {
+  get isCheckbox() {
     return this.type === "checkbox";
   }
 

@@ -6,7 +6,7 @@ import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 @Component({
   selector: 'app-genitourinary-form',
   templateUrl: './genitourinary-form.component.html',
-  styleUrls: ['./genitourinary-form.component.scss']
+  styleUrls: ['./genitourinary-form.component.scss', '../assessments-tab.component.scss']
 })
 
 export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {

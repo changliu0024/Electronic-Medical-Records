@@ -68,10 +68,10 @@ import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.comp
 import { NoteFormComponent } from './component/notes-form/note-form.component';
 import { AssessmentsTabComponent } from './component/assessments-tab/assessments-tab.component';
 import { ExpansionPanelComponent } from './component/expansion-panel/expansion-panel.component';
-import { GenitourinaryFormComponent } from './component/genitourinary-form/genitourinary-form.component';
-import { MusculoskeletalFormComponent } from './component/musculoskeletal-form/musculoskeletal-form.component';
-import { GastrointestinalFormComponent } from './component/gastrointestinal-form/gastrointestinal-form.component';
-import { RespiratoryFormComponent } from './component/respiratory-form/respiratory-form.component';
+import { GenitourinaryFormComponent } from './component/assessments-tab/genitourinary-form/genitourinary-form.component';
+import { MusculoskeletalFormComponent } from './component/assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
+import { RespiratoryFormComponent } from './component/assessments-tab/respiratory-form/respiratory-form.component';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
@@ -82,7 +82,7 @@ import { PatientListDialogComponent } from './component/patient-list-dialog/pati
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
-import { CardiovascularFormComponent } from './component/cardiovascular-form/cardiovascular-form.component';
+import { CardiovascularFormComponent } from './component/assessments-tab/cardiovascular-form/cardiovascular-form.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
@@ -91,7 +91,8 @@ import { PatientHistoryFormComponent } from './component/patient-history-form/pa
 import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
 import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
-import { PsychosocialFormComponent } from './component/psychosocial-form/psychosocial-form.component';
+import { PsychosocialFormComponent } from './component/assessments-tab/psychosocial-form/psychosocial-form.component';
+import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -192,6 +193,7 @@ initializeApp(firebaseConfig);
     MarAdminDialogComponent,
     ConfirmationDialogComponent,
     PsychosocialFormComponent,
+    IntegumentaryFormComponent,
   ],
   providers: [
     AuthService,

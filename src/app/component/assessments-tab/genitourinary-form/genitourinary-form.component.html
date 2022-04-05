@@ -1,14 +1,15 @@
-<p>
-  WDL: Voiding without difficulty, Urine straw color, no bladder distention noted.
-  Continent with bladder control.
-</p>
-
-<mat-checkbox
-  [checked]="allWNL"
-  [indeterminate]="someWNL()"
-  (change)="setAllWNL($event.checked)">
-  All Within Normal Limits
-</mat-checkbox>
+<div class="wnl-header">
+  <p>
+    WDL: Voiding without difficulty, Urine straw color, no bladder distention noted.
+    Continent with bladder control.
+  </p>
+  <mat-checkbox
+    [checked]="allWNL"
+    [indeterminate]="someWNL()"
+    (change)="setAllWNL($event.checked)">
+    All Within Normal Limits
+  </mat-checkbox>
+</div>
 
 <div [formGroup]="formGroup" class="form-container">
   <emr-input

@@ -117,9 +117,30 @@ export class AssessmentsTabComponent implements OnInit {
       suicidal: ['', Validators.required], 
     }),
 
-    // Wounds
-    wounds: this.fb.group({
-
+    // Integumentary (wounds)
+    integumentary: this.fb.group({
+      skinAppearance: this.fb.group({
+        diaphoresis: false,
+        pallor: false,
+        poorTurgor: false,
+        cool: false,
+        modeling: false,
+        jaundice: false,
+      }),
+      wounds: this.fb.group({
+        location: [''],
+        staging: [''],
+        care: this.fb.group({
+          abd: false,
+          gauze: false,
+          dressingChange: false,
+          pharmAgent: false,
+          steriStrips: false,
+          staples: false,
+          wellApproximated: false,
+          dehiscence: false,
+        }),
+      })
     }),
 
     // Drains/Tubes
@@ -167,8 +188,8 @@ export class AssessmentsTabComponent implements OnInit {
     return this.form.controls.psychosocial as FormGroup;
   }
 
-  get woundsFormGroup(): FormGroup {
-    return this.form.controls.wounds as FormGroup;
+  get integumentaryFormGroup(): FormGroup {
+    return this.form.controls.integumentary as FormGroup;
   }
 
   get drainsAndTubesFormGroup(): FormGroup {
