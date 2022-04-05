@@ -6,7 +6,7 @@ import { FormControl } from '@angular/forms';
 @Component({
   selector: 'app-gastrointestinal-form',
   templateUrl: './gastrointestinal-form.component.html',
-  styleUrls: ['./gastrointestinal-form.component.scss']
+  styleUrls: ['./gastrointestinal-form.component.scss', '../assessments-tab.component.scss']
 })
 export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
 

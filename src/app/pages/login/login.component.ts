@@ -17,7 +17,9 @@ export class LoginComponent implements OnInit {
   
   constructor(private auth: AuthService) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void { 
+    this.auth.getUser()
+  }
 
   getEmailErrorMessage() {
     if(this.email.hasError('required')) {
@@ -48,14 +50,16 @@ export class LoginComponent implements OnInit {
 
   guestLogin() {
     this.auth.login("admin@gmail.com", "111111")
-    .catch((error) => {
+    .catch((error: any) => {
+      console.error(error)
       this.invalidLogin = true;
     })
   }
 
   login() {
     this.auth.login(this.email.value, this.password.value)
-    .catch((error) => {
+    .catch((error: any) => {
+      console.error(error)
       this.invalidLogin = true;
     })
   }

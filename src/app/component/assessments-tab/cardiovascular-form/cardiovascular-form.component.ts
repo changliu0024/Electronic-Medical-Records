@@ -6,7 +6,7 @@ import { FormOption } from 'src/app/type/form-option.type';
 @Component({
   selector: 'app-cardiovascular-form',
   templateUrl: './cardiovascular-form.component.html',
-  styleUrls: ['./cardiovascular-form.component.scss']
+  styleUrls: ['./cardiovascular-form.component.scss', '../assessments-tab.component.scss']
 })
 export class CardiovascularFormComponent extends AssessmentForm implements OnInit {
 

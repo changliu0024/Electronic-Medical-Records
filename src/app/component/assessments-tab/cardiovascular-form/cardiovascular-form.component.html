@@ -1,15 +1,17 @@
-<p>
-  WDL: Regular rate, rhythm, SI S2, no edema, extremities warm 
-  with capillary refill less than 3 seconds.  
-  Pulses strong. No chest pain or palpations.
-</p>
+<div class="wnl-header">
+  <p>
+    WDL: Regular rate, rhythm, SI S2, no edema, extremities warm 
+    with capillary refill less than 3 seconds.  
+    Pulses strong. No chest pain or palpations.
+  </p>
 
-<mat-checkbox
-  [checked]="allWNL"
-  [indeterminate]="someWNL()"
-  (change)="setAllWNL($event.checked)">
-  All Within Normal Limits
-</mat-checkbox>
+  <mat-checkbox
+    [checked]="allWNL"
+    [indeterminate]="someWNL()"
+    (change)="setAllWNL($event.checked)">
+    All Within Normal Limits
+  </mat-checkbox>
+</div>
 
 <div [formGroup]="formGroup" class="form-container">
   <emr-input

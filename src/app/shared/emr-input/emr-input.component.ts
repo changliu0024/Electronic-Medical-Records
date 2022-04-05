@@ -24,6 +24,7 @@ export class EmrInputComponent implements OnInit {
 
   /** General Inputs */
   @Input() assessmentInput: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
+  @Input() width?: string;
   @Input() label: string = "";  // Label for user to read what input is for
   @Input() hint?: string; // Hint that appears under the input box
 
@@ -52,7 +53,7 @@ export class EmrInputComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.isCheckboxType()) { this.toggleCheckboxWNL(); }
+    if(this.isCheckbox) { this.toggleCheckboxWNL(); }
     else {
       this.toggleWNL();
     }
@@ -66,7 +67,7 @@ export class EmrInputComponent implements OnInit {
    * default value depending on value of WNL checkbox.
    */
   toggleWNL() {
-    if(this.type === "number" || this.type === "select") {
+    if(this.type === "number" || this.type === "select" || this.type == "text") {
       if(this.wnl) {
         // use {onlySelf: true} to restrict validity checking to the current control,
         // rather than the entire form
@@ -85,7 +86,7 @@ export class EmrInputComponent implements OnInit {
   }
 
   toggleCheckboxWNL() {
-    if(this.type === "checkbox") {
+    if(this.type === "checkbox" || this.type === "yes-no") {
       if(this.wnl) {
         Object.keys(this.group.controls).forEach(key => {
           this.group.controls[key].setValue(this.default, {onlySelf: true});
@@ -103,7 +104,7 @@ export class EmrInputComponent implements OnInit {
     this.wnlChange.emit(this.wnl)
   }
 
-  isCheckboxType() {
+  get isCheckbox() {
     return this.type === "checkbox";
   }
 

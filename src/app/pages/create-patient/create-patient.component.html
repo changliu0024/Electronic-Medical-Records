@@ -6,10 +6,13 @@
           Create Patient
         </mat-card-title>
         <mat-card-content>
-          <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
+          <p>
+            * = required
+          </p>
+          <emr-input type="text" label="First Name *" [control]="firstNameFormControl"></emr-input>
           <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
-          <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
-          <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
+          <emr-input type="text" label="Last Name *" [control]="lastNameFormControl"></emr-input>
+          <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
           <button mat-stroked-button type="button" color="primary" (click)="generateMRN()">Generate MRN</button>
         </mat-card-content>
       </mat-card>
@@ -18,18 +21,18 @@
       <mat-card class="mat-elevation-z4">
         <mat-card-title>General Information</mat-card-title>
         <mat-card-content>
-          <emr-input type="select" label="Code Status"
+          <emr-input type="select" label="Code Status *"
             [control]="codeStatusFormControl" [options]="codeStatusOptions"></emr-input>
-          <emr-input type="number" label="Age" hint="Number from 0-130"
+          <emr-input type="number" label="Age *" hint="Number from 0-130"
             [control]="ageFormControl" [min]="minMeasurement" [max]="maxAge"></emr-input>
-          <emr-input type="select" label="Sex" [control]="sexFormControl" [options]="sexOptions"></emr-input>
-          <emr-input type="number" label="Weight" hint="Number from 0-600"
+          <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+          <emr-input type="number" label="Weight *" hint="Number from 0-600"
             [control]="weightFormControl" [min]="minMeasurement" [max]="maxWeight"></emr-input>
-          <emr-input type="number" label="Height (Feet)" hint="Number from 0-10"
+          <emr-input type="number" label="Height (Feet) *" hint="Number from 0-10"
             [control]="heightFeetFormControl" [min]="minMeasurement" [max]="maxFeet"></emr-input>
-          <emr-input type="number" label="Height (Inches)" hint="Number from 0-11"
+          <emr-input type="number" label="Height (Inches) *" hint="Number from 0-11"
             [control]="heightInchesFormControl" [min]="minMeasurement" [max]="maxInches"></emr-input>
-          <emr-input type="text" label="Isolation" [control]="isolationFormControl"></emr-input>
+          <emr-input type="text" label="Isolation *" [control]="isolationFormControl"></emr-input>
         </mat-card-content>
       </mat-card>
     </div>
@@ -37,17 +40,22 @@
       <mat-card class="mat-elevation-z4">
         <mat-card-title>Medical Information</mat-card-title>
         <mat-card-content>
+          <p class="med-info-note">
+            <b>Note:</b> If the patient does not have any interdisciplinary team individuals, active medical problems, 
+            or allergies, make sure to delete the form boxes under that specific category in order to submit the form.
+          </p>
+
           <div class="med-info">
             <h2>Interdisciplinary Team</h2>
             <ng-container formArrayName="interdisciplinaryTeam">
               <ng-container *ngFor="let providerFormGroup of teamFormArray.controls; let i = index" [formGroupName]="i">
                 <div class="med-info-form-row">
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="provider">Provider {{i + 1}} Specialization</mat-label>
+                    <mat-label for="provider">Provider {{i + 1}} Specialization *</mat-label>
                     <input matInput id="specialization" name="specialization" formControlName="specialization">
                   </mat-form-field>
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="provider">Provider {{i + 1}} Name</mat-label>
+                    <mat-label for="provider">Provider {{i + 1}} Name *</mat-label>
                     <input matInput id="name" name="name" formControlName="name">
                   </mat-form-field>
                   <mat-form-field class="condition-name" appearance="fill">
@@ -73,7 +81,7 @@
               <ng-container *ngFor="let medProblemFormGroup of activeMedProblemsFormArray.controls; let i = index" [formGroupName]="i">
                 <div class="med-info-form-row">
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="medicalProblem">Medical Problem {{i + 1}}</mat-label>
+                    <mat-label for="medicalProblem">Medical Problem {{i + 1}} *</mat-label>
                     <input matInput id="name" name="name" formControlName="name">
                   </mat-form-field>
                   <mat-form-field class="condition-alt-name" appearance="fill">
@@ -99,7 +107,7 @@
               <ng-container *ngFor="let allergyFormGroup of allergiesFormArray.controls; let i = index" [formGroupName]="i">
                 <div class="med-info-form-row">
                   <mat-form-field class="condition-name" appearance="fill">
-                    <mat-label for="allergy">Allergy {{i + 1}}</mat-label>
+                    <mat-label for="allergy">Allergy {{i + 1}} *</mat-label>
                     <input matInput id="name" name="name" formControlName="name">
                   </mat-form-field>
                   <mat-form-field class="condition-alt-name" appearance="fill">

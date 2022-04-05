@@ -1,15 +1,17 @@
-<p>
-  WDL: Regular respiratory rate and quality.  
-  Lung sounds clear to auscultation. No cough noted. 
-  Pulse oximetry greater than 92% on room air.
-</p>
+<div class="wnl-header">
+  <p>
+    WDL: Regular respiratory rate and quality.  
+    Lung sounds clear to auscultation. No cough noted. 
+    Pulse oximetry greater than 92% on room air.
+  </p>
 
-<mat-checkbox
-  [checked]="allWNL"
-  [indeterminate]="someWNL()"
-  (change)="setAllWNL($event.checked)">
-  All Within Normal Limits
-</mat-checkbox>
+  <mat-checkbox
+    [checked]="allWNL"
+    [indeterminate]="someWNL()"
+    (change)="setAllWNL($event.checked)">
+    All Within Normal Limits
+  </mat-checkbox>
+</div>
 
 <div [formGroup]="formGroup">
     

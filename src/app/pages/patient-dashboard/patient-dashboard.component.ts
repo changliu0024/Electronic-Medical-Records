@@ -3,7 +3,7 @@ import { Patient } from '../../type/patient.type';
 import { PatientService } from '../../services/patient.service';
 import { Update } from 'src/app/type/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from "firebase/storage";
 import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
@@ -19,7 +19,7 @@ import {
   sequence,
   group,
 } from '@angular/animations';
-import { MatTabChangeEvent } from '@angular/material/tabs';
+import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { getAuth } from 'firebase/auth';
@@ -113,11 +113,16 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Stores current user's role to vary what is displayed on frontend
   userRole: string = "student";
 
+
+  // Needed to realign tab ink bar when patient snapshot opens and closes
+  @ViewChild('tabs', {static: false}) tabs!: MatTabGroup;
+
   // Needed to repaint the MAR scheduler so that it loads correctly on the first open
   // and reloads each time thereafter
   @ViewChild(MarTabComponent, {static: false}) mar!: MarTabComponent;
 
-  constructor(private route: ActivatedRoute,
+  constructor(private router: Router,
+              private route: ActivatedRoute,
               private patientService: PatientService,
               private userService: UserService) { 
     super()
@@ -131,12 +136,24 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     let pId = this.route.snapshot.paramMap.get('id');
     let col = this.route.snapshot.paramMap.get('collection')
     // TODO: change default patient or make "patient not loaded" page
-    this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
-    this.collection = col ? col : "patients"
-
-    this.getCurrentPatient(this.patientId, this.collection);
+    // if(!pId && !col) {
+      // this.router.navigate(['/page-not-found']);
+    // }
+    // else {
+      this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
+      this.collection = col ? col : "patients"
+      this.getCurrentPatient(this.patientId, this.collection);
+    // }
   }
 
+  /**
+   * 
+   * @param patientId The ID of the patient to retrieve from Firebase.
+   * @param collection The collection to get the patient from.
+   * @description Subscribes to specified patient object in Firebase; converts any data
+   * coming through to a Patient object for use within the app. Gets the patient's profile
+   * picture from Firebase Storage.
+   */
   getCurrentPatient(patientId: string, collection: string) {
     this.patientService.getPatient(patientId, collection)
       .subscribe(
@@ -162,11 +179,19 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
       )
   }
 
-  // Assumes update is pre-formatted for Firebase
+  /**
+   * 
+   * @param update Update passed upwards by one of the child tab components.
+   * @description Calls the PatientService to update the specified field of the 
+   * current patient. Assumes update is pre-formatted for Firebase.
+   */
   updateCurrentPatient(update: Update) {
     this.patientService.setPatient(this.patientId, {[update.field]: update.data}, this.collection);
   }
 
+  /**
+   * Gets the current user's permission level.
+   */
   getUserRole() {
     let user = getAuth().currentUser;
     if(user) {
@@ -179,8 +204,21 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * Toggles the patient snapshot to be open or closed by switching a boolean.
+   */
   toggleSnapshot() {
     this.isSnapshotOpen = !this.isSnapshotOpen;
+  }
+
+  /**
+   * 
+   * @param event object sent by openCloseSnapshot animation on complete.
+   * @description Realigns the tab ink bar when the size of the tab group changes due to
+   * snapshot open/close animation.
+   */
+  onAnimationEvent(event: any) {
+    this.tabs.realignInkBar();
   }
 
   /**
@@ -198,6 +236,9 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * @description Downloads the current patient's MRN as a QR code image.
+   */
   downloadQR() {
     QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {
       saveAs(url, this.currentPatient.getId() + ".png");
