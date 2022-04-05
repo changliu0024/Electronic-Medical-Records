@@ -45,7 +45,7 @@
               <mat-label for="otherName">Enter other route name</mat-label>
               <input matInput id="otherName" name="otherName" formControlName="otherName">
             </mat-form-field>
-            <button mat-icon-button type="button" (click)="deleteRoute(i)">
+            <button mat-icon-button type="button" *ngIf="routesFormArray.controls.length > 1" (click)="deleteRoute(i)">
               <mat-icon>delete_forever</mat-icon>
             </button>
           </div>

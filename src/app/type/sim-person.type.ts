@@ -6,7 +6,7 @@
  */
 
 export interface SimPerson {
-  title: string;
+  specialization: string;
   name: string;
-  status: string | null;
+  title: string | null;
 }

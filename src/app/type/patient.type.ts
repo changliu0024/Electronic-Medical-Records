@@ -17,7 +17,8 @@ import { Order } from "./appointment.type";
 
 
 export class Patient {
-  id: string;           // id is used as MRN throughout app
+  id: string;           // ID is the unique identifier for patient
+  // mrn: string;          // MRN is the ID of the parent patient; used to reference changes in parent patient
   firstName: string;
   lastName: string;
   middleName: string | null;
@@ -176,8 +177,11 @@ export class Patient {
   getPESkin(): string { return this.historyAndPhysical.peSkin; }
   getPEVitalSigns(): string { return this.historyAndPhysical.peVitalSigns; }
   // end getters for hist and phy info
+
   getProfilePicURL(): string {
-    return this.id + "/" + this.profilePicName;
+    return this.profilePicName ? 
+      this.id + "/" + this.profilePicName :
+      "blank-profile.webp";
   }
 
   setId(id: string): void {

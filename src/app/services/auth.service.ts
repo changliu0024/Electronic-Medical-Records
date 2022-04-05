@@ -15,6 +15,7 @@ import {
   UserCredential,
   browserLocalPersistence
 } from 'firebase/auth'
+import { UserService } from './user.service';
 
 
 @Injectable({
@@ -31,7 +32,7 @@ export class AuthService {
   // store the URL so we can redirect after logging in
   redirectUrl: string | null = null;
 
-  constructor(private router: Router, private db: AngularFirestore) { 
+  constructor(private router: Router, private db: AngularFirestore, private userService: UserService) { 
     this.isLoggedIn = false;
   }
 
@@ -48,6 +49,7 @@ export class AuthService {
 
     result.then((value: UserCredential) => {
       this.isLoggedIn = true;
+      this.userService.setUser(value.user.uid);
 
       // If this is user's first sign-in, route to change-password component.
       // Otherwise, route to their patient list.

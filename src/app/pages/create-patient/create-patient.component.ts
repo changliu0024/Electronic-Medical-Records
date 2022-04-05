@@ -1,10 +1,21 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Form, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Patient } from 'src/app/type/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
+
+export interface MedicalConditionForm {
+  name: string;
+  altName: string;
+}
+
+export interface InterdisciplinaryTeamForm {
+  specialization: string;
+  name: string;
+  title: string;
+}
 
 @Component({
   selector: 'app-create-patient',
@@ -37,9 +48,12 @@ export class CreatePatientComponent implements OnInit {
     }),
 
     // Interdisciplinary team
-    interdisciplinaryTeam: [''],
-    activeMedicalProblems: [''],
-    allergies: [''],
+    interdisciplinaryTeam: this.fb.array([]),
+    activeMedicalProblems: this.fb.array([]),
+    allergies: this.fb.array([]),
+
+    // profile pic name
+    profilePicName: ['']
   });
 
   profilePic?: File;
@@ -62,6 +76,9 @@ export class CreatePatientComponent implements OnInit {
               private userService: UserService) { }
 
   ngOnInit(): void {
+    this.addFormGroup('team')
+    this.addFormGroup('problem')
+    this.addFormGroup('allergy');
   }
 
   /**
@@ -69,19 +86,99 @@ export class CreatePatientComponent implements OnInit {
    * is never 0. Set the ID form control to this value.
    */
   generateMRN() {
-    let mrn = Math.floor(1000000000 + Math.random() * 9000000000);
+    let mrn = "" + Math.floor(1000000000 + Math.random() * 9000000000);
     this.idFormControl.setValue(mrn);
+  }
+
+  /**
+   * 
+   * addFormGroup
+   * 
+   * Adds a FormGroup to a FormArray, depending on the desired FormArray. 
+   * Default values of the controls in the FormGroup are empty strings.
+   */
+    addFormGroup(type: string) {
+      let formGroup!: FormGroup;
+      let formArray!: FormArray;
+
+      // Create form group to push to form array
+      switch(type.toLocaleLowerCase()) {
+        case "team": {
+          formGroup = this.fb.group({ 
+            specialization: ['', Validators.required],
+            name: ['', Validators.required],
+            title: ['']
+          });
+          formArray = this.teamFormArray;
+          break;
+        }
+        case "problem": {
+          formGroup = this.fb.group({ 
+            name: ['', Validators.required],
+            altName: ['']
+          });
+          formArray = this.activeMedProblemsFormArray;
+          break;
+        }
+        case "allergy": {
+          formGroup = this.fb.group({ 
+            name: ['', Validators.required],
+            altName: ['']
+          });
+          formArray = this.allergiesFormArray;
+          break;
+        }
+      }
+
+      formArray.push(formGroup);
+  }
+
+  /**
+   * 
+   * deleteFormGroup
+   * 
+   * @param index the index of the FormGroup to delete in the FormArray
+   * 
+   * Deletes the FormGroup at the specified index in the specified FormArray.
+   */
+  deleteFormGroup(index: number, type: string) {
+    switch(type.toLocaleLowerCase()) {
+      case "team" : {
+        this.teamFormArray.removeAt(index);
+        break;
+      }
+      case "problem" : {
+        this.activeMedProblemsFormArray.removeAt(index);
+        break;
+      }
+      case "allergy" : {
+        this.allergiesFormArray.removeAt(index);
+        break;
+      }
+      default: {
+        console.log(type, "is not a valid FormArray descriptor!")
+      }
+    }
   }
 
   onFileChange(event: any) {
     // Display image below upload area
     let image = document.getElementById('img') as HTMLImageElement;
+    let file = event.target.files[0];
     if(image) {
-      image.src = URL.createObjectURL(event.target.files[0]);
+      if(file) {
+        image.height = 200;
+        image.src = URL.createObjectURL(event.target.files[0]);
+      }
+      else {
+        image.height = 0;
+        image.src = "";
+      }
     }
 
     // Convert image to File
     this.profilePic = event.target.files[0];
+    this.profilePicNameFormControl.setValue(this.profilePic?.name);
   }
 
   createPatient(): void {
@@ -90,23 +187,26 @@ export class CreatePatientComponent implements OnInit {
 
     // Change height in feet to height in inches, store only inches in patient
     let heightInches = (this.heightFeetFormControl.value * 12) + this.heightInchesFormControl.value;
-    (this.newPatientForm.get('generalInfo') as FormGroup).removeControl('heightFeet');
 
-    Object.assign(newPatient, this.newPatientForm.value);
+    // Remove heightFeet from the object, since we converted it to inches
+    let formValue = this.newPatientForm.value;
+    delete formValue.heightFeet;
+
+    // Assign form value to Patient object
+    Object.assign(newPatient, formValue);
     newPatient.setHeight(heightInches);
 
-    // Send formatted patient to PatientService
-    this.patientService.createPatient(newPatient, this.profilePic);
-
-    // Reset form
-    this.newPatientForm.reset();
-    // TODO: reset image div
-
     // Add patient to user's patient list
-    
+    this.userService.addPatientId(newPatient.getId());
 
-    // Navigate to newly-created patient dashboard
-    this.router.navigate(['/patient', newPatient.id]);
+    // Send formatted patient to PatientService
+    this.patientService.createPatient(newPatient, this.profilePic, () => {
+      // Navigate to newly-created patient dashboard
+      this.router.navigate(['/patient/patients', newPatient.id]);
+
+      // Reset form
+      this.newPatientForm.reset();
+    })
   }
 
   get firstNameFormControl(): FormControl {
@@ -123,6 +223,10 @@ export class CreatePatientComponent implements OnInit {
 
   get idFormControl(): FormControl {
     return this.newPatientForm.controls.id as FormControl;
+  }
+
+  get generalInfoFormGroup(): FormGroup {
+    return this.newPatientForm.get('generalInfo') as FormGroup;
   }
 
   get codeStatusFormControl(): FormControl {
@@ -151,6 +255,23 @@ export class CreatePatientComponent implements OnInit {
 
   get isolationFormControl(): FormControl {
     return this.newPatientForm.get('generalInfo.isolation') as FormControl;
+  }
+
+  // Form Arrays
+  get teamFormArray(): FormArray {
+    return this.newPatientForm.controls.interdisciplinaryTeam as FormArray;
+  }
+
+  get activeMedProblemsFormArray(): FormArray {
+    return this.newPatientForm.controls.activeMedicalProblems as FormArray;
+  }
+
+  get allergiesFormArray(): FormArray {
+    return this.newPatientForm.controls.allergies as FormArray;
+  }
+
+  get profilePicNameFormControl(): FormControl {
+    return this.newPatientForm.controls.profilePicName as FormControl;
   }
 
 }
