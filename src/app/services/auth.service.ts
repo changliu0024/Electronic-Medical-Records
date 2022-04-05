@@ -39,6 +39,8 @@ export class AuthService {
   // TODO: modify login() so it's dynamic with Firebase, etc.
   login(email: string, password: string) {
     const auth = getAuth();
+
+    // Don't use this??
     const result = signInWithEmailAndPassword(auth, email, password);
 
     // // Set firebase to remember auth until browser close
