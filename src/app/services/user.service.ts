@@ -7,6 +7,7 @@ import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { Patient } from '../type/patient.type';
+import { arrayRemove } from 'firebase/firestore';
 
 
 @Injectable({
@@ -28,6 +29,13 @@ export class UserService {
     updateRef.update({
       patientIds: arrayUnion(id)
     });
+  }
+
+  deletePatientId(id: string) {
+    const updateRef = this.db.collection(this.userCollection).doc(this.currentUserId);
+    updateRef.update({
+      patientIds: arrayRemove(id)
+    })
   }
 
   // Read

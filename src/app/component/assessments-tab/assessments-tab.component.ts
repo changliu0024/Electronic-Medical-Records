@@ -32,26 +32,26 @@ export class AssessmentsTabComponent implements OnInit {
     // Cardiovascular
     cardiovascular: this.fb.group({
       heartTones: this.fb.group({
-        pulsePattern: ['', Validators.required],
-        pulseQuality: ['', Validators.required],
-        rhythm: ['', Validators.required],
+        pulsePattern: [''],
+        pulseQuality: [''],
+        rhythm: [''],
       })
     }),
 
     // Respiratory
     respiratory: this.fb.group({
       respiratoryPattern: this.fb.group({
-        rhythm: ['', Validators.required],
-        quality: ['', Validators.required],
+        rhythm: [''],
+        quality: [''],
       }),
       lungSounds: this.fb.group({
-        rul: ['', Validators.required],
-        rll: ['', Validators.required],
-        rml: ['', Validators.required],
-        lul: ['', Validators.required],
-        lll: ['', Validators.required],
+        rul: [''],
+        rll: [''],
+        rml: [''],
+        lul: [''],
+        lll: [''],
       }),
-      cough: ['', Validators.required],
+      cough: [''],
     }),
 
     // Neurological
@@ -61,8 +61,8 @@ export class AssessmentsTabComponent implements OnInit {
 
     // Musculoskeletal
     musculoskeletal: this.fb.group({
-      fallScale: ['', Validators.required],
-      mobility: ['', Validators.required],
+      fallScale: [''],
+      mobility: [''],
       assistiveDevices: this.fb.group({
         gaitBelt: false,
         walker: false,
@@ -74,31 +74,31 @@ export class AssessmentsTabComponent implements OnInit {
     // Gastrointestinal
     gastrointestinal: this.fb.group({
       bowelSounds: this.fb.group({
-        ruq: ['', Validators.required], // hypoactive, hyperactive, absent
-        rlq: ['', Validators.required],
-        luq: ['', Validators.required],
-        llq: ['', Validators.required],
+        ruq: [''], // hypoactive, hyperactive, absent
+        rlq: [''],
+        luq: [''],
+        llq: [''],
       }),
-      dateLastBM: ['', Validators.required],
-      nausea: ['', Validators.required],  // yes, no
-      emesis: ['', Validators.required],  // small, medium, large
-      bowelControl: ['', Validators.required],  // continence, incontinence
+      dateLastBM: [''],
+      nausea: [''],  // yes, no
+      emesis: [''],  // small, medium, large
+      bowelControl: [''],  // continence, incontinence
       ostomy: this.fb.group({
-        stomaSite: ['', Validators.required],  // pink, beefy red, pale, purple
-        output: ['', Validators.required],  // loose, watery, formed
+        stomaSite: [''],  // pink, beefy red, pale, purple
+        output: [''],  // loose, watery, formed
       }),
-      hemorrhoids: ['', Validators.required], // present, absent
+      hemorrhoids: [''], // present, absent
     }),
     
     // Genitourinary
     genitourinary: this.fb.group({
-      urineColor: ['', Validators.required],
+      urineColor: [''],
       urineCharacteristics: this.fb.group({
         cloudy: false,
         sediment: false,
         odor: false
       }),
-      urinaryPattern: ['', Validators.required],
+      urinaryPattern: [''],
       foley: this.fb.group({
         justification: [''],
         securement: [''],
@@ -114,7 +114,7 @@ export class AssessmentsTabComponent implements OnInit {
         withdrawn: false,
         flat: false,
       }),
-      suicidal: ['', Validators.required], 
+      suicidal: [''], 
     }),
 
     // Integumentary (wounds)

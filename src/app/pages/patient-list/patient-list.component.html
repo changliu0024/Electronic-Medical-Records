@@ -21,6 +21,9 @@
             <span>Create Custom Patient</span>
           </button>
         </mat-menu>
+        <button mat-raised-button (click)="openDeletePatientsDialog()" aria-label="Edit list of patients" >
+          Edit Patient List
+        </button>
         <button mat-raised-button routerLink="/medications" aria-label="View list of medications">
           Medication List
         </button>

@@ -27,6 +27,7 @@ export class EmrInputComponent implements OnInit {
   @Input() width?: string;
   @Input() label: string = "";  // Label for user to read what input is for
   @Input() hint?: string; // Hint that appears under the input box
+  @Input() suffix?: string; // text that appears at the end of the mat-input
 
   /** Form control inputs */
   @Input() control: FormControl = new FormControl();  // Form control to get value for
@@ -38,8 +39,8 @@ export class EmrInputComponent implements OnInit {
   @Input() wnlLabel: string = "";
 
   /** Inputs for "number" type */
-  @Input() min: number = 0;
-  @Input() max: number = 100;
+  @Input() min?: number;
+  @Input() max?: number;
 
   /** Inputs for "select or checkbox" type */
   @Input() options: FormOption[] = [];  // Option list for "select" or "checkbox" type

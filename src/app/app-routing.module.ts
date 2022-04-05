@@ -46,6 +46,7 @@ const appRoutes: Routes = !devMode ? [
     { path: 'patients', component: PatientListComponent},
     { path: 'patient/:collection/:id', component: PatientDashboardComponent},
     { path: 'create-patient', component: CreatePatientComponent },
+    { path: 'users', component: StudentListComponent},
     { path: 'medications', component: MedicationListComponent },
     { path: 'user-profile', component: UserProfileComponent },
     { path: 'about-us', component: AboutUsComponent },

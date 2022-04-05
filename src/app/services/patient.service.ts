@@ -50,6 +50,16 @@ export class PatientService {
     });
   }
 
+  // Delete
+  async deletePatient(id: string) {
+    this.db.collection('patients')
+      .doc(id)
+      .delete()
+      .catch((err) => {
+        console.log("Error deleting patient:", err);
+      })
+  }
+
   createStudentPatient(patient: Patient) {
     // Convert Patient object to a JSON object
     let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))

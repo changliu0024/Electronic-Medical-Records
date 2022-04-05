@@ -228,7 +228,12 @@ export class StudentListComponent extends PageComponent implements OnInit {
   openDialog(operation: string): void {
     const dialogRef = this.dialog.open(PatientListDialogComponent, {
       width: '500px',
-      data: this.patients
+      data: {
+        title: "List of Patients",
+        prompt: "Which patients would you like to assign to students?",
+        buttonLabel: "Assign Patients",
+        patients: this.patients
+      }
     });
 
     let tempStudentList: string[] = []

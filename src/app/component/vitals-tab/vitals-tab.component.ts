@@ -23,13 +23,13 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
         return {vital: new Date(element.date.seconds * 1000), normal: true}
       }
     ),
-    new TableColumn("Heart Rate", "heartRate",
+    new TableColumn("Heart Rate (bpm)", "heartRate",
       (element: Vital) => { return {vital: element.heartRate, normal: element.isHeartRateWithinNormalRange()} }),
-    new TableColumn("Oxygen saturation", "oxySat", 
+    new TableColumn("Oxygen saturation (%)", "oxySat", 
       (element: Vital) => { return {vital: element.oxySat, normal: element.isOxySatWithinNormalRange()} }),
     new TableColumn("Respirations", "respirations",
       (element: Vital) => { return {vital: element.respirations, normal: element.isRespirationsWithinNormalRange()} }),
-    new TableColumn("Temperature", "temperature",
+    new TableColumn("Temperature (°C)", "temperature",
       (element: Vital) => { return {vital: element.temp, normal: element.isTempWithinNormalRange()} }),    
     new TableColumn("Systolic", "systolic",
       (element: Vital) => { return {vital: element.systolic, normal: element.isSystolicWithinNormalRange()} }),    

@@ -1,7 +1,14 @@
-<h1 mat-dialog-title>{{data.title}}</h1>
+<h1 mat-dialog-title>{{title}}</h1>
 
 <div mat-dialog-content>
-  {{data.body}}
+  {{body}}
+  <div *ngIf="list">
+    <ul>
+      <li *ngFor="let item of list">
+        {{item}}
+      </li>
+    </ul>
+  </div>
 </div>
 
 <div mat-dialog-actions>

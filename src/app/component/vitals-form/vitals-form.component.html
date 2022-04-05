@@ -1,27 +1,21 @@
 <form [formGroup]="vitalsForm" (ngSubmit)="addNewVital()" autocomplete="off">
 
-  <emr-input type="number" label="Heart Rate" [control]="heartRateFormControl"
-    [min]="0" [max]="150">
+  <emr-input type="number" label="Heart Rate (bpm)" [control]="heartRateFormControl">
   </emr-input>
 
-  <emr-input type="number" label="Oxygen Saturation" [control]="oxySatFormControl"
-    [min]="0" [max]="100">
+  <emr-input type="number" label="Oxygen Saturation (%)" [control]="oxySatFormControl" suffix="%">
   </emr-input>
 
-  <emr-input type="number" label="Respirations" [control]="respirationsFormControl"
-    [min]="0" [max]="50">
+  <emr-input type="number" label="Respirations" [control]="respirationsFormControl">
   </emr-input>
 
-  <emr-input type="number" label="Temperature" [control]="temperatureFormControl"
-    [min]="0" [max]="150">
+  <emr-input type="number" label="Temperature (°C)" [control]="temperatureFormControl">
   </emr-input>
 
-  <emr-input type="number" label="Systolic Blood Pressure" [control]="systolicFormControl"
-    [min]="0" [max]="250">
+  <emr-input type="number" label="Systolic Blood Pressure" [control]="systolicFormControl">
   </emr-input>
 
-  <emr-input type="number" label="Diastolic Blood Pressure" [control]="diastolicFormControl"
-    [min]="0" [max]="250">
+  <emr-input type="number" label="Diastolic Blood Pressure" [control]="diastolicFormControl">
   </emr-input>
 
   <div class="submit-btn-container">

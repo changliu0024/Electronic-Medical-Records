@@ -58,6 +58,14 @@ export class VitalsChartComponent implements OnInit {
 
       // Get desired data type, corresponding normal levels, and min/max for y-axis
       switch(this.selectedVital) {
+        case "Heart Rate": 
+          currentVital = "heartRate";
+          currentVitalUnit = "bpm";
+          currentVitalLowerBound = 40;
+          currentVitalUpperBound = 100;
+          currentVitalMin = 0;
+          currentVitalMax = 120;
+          break;
         case "Oxygen Saturation": 
           currentVital = "oxySat";
           currentVitalUnit = "%";
@@ -76,11 +84,11 @@ export class VitalsChartComponent implements OnInit {
           break;
         case "Temperature": 
           currentVital = "temp"; 
-          currentVitalUnit = "°F";
-          currentVitalLowerBound = 97;
-          currentVitalUpperBound = 99;
-          currentVitalMin = 90;
-          currentVitalMax = 108;
+          currentVitalUnit = "°C";
+          currentVitalLowerBound = 36.11;
+          currentVitalUpperBound = 37.22;
+          currentVitalMin = 32.22;
+          currentVitalMax = 42.22;
           break;
         case "Systolic BP": 
           currentVital = "systolic"; 
@@ -93,19 +101,21 @@ export class VitalsChartComponent implements OnInit {
         case "Diastolic BP": 
           currentVital = "diastolic"; 
           currentVitalUnit = "mm Hg";
-          currentVitalLowerBound = 120;
-          currentVitalUpperBound = 120;
-          currentVitalMin = 60;
+          currentVitalLowerBound = 60;
+          currentVitalUpperBound = 100;
+          currentVitalMin = 0;
           currentVitalMax = 140;
           break;
         default: 
-          currentVital = "heartRate";
-          currentVitalUnit = "bpm";
-          currentVitalLowerBound = 40;
+          currentVital = "";
+          currentVitalUnit = "";
+          currentVitalLowerBound = 0;
           currentVitalUpperBound = 100;
           currentVitalMin = 0;
-          currentVitalMax = 120;
+          currentVitalMax = 100;
       }
+
+      let unit = currentVitalUnit == "" ? "" : " (" + currentVitalUnit + ")"
 
       // Get specific property from data based on user's selection
       let data = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number)
@@ -120,7 +130,7 @@ export class VitalsChartComponent implements OnInit {
         },
         yAxis: {
           type: 'value',
-          name: this.selectedVital + " (" + currentVitalUnit + ")",
+          name: this.selectedVital + unit,
           nameLocation: 'end',
           min: currentVitalMin,
           max: currentVitalMax
