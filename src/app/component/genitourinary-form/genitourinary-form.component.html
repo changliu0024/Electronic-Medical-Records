@@ -10,7 +10,7 @@
   All Within Normal Limits
 </mat-checkbox>
 
-<div [formGroup]="formGroup">
+<div [formGroup]="formGroup" class="form-container">
   <emr-input
     type="select"
     [assessmentInput]="true"
@@ -44,6 +44,31 @@
     [options]="urinaryPatternOptions"
     [default]="urinaryPatternDefault"
     [(wnl)]="controlList[2].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </emr-input>
+
+  <h2>Foley</h2>
+  <emr-input
+    type="text"
+    [assessmentInput]="true"
+    width="50%"
+    label="Justification"
+    [control]="foleyJustificationFormControl"
+    [default]="foleyJustificationDefault"
+    [(wnl)]="controlList[3].wnl"
+    (wnlChange)="updateAllWNL()"
+    >
+  </emr-input>
+
+  <emr-input
+    type="text"
+    [assessmentInput]="true"
+    width="50%"
+    label="Securement"
+    [control]="foleySecurementFormControl"
+    [default]="foleySecurementDefault"
+    [(wnl)]="controlList[4].wnl"
     (wnlChange)="updateAllWNL()"
     >
   </emr-input>

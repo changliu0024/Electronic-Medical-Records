@@ -107,7 +107,14 @@ export class AssessmentsTabComponent implements OnInit {
 
     // Psychosocial
     psychosocial: this.fb.group({
-
+      mood: this.fb.group({
+        nonInteractive: false,
+        elated: false,
+        tearful: false,
+        withdrawn: false,
+        flat: false,
+      }),
+      suicidal: ['', Validators.required], 
     }),
 
     // Wounds

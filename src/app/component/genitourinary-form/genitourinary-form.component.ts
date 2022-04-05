@@ -38,6 +38,8 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
       {control: "urineColor", default: "yellow", wnl: false},
       {control: "urineCharacteristics", default: false, wnl: false},
       {control: "urinaryPattern", default: "wnl", wnl: false},
+      {control: "urinaryPattern", default: "", wnl: false},
+      {control: "urinaryPattern", default: "", wnl: false},
     ]
   }
 
@@ -56,6 +58,14 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     return this.controlList[2].default;
   }
 
+  get foleyJustificationDefault() {
+    return this.controlList[3].default;
+  }
+
+  get foleySecurementDefault() {
+    return this.controlList[4].default;
+  }
+
   get urineColorFormControl(): FormControl {
     return this.formGroup.controls.urineColor as FormControl;
   }
@@ -66,5 +76,13 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
 
   get urinaryPatternFormControl(): FormControl {
     return this.formGroup.controls.urinaryPattern as FormControl;
+  }
+
+  get foleyJustificationFormControl(): FormControl {
+    return this.formGroup.get('foley.justification') as FormControl;
+  }
+
+  get foleySecurementFormControl(): FormControl {
+    return this.formGroup.get('foley.securement') as FormControl;
   }
 }

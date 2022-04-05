@@ -91,6 +91,7 @@ import { PatientHistoryFormComponent } from './component/patient-history-form/pa
 import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
 import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
+import { PsychosocialFormComponent } from './component/psychosocial-form/psychosocial-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -190,6 +191,7 @@ initializeApp(firebaseConfig);
     VerifyPatientDialog,
     MarAdminDialogComponent,
     ConfirmationDialogComponent,
+    PsychosocialFormComponent,
   ],
   providers: [
     AuthService,

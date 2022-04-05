@@ -24,6 +24,7 @@ export class EmrInputComponent implements OnInit {
 
   /** General Inputs */
   @Input() assessmentInput: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
+  @Input() width?: string;
   @Input() label: string = "";  // Label for user to read what input is for
   @Input() hint?: string; // Hint that appears under the input box
 
@@ -66,7 +67,7 @@ export class EmrInputComponent implements OnInit {
    * default value depending on value of WNL checkbox.
    */
   toggleWNL() {
-    if(this.type === "number" || this.type === "select") {
+    if(this.type === "number" || this.type === "select" || this.type == "text") {
       if(this.wnl) {
         // use {onlySelf: true} to restrict validity checking to the current control,
         // rather than the entire form

@@ -13,7 +13,7 @@
   </mat-checkbox>
  -->
 
-<mat-form-field *ngIf="type == 'text'" appearance="fill">
+<mat-form-field *ngIf="type == 'text'" appearance="fill" [ngStyle]="width ? {'width': width} : {}">
   <mat-label>{{label}}</mat-label>
   <input matInput [formControl]="control">
   <mat-hint *ngIf="hint">{{hint}}</mat-hint>
