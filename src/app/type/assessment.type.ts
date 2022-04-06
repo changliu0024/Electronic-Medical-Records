@@ -62,14 +62,14 @@ export class Genitourinary {
 }
 
 export class Assessment {
-  dateCreated: Timestamp;
+  date: Timestamp;
   respiratory: Respiratory;
   musculoskeletal: Musculoskeletal;
   gastrointestinal: Gastrointestinal;
   genitourinary: Genitourinary;
 
   constructor(respiratory?: Respiratory, musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary) {
-    this.dateCreated = Timestamp.fromDate(new Date());
+    this.date = Timestamp.fromDate(new Date());
     this.respiratory = respiratory ? respiratory : new Respiratory();
     this.musculoskeletal = musculoskeletal ? musculoskeletal : new Musculoskeletal();
     this.gastrointestinal = gastrointestinal ? gastrointestinal : new Gastrointestinal();

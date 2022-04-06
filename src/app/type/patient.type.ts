@@ -208,19 +208,20 @@ export class Patient {
   }
 
   toJSObject(): void {
-    this.providerOrders = this.providerOrders.map((provOrder) => {
+    this.providerOrders = this.providerOrders.map((providerOrder) => {
       return new Order(
-        provOrder.medId,
-        provOrder.medName,
-        provOrder.route,
-        provOrder.dosage,
-        provOrder.order,
-        provOrder.signature,
-        provOrder.startDate,
-        provOrder.endDate,
-        provOrder.verified,
-        provOrder.administered,
-        provOrder.dateCreated);
+        providerOrder.id,
+        providerOrder.medId,
+        providerOrder.medName,
+        providerOrder.route,
+        providerOrder.dosage,
+        providerOrder.order,
+        providerOrder.signature,
+        providerOrder.startDate,
+        providerOrder.endDate,
+        providerOrder.verified,
+        providerOrder.administered,
+        providerOrder.dateCreated);
     })
 
     this.progressNotes = this.progressNotes.map((note) => {

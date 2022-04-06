@@ -26,7 +26,7 @@ export class Vital {
   }
 
   isOxySatWithinNormalRange(): boolean {
-    return this.oxySat >= 95 && this.oxySat <= 100;
+    return this.oxySat >= 92 && this.oxySat <= 100;
   }
 
   isRespirationsWithinNormalRange(): boolean {
@@ -34,7 +34,7 @@ export class Vital {
   }
 
   isTempWithinNormalRange(): boolean {
-    return this.temp >= 97 && this.temp <= 99;
+    return this.temp >= 36.1 && this.temp <= 37.2;
   }
 
   isSystolicWithinNormalRange(): boolean {
@@ -42,6 +42,6 @@ export class Vital {
   }
 
   isDiastolicWithinNormalRange(): boolean {
-    return this.diastolic < 120;
+    return this.diastolic >= 60 && this.diastolic <= 100;
   }
 }

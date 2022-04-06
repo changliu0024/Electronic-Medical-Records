@@ -98,6 +98,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     this.aptsCopy = [];
     this.apts.forEach((apt) => {
       this.aptsCopy.push({
+        id: apt.id,
         medId: apt.medId,
         medName: apt.medName,
         dosage: apt.dosage,
@@ -180,9 +181,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
         // Set 'administered' to true for the specific appointment; since we can access the
         // appointment directly, we will just set administered to true.
         aptData.administered = true;
-        let actualApt = this.apts.find(apt => apt.medId == aptData.medId);
+        let actualApt = this.apts.find(apt => apt.id == aptData.id);
         if(actualApt) {
-          actualApt.administered = true;
+          actualApt.administerMed();
         }
 
         // Re-render the appointment to change color

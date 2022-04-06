@@ -10,8 +10,10 @@
  */
 
 
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { PatientService } from 'src/app/services/patient.service';
+import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/type/assessment.type';
 
 @Component({
@@ -19,7 +21,9 @@ import { Assessment } from 'src/app/type/assessment.type';
   templateUrl: './assessments-tab.component.html',
   styleUrls: ['./assessments-tab.component.scss']
 })
-export class AssessmentsTabComponent implements OnInit {
+export class AssessmentsTabComponent extends TabComponent implements OnInit {
+
+  @Input() assessments: Assessment[] = [];
 
   /**
    * Overarching nursing assessment form
@@ -149,14 +153,23 @@ export class AssessmentsTabComponent implements OnInit {
     }),
   })
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder) { 
+    super();
+  }
 
   ngOnInit(): void {
   }
 
   onSubmit(): void {
     this.form.enable();
-    console.log(this.form.value)
+
+    let assessment = new Assessment();
+    Object.assign(assessment, this.form.value)
+    this.assessments.push(assessment);
+    this.form.reset();
+   
+    this.assessments = ([] as any[]).concat(this.assessments);
+    this.updatePatient("assessments", this.assessments);
   }
 
 

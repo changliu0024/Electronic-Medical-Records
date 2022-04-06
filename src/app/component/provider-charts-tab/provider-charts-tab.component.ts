@@ -22,9 +22,8 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Order) => {
-        return new Date(element.dateCreated.seconds * 1000)
-      }
-    ),
+        return new Date(element.dateCreated.seconds * 1000).toLocaleString()
+      }),
     new TableColumn("Medication", "medName",
       (element: Order) => element.medName),
     new TableColumn("Dosage", "dosage",
@@ -35,18 +34,16 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: Order) => element.order),
     new TableColumn("When to Give", "startDate",
       (element: Order) => {
-        return new Date(element.startDate.seconds * 1000)
-      }
-    ),
+        return new Date(element.startDate.seconds * 1000).toLocaleString()
+      }),
     new TableColumn("Latest to Give", "endDate",
     (element: Order) => {
-      return new Date(element.endDate.seconds * 1000)
-    }
-  ),
+      return new Date(element.endDate.seconds * 1000).toLocaleString()
+    }),
     new TableColumn("Signature", "signature", 
       (element: Order) => element.signature),
-    new TableColumn("Verified", "verified",
-      (element: Order) => element.verified),
+    new TableColumn("Administered", "administered",
+      (element: Order) => element.administered),
   ];
 
   // Progress Notes tab (PN = Progress Notes)
@@ -54,7 +51,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     new TableColumn("Day/Time", "date",
       (element: ProgressNotes) => {
         // return element.date.toDate()
-        return new Date(element.date.seconds * 1000)
+        return new Date(element.date.seconds * 1000).toLocaleString()
       }
     ),
     new TableColumn("Notes", "notes",

@@ -69,7 +69,7 @@ export class VitalsChartComponent implements OnInit {
         case "Oxygen Saturation": 
           currentVital = "oxySat";
           currentVitalUnit = "%";
-          currentVitalLowerBound = 95;
+          currentVitalLowerBound = 92;
           currentVitalUpperBound = 100;
           currentVitalMin = 70;
           currentVitalMax = 100;
@@ -85,10 +85,10 @@ export class VitalsChartComponent implements OnInit {
         case "Temperature": 
           currentVital = "temp"; 
           currentVitalUnit = "°C";
-          currentVitalLowerBound = 36.11;
-          currentVitalUpperBound = 37.22;
-          currentVitalMin = 32.22;
-          currentVitalMax = 42.22;
+          currentVitalLowerBound = 36.1;
+          currentVitalUpperBound = 37.2;
+          currentVitalMin = 32.2;
+          currentVitalMax = 42.2;
           break;
         case "Systolic BP": 
           currentVital = "systolic"; 
@@ -165,6 +165,10 @@ export class VitalsChartComponent implements OnInit {
         ]
       };
     }
+  }
+
+  get hasData(): boolean {
+    return this.chartData.length > 0;
   }
 
 }
