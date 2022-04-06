@@ -1,6 +1,9 @@
 .wrapper {
   justify-content: center;
   height: auto;
+  width: auto;
+  flex-direction: column;
+  flex-wrap: wrap;
 }
 
 mat-card {
@@ -9,6 +12,7 @@ mat-card {
   padding-left: 2vw;
   padding-right: 2vw;
   margin: 2em;
+  flex-wrap: wrap;
 }
 
 mat-card-title {
@@ -17,6 +21,17 @@ mat-card-title {
 
 emr-input {
   margin-right: 1vw;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.mrn-btn {
+  height: 50%;
 }
 
 .med-info-form-row {

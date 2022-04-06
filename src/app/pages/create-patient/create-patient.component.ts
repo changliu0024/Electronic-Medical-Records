@@ -26,7 +26,7 @@ export class CreatePatientComponent implements OnInit {
 
   minMeasurement: number = 0;
   maxAge: number = 130;
-  maxWeight: number = 600;
+  maxWeight: number = 300;
   maxFeet: number = 10;
   maxInches: number = 11;
 

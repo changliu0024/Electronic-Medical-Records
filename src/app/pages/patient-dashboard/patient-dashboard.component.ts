@@ -110,10 +110,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Styles for the snapshot (general info) container
   isSnapshotOpen = true;
 
-  // Stores current user's role to vary what is displayed on frontend
-  userRole: string = "student";
-
-
   // Needed to realign tab ink bar when patient snapshot opens and closes
   @ViewChild('tabs', {static: false}) tabs!: MatTabGroup;
 
@@ -124,13 +120,12 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   constructor(private router: Router,
               private route: ActivatedRoute,
               private patientService: PatientService,
-              private userService: UserService) { 
-    super()
+              userService: UserService) { 
+    super(userService);
   }
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.getUserRole();
 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');
@@ -187,21 +182,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    */
   updateCurrentPatient(update: Update) {
     this.patientService.setPatient(this.patientId, {[update.field]: update.data}, this.collection);
-  }
-
-  /**
-   * Gets the current user's permission level.
-   */
-  getUserRole() {
-    let user = getAuth().currentUser;
-    if(user) {
-      this.userService.getUser(user.uid).subscribe(
-        (action) => {
-          this.userRole = (action.payload.data() as User).role
-        },
-        (err) => console.error("Error loading patient data!"),
-      )
-    }
   }
 
   /**

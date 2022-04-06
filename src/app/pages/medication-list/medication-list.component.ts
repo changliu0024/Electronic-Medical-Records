@@ -14,6 +14,7 @@ import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/
 import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
+import { UserService } from 'src/app/services/user.service';
 
 
 @Component({
@@ -50,8 +51,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   ]
 
   constructor(private medService: MedicationService,
+    userService: UserService,
     public dialog: MatDialog) {
-    super();
+    super(userService);
   }
 
   ngOnInit(): void {
@@ -173,6 +175,8 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    *    o An object containing a Medication object and an array of ids
    * The array of ids is used to in the "Add" action to check an inputted medication ID
    * against currently existing medication IDs.
+   * After the dialog is closed, execute a REST operation on the current medication
+   * based on what action was selected.
    */
   public openMedDialog(event?: TableEvent) {
     // If event was not specified, assume action is an "Add medication"
@@ -190,10 +194,36 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       event.data = { medication: event.data, ids: [] }
     }
 
+    // Open dialog
     const dialogRef = this.dialog.open(MedDialogComponent, {
-      width: '500px',
+      height: '80%',
+      width: '50%',
       data: event,
     });
+
+    // Execute REST operations based on action
+    dialogRef.afterClosed().subscribe((med: Medication) => {
+      if(med) {
+        switch(event?.action.name) {
+          case ActionName.Add: {
+            this.medService.createMedication(med);
+            this.downloadBarcode(med);
+            break;
+          }
+          case ActionName.Edit: {
+            this.medService.updateMedication(med);
+            break;
+          }
+          case ActionName.Delete: {
+            this.medService.deleteMedication(med.getId())
+            break;
+          }
+          default: {
+            console.log(event?.action.name, "is not a valid action!")
+          }
+        }
+      }
+    })
   }
 
   /**
@@ -204,7 +234,8 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   openImportMedDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-      width: '500px',
+      height: '40%',
+      width: '60%',
       data: { title: "Import Medications", fileResult: this.importedMeds }
     })
 
@@ -258,7 +289,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   deleteAllMeds() {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      width: '400px',
+      width: "40%",
       data: { title: "Delete All Medications", body: "Are you sure you want to delete all medications?" }
     })
 

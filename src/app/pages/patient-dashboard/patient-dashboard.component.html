@@ -29,7 +29,7 @@
           (click)="toggleSnapshot()">
           <mat-icon>keyboard_arrow_left</mat-icon>
         </button>
-        <button mat-button class="qr-btn" (click)="downloadQR()">Get QR Code</button>
+        <button mat-button *ngIf="isAdmin" class="qr-btn" (click)="downloadQR()">Get QR Code</button>
       </div>
 
       <!-- Patient snapshot panel header -->
@@ -54,19 +54,19 @@
         <ul class="team-members">
           <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
             <span>{{ member.specialization }}: {{ member.name }}</span>
-            <span *ngIf=" member.title || member.title != '' "> ({{ member.title }})</span>
+            <span *ngIf=" member.title && member.title != '' "> ({{ member.title }})</span>
           </li>
         </ul>
         <p>Allergies:</p>
         <ul class="allergies">
           <li *ngFor="let allergy of currentPatient.allergies">
-            <span>{{ allergy.name }}</span> <span *ngIf=" allergy.altName "> ({{ allergy.altName }})</span>
+            <span>{{ allergy.name }}</span> <span *ngIf=" allergy.altName && allergy.altName != '' "> ({{ allergy.altName }})</span>
           </li>
         </ul>
         <p>Current Active Medical Problems:</p>
         <ul class="active-medical-problems">
           <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
-            <span>{{ medProb.name }}</span> <span *ngIf=" medProb.altName "> ({{ medProb.altName }})</span>
+            <span>{{ medProb.name }}</span> <span *ngIf=" medProb.altName && medProb.altName != '' "> ({{ medProb.altName }})</span>
           </li>
         </ul>
       </mat-card-content>
@@ -76,12 +76,22 @@
     <mat-card class="other-info-container" >
       <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)" #tabs>
         <mat-tab label="Patient Charting">
-          <app-assessments-tab
-          ></app-assessments-tab>
+          <mat-tab-group mat-align-tabs="start">
+            <mat-tab label="Nursing Assessment">
+              <app-assessments-tab
+                [assessments]="currentPatient.assessments"
+                (updatePatientEvent)="updateCurrentPatient($event)">
+              </app-assessments-tab>
+            </mat-tab>
+            <mat-tab label="Assessment History">
+              <app-assessments-history-tab
+                [assessments]="currentPatient.assessments">
+              </app-assessments-history-tab>
+            </mat-tab>
+          </mat-tab-group>
         </mat-tab>
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
-            [userRole]="userRole"
             [providerOrders]="currentPatient.providerOrders"
             [historyAndPhysical]="currentPatient"
             [progressNotes]="currentPatient.progressNotes"
@@ -97,7 +107,6 @@
         <mat-tab label="MAR"><app-mar-tab
           [currentDate]="currentPatient.getCurrentDateAsDate()"
           [apts]="currentPatient.providerOrders"
-          [userRole]="userRole"
           [patientName]="currentPatient.getLastFirstMiddleName()"
           [patientId]="currentPatient.id"
           (updatePatientEvent)="updateCurrentPatient($event)"

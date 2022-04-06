@@ -39,10 +39,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
   importErrors: string[] = [];
 
   constructor(private router: Router,
-              private userService: UserService, 
+              userService: UserService, 
               private patientService: PatientService,
               private dialog: MatDialog) { 
-    super();
+    super(userService);
   }
 
   ngOnInit(): void {
@@ -228,7 +228,12 @@ export class StudentListComponent extends PageComponent implements OnInit {
   openDialog(operation: string): void {
     const dialogRef = this.dialog.open(PatientListDialogComponent, {
       width: '500px',
-      data: this.patients
+      data: {
+        title: "List of Patients",
+        prompt: "Which patients would you like to assign to students?",
+        buttonLabel: "Assign Patients",
+        patients: this.patients
+      }
     });
 
     let tempStudentList: string[] = []

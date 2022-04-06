@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { Vital } from 'src/app/type/vitals.type';
-import { Update } from 'src/app/type/update.type';
 
 @Component({
   selector: 'app-vitals-tab',
@@ -23,13 +23,13 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
         return {vital: new Date(element.date.seconds * 1000), normal: true}
       }
     ),
-    new TableColumn("Heart Rate", "heartRate",
+    new TableColumn("Heart Rate (bpm)", "heartRate",
       (element: Vital) => { return {vital: element.heartRate, normal: element.isHeartRateWithinNormalRange()} }),
-    new TableColumn("Oxygen saturation", "oxySat", 
+    new TableColumn("Oxygen saturation (%)", "oxySat", 
       (element: Vital) => { return {vital: element.oxySat, normal: element.isOxySatWithinNormalRange()} }),
     new TableColumn("Respirations", "respirations",
       (element: Vital) => { return {vital: element.respirations, normal: element.isRespirationsWithinNormalRange()} }),
-    new TableColumn("Temperature", "temperature",
+    new TableColumn("Temperature (°C)", "temperature",
       (element: Vital) => { return {vital: element.temp, normal: element.isTempWithinNormalRange()} }),    
     new TableColumn("Systolic", "systolic",
       (element: Vital) => { return {vital: element.systolic, normal: element.isSystolicWithinNormalRange()} }),    
@@ -46,7 +46,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   @Input() vitals: Vital[] = [];
 
-  constructor() {
+  constructor(private userService: UserService) {
     super();
   }
 
@@ -67,7 +67,12 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
       // TODO: implement dialog to edit
     }
     else if(event.action.name == ActionName.Delete) {
-      this.toggleDelete(event.data as Vital);
+      if(this.isAdmin) {
+        this.vitals = this.vitals.filter(vital => vital != event.data);
+      }
+      else {
+        this.toggleDelete(event.data as Vital);
+      }
     }
 
     this.updateVitals();
@@ -79,5 +84,14 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
     //  array is not seen as a change by onChanges()
     this.vitals = ([] as any[]).concat(this.vitals);
     this.updatePatient("vitals", this.vitals);
+  }
+
+  /**
+   * isAdmin
+   * 
+   * @returns whether or not current user has admin role
+   */
+   get isAdmin(): boolean {
+    return this.userService.getCurrentUserRole() == "admin";
   }
 }

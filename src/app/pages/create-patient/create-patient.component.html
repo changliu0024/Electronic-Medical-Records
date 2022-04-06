@@ -9,11 +9,15 @@
           <p>
             * = required
           </p>
-          <emr-input type="text" label="First Name *" [control]="firstNameFormControl"></emr-input>
-          <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
-          <emr-input type="text" label="Last Name *" [control]="lastNameFormControl"></emr-input>
-          <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
-          <button mat-stroked-button type="button" color="primary" (click)="generateMRN()">Generate MRN</button>
+          <div class="form-container">
+            <emr-input type="text" label="First Name *" [control]="firstNameFormControl"></emr-input>
+            <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
+            <emr-input type="text" label="Last Name *" [control]="lastNameFormControl"></emr-input>
+          </div>
+          <div class="form-container">
+            <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
+            <button mat-stroked-button class="mrn-btn" type="button" color="primary" (click)="generateMRN()">Generate MRN</button>
+          </div>
         </mat-card-content>
       </mat-card>
     </div>
@@ -21,18 +25,22 @@
       <mat-card class="mat-elevation-z4">
         <mat-card-title>General Information</mat-card-title>
         <mat-card-content>
-          <emr-input type="select" label="Code Status *"
-            [control]="codeStatusFormControl" [options]="codeStatusOptions"></emr-input>
-          <emr-input type="number" label="Age *" hint="Number from 0-130"
-            [control]="ageFormControl" [min]="minMeasurement" [max]="maxAge"></emr-input>
-          <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
-          <emr-input type="number" label="Weight *" hint="Number from 0-600"
-            [control]="weightFormControl" [min]="minMeasurement" [max]="maxWeight"></emr-input>
-          <emr-input type="number" label="Height (Feet) *" hint="Number from 0-10"
-            [control]="heightFeetFormControl" [min]="minMeasurement" [max]="maxFeet"></emr-input>
-          <emr-input type="number" label="Height (Inches) *" hint="Number from 0-11"
-            [control]="heightInchesFormControl" [min]="minMeasurement" [max]="maxInches"></emr-input>
-          <emr-input type="text" label="Isolation *" [control]="isolationFormControl"></emr-input>
+          <div class="form-container">
+            <emr-input type="number" label="Age *" hint="Number from 0-130"
+              [control]="ageFormControl" [min]="minMeasurement" [max]="maxAge"></emr-input>
+            <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+            <emr-input type="number" label="Weight (kilograms) *" hint="Number from 0-300"
+              [control]="weightFormControl" [min]="minMeasurement" [max]="maxWeight"></emr-input>
+            <emr-input type="number" label="Height (feet) *" hint="Number from 0-10"
+              [control]="heightFeetFormControl" [min]="minMeasurement" [max]="maxFeet"></emr-input>
+            <emr-input type="number" label="Height (inches) *" hint="Number from 0-11"
+              [control]="heightInchesFormControl" [min]="minMeasurement" [max]="maxInches"></emr-input>
+          </div>
+          <div class="form-container">
+            <emr-input type="select" label="Code Status *"
+              [control]="codeStatusFormControl" [options]="codeStatusOptions"></emr-input>
+            <emr-input type="text" label="Isolation *" [control]="isolationFormControl"></emr-input>
+          </div>
         </mat-card-content>
       </mat-card>
     </div>

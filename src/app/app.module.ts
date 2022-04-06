@@ -93,6 +93,7 @@ import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dia
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 import { PsychosocialFormComponent } from './component/assessments-tab/psychosocial-form/psychosocial-form.component';
 import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
+import { AssessmentsHistoryTabComponent } from './component/assessments-history-tab/assessments-history-tab.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -194,6 +195,7 @@ initializeApp(firebaseConfig);
     ConfirmationDialogComponent,
     PsychosocialFormComponent,
     IntegumentaryFormComponent,
+    AssessmentsHistoryTabComponent,
   ],
   providers: [
     AuthService,

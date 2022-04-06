@@ -120,6 +120,7 @@ export class OrderFormComponent implements OnInit {
     let medName = medInfo.join(" ");
 
     let newOrder = new Order(
+      "" + Date.now(),
       medId,
       medName,
       this.providerOrderForm.value.route,
