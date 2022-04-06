@@ -39,10 +39,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
   importErrors: string[] = [];
 
   constructor(private router: Router,
-              private userService: UserService, 
+              userService: UserService, 
               private patientService: PatientService,
               private dialog: MatDialog) { 
-    super();
+    super(userService);
   }
 
   ngOnInit(): void {

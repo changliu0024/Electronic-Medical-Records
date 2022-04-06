@@ -9,6 +9,7 @@ import { Update } from 'src/app/type/update.type';
 import { Timestamp } from 'firebase/firestore';
 import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { Patient } from 'src/app/type/patient.type';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -64,13 +65,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   actions: TableAction[] = [];
 
-
-  @Input() userRole!: string;
   @Input() providerOrders: Order[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
-  constructor() {
+  constructor(private userService: UserService) {
     super();
   }
 
@@ -150,6 +149,6 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userRole == "admin";
+    return this.userService.getCurrentUserRole() == "admin";
   }
 }

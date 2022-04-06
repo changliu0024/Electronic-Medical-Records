@@ -11,6 +11,7 @@ import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
 import { VerifyPatientDialog } from 'src/app/shared/verify-patient-dialog/verify-patient-dialog.component';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { UserService } from 'src/app/services/user.service';
 
 export interface VerifyPatientDialogData {
   patientName: string;
@@ -49,14 +50,14 @@ export class MarTabComponent extends TabComponent implements OnInit {
   // if it is only Date. No idea why; maybe TypeScript issue?
   @Input() currentDate : string|number|Date = new Date();
   @Input() apts: Order[] = [];
-  @Input() userRole!: string;
   @Input() patientName: string = ""
   @Input() patientId: string = "";
 
   @ViewChild(DxSchedulerComponent, {static: false}) scheduler!: DxSchedulerComponent;
 
   constructor(public dialog: MatDialog,
-    private medService: MedicationService){
+    private medService: MedicationService,
+    private userSerivce: UserService){
     super();
   }
 
@@ -254,7 +255,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userRole == "admin";
+    return this.userSerivce.getCurrentUserRole() == "admin";
   }
 
 }

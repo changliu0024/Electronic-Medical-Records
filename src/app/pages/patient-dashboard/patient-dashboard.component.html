@@ -29,7 +29,7 @@
           (click)="toggleSnapshot()">
           <mat-icon>keyboard_arrow_left</mat-icon>
         </button>
-        <button mat-button class="qr-btn" (click)="downloadQR()">Get QR Code</button>
+        <button mat-button *ngIf="isAdmin" class="qr-btn" (click)="downloadQR()">Get QR Code</button>
       </div>
 
       <!-- Patient snapshot panel header -->
@@ -81,7 +81,6 @@
         </mat-tab>
         <mat-tab label="Provider Charts">
           <app-provider-charts-tab
-            [userRole]="userRole"
             [providerOrders]="currentPatient.providerOrders"
             [historyAndPhysical]="currentPatient"
             [progressNotes]="currentPatient.progressNotes"
@@ -97,7 +96,6 @@
         <mat-tab label="MAR"><app-mar-tab
           [currentDate]="currentPatient.getCurrentDateAsDate()"
           [apts]="currentPatient.providerOrders"
-          [userRole]="userRole"
           [patientName]="currentPatient.getLastFirstMiddleName()"
           [patientId]="currentPatient.id"
           (updatePatientEvent)="updateCurrentPatient($event)"

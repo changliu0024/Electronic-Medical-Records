@@ -14,6 +14,7 @@ import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/
 import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
+import { UserService } from 'src/app/services/user.service';
 
 
 @Component({
@@ -50,8 +51,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   ]
 
   constructor(private medService: MedicationService,
+    userService: UserService,
     public dialog: MatDialog) {
-    super();
+    super(userService);
   }
 
   ngOnInit(): void {
