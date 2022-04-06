@@ -1,3 +1,9 @@
+/**
+ * Page responsible for handling all the student/user/nurse related activities
+ * including assgining or deleting patient(s) from the user or uploading more students
+ */
+
+
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../type/user.type';
 import { Patient } from 'src/app/type/patient.type';
@@ -237,11 +243,29 @@ export class StudentListComponent extends PageComponent implements OnInit {
     )
 
     // Retrieve data from the dialog
+    // dialogRef.afterClosed().subscribe(result => {
+    //   if (result && operation == "assign") {
+    //     this.assignPatient(result, tempStudentList)
+    //   } else if (result && operation == "delete") {
+    //     this.deletePatients(result.getId(), tempStudentList, "studentPatients")
+    //   }
+    //   console.log('The dialog was closed');
+    // });
     dialogRef.afterClosed().subscribe(result => {
-      if (result && operation == "assign") {
-        this.assignPatient(result, tempStudentList)
-      } else if (result && operation == "delete") {
-        this.deletePatients(result.getId(), tempStudentList, "studentPatients")
+      if(result){
+        switch(operation) {
+          case "assign":
+            this.assignPatient(result, tempStudentList);
+            break
+          case "delete":
+            this.deletePatients(result.getId(), tempStudentList, "studentPatients")
+            break;
+          case "update":
+            console.log("update works!")
+            break;
+          default:
+            alert("Invalid operation")
+        }
       }
       console.log('The dialog was closed');
     });
@@ -279,10 +303,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   /**
    * 
-   * 
-   * @param patientUid 
-   * @param studentList 
-   * @param col 
    */
   deletePatients(patientUid: string, studentList: string[], col: string): void {
     // Check if any student is selected
