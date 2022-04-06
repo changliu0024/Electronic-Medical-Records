@@ -1,17 +1,13 @@
-<div class="med-list-wrapper">
+<div class="loading-wrapper" *ngIf="isLoading">
   <!-- Loading indicator -->
-  <mat-progress-spinner
-  *ngIf="isLoading"
-  class="loading-indicator"
-  [mode]="mode"
-  [value]="value">
+  <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
   </mat-progress-spinner>
-
-  <div>
-    <canvas id="barcode"></canvas>
-  </div>
-
-  <div class="med-list-container" *ngIf="! isLoading">
+</div>
+<div class="wrapper" *ngIf="! isLoading">
+  <div class="med-list-container">
+    <div>
+      <canvas id="barcode"></canvas>
+    </div>
     <h1>Medication List</h1>
     <div class="btn-container">
       <button mat-raised-button (click)="openMedDialog()">

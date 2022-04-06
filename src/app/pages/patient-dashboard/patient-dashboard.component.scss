@@ -1,6 +1,7 @@
 .wrapper {
   align-items: flex-start;
   height: auto;
+  background-color: white;
 }
 
 .mat-progress-spinner {
@@ -18,7 +19,6 @@
 }
 
 .snapshot {
-  flex: 1;
   margin: 1vw;
 }
 
@@ -58,8 +58,9 @@
 }
 
 .other-info {
-  flex: 3;
+  // flex: 3;
   margin: 1vw;
+  // background-color: red;
 }
 
 .other-info-container {

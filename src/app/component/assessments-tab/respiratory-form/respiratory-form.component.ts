@@ -6,7 +6,7 @@ import { FormControl } from '@angular/forms';
 @Component({
   selector: 'app-respiratory-form',
   templateUrl: './respiratory-form.component.html',
-  styleUrls: ['./respiratory-form.component.scss']
+  styleUrls: ['./respiratory-form.component.scss', '../assessments-tab.component.scss']
 })
 export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
 

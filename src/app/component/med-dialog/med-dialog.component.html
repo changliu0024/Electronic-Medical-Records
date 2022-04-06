@@ -1,76 +1,87 @@
-<h1 mat-dialog-title>{{title}}</h1>
+<div class="dialog-container">
+  <h1 mat-dialog-title>{{title}}</h1>
 
-<div mat-dialog-content>
-  <!-- Add/edit medication -->
-  <form *ngIf="type == action.Add || type == action.Edit; else deleteMed"
-  [formGroup]="medForm" (ngSubmit)="onSubmit()" id="medForm" #documentEditForm="ngForm" autocomplete="off">
-    <mat-form-field *ngIf="type == action.Add" appearance="fill">
-      <mat-label for="id">Medication ID</mat-label>
-      <input matInput id="id" name="id" formControlName="id">
-    </mat-form-field>
+  <p *ngIf="type == action.Add"><b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.</p>
 
-    <span *ngIf="medForm.controls['id'].invalid && (medForm.controls['id'].dirty || medForm.controls['id'].touched)">
-      <span *ngIf="medForm.controls['id'].errors?.['required']" class="error-msg">
-        ID is required.
-      </span>
-      <span *ngIf="medForm.controls['id'].errors?.['minlength']" class="warn-msg">
-        ID must be at least 4 characters.
-      </span>
-      <span *ngIf="medForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
-        This ID is already in use by another medication!
-      </span>
-    </span>
-
-    <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
-    <p *ngIf="type == action.Edit">ID: {{med.id}}</p>
-
-    <mat-form-field appearance="fill">
-      <mat-label for="name">Medication Name</mat-label>
-      <input matInput id="name" name="name" formControlName="name">
-    </mat-form-field>
-
-    <h3>Administration Routes</h3>
-      <ng-container formArrayName="routes">
-        <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
-          <div class="route-form-row">
-            <mat-form-field appearance="fill">
-              <mat-label for="route">Route {{i + 1}}</mat-label>
-              <mat-select formControlName="routeName" (selectionChange)="routeChanged(routeFormGroup)">
-                <mat-option *ngFor="let route of routes" [value]="route.viewValue">
-                  {{route.viewValue}}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-            <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
-              <mat-label for="otherName">Enter other route name</mat-label>
-              <input matInput id="otherName" name="otherName" formControlName="otherName">
-            </mat-form-field>
-            <button mat-icon-button type="button" (click)="deleteRoute(i)">
-              <mat-icon>delete_forever</mat-icon>
-            </button>
-          </div>
-        </ng-container>
-        <button mat-mini-fab type="button" (click)="addRoute()">
-          <mat-icon>add</mat-icon>
-        </button>
-      </ng-container>
-  </form>
-
-  <!-- Delete medication -->
-  <ng-template #deleteMed>
-    <p>Are you sure you would like to delete the following medication?</p>
-    <p>ID: <b>{{med.getId()}}</b></p>
-    <p>Name: <b>{{med.getName()}}</b></p>
-    <p>Adminstration routes: <b>{{med.getRoutesAsCSV()}}</b></p>
-  </ng-template>
-
-  <div mat-dialog-actions>
-    <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
-
+  <div mat-dialog-content>
     <!-- Add/edit medication -->
-    <button mat-button type="submit" 
-    (click)="onSubmit()" [disabled]="!medForm.valid && type != action.Delete">
-      {{btnLabel}} Medication
-    </button>
+    <form *ngIf="type == action.Add || type == action.Edit; else deleteMed"
+    [formGroup]="medForm" (ngSubmit)="onSubmit()" id="medForm" #documentEditForm="ngForm" autocomplete="off">
+      <div class="id-container">
+        <mat-form-field *ngIf="type == action.Add" appearance="fill">
+          <mat-label for="id">Medication ID</mat-label>
+          <input matInput id="id" name="id" formControlName="id">
+        </mat-form-field>
+        <button mat-stroked-button color="primary" type="button" (click)="generateID()">
+          Generate ID
+        </button>
+      </div>
+
+      <span *ngIf="medForm.controls['id'].invalid && (medForm.controls['id'].dirty || medForm.controls['id'].touched)">
+        <span *ngIf="medForm.controls['id'].errors?.['required']" class="error-msg">
+          ID is required.
+        </span>
+        <span *ngIf="medForm.controls['id'].errors?.['minlength']" class="warn-msg">
+          ID must be at least 4 characters.
+        </span>
+        <span *ngIf="medForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
+          This ID is already in use by another medication!
+        </span>
+      </span>
+
+      <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
+      <p *ngIf="type == action.Edit">ID: {{med.id}}</p>
+
+      <mat-form-field appearance="fill">
+        <mat-label for="name">Medication Name</mat-label>
+        <input matInput id="name" name="name" formControlName="name">
+      </mat-form-field>
+
+      <h3>Administration Routes</h3>
+        <ng-container formArrayName="routes">
+          <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+            <div class="route-form-row">
+              <mat-form-field appearance="fill">
+                <mat-label for="route">Route {{i + 1}}</mat-label>
+                <mat-select class="route-select" formControlName="routeName" (selectionChange)="routeChanged(routeFormGroup)">
+                  <mat-option *ngFor="let route of routes" [value]="route.viewValue">
+                    {{route.viewValue}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+                <mat-label for="otherName">Enter other route name</mat-label>
+                <input matInput id="otherName" name="otherName" formControlName="otherName">
+              </mat-form-field>
+              <button mat-icon-button type="button" (click)="deleteRoute(i)">
+                <mat-icon>delete_forever</mat-icon>
+              </button>
+            </div>
+          </ng-container>
+          <button mat-stroked-button color="primary" type="button" (click)="addRoute()">
+            <mat-icon>add</mat-icon> Add Route
+          </button>
+        </ng-container>
+    </form>
+
+    <!-- Delete medication -->
+    <ng-template #deleteMed>
+      <p>Are you sure you would like to delete the following medication?</p>
+      <p>ID: <b>{{med.getId()}}</b></p>
+      <p>Name: <b>{{med.getName()}}</b></p>
+      <p>Adminstration routes: <b>{{med.getRoutesAsCSV()}}</b></p>
+    </ng-template>
+
+    <div class="spacer"></div>
+
+    <div mat-dialog-actions>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+
+      <!-- Add/edit medication -->
+      <button mat-button type="submit" color="accent"
+      (click)="onSubmit()" [disabled]="!medForm.valid && type != action.Delete">
+        {{btnLabel}} Medication
+      </button>
+    </div>
   </div>
 </div>

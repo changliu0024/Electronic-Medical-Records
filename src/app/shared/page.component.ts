@@ -9,6 +9,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { UserService } from '../services/user.service';
  
 @Component({
   selector: 'app-base',
@@ -26,7 +27,7 @@ export class PageComponent implements OnInit {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
  
-  constructor() { }
+  constructor(public userService: UserService) { }
  
   /**
    * ngOnInit
@@ -40,8 +41,16 @@ export class PageComponent implements OnInit {
     this.isLoading = true;
   }
 
+  startLoading(): void {
+    this.isLoading = true;
+  }
+
   stopLoading(): void {
     this.isLoading = false;
+  }
+
+  get isAdmin(): boolean {
+    return this.userService.getCurrentUserRole() == "admin";
   }
 
 }

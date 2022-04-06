@@ -1,6 +1,9 @@
 .wrapper {
   justify-content: center;
-  // height: calc(100vh - 65px);
+  height: auto;
+  width: auto;
+  flex-direction: column;
+  flex-wrap: wrap;
 }
 
 mat-card {
@@ -9,15 +12,56 @@ mat-card {
   padding-left: 2vw;
   padding-right: 2vw;
   margin: 2em;
+  flex-wrap: wrap;
+}
+
+mat-card-title {
+  margin-bottom: 4vh;
 }
 
 emr-input {
   margin-right: 1vw;
-  padding-top: 10vh;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.mrn-btn {
+  height: 50%;
+}
+
+.med-info-form-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+}
+
+.med-info-note {
+  width: 75%;
+}
+
+.med-info {
+  margin-bottom: 4vh;
+  h2 {
+    margin-top: 5vh;
+  }
+}
+
+.condition-name {
+  margin-right: 1rem;
+}
+
+.img-upload {
+  display: flex;
+  flex-direction: row;
 }
 
 .submit-btn-container {
+  margin: 2em;
   display: flex;
   justify-content: flex-end;
-  display: flex;
 }

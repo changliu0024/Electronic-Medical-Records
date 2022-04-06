@@ -12,7 +12,6 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Medication } from 'src/app/type/medication.type';
 import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
-import { MedicationService } from 'src/app/services/medication.service';
 import { uniqueEntryValidator } from 'src/app/shared/unique-entry.directive';
 
 export interface RouteForm {
@@ -36,7 +35,7 @@ export class MedDialogComponent implements OnInit {
   medForm = this.fb.group({
     name: ['', Validators.required],
     id: ['', [Validators.required, Validators.minLength(4)]],
-    routes: this.fb.array([], [Validators.required, Validators.minLength(1)]),
+    routes: this.fb.array([]),
   });
 
   // List of medication administration routes
@@ -49,6 +48,7 @@ export class MedDialogComponent implements OnInit {
     new FormOption("sl", "SL"),
     new FormOption("sq", "SQ"),
     new FormOption("topical", "Topical"),
+    new FormOption("rectal", "Rectal"),
     new FormOption("other", "Other"),
   ]
   
@@ -76,7 +76,6 @@ export class MedDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<MedDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private medService: MedicationService,
     private fb: FormBuilder
   ) { }
 
@@ -128,6 +127,11 @@ export class MedDialogComponent implements OnInit {
     this.medForm.controls['id'].addValidators([uniqueEntryValidator(this.ids)]);
   }
 
+  generateID() {
+    let id = ("D9" + Date.now()).slice(0, 14);
+    this.medForm.controls.id.setValue(id);
+  }
+
   /**
    * 
    * addRoute
@@ -160,7 +164,7 @@ export class MedDialogComponent implements OnInit {
 
     // Create form group to push to form array
     const routeForm = this.fb.group({ 
-      routeName: [rName, Validators.required],
+      routeName: [rName],
       otherName: [{value: oName, disabled: disabled}]
     });
     this.routesFormArray.push(routeForm);
@@ -208,22 +212,17 @@ export class MedDialogComponent implements OnInit {
   /**
    * onSubmit
    * 
-   * Calls an add/update/delete function based on the type of dialog that is open.
+   * Sets values of medication to pass back to caller based on the type of dialog that is open.
    */
   onSubmit(): void {
-    switch(this.type) {
-      case ActionName.Add:
-        this.addMedication();
-        break;
-      case ActionName.Edit:
-        this.updateMedication();
-        break;
-      case ActionName.Delete:
-        this.deleteMedication();
-        break;
-      default:
-        console.error("MedDialog error: No action specified!")
+    // Set medication values based on form
+    if(this.type == ActionName.Add || this.type == ActionName.Edit) {
+      this.med.id = this.medForm.get('id')?.value
+      this.med.name = this.medForm.get('name')?.value
+      this.med.routes = this.getRoutes();  
     }
+
+    this.dialogRef.close(this.med);
   }
 
   /**
@@ -248,25 +247,11 @@ export class MedDialogComponent implements OnInit {
         routeStr += " - " + obj.otherName
       }
       return routeStr;
+    }).filter((routeStr: string) => {
+      return routeStr != "";
     })
 
     return routes;
-  }
-
-  /**
-   * addMedication
-   * 
-   * Sets the empty Medication object's properties to the current values
-   * in the form group and passes the updated object to the MedicationService.
-   * Closes the dialog.
-   */
-  addMedication(): void {
-    this.med.id = this.medForm.get('id')?.value
-    this.med.name = this.medForm.get('name')?.value
-    this.med.routes = this.getRoutes();
-
-    this.medService.createMedication(this.med)
-    this.dialogRef.close();
   }
 
 
@@ -281,20 +266,6 @@ export class MedDialogComponent implements OnInit {
   updateMedication(): void {
     this.med.name = this.medForm.get('name')?.value
     this.med.routes = this.getRoutes();
-    this.medService.updateMedication(this.med);
-    this.dialogRef.close();
-  }
-
-
-  /**
-   * deleteMedication
-   * 
-   * Passes the current medication's ID to the MedicationService for deletion.
-   * Closes the dialog.
-   */
-  deleteMedication(): void {
-    this.medService.deleteMedication(this.med.id);
-    this.dialogRef.close();
   }
 
   get routesFormArray(): FormArray {

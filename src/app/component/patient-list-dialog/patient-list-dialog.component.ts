@@ -2,6 +2,13 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Patient } from 'src/app/type/patient.type';
 
+export interface PatientListDialogData {
+  title: string;
+  prompt: string;
+  buttonLabel: string;
+  patients: Patient[];
+}
+
 @Component({
   selector: 'app-patient-list-dialog',
   templateUrl: './patient-list-dialog.component.html',
@@ -9,18 +16,24 @@ import { Patient } from 'src/app/type/patient.type';
 })
 export class PatientListDialogComponent implements OnInit {
 
+  title: string = "";
+  prompt: string = "";
+  buttonLabel: string = "";
   displayedColumns: string[] = ["id", "name"];
   dataSource: Patient[] = [];
-  selectedPatient: Patient = new Patient();
-  selectedRow:number = -1;
+  selectedPatients: string[] = [];
+  selectedRows: number[] = [];
 
   constructor(
       public dialogRef: MatDialogRef<PatientListDialogComponent>,
-      @Inject(MAT_DIALOG_DATA) public data: any
+      @Inject(MAT_DIALOG_DATA) public data: PatientListDialogData
     ){ }
 
   ngOnInit(): void {
-    this.dataSource = this.data;
+    this.title = this.data.title;
+    this.prompt = this.data.prompt;
+    this.buttonLabel = this.data.buttonLabel;
+    this.dataSource = this.data.patients;
   }
 
   // Quits dialog without assigning patient to the student
@@ -28,11 +41,28 @@ export class PatientListDialogComponent implements OnInit {
     this.dialogRef.close();
   }
 
+  /**
+   * 
+   * @param row patient object passed by the row that was clicked
+   * @param index index of the row that was clicked
+   * @description Pushes 
+   */
   selectPatient(row: Patient, index: number): void {
-    // Information in clicked row gets stored in 'selectedPatient'
-    Object.assign(this.selectedPatient, row);
-    console.log(row)
-    // Stores clicked row number for highlighting
-    this.selectedRow = index
+    let pid = row.getId();
+
+    // If patient has been selected already, de-select it; otherwise, add 
+    // patient ID and index to arrays
+    if(this.selectedPatients.includes(pid)) {
+      this.selectedPatients = this.selectedPatients.filter((id) => id != pid)
+      this.selectedRows = this.selectedRows.filter((i) => i != index)
+    }
+    else {
+      this.selectedPatients.push(row.getId());
+      this.selectedRows.push(index);
+    }
+  }
+
+  isSelected(index: number) {
+    return this.selectedRows.includes(index);
   }
 }

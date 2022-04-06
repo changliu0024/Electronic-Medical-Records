@@ -11,6 +11,7 @@ import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
 import { VerifyPatientDialog } from 'src/app/shared/verify-patient-dialog/verify-patient-dialog.component';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { UserService } from 'src/app/services/user.service';
 
 export interface VerifyPatientDialogData {
   patientName: string;
@@ -49,14 +50,14 @@ export class MarTabComponent extends TabComponent implements OnInit {
   // if it is only Date. No idea why; maybe TypeScript issue?
   @Input() currentDate : string|number|Date = new Date();
   @Input() apts: Order[] = [];
-  @Input() userRole!: string;
   @Input() patientName: string = ""
   @Input() patientId: string = "";
 
   @ViewChild(DxSchedulerComponent, {static: false}) scheduler!: DxSchedulerComponent;
 
   constructor(public dialog: MatDialog,
-    private medService: MedicationService){
+    private medService: MedicationService,
+    private userSerivce: UserService){
     super();
   }
 
@@ -97,6 +98,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     this.aptsCopy = [];
     this.apts.forEach((apt) => {
       this.aptsCopy.push({
+        id: apt.id,
         medId: apt.medId,
         medName: apt.medName,
         dosage: apt.dosage,
@@ -179,9 +181,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
         // Set 'administered' to true for the specific appointment; since we can access the
         // appointment directly, we will just set administered to true.
         aptData.administered = true;
-        let actualApt = this.apts.find(apt => apt.medId == aptData.medId);
+        let actualApt = this.apts.find(apt => apt.id == aptData.id);
         if(actualApt) {
-          actualApt.administered = true;
+          actualApt.administerMed();
         }
 
         // Re-render the appointment to change color
@@ -254,7 +256,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userRole == "admin";
+    return this.userSerivce.getCurrentUserRole() == "admin";
   }
 
 }

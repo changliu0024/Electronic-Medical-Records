@@ -1,10 +1,10 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TableEvent } from 'src/app/type/table-action.enum';
 
 export interface ConfirmationDialogData {
   title: string;
   body: string;
+  list: string[];
 }
 
 @Component({
@@ -12,7 +12,12 @@ export interface ConfirmationDialogData {
   templateUrl: './confirmation-dialog.component.html',
   styleUrls: ['./confirmation-dialog.component.scss']
 })
+
 export class ConfirmationDialogComponent implements OnInit {
+
+  title: string = "";
+  body: string = "";
+  list: string[] = []
 
   constructor(
     public dialogRef: MatDialogRef<ConfirmationDialogComponent>,
@@ -20,6 +25,9 @@ export class ConfirmationDialogComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.title = this.data.title;
+    this.body = this.data.body;
+    this.list = this.data.list;
   }
 
 }

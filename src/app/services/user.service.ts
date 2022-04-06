@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
+import { getFirestore, collection, query, where, getDocs, doc, updateDoc, arrayUnion } from '@angular/fire/firestore'
 import { User } from '../type/user.type';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
+import { arrayRemove } from 'firebase/firestore';
 
 
 @Injectable({
@@ -13,14 +14,47 @@ import 'firebase/compat/functions';
 })
 export class UserService {
 
+  userCollection: string = "users"
+  currentUser: User = new User();
+
   constructor(private db: AngularFirestore) { }
+
+  setUser(id: string) {
+    this.db.collection(this.userCollection).doc(id).snapshotChanges().subscribe(
+      (action) => {
+        let obj = { id: action.payload.id, ...action.payload.data() as object };
+        Object.assign(this.currentUser, obj)
+      },
+      (err) => {
+        console.error("Error loading user", id, ":", err);
+      }
+    )
+  }
+
+  addPatientId(id: string) {
+    const updateRef = this.db.collection(this.userCollection).doc(this.currentUser?.getId());
+    updateRef.update({
+      patientIds: arrayUnion(id)
+    });
+  }
+
+  deletePatientId(id: string) {
+    const updateRef = this.db.collection(this.userCollection).doc(this.currentUser?.getId());
+    updateRef.update({
+      patientIds: arrayRemove(id)
+    })
+  }
 
   // Read
   getUser(id: string) {
     return this.db
-      .collection("users")
+      .collection(this.userCollection)
       .doc(id)
       .snapshotChanges();
+  }
+
+  getCurrentUserRole() {
+    return this.currentUser.role;
   }
 
   // Returns query snapshot of all "student" role user in the database

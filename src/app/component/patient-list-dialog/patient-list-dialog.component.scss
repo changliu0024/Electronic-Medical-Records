@@ -1,8 +1,12 @@
 .mat-row:hover{
-    background-color: #E8EAF6;
+    background-color: #eee;
     cursor: pointer;
 }
 
 .row-selected {
-    background-color: #879ceb;
+  background-color: #ccc;
+}
+
+.row-selected:hover {
+  background-color: #bbb;
 }

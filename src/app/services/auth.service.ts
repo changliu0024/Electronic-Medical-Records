@@ -15,6 +15,7 @@ import {
   UserCredential,
   browserLocalPersistence
 } from 'firebase/auth'
+import { UserService } from './user.service';
 
 
 @Injectable({
@@ -31,13 +32,15 @@ export class AuthService {
   // store the URL so we can redirect after logging in
   redirectUrl: string | null = null;
 
-  constructor(private router: Router, private db: AngularFirestore) { 
+  constructor(private router: Router, private db: AngularFirestore, private userService: UserService) { 
     this.isLoggedIn = false;
   }
 
   // TODO: modify login() so it's dynamic with Firebase, etc.
   login(email: string, password: string) {
     const auth = getAuth();
+
+    // Don't use this??
     const result = signInWithEmailAndPassword(auth, email, password);
 
     // // Set firebase to remember auth until browser close
@@ -48,6 +51,7 @@ export class AuthService {
 
     result.then((value: UserCredential) => {
       this.isLoggedIn = true;
+      this.userService.setUser(value.user.uid);
 
       // If this is user's first sign-in, route to change-password component.
       // Otherwise, route to their patient list.

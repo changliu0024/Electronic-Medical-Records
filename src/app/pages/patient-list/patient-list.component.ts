@@ -7,10 +7,12 @@ import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
-import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
+import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
+import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
+import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-patient-list',
@@ -43,10 +45,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
   importedPatientHistory: string[] = [];
 
   constructor(private router: Router,
-              private userService: UserService, 
+              userService: UserService, 
               private patientService: PatientService,
               private dialog: MatDialog) { 
-    super();
+    super(userService);
   }
 
   ngOnInit(): void {
@@ -62,6 +64,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
         this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
       }
     })
+  }
+
+  onActionClick(event: any) {
+    console.log(event)
   }
 
   // For accessing template patient data
@@ -92,6 +98,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
     // Get each patient that the user has
     if (this.currentUser.patientIds.length > 0) {
+      this.startLoading();
+      this.patients = [];
       this.getPatients();
     }
     else {
@@ -180,6 +188,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
       // TODO: make this a dialog box
     }
   }
+
   openUploadPatientHistoryDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
@@ -190,6 +199,43 @@ export class PatientListComponent extends PageComponent implements OnInit {
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((result: string) => {
       this.createPatientHistory(result);
+    })
+  }
+
+  openDeletePatientsDialog() {
+    // Open the dialog to select patients to delete
+    const deletePatientsDialogRef = this.dialog.open(PatientListDialogComponent, {
+      width: '500px',
+      data: {
+        title: "Delete Patients", 
+        prompt: "Select patients you wish to delete:",
+        buttonLabel: "Delete Patients",
+        patients: this.patients}
+    });
+
+    // If the user selected patients to delete, open a dialog to confirm deletion
+    deletePatientsDialogRef.afterClosed().subscribe((patientIds: string[]) => {
+      if(patientIds && patientIds.length > 0) {
+        const confirmDeleteDialogRef = this.dialog.open(ConfirmationDialogComponent, {
+          width: '400px',
+          data: { 
+            title: "Delete Patients", 
+            body: "Are you sure you want to delete the following patients?",
+            list: patientIds
+          }
+        })
+
+        // If user confirms they want to delete patients, delete patients from database
+        //  and the user's patientId array
+        confirmDeleteDialogRef.afterClosed().subscribe((deletePatients: boolean) => {
+          if(deletePatients) {
+            patientIds.forEach((id) => {
+              this.userService.deletePatientId(id);
+              this.patientService.deletePatient(id);
+            })
+          }
+        })
+      }
     })
   }
 }

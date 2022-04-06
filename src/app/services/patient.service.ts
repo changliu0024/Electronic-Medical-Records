@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from '@angular/fire/firestore'
+import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore'
 import { Patient } from '../type/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
-import { deleteDoc } from 'firebase/firestore';
+import { arrayUnion, deleteDoc } from 'firebase/firestore';
 
 @Injectable({
   providedIn: 'root'
@@ -22,14 +22,13 @@ export class PatientService {
   }
 
   // Create
-  createPatient(patient: Patient, img?: File) {
+  createPatient(patient: Patient, img?: File, fn?: () => void) {
     // Convert Patient object to a JSON object
     let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
-
     if(img) {
       patient.setProfilePicName(img.name);
       const storage = getStorage();
-      const storageRef = ref(storage, patient.profilePicName);
+      const storageRef = ref(storage, patient.getProfilePicURL());
 
       uploadBytes(storageRef, img)
         .then((snapshot) => {
@@ -43,11 +42,22 @@ export class PatientService {
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
     this.db.collection('patients')
-      .doc(patient.id)
+      .doc(patient.getId())
       .set(obj)
+      .then(fn)
       .catch(e => {
         console.log(e);
     });
+  }
+
+  // Delete
+  async deletePatient(id: string) {
+    this.db.collection('patients')
+      .doc(id)
+      .delete()
+      .catch((err) => {
+        console.log("Error deleting patient:", err);
+      })
   }
 
   createStudentPatient(patient: Patient) {
@@ -75,6 +85,14 @@ export class PatientService {
     } catch (e) {
       console.log(e);
     }
+  }
+
+  // Update
+  updateField(id: string, field: string, data: any) {
+    const updateRef = this.db.collection("patients").doc(id);
+    updateRef.update({
+      [field]: arrayUnion(data)
+    })
   }
 
   // Check both student id and patient id and returns querySnapshot of document that fits condition

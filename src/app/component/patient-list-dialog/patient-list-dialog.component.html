@@ -1,6 +1,6 @@
-<h1 mat-dialog-title>List of Patients</h1>
+<h1 mat-dialog-title>{{title}}</h1>
 <div mat-dialog-content>
-  <p>Which patient would you like to assign to students?</p>
+  <p>{{prompt}}</p>
 
     <mat-table #table [dataSource]="dataSource">
   
@@ -9,7 +9,7 @@
   
       <!-- Position Column -->
       <ng-container matColumnDef="id">
-        <mat-header-cell *matHeaderCellDef> No. </mat-header-cell>
+        <mat-header-cell *matHeaderCellDef> MRN </mat-header-cell>
         <mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
       </ng-container>
   
@@ -23,12 +23,12 @@
       <mat-row 
         *matRowDef="let row; columns: displayedColumns; let i = index" 
         (click)="selectPatient(row, i)" 
-        [ngClass] = "{'row-selected': i === selectedRow}">
+        [ngClass] = "{'row-selected': isSelected(i)}">
       </mat-row>
     </mat-table>
 
 </div>
 <div mat-dialog-actions>
-  <button mat-button (click)="onNoClick()">No Thanks</button>
-  <button mat-button [mat-dialog-close]="selectedPatient" cdkFocusInitial>Ok</button>
+  <button mat-button (click)="onNoClick()">Close</button>
+  <button mat-button [mat-dialog-close]="selectedPatients" cdkFocusInitial>{{buttonLabel}}</button>
 </div>

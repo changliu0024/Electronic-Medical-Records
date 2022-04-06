@@ -8,7 +8,9 @@
   </mat-form-field>
 </div>
 
-<div 
+<div
   echarts 
+  *ngIf="hasData"
   [options]="options"
-  class="vitals-chart"></div>
+  class="vitals-chart">
+</div>

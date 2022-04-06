@@ -6,7 +6,7 @@ import { FormOption } from 'src/app/type/form-option.type';
 @Component({
   selector: 'app-musculoskeletal-form',
   templateUrl: './musculoskeletal-form.component.html',
-  styleUrls: ['./musculoskeletal-form.component.scss']
+  styleUrls: ['./musculoskeletal-form.component.scss', '../assessments-tab.component.scss']
 })
 export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
 
