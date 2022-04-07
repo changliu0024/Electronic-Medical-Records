@@ -7,7 +7,7 @@ import { Medication } from 'src/app/type/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
-
+import { OrderEditDialogData } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
 
 @Component({
   selector: 'app-order-form',
@@ -16,18 +16,7 @@ import {map, startWith} from 'rxjs/operators';
 })
 export class OrderFormComponent implements OnInit {
 
-  @Input() order?: {
-    medId: string, 
-    medName: string, 
-    dosage: string,
-    order: string,
-    signature: string,
-    startDate: Date,
-    endDate: Date,
-    verified: boolean,
-    administered: boolean,
-    dateCreated: Timestamp
-  };
+  @Input() order?: OrderEditDialogData;
 
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
@@ -37,9 +26,9 @@ export class OrderFormComponent implements OnInit {
     medication: ['', Validators.required],
     route: ['', Validators.required],
     dosage: ['', Validators.required],
+    quantity: ['', [Validators.required, Validators.min(0)]],
     startDate: ['', Validators.required],
-    endDate: ['', Validators.required],
-    order: ['', Validators.required],
+    order: [''],
     signature: ['', Validators.required]
   });
 
@@ -62,6 +51,7 @@ export class OrderFormComponent implements OnInit {
     );
     // --- end autcomplete tutorial ---
 
+    // For pre-filling form in OrderEditDialogComponent
     if(this.isPrefilled) {
       let start = this.order?.startDate.toLocaleDateString("en-CA", {
         year: 'numeric',
@@ -75,24 +65,13 @@ export class OrderFormComponent implements OnInit {
       .slice(1)                 // ["2022-02-26", "19:23"]
       .join("T");               // "2022-02-26T19:23"
 
-      let end = this.order?.endDate.toLocaleDateString("en-CA", {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        weekday:"long",
-        hour: '2-digit', 
-        hour12: false, 
-        minute:'2-digit'})     
-      .split(", ")
-      .slice(1)
-      .join("T");
-
       this.providerOrderForm.setValue({
         medication: this.order?.medName + " (" + this.order?.medId + ")",
+        route: this.order?.route,
         dosage: this.order?.dosage,
         startDate: start,
-        endDate: end,
         order: this.order?.order,
+        quantity: this.order?.quantity,
         signature: this.order?.signature
       })
     }
@@ -119,17 +98,23 @@ export class OrderFormComponent implements OnInit {
     let medId = medInfo.pop().replace(/[\(\)]+/g, "");
     let medName = medInfo.join(" ");
 
+    // Get times for start date and end date
+    let startDate = new Date(this.providerOrderForm.value.startDate);
+    let endDate = new Date(this.providerOrderForm.value.startDate);
+    endDate.setTime( endDate.getTime() + (60*60*1000) );
+
     let newOrder = new Order(
       "" + Date.now(),
       medId,
       medName,
       this.providerOrderForm.value.route,
       this.providerOrderForm.value.dosage,
+      this.providerOrderForm.value.quantity,
+      0,
       this.providerOrderForm.value.order,
       this.providerOrderForm.value.signature,
-      Timestamp.fromDate(new Date(this.providerOrderForm.value.startDate)),
-      Timestamp.fromDate(new Date(this.providerOrderForm.value.endDate)),
-      true, 
+      Timestamp.fromDate(startDate),
+      Timestamp.fromDate(endDate),
       false);
 
     this.providerOrderForm.reset();
@@ -145,7 +130,11 @@ export class OrderFormComponent implements OnInit {
       let medIndex = this.medications.findIndex(med => med.name.trim() == name.trim())
       let med = this.medications[medIndex] as Medication
       if(med) {
-        return med.getRoutes();
+        let routes = med.getRoutes();
+        if(routes.length == 1) {
+          this.providerOrderForm.controls.route.setValue(routes[0]);
+        }
+        return routes;
       }
     }
     return []

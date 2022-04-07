@@ -2,17 +2,13 @@
 
 <div mat-dialog-content class="content">
   <app-order-form
-    [order]="data.order"
+    [order]="data"
   ></app-order-form>
 </div>
 
 <div mat-dialog-actions>
   <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
-
-  <!-- Add/edit medication -->
-  <!-- <button mat-button type="submit" 
-  (click)="onSubmit()"> -->
-  <button mat-button type="submit">
+  <button mat-button type="submit" (click)="onSubmit()">
     Update Order
   </button>
 </div>

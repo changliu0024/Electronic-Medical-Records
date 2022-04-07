@@ -15,10 +15,14 @@ form {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+mat-form-field {
+  margin-right: 1rem;
 }
 
 #med-input {
-  margin-right: 10px;
   flex: 2;
 }
 
@@ -30,7 +34,6 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  // padding-right: 3rem;
 }
 
 .submit-btn-container {
@@ -46,5 +49,4 @@ textarea {
 
 .date-input {
   flex: 2;
-  margin-left: 10px;
 }

@@ -1,38 +1,16 @@
-import { Component, Inject, Input, OnInit, SimpleChange, ViewChild, ɵɵsetComponentScope } from '@angular/core';
-import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import {MatDialog} from '@angular/material/dialog';
 import { DxSchedulerModule, DxSchedulerComponent, 
   DxTemplateModule, DxAutocompleteModule } from 'devextreme-angular';
-import { serverTimestamp, Timestamp } from 'firebase/firestore';
-
+import { Timestamp } from 'firebase/firestore';
+import { AdministerMedDialogComponent } from 'src/app/shared/administer-med-dialog/administer-med-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Order } from 'src/app/type/appointment.type';
 import { Medication } from 'src/app/type/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
-import { VerifyPatientDialog } from 'src/app/shared/verify-patient-dialog/verify-patient-dialog.component';
-import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+
 import { UserService } from 'src/app/services/user.service';
-
-export interface VerifyPatientDialogData {
-  patientName: string;
-  patientId: string;
-  medId: string; 
-}
-
-export interface MarAdminDialogData {
-  order: {
-    medId: string, 
-    medName: string, 
-    dosage: string,
-    order: string,
-    signature: string,
-    startDate: Date,
-    endDate: Date,
-    verified: boolean,
-    administered: boolean,
-    dateCreated: Timestamp
-  }; 
-}
 
 @Component({
   selector: 'app-mar-tab',
@@ -40,6 +18,10 @@ export interface MarAdminDialogData {
   styleUrls: ['./mar-tab.component.scss'],
 })
 export class MarTabComponent extends TabComponent implements OnInit {
+  isVerified: boolean;
+  wristbandId: string = "";
+  error: string = "";
+
   showCurrentTimeIndicator : boolean = true;
   shadeUntilCurrentTime : boolean = true;
 
@@ -59,6 +41,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     private medService: MedicationService,
     private userSerivce: UserService){
     super();
+    this.isVerified = this.userSerivce.getCurrentUserRole() == "admin";
   }
 
   // Get medications that will be used in the "Create Appointment" dialog
@@ -70,7 +53,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
         Object.assign(med, obj)
         return med;
       })
-    })
+    });
 
     this.copyApts();
 
@@ -83,8 +66,17 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * Repaints the dx-scheduler so that the appointments render correctly.
    */
   refresh() {
-    this.copyApts();
-    this.scheduler.instance.repaint();
+    if(this.isVerified) {
+      this.copyApts();
+      this.scheduler.instance.repaint();
+    }
+  }
+
+  verify() {
+    this.isVerified = this.patientId == this.wristbandId;
+    if(!this.isVerified) {
+      alert("Wristband ID does not match patient ID!")
+    }
   }
 
   /**
@@ -101,17 +93,16 @@ export class MarTabComponent extends TabComponent implements OnInit {
         id: apt.id,
         medId: apt.medId,
         medName: apt.medName,
+        route: apt.route,
         dosage: apt.dosage,
+        quantity: apt.quantity,
+        quantityGiven: apt.quantityGiven,
         order: apt.order,
         signature: apt.signature,
         startDate: new Date(apt.startDate.seconds * 1000),
-        // startDate: apt.startDate.toDate(),
         endDate: new Date(apt.endDate.seconds * 1000),
-        // endDate: apt.endDate.toDate(),
-        verified: apt.verified,
         administered: apt.administered,
         dateCreated: new Date(apt.dateCreated.seconds * 1000),
-        // dateCreated: apt.dateCreated.toDate(),
       })
     })
   }
@@ -130,35 +121,32 @@ export class MarTabComponent extends TabComponent implements OnInit {
     event.appointmentElement.style.backgroundColor = this.getBackgroundColor(event.appointmentData);  
   }
 
-  overrideDefaultAdminPopup(aptEvent: any) {
-    let apt = aptEvent.appointmentData as Order;
-
-    if (apt) {
-      // Cancel the default popup that dx-scheduler creates
-      aptEvent.cancel = true
-    }
-  }
-
   /**
-   * overrideDefaultStudentPopup
+   * overrideDefaultPopup
    * 
    * @param aptEvent object containing information about the appointment clicked on the dx-scheduler
    * 
-   * Called if the current user is a student.
    * Cancels the default dx-scheduler popup and instead opens the VerifyPatientDialog component,
    * if the appointment has not yet been administered.
    */
-  overrideDefaultStudentPopup(aptEvent: any) {
+  overrideDefaultPopup(aptEvent: any) {
     let apt = aptEvent.appointmentData as Order;
 
     if(apt) {  
       // Cancel the default popup that dx-scheduler creates
       aptEvent.cancel = true;
       
-      // Open custom dialog if med hasn't been administered yet
-      if(!apt.administered) {
-        this.openVerifyDialog(aptEvent, this.patientName, this.patientId, apt.medId)
-      }
+      // TODO: check with nursing profs if clickable after max qty administered
+      // if(!apt.administered) {
+      // let med = new Order();
+      // Object.assign(med, apt)
+      // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
+      // }
+
+      // Open custom dialog regardless of whether med has/hasn't been administered
+      let med = new Order();
+      Object.assign(med, apt)
+      this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
     }
   }
 
@@ -167,31 +155,40 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @param aptEvent object containing information about the appointment clicked on the dx-scheduler
    * @param patientName Name of the current patient
    * @param patientId ID of the current patient
-   * @param medId ID of the medication that is to be administered
+   * @param med order object that is to be administered
    */
-  openVerifyDialog(aptEvent: any, patientName: string, patientId: string, medId: string): void {
+  openVerifyDialog(aptEvent: any, patientName: string, patientId: string, med: Order): void {
     let aptData = aptEvent.appointmentData;
-    const dialogRef = this.dialog.open(VerifyPatientDialog, {
-      width: '400px',
-      data: {patientName: patientName, patientId: patientId, medId: medId},
+    const dialogRef = this.dialog.open(AdministerMedDialogComponent, {
+      width: '50%',
+      data: {patientName: patientName, patientId: patientId, med: med},
+      disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((administered: boolean) => {
-      if(administered) {
-        // Set 'administered' to true for the specific appointment; since we can access the
-        // appointment directly, we will just set administered to true.
-        aptData.administered = true;
-        let actualApt = this.apts.find(apt => apt.id == aptData.id);
-        if(actualApt) {
-          actualApt.administerMed();
+    dialogRef.afterClosed().subscribe((order: Order) => {
+      // Set 'administered' to true/false for the specific appointment; since we can access the
+      // appointment directly, we will just set administered to true.
+      aptData.administered = order.isAdministered()
+      let actualApt = this.apts.find(apt => apt.id == aptData.id);
+      // If appointment has been administered, set the actual appointment to be administered
+      if(actualApt) {
+        if(order.isAdministered()) {
+          actualApt.administered = true;
         }
+        // Update local appointment data
+        aptData.quantity = order.quantity;
+        aptData.quantityGiven = order.quantityGiven;
 
-        // Re-render the appointment to change color
-        this.renderAppointment(aptEvent);
-
-        // Update appointments in Firebase
-        this.updateMar();
+        // Update appointment data to send to backend
+        actualApt.quantity = order.quantity;
+        actualApt.quantityGiven = order.quantityGiven;
       }
+
+      // Re-render the appointment to change color
+      this.renderAppointment(aptEvent);
+
+      // Update appointments in Firebase
+      this.updateMar();
     });
   }
 
@@ -233,21 +230,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
       return "#999999"
     }
     return "#3F51B5"
-  }
-
-  toOrder(aptData: any) {
-    return new Order(
-      aptData.medId,
-      aptData.medName,
-      aptData.dosage,
-      aptData.order,
-      aptData.signature,
-      aptData.startDate,
-      aptData.endDate,
-      aptData.verified,
-      aptData.administered,
-      aptData.dateCreated
-    )
   }
 
   /**
