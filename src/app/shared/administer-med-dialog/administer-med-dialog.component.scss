@@ -1,0 +1,30 @@
+.dialog-title {
+  text-align: center;
+}
+
+.dialog-content {
+  justify-content: center;
+  text-align: center;
+}
+
+.med-info {
+  text-align: left;
+}
+
+.administer-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.administer-content {
+  width: 50%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.error-msg {
+  color: red;
+}

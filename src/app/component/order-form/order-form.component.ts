@@ -8,7 +8,6 @@ import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
 
-
 @Component({
   selector: 'app-order-form',
   templateUrl: './order-form.component.html',
@@ -16,18 +15,7 @@ import {map, startWith} from 'rxjs/operators';
 })
 export class OrderFormComponent implements OnInit {
 
-  @Input() order?: {
-    medId: string, 
-    medName: string, 
-    dosage: string,
-    order: string,
-    signature: string,
-    startDate: Date,
-    endDate: Date,
-    verified: boolean,
-    administered: boolean,
-    dateCreated: Timestamp
-  };
+  @Input() order?: Order;
 
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
@@ -37,9 +25,9 @@ export class OrderFormComponent implements OnInit {
     medication: ['', Validators.required],
     route: ['', Validators.required],
     dosage: ['', Validators.required],
+    quantity: ['', [Validators.required, Validators.min(0)]],
     startDate: ['', Validators.required],
-    endDate: ['', Validators.required],
-    order: ['', Validators.required],
+    order: [''],
     signature: ['', Validators.required]
   });
 
@@ -62,8 +50,10 @@ export class OrderFormComponent implements OnInit {
     );
     // --- end autcomplete tutorial ---
 
-    if(this.isPrefilled) {
-      let start = this.order?.startDate.toLocaleDateString("en-CA", {
+    // For pre-filling form in OrderEditDialogComponent
+    if(this.isPrefilled && this.order) {
+      let date = this.order?.startDate.toDate()
+      let start = date?.toLocaleDateString("en-CA", {
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
@@ -75,24 +65,13 @@ export class OrderFormComponent implements OnInit {
       .slice(1)                 // ["2022-02-26", "19:23"]
       .join("T");               // "2022-02-26T19:23"
 
-      let end = this.order?.endDate.toLocaleDateString("en-CA", {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        weekday:"long",
-        hour: '2-digit', 
-        hour12: false, 
-        minute:'2-digit'})     
-      .split(", ")
-      .slice(1)
-      .join("T");
-
       this.providerOrderForm.setValue({
         medication: this.order?.medName + " (" + this.order?.medId + ")",
+        route: this.order?.route,
         dosage: this.order?.dosage,
         startDate: start,
-        endDate: end,
         order: this.order?.order,
+        quantity: this.order?.quantity,
         signature: this.order?.signature
       })
     }
@@ -112,26 +91,53 @@ export class OrderFormComponent implements OnInit {
 
   @Output() newOrderEvent = new EventEmitter<Order>();
 
-  addNewOrder() {
+  public getOrderFromForm() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
     let medInfo = this.providerOrderForm.controls.medication.value.split(" ")
     let medId = medInfo.pop().replace(/[\(\)]+/g, "");
     let medName = medInfo.join(" ");
 
-    let newOrder = new Order(
-      "" + Date.now(),
+    // Get times for start date and end date
+    let startDate = new Date(this.providerOrderForm.value.startDate);
+    let endDate = new Date(this.providerOrderForm.value.startDate);
+    endDate.setTime( endDate.getTime() + (60*60*1000) );
+
+
+    // Create variables to use to store pre-filled or default data
+    let id, quantityGiven, administered, dateCreated;
+    // Set variable values based on whether form is pre-filled or not
+    if(this.isPrefilled && this.order) {
+      id = this.order.id;
+      quantityGiven = this.order.quantityGiven;
+      administered = this.order.administered;
+      dateCreated = this.order.dateCreated;
+    }
+    else {
+      id = "" + Date.now();
+      quantityGiven = 0;
+      administered = false;
+      dateCreated = Timestamp.now();
+    }
+
+    return new Order(
+      id,
       medId,
       medName,
       this.providerOrderForm.value.route,
       this.providerOrderForm.value.dosage,
+      this.providerOrderForm.value.quantity,
+      quantityGiven,
       this.providerOrderForm.value.order,
       this.providerOrderForm.value.signature,
-      Timestamp.fromDate(new Date(this.providerOrderForm.value.startDate)),
-      Timestamp.fromDate(new Date(this.providerOrderForm.value.endDate)),
-      true, 
-      false);
+      Timestamp.fromDate(startDate),
+      Timestamp.fromDate(endDate),
+      administered,
+      dateCreated);
+  }
 
+  addNewOrder() {
+    let newOrder = this.getOrderFromForm();
     this.providerOrderForm.reset();
 
     // Emit the new provider order to provider-charts-tab, which calls addOrder(newOrder)
@@ -145,7 +151,11 @@ export class OrderFormComponent implements OnInit {
       let medIndex = this.medications.findIndex(med => med.name.trim() == name.trim())
       let med = this.medications[medIndex] as Medication
       if(med) {
-        return med.getRoutes();
+        let routes = med.getRoutes();
+        if(routes.length == 1) {
+          this.providerOrderForm.controls.route.setValue(routes[0]);
+        }
+        return routes;
       }
     }
     return []
