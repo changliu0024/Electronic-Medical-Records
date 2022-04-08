@@ -12,7 +12,7 @@ export interface AdministerMedDialogData {
 @Component({
   selector: 'app-administer-med-dialog',
   templateUrl: './administer-med-dialog.component.html',
-  styleUrls: ['./verify-patient-dialog.component.scss']
+  styleUrls: ['./administer-med-dialog.component.scss']
 })
 export class AdministerMedDialogComponent implements OnInit {
 

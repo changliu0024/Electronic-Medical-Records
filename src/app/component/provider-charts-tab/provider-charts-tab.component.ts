@@ -121,8 +121,12 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((order: Order) => {
-      console.log(order)
+    dialogRef.afterClosed().subscribe((newOrder: Order) => {
+      if(newOrder) {
+        let indexToRemove = this.providerOrders.findIndex(o => o.id == order.id)
+        this.providerOrders.splice(indexToRemove, 1, newOrder)
+        this.updateProviderOrders();
+      }
     })
   }
 

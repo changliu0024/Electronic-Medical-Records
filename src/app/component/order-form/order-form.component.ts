@@ -7,7 +7,6 @@ import { Medication } from 'src/app/type/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
-import { OrderEditDialogData } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
 
 @Component({
   selector: 'app-order-form',
@@ -16,7 +15,7 @@ import { OrderEditDialogData } from 'src/app/shared/order-edit-dialog/order-edit
 })
 export class OrderFormComponent implements OnInit {
 
-  @Input() order?: OrderEditDialogData;
+  @Input() order?: Order;
 
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
@@ -52,8 +51,9 @@ export class OrderFormComponent implements OnInit {
     // --- end autcomplete tutorial ---
 
     // For pre-filling form in OrderEditDialogComponent
-    if(this.isPrefilled) {
-      let start = this.order?.startDate.toLocaleDateString("en-CA", {
+    if(this.isPrefilled && this.order) {
+      let date = this.order?.startDate.toDate()
+      let start = date?.toLocaleDateString("en-CA", {
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
@@ -91,7 +91,7 @@ export class OrderFormComponent implements OnInit {
 
   @Output() newOrderEvent = new EventEmitter<Order>();
 
-  addNewOrder() {
+  public getOrderFromForm() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
     let medInfo = this.providerOrderForm.controls.medication.value.split(" ")
@@ -103,20 +103,41 @@ export class OrderFormComponent implements OnInit {
     let endDate = new Date(this.providerOrderForm.value.startDate);
     endDate.setTime( endDate.getTime() + (60*60*1000) );
 
-    let newOrder = new Order(
-      "" + Date.now(),
+
+    // Create variables to use to store pre-filled or default data
+    let id, quantityGiven, administered, dateCreated;
+    // Set variable values based on whether form is pre-filled or not
+    if(this.isPrefilled && this.order) {
+      id = this.order.id;
+      quantityGiven = this.order.quantityGiven;
+      administered = this.order.administered;
+      dateCreated = this.order.dateCreated;
+    }
+    else {
+      id = "" + Date.now();
+      quantityGiven = 0;
+      administered = false;
+      dateCreated = Timestamp.now();
+    }
+
+    return new Order(
+      id,
       medId,
       medName,
       this.providerOrderForm.value.route,
       this.providerOrderForm.value.dosage,
       this.providerOrderForm.value.quantity,
-      0,
+      quantityGiven,
       this.providerOrderForm.value.order,
       this.providerOrderForm.value.signature,
       Timestamp.fromDate(startDate),
       Timestamp.fromDate(endDate),
-      false);
+      administered,
+      dateCreated);
+  }
 
+  addNewOrder() {
+    let newOrder = this.getOrderFromForm();
     this.providerOrderForm.reset();
 
     // Emit the new provider order to provider-charts-tab, which calls addOrder(newOrder)
