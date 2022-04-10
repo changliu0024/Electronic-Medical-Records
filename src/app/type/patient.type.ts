@@ -215,11 +215,12 @@ export class Patient {
         providerOrder.medName,
         providerOrder.route,
         providerOrder.dosage,
+        providerOrder.quantity,
+        providerOrder.quantityGiven,
         providerOrder.order,
         providerOrder.signature,
         providerOrder.startDate,
         providerOrder.endDate,
-        providerOrder.verified,
         providerOrder.administered,
         providerOrder.dateCreated);
     })

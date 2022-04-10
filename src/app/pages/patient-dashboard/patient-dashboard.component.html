@@ -29,7 +29,10 @@
           (click)="toggleSnapshot()">
           <mat-icon>keyboard_arrow_left</mat-icon>
         </button>
-        <button mat-button *ngIf="isAdmin" class="qr-btn" (click)="downloadQR()">Get QR Code</button>
+        <button mat-mini-fab *ngIf="isAdmin" class="qr-btn" (click)="downloadQR()"
+        aria-label="Download QR code">
+          <span class="material-icons">qr_code</span>
+        </button>
       </div>
 
       <!-- Patient snapshot panel header -->

@@ -10,6 +10,8 @@ import { Timestamp } from 'firebase/firestore';
 import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { Patient } from 'src/app/type/patient.type';
 import { UserService } from 'src/app/services/user.service';
+import { MatDialog } from '@angular/material/dialog';
+import { OrderEditDialog } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -20,14 +22,14 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   // Provider order table configurations
   columns: TableColumn[] = [
-    new TableColumn("Day/Time", "date",
-      (element: Order) => {
-        return new Date(element.dateCreated.seconds * 1000).toLocaleString()
-      }),
     new TableColumn("Medication", "medName",
       (element: Order) => element.medName),
     new TableColumn("Dosage", "dosage",
       (element: Order) => element.dosage),
+    new TableColumn("Quantity", "quantity",
+      (element: Order) => element.quantity),
+    new TableColumn("Quantity Given", "quantityGiven",
+      (element: Order) => element.quantityGiven),
     new TableColumn("Route", "route",
       (element: Order) => element.route),
     new TableColumn("Order", "order",
@@ -66,8 +68,17 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
-  constructor(private userService: UserService) {
+  constructor(private userService: UserService,
+    public dialog: MatDialog) {
     super();
+    if(this.userService.getCurrentUserRole() == "admin") {
+      this.columns.push(
+        new TableColumn("Day/Time", "date",
+        (element: Order) => {
+          return new Date(element.dateCreated.seconds * 1000).toLocaleString()
+        })
+      )
+    }
   }
 
   ngOnChanges(): void {
@@ -85,23 +96,9 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     this.stopLoading();
   }
 
-  addOrder(order: Order) {
-    this.providerOrders.push(order);
-    this.updateProviderOrders()
-  }
-
-  editOrder() {
-    console.log("Edit")
-  }
-
-  addNote(note: ProgressNotes) {
-    this.progressNotes.push(note);
-    this.updateProgressNotes();
-  }
-
   onActionClick(event: TableEvent) {
     if (event.action.name == ActionName.Edit) {
-      // TODO: implement dialog to edit
+      this.editOrder(event.data as Order);
     }
     else if (event.action.name == ActionName.Delete) {
       this.providerOrders = this.providerOrders.filter((order) => {
@@ -110,6 +107,32 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     }
 
     this.updateProviderOrders();
+  }
+
+  addOrder(order: Order) {
+    this.providerOrders.push(order);
+    this.updateProviderOrders()
+  }
+
+  editOrder(order: Order) {
+    const dialogRef = this.dialog.open(OrderEditDialog, {
+      width: '50%',
+      data: order,
+      disableClose: true,
+    });
+
+    dialogRef.afterClosed().subscribe((newOrder: Order) => {
+      if(newOrder) {
+        let indexToRemove = this.providerOrders.findIndex(o => o.id == order.id)
+        this.providerOrders.splice(indexToRemove, 1, newOrder)
+        this.updateProviderOrders();
+      }
+    })
+  }
+
+  addNote(note: ProgressNotes) {
+    this.progressNotes.push(note);
+    this.updateProgressNotes();
   }
 
   updateProviderOrders(): void {

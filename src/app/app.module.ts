@@ -88,8 +88,8 @@ import { ChangePasswordComponent } from './pages/change-password/change-password
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { StudentListComponent } from './pages/student-list/student-list.component';
 import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
-import { VerifyPatientDialog } from './shared/verify-patient-dialog/verify-patient-dialog.component';
-import { MarAdminDialogComponent } from './shared/mar-admin-dialog/mar-admin-dialog.component';
+import { AdministerMedDialogComponent } from './shared/administer-med-dialog/administer-med-dialog.component';
+import { OrderEditDialog } from './shared/order-edit-dialog/order-edit-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 import { PsychosocialFormComponent } from './component/assessments-tab/psychosocial-form/psychosocial-form.component';
 import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
@@ -190,8 +190,8 @@ initializeApp(firebaseConfig);
     StudentPatientSelectDialogComponent,
     StudentListComponent,
     PatientHistoryFormComponent,
-    VerifyPatientDialog,
-    MarAdminDialogComponent,
+    AdministerMedDialogComponent,
+    OrderEditDialog,
     ConfirmationDialogComponent,
     PsychosocialFormComponent,
     IntegumentaryFormComponent,

@@ -6,6 +6,18 @@
   height: 75vh;
   width: auto;
 }
+
+.verification-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.mrn-input {
+  margin-top: 2rem;
+}
+
 table {
   width: 100%;
 }

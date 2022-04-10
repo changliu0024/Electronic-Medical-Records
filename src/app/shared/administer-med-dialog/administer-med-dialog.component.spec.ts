@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VerifyPatientDialogComponent } from './verify-patient-dialog.component';
+import { AdministerMedDialogComponent } from './administer-med-dialog.component';
 
 describe('VerifyPatientDialogComponent', () => {
-  let component: VerifyPatientDialogComponent;
-  let fixture: ComponentFixture<VerifyPatientDialogComponent>;
+  let component: AdministerMedDialogComponent;
+  let fixture: ComponentFixture<AdministerMedDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VerifyPatientDialogComponent ]
+      declarations: [ AdministerMedDialogComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(VerifyPatientDialogComponent);
+    fixture = TestBed.createComponent(AdministerMedDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

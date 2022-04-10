@@ -7,8 +7,19 @@
     [value]="value">
   </mat-progress-spinner>
 
+  <div *ngIf="!isVerified" class="verification-container">
+    <mat-form-field class="mrn-input" appearance="fill" autofocus>
+      <mat-label>Patient MRN</mat-label>
+      <input matInput type="text" [(ngModel)]="wristbandId" name="wristbandId" cdkFocusInitial>
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="verify()">
+      Verify Patient
+    </button>
+    <p *ngIf="error && (error != '')" class="error-msg">{{error}}</p>
+  </div>
+
   <!-- for student views -->
-  <dx-scheduler *ngIf="!isAdmin && !isLoading" id="scheduler"
+  <dx-scheduler *ngIf="isVerified && !isLoading" id="scheduler"
     [dataSource]="aptsCopy"
     textExpr="medName"
     allDayExpr="dayLong"
@@ -18,8 +29,8 @@
     currentView="week"
     [showCurrentTimeIndicator]="showCurrentTimeIndicator"
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
-    (onAppointmentClick)="overrideDefaultStudentPopup($event)"
-    (onAppointmentDblClick)="overrideDefaultStudentPopup($event)"
+    (onAppointmentClick)="overrideDefaultPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultPopup($event)"
     (onAppointmentRendered)="renderAppointment($event)"
   >
     <!-- Configuration goes here -->
@@ -30,32 +41,6 @@
       [allowUpdating]="false"
       [allowResizing]="false"
       [allowDragging]="false"
-    ></dxo-editing>
-  </dx-scheduler>
-
-  <!-- admin view -->
-  <dx-scheduler *ngIf="isAdmin && !isLoading" id="scheduler"
-    [dataSource]="aptsCopy"
-    textExpr="medName"
-    allDayExpr="dayLong"
-    recurrenceRuleExpr="recurrence"
-    [startDayHour]="7"
-    [(currentDate)]="currentDate"
-    currentView="week"
-    [showCurrentTimeIndicator]="showCurrentTimeIndicator"
-    [shadeUntilCurrentTime]="shadeUntilCurrentTime"
-    (onAppointmentClick)="overrideDefaultAdminPopup($event)"
-    (onAppointmentDblClick)="overrideDefaultAdminPopup($event)"
-    (onAppointmentRendered)="renderAppointment($event)"
-  >
-    <!-- Configuration goes here -->
-    <dxo-editing
-        #editingOptions
-        [allowAdding]="false"
-        [allowDeleting]="false"
-        [allowUpdating]="false"
-        [allowResizing]="false"
-        [allowDragging]="false"
     ></dxo-editing>
   </dx-scheduler>
 </div>

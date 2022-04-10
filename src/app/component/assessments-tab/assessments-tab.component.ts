@@ -170,6 +170,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
    
     this.assessments = ([] as any[]).concat(this.assessments);
     this.updatePatient("assessments", this.assessments);
+
+    alert("Assessment submitted!")
   }
 
 
