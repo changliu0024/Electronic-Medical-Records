@@ -210,7 +210,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
         title: "Delete Patients", 
         prompt: "Select patients you wish to delete:",
         buttonLabel: "Delete Patients",
-        patients: this.patients}
+        patients: this.patients,
+        type: "student"}
     });
 
     // If the user selected patients to delete, open a dialog to confirm deletion

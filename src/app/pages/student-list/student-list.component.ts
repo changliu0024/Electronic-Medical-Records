@@ -238,7 +238,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
         title: "List of Patients",
         prompt: "Which patients would you like to assign to students?",
         buttonLabel: "Assign Patients",
-        patients: this.patients
+        patients: this.patients,
+        type: "studentPatient"
       }
     });
 
@@ -247,31 +248,26 @@ export class StudentListComponent extends PageComponent implements OnInit {
       obj => tempStudentList.push(obj.user.getId())
     )
 
-    // Retrieve data from the dialog
-    // dialogRef.afterClosed().subscribe(result => {
-    //   if (result && operation == "assign") {
-    //     this.assignPatient(result, tempStudentList)
-    //   } else if (result && operation == "delete") {
-    //     this.deletePatients(result.getId(), tempStudentList, "studentPatients")
-    //   }
-    //   console.log('The dialog was closed');
-    // });
-    dialogRef.afterClosed().subscribe(result => {
-      if(result){
-        switch(operation) {
-          case "assign":
-            this.assignPatient(result, tempStudentList);
-            break
-          case "delete":
-            this.deletePatients(result.getId(), tempStudentList, "studentPatients")
-            break;
-          case "update":
-            console.log("update works!")
-            break;
-          default:
-            alert("Invalid operation")
+    dialogRef.afterClosed().subscribe(results => {
+      results.forEach(
+        (result: Patient) => {
+          if(result){
+            switch(operation) {
+              case "assign":
+                this.assignPatient(result, tempStudentList);
+                break
+              case "delete":
+                this.deletePatients(result.getId(), tempStudentList, "studentPatients")
+                break;
+              case "update":
+                console.log("update works!")
+                break;
+              default:
+                alert("Invalid operation")
+            }
+          }
         }
-      }
+      )
       console.log('The dialog was closed');
     });
   }
