@@ -61,7 +61,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       }
       // User is not logged in (Currently used for guest login)
       else {
-        this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
+        this.getCurrentUser("MR2H0y5piRSpCF7Ty8KtiS9ai0X2")   // TODO: remove id
       }
     })
     console.log("current user: ", this.students)
@@ -285,6 +285,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     if(studentList.length > 0){
       studentList.forEach(student => {
         // Checks for student having a patient assigned before
+        console.log("patient: ", patient)
         this.patientService.patientDuplicateCheck(student, patient.getId(), "studentPatients").then(
           res => {
             console.log("res: ", res)
