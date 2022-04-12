@@ -14,7 +14,7 @@
 <div [formGroup]="formGroup" class="form-container">
   <emr-input
     type="text"
-    [assessmentInput]="true"
+    [hasWNL]="true"
     label="Fall Scale"
     [control]="fallScaleFormControl"
     [default]="fallScaleDefault"
@@ -25,7 +25,7 @@
 
   <emr-input
     type="select"
-    [assessmentInput]="true"
+    [hasWNL]="true"
     label="Mobility/Transfers"
     [control]="mobilityFormControl"
     [options]="mobilityTransferOptions"
@@ -35,9 +35,8 @@
     >
   </emr-input>
 
-  <emr-input
-    type="checkbox"
-    [assessmentInput]="true"
+  <emr-checkbox
+    [hasWNL]="true"
     label="Assistive Devices"
     [group]="assistiveDevicesFormGroup"
     [options]="deviceOptions"
@@ -46,5 +45,5 @@
     [(wnl)]="this.controlList[2].wnl"
     (wnlChange)="updateAllWNL()"
   >
-  </emr-input>
+  </emr-checkbox>
 </div>

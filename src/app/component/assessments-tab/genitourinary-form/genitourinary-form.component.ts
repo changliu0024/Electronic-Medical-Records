@@ -11,6 +11,22 @@ import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 
 export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {
 
+  constructor() { 
+    super()
+    this.controlList = [
+      {control: "urineColor", default: "wnl", wnl: false},
+      {control: "urineCharacteristics", default: false, wnl: false},
+      {control: "urinaryPattern", default: "wnl", wnl: false},
+    ]
+  }
+
+  ngOnInit(): void {
+  }
+
+  colorIndex = 0;
+  characteristicsIndex = 1;
+  patternIndex = 2;
+
   urineColorOptions = [
     new FormOption("wnl", "WNL"),
     new FormOption("yellow", "Yellow"),
@@ -33,28 +49,16 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     new FormOption("retention", "Retention"),
   ]
 
-  constructor() { 
-    super()
-    this.controlList = [
-      {control: "urineColor", default: "wnl", wnl: false},
-      {control: "urineCharacteristics", default: false, wnl: false},
-      {control: "urinaryPattern", default: "wnl", wnl: false},
-    ]
-  }
-
-  ngOnInit(): void {
-  }
-
   get urineColorDefault() {
-    return this.controlList[0].default;
+    return this.controlList[this.colorIndex].default;
   }
 
   get urineCharacteristicsDefault() {
-    return this.controlList[1].default;
+    return this.controlList[this.characteristicsIndex].default;
   }
 
   get urinaryPatternDefault() {
-    return this.controlList[2].default;
+    return this.controlList[this.patternIndex].default;
   }
 
   get urineColorFormControl(): FormControl {
@@ -68,6 +72,10 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   get urinaryPatternFormControl(): FormControl {
     return this.formGroup.controls.urinaryPattern as FormControl;
   }
+
+  /**
+   * Foley
+   */
 
   get foleyJustificationFormControl(): FormControl {
     return this.formGroup.get('foley.justification') as FormControl;

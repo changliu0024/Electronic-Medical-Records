@@ -12,59 +12,32 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Urine Color"
-    [control]="urineColorFormControl"
-    [options]="urineColorOptions"
-    [default]="urineColorDefault"
-    [(wnl)]="controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
-
-  <emr-input
-    type="checkbox"
-    [assessmentInput]="true"
-    label="Urine Characteristics"
-    [group]="urineCharacteristicsFormGroup"
-    [options]="urineCharacteristicsOptions"
-    [default]="urineCharacteristicsDefault"
-    wnlLabel="Clear"
-    [(wnl)]="this.controlList[1].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-input>
-
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Urinary Patterns"
-    [control]="urinaryPatternFormControl"
-    [options]="urinaryPatternOptions"
-    [default]="urinaryPatternDefault"
-    [(wnl)]="controlList[2].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <div class="urine-info">
+    <div class="urine-characteristics">
+      <emr-checkbox [hasWNL]="true" label="Urine Characteristics" [group]="urineCharacteristicsFormGroup"
+        [options]="urineCharacteristicsOptions" [default]="urineCharacteristicsDefault" wnlLabel="WNL"
+        [(wnl)]="this.controlList[characteristicsIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-checkbox>
+    </div>
+    <div class="other-characteristics">
+      <emr-input type="select" [hasWNL]="true" label="Urine Color" [control]="urineColorFormControl"
+        [options]="urineColorOptions" [default]="urineColorDefault" [(wnl)]="controlList[colorIndex].wnl"
+        (wnlChange)="updateAllWNL()">
+      </emr-input>
+  
+      <emr-input type="select" [hasWNL]="true" label="Urinary Pattern" [control]="urinaryPatternFormControl"
+        [options]="urinaryPatternOptions" [default]="urinaryPatternDefault" [(wnl)]="controlList[patternIndex].wnl"
+        (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
+  </div>
 
   <h2>Foley</h2>
-  <emr-input
-    type="text"
-    [assessmentInput]="false"
-    width="50%"
-    label="Justification"
-    [control]="foleyJustificationFormControl"
-    >
-  </emr-input>
-
-  <emr-input
-    type="text"
-    [assessmentInput]="false"
-    width="50%"
-    label="Securement"
-    [control]="foleySecurementFormControl"
-    >
-  </emr-input>
+  <div class="foley">
+    <emr-input type="text" [hasWNL]="false" width="50%" label="Justification" [control]="foleyJustificationFormControl">
+    </emr-input>
+  
+    <emr-input type="text" [hasWNL]="false" width="50%" label="Securement" [control]="foleySecurementFormControl">
+    </emr-input>
+  </div>
 </div>

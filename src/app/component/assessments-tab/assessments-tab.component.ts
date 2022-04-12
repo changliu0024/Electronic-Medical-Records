@@ -39,6 +39,24 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         pulsePattern: [''],
         heartTones: [''],
         rhythm: [''],
+      }),
+      edema: this.fb.group({
+        jvd: [false],  // presence of JVD
+        gnpe: [false], // generalized non-pitting edema
+        pittingEdema: this.fb.group({
+          rightHand: [''],
+          rightFoot: [''],
+          leftFoot: [''],
+          leftHand: [''],
+        })
+      }),
+      generalizedPerfusion: [''],
+      capRefill: [false],
+      pulses: this.fb.group({
+        rue: [''],
+        rle: [''],
+        lue: [''],
+        lle: [''],
       })
     }),
 
@@ -145,11 +163,6 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
           dehiscence: false,
         }),
       })
-    }),
-
-    // Drains/Tubes
-    drainsAndTubes: this.fb.group({
-
     }),
   })
 

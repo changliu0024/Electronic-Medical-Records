@@ -13,7 +13,7 @@
   </mat-checkbox>
  -->
 
-<div *ngIf="!isCheckbox">
+<div>
   <mat-form-field *ngIf="type == 'text'" appearance="fill" [ngStyle]="width ? {'width': width} : {}">
     <mat-label>{{label}}</mat-label>
     <input matInput [formControl]="control">
@@ -47,37 +47,5 @@
     <mat-hint *ngIf="hint">{{hint}}</mat-hint>
   </mat-form-field>
 
-  <mat-checkbox *ngIf="assessmentInput && type!='checkbox'" [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">Within Normal Limits</mat-checkbox>
+  <mat-checkbox *ngIf="hasWNL" [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">Within Normal Limits</mat-checkbox>
 </div>
-
-<!-- Checkbox input -->
-<div *ngIf="assessmentInput && isCheckbox">
-  <h4>{{label}}:</h4>
-  <p>
-    <mat-checkbox [(ngModel)]="wnl" (ngModelChange)="toggleCheckboxWNL()">{{wnlLabel}}</mat-checkbox>
-  </p>
-    <section [formGroup]="group">
-    <p *ngFor="let option of options">
-      <mat-checkbox formControlName="{{option.value}}">
-        {{option.viewValue}}
-      </mat-checkbox>
-    </p>
-  </section>
-</div>
-
-<div *ngIf="!assessmentInput && type=='checkbox'">
-  <h4>{{label}}:</h4>
-  <section [formGroup]="group" class="checkbox-container">
-    <p *ngFor="let option of options">
-      <mat-checkbox formControlName="{{option.value}}">
-        {{option.viewValue}}
-      </mat-checkbox>
-    </p>
-  </section>
-</div>
-
-<!-- Yes/No input -->
-<!-- <div *ngIf="type=='yes-no'">
-  <h4>{{label}}:</h4>
-  <mat-checkbox [(ngModel)]="wnl" (ngModelChange)="toggleCheckboxWNL()">{{wnlLabel}}</mat-checkbox>
-</div> -->

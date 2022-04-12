@@ -1,6 +1,6 @@
 <div class="wnl-header">
   <p>
-    WNL:  Interactive with staff, appropriate judgement for developmental age, 
+    WNL: Interactive with staff, appropriate judgement for developmental age, 
     no suicidal ideation expressed. Mood stable and fitting for situation.
   </p>
 
@@ -13,29 +13,16 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="checkbox"
-    [assessmentInput]="true"
-    label="Mood"
-    [group]="moodFormGroup"
-    [options]="moodOptions"
-    [default]="moodDefault"
-    wnlLabel="Interactive"
-    [(wnl)]="this.controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-input>
-
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Suicidal Thoughts/Expression"
-    [control]="suicidalFormControl"
-    [options]="suicidalOptions"
-    [default]="suicidalDefault"
-    wnlLabel="Yes"
-    [(wnl)]="this.controlList[1].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-input>
+  <div class="info-container">
+    <div class="mood-container">
+      <emr-checkbox label="Mood" [group]="moodFormGroup" [options]="moodOptions">
+      </emr-checkbox>
+    </div>
+    <div class="suicidal-container">
+      <emr-input type="select" [hasWNL]="true" label="Suicidal Thoughts/Expression?" [control]="suicidalFormControl" 
+      [options]="suicidalOptions" [default]="suicidalDefault" [(wnl)]="this.controlList[suicidalIndex].wnl" 
+      (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
+  </div>
 </div>

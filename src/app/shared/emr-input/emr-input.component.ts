@@ -7,7 +7,7 @@
  * which when checked, disables the input and fills it with a provided default value.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/type/form-option.type';
 
@@ -19,12 +19,12 @@ import { FormOption } from 'src/app/type/form-option.type';
 export class EmrInputComponent implements OnInit {
 
   // Type of input control to render
-  // Available options: "number", "select", "checkbox"
+  // Available options: "text", "number", "select", "date"
   @Input() type: string = "";
 
   /** General Inputs */
-  @Input() assessmentInput: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
-  @Input() width?: string;
+  @Input() hasWNL: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
+  @Input() width?: string;  // Controls the width of the mat-form-field that is displayed
   @Input() label: string = "";  // Label for user to read what input is for
   @Input() hint?: string; // Hint that appears under the input box
   @Input() suffix?: string; // text that appears at the end of the mat-input
@@ -34,16 +34,12 @@ export class EmrInputComponent implements OnInit {
   @Input() default: any;  // Value that should be entered when "Within Normal Limits" is checked
   @Input() wnl: boolean = false;  // Boolean that is used to toggle whether input is within normal limits (WNL).
 
-  /** Form group inputs (for checkbox controls) */
-  @Input() group: FormGroup = new FormGroup({});
-  @Input() wnlLabel: string = "";
-
   /** Inputs for "number" type */
   @Input() min?: number;
   @Input() max?: number;
 
-  /** Inputs for "select or checkbox" type */
-  @Input() options: FormOption[] = [];  // Option list for "select" or "checkbox" type
+  /** Inputs for "select" type */
+  @Input() options: FormOption[] = [];  // Option list for "select" type
 
   // Event emitter that emits when the "WNL" checkbox is changed
   @Output() wnlChange = new EventEmitter<boolean>();
@@ -53,11 +49,8 @@ export class EmrInputComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if(this.isCheckbox) { this.toggleCheckboxWNL(); }
-    else {
-      this.toggleWNL();
-    }
+  ngOnChanges(): void {
+    this.toggleWNL();
   }
 
 
@@ -68,45 +61,19 @@ export class EmrInputComponent implements OnInit {
    * default value depending on value of WNL checkbox.
    */
   toggleWNL() {
-    if(this.type === "number" || this.type === "select" || this.type == "text") {
-      if(this.wnl) {
-        // use {onlySelf: true} to restrict validity checking to the current control,
-        // rather than the entire form
-        this.control?.setValue(this.default, {onlySelf: true});
-        this.control?.disable({onlySelf: true});
-        
-      }
-      // If not, enable control and clear it of any value
-      else {
-        this.control?.enable({onlySelf: true});
-        this.control?.setValue('', {onlySelf: true});
-      }
+    if(this.wnl) {
+      // use {onlySelf: true} to restrict validity checking to the current control,
+      // rather than the entire form
+      this.control?.setValue(this.default, {onlySelf: true});
+      this.control?.disable({onlySelf: true});
+      
+    }
+    // If not, enable control and clear it of any value
+    else {
+      this.control?.enable({onlySelf: true});
+      this.control?.setValue('', {onlySelf: true});
     }
 
     this.wnlChange.emit(this.wnl)
   }
-
-  toggleCheckboxWNL() {
-    if(this.type === "checkbox" || this.type === "yes-no") {
-      if(this.wnl) {
-        Object.keys(this.group.controls).forEach(key => {
-          this.group.controls[key].setValue(this.default, {onlySelf: true});
-          this.group.controls[key].disable({onlySelf: true});
-        })
-      }
-      else {
-        Object.keys(this.group.controls).forEach(key => {
-          this.group.controls[key].setValue(false, {onlySelf: true});
-          this.group.controls[key].enable({onlySelf: true});
-        })
-      }
-    }
-
-    this.wnlChange.emit(this.wnl)
-  }
-
-  get isCheckbox() {
-    return this.type === "checkbox";
-  }
-
 }

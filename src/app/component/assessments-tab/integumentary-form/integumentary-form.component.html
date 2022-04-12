@@ -11,18 +11,17 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="checkbox"
-    [assessmentInput]="true"
+  <emr-checkbox
+    [hasWNL]="true"
     label="Skin Appearance"
     [group]="skinAppearanceFormGroup"
     [options]="skinAppearanceOptions"
     [default]="skinAppearanceDefault"
-    wnlLabel="None"
+    wnlLabel="WNL"
     [(wnl)]="this.controlList[0].wnl"
     (wnlChange)="updateAllWNL()"
   >
-  </emr-input>
+  </emr-checkbox>
 
   <h2>Wounds/Incision</h2>
   <emr-input
@@ -41,11 +40,10 @@
   >
   </emr-input>
 
-  <emr-input
-    type="checkbox"
+  <emr-checkbox
     label="Wound Care"
     [group]="careFormGroup"
     [options]="careOptions"
   >
-  </emr-input>
+  </emr-checkbox>
 </div>
