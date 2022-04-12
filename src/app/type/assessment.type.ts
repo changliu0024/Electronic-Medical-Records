@@ -69,10 +69,19 @@ export class Assessment {
   genitourinary: Genitourinary;
 
   constructor(respiratory?: Respiratory, musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary) {
-    this.date = Timestamp.fromDate(new Date());
+    this.date = Timestamp.now();
     this.respiratory = respiratory ? respiratory : new Respiratory();
     this.musculoskeletal = musculoskeletal ? musculoskeletal : new Musculoskeletal();
     this.gastrointestinal = gastrointestinal ? gastrointestinal : new Gastrointestinal();
     this.genitourinary = genitourinary ? genitourinary : new Genitourinary();
+  }
+
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+
+    // TODO: change date in gastrointestinal to Timestamp
+
+    return obj;
   }
 }

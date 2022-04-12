@@ -29,7 +29,7 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
   constructor() { 
     super();
     this.controlList = [
-      {control: "fallScale", default: 0,  wnl: false},
+      {control: "fallScale", default: "None",  wnl: false},
       {control: "mobility", default: "none" , wnl: false},
       {control: "assistiveDevices", default: false, wnl: false}
     ];

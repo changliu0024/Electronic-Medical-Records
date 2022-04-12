@@ -43,4 +43,13 @@ export class Order {
   isAdministered() {
     return this.quantityGiven >= this.quantity;
   }
+
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
+    obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
+    obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
+
+    return obj;
+  }
 }

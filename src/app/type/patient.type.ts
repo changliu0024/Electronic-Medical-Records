@@ -245,4 +245,40 @@ export class Patient {
         vital.deleted);
     })
   }
+
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+
+    // Convert {seconds, nanoseconds} object produced by JSON.parse to Timestamp object
+    obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
+    obj.currentDate = Timestamp.fromMillis(obj.currentDate.seconds * 1000);
+
+    // Call toFirebase() in contained classes
+    this.datesToFirebase(obj.assessments);
+    this.ordersToFirebase(obj.providerOrders);
+    this.datesToFirebase(obj.progressNotes);
+    this.datesToFirebase(obj.vitals);
+
+    return obj;
+  }
+
+  // add assessmentsToFirebase to handle gastrointestinal dates
+
+  datesToFirebase(objs: any[]) {
+    objs = objs.map((obj) => {
+      if(obj.date) {
+        obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+      }
+    })
+  }
+
+  ordersToFirebase(orders: any[]) {
+    orders = orders.map((order) => {
+      if(order.startDate && order.endDate && order.dateCreated) {
+        order.startDate = Timestamp.fromMillis(order.startDate.seconds * 1000);
+        order.endDate = Timestamp.fromMillis(order.endDate.seconds * 1000);
+        order.dateCreated = Timestamp.fromMillis(order.dateCreated.seconds * 1000);
+      }
+    })
+  }
 }
