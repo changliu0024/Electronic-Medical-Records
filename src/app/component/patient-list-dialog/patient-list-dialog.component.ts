@@ -23,7 +23,6 @@ export class PatientListDialogComponent implements OnInit {
   type: string = "";
   displayedColumns: string[] = ["id", "name"];
   dataSource: Patient[] = [];
-  // TODO: 
   selectedPatients: any[] = [];
   selectedRows: number[] = [];
 
@@ -38,6 +37,8 @@ export class PatientListDialogComponent implements OnInit {
     this.buttonLabel = this.data.buttonLabel;
     this.dataSource = this.data.patients;
     this.type = this.data.type;
+
+    console.log("type: ", this.type)
   }
 
   // Quits dialog without assigning patient to the student
@@ -60,13 +61,21 @@ export class PatientListDialogComponent implements OnInit {
       this.selectedPatients = this.selectedPatients.filter((id) => id != pid)
       this.selectedRows = this.selectedRows.filter((i) => i != index)
     }
-    else if(this.type === "studentPatient"){
-      this.selectedPatients.push(row);
-      this.selectedRows.push(index);
+    // Same as above, but modified conditional statement for studentPatient
+    else if(this.selectedPatients.find(x => x.id === pid)){
+      this.selectedPatients = this.selectedPatients.filter((row) => row.getId() != pid)
+      this.selectedRows = this.selectedRows.filter((i) => i != index)
     }
     else {
-      this.selectedPatients.push(row.getId());
-      this.selectedRows.push(index);
+      switch(this.type){
+        case "studentPatient":
+          this.selectedPatients.push(row);
+          this.selectedRows.push(index);
+          break
+        default:
+          this.selectedPatients.push(row.getId());
+          this.selectedRows.push(index);
+      }
     }
   }
 
