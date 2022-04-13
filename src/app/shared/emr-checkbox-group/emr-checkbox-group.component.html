@@ -1,0 +1,13 @@
+<h4>{{label}}</h4>
+<div *ngIf="hasWNL">
+  <p>
+    <mat-checkbox [(ngModel)]="wnl" (ngModelChange)="toggleWNL()">{{wnlLabel}}</mat-checkbox>
+  </p>
+</div>
+<section [formGroup]="group">
+<p *ngFor="let option of options">
+  <mat-checkbox formControlName="{{option.value}}">
+    {{option.viewValue}}
+  </mat-checkbox>
+</p>
+</section>

@@ -12,38 +12,126 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="text"
-    [hasWNL]="true"
-    label="Fall Scale"
-    [control]="fallScaleFormControl"
-    [default]="fallScaleDefault"
-    [(wnl)]="this.controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <div class="other">
+    <emr-input type="select" [hasWNL]="true" label="Mobility/Transfers" [control]="mobilityFormControl" [options]="mobilityOptions"
+      [default]="mobilityDefault" [(wnl)]="this.controlList[mobilityIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
 
-  <emr-input
-    type="select"
-    [hasWNL]="true"
-    label="Mobility/Transfers"
-    [control]="mobilityFormControl"
-    [options]="mobilityTransferOptions"
-    [default]="mobilityDefault"
-    [(wnl)]="this.controlList[1].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+    <emr-checkbox-group [hasWNL]="true" label="Assistive Devices" [group]="assistiveDevicesFormGroup" [options]="deviceOptions"
+      [default]="assistiveDevicesDefault" wnlLabel="None" [(wnl)]="this.controlList[assistiveDevicesIndex].wnl"
+      (wnlChange)="updateAllWNL()">
+    </emr-checkbox-group>
+  </div>
 
-  <emr-checkbox
-    [hasWNL]="true"
-    label="Assistive Devices"
-    [group]="assistiveDevicesFormGroup"
-    [options]="deviceOptions"
-    [default]="assistiveDevicesDefault"
-    wnlLabel="None"
-    [(wnl)]="this.controlList[2].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-checkbox>
+  <h2>Fall Risk</h2>
+  <div class="fall-risk">
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Age</h3>
+        <i class="fr-subcategory-subtitle">(single-select)</i>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-input type="select" width="60%" label="Age" [control]="ageFormControl" [options]="ageOptions">
+        </emr-input>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Fall History</h3>
+        <i class="fr-subcategory-subtitle">(single-select)</i>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-checkbox [control]="fallHistoryFormControl" [description]="fallHistoryOption">
+        </emr-checkbox>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Elimination, Bowel and Urine</h3>
+        <i class="fr-subcategory-subtitle">(single-select)</i>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-input type="select" width="60%" label="Elimination, Bowel and Urine" 
+          [control]="ebuFormControl" [options]="ebuOptions">
+        </emr-input>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Medications</h3>
+        <p><i>(single-select)</i></p>
+        <p class="fr-subcategory-subtitle">
+          Includes PCA/opiates, anticonvulsants, anti-hypertensives, diuretics, hypnotics, laxatives, sedatives,
+          and psychotropics
+        </p>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-input type="select" width="60%" label="Medications" 
+          [control]="medicationsFormControl" [options]="medicationsOptions">
+        </emr-input>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Patient Care Equipment</h3>
+        <p><i>(single-select)</i></p>
+        <p class="fr-subcategory-subtitle">
+          Any equipment that tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, 
+          etc.)
+        </p>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-input type="select" width="60%" label="Patient Care Equipment" 
+          [control]="pceFormControl" [options]="pceOptions">
+        </emr-input>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Mobility</h3>
+        <p class="fr-subcategory-subtitle"><i>(multi-select; choose all that apply)</i></p>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-checkbox-group [group]="fallRiskMobilityFormGroup" [options]="fallRiskMobilityOptions">
+        </emr-checkbox-group>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Cognition</h3>
+        <p class="fr-subcategory-subtitle"><i>(multi-select; choose all that apply)</i></p>
+      </div>
+      <div class="fr-subcategory-input">
+        <emr-checkbox-group [group]="cognitionFormGroup" [options]="cognitionOptions">
+        </emr-checkbox-group>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Total Fall Risk Score</h3>
+        <p class="fr-subcategory-subtitle">Sum of all points per category</p>
+      </div>
+      <div class="fr-subcategory-input">
+        <h3 class="fr-score">{{fallRiskScore}}</h3>
+      </div>
+    </div>
+
+    <div class="fr-subcategory">
+      <div class="fr-subcategory-header">
+        <h3 class="fr-subcategory-title">Fall Risk</h3>
+      </div>
+      <div class="fr-subcategory-input">
+        <h3 class="fr-label">{{fallRiskCategory}}</h3>
+      </div>
+    </div>
+
+
+  </div>
 </div>

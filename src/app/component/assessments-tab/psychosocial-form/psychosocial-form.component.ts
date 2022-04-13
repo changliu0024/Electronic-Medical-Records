@@ -27,6 +27,8 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     new FormOption("nonInteractive", "Non-interactive"),
     new FormOption("elated", "Elated"),
     new FormOption("tearful", "Tearful"),
+    new FormOption("anxious", "Anxious"),
+    new FormOption("agitated", "Agitated"),
     new FormOption("withdrawn", "Withdrawn"),
     new FormOption("flat", "Flat"),
   ]

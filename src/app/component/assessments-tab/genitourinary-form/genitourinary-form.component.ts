@@ -16,7 +16,7 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     this.controlList = [
       {control: "urineColor", default: "wnl", wnl: false},
       {control: "urineCharacteristics", default: false, wnl: false},
-      {control: "urinaryPattern", default: "wnl", wnl: false},
+      {control: "urinaryPattern", default: false, wnl: false},
     ]
   }
 
@@ -41,7 +41,6 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   ]
 
   urinaryPatternOptions = [
-    new FormOption("wnl", "WNL"),
     new FormOption("frequency", "Frequency"),
     new FormOption("nocturia", "Nocturia"),
     new FormOption("dysuria", "Dysuria"),
@@ -69,8 +68,8 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     return this.formGroup.controls.urineCharacteristics as FormGroup;
   }
 
-  get urinaryPatternFormControl(): FormControl {
-    return this.formGroup.controls.urinaryPattern as FormControl;
+  get urinaryPatternFormGroup(): FormGroup {
+    return this.formGroup.controls.urinaryPattern as FormGroup;
   }
 
   /**

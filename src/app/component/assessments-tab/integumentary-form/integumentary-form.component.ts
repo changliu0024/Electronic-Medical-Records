@@ -10,6 +10,16 @@ import { FormOption } from 'src/app/type/form-option.type';
 })
 export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
 
+  constructor() {
+    super();
+    this.controlList = [
+      {control: "skinAppearance", default: false,  wnl: false},
+    ];
+  }
+
+  ngOnInit(): void {
+  }
+
   skinAppearanceOptions = [
     new FormOption("diaphoresis", "Diaphoresis"),
     new FormOption("pallor", "Pallor"),
@@ -37,16 +47,6 @@ export class IntegumentaryFormComponent extends AssessmentForm implements OnInit
     new FormOption("wellApproximated", "Well approximated"),
     new FormOption("dehiscence", "Dehiscence"),
   ];
-
-  constructor() {
-    super();
-    this.controlList = [
-      {control: "skinAppearance", default: false,  wnl: false},
-    ];
-  }
-
-  ngOnInit(): void {
-  }
 
   get skinAppearanceDefault() {
     return this.controlList[0].default;

@@ -25,7 +25,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
       {control: "nausea", default: "no", wnl: false},
       {control: "emesis",default: "wnl", wnl: false},
       {control: "bowelControl", default: "continence", wnl: false},
-      {control: "stomaSite", default: "wnl", wnl: false},
+      {control: "stomaSite", default: "none", wnl: false},
       {control: "output", default: "formed", wnl: false},
       {control: "hemorrhoids", default: "absent", wnl: false},
     ];
@@ -155,7 +155,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     new FormOption("beefy red", "Beefy red"),
     new FormOption("pale", "Pale"),
     new FormOption("purple", "Purple"),
-    new FormOption("wnl", "WNL"),
+    new FormOption("none", "None"),
   ]
 
   outputOptions = [

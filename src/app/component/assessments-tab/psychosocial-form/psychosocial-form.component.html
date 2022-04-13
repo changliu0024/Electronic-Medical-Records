@@ -15,8 +15,8 @@
 <div [formGroup]="formGroup" class="form-container">
   <div class="info-container">
     <div class="mood-container">
-      <emr-checkbox label="Mood" [group]="moodFormGroup" [options]="moodOptions">
-      </emr-checkbox>
+      <emr-checkbox-group label="Mood" [group]="moodFormGroup" [options]="moodOptions">
+      </emr-checkbox-group>
     </div>
     <div class="suicidal-container">
       <emr-input type="select" [hasWNL]="true" label="Suicidal Thoughts/Expression?" [control]="suicidalFormControl" 

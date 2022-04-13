@@ -41,8 +41,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         rhythm: [''],
       }),
       edema: this.fb.group({
-        jvd: [false],  // presence of JVD
-        gnpe: [false], // generalized non-pitting edema
+        jvd: false,  // presence of JVD
+        gnpe: false, // generalized non-pitting edema
         pittingEdema: this.fb.group({
           rightHand: [''],
           rightFoot: [''],
@@ -51,7 +51,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         })
       }),
       generalizedPerfusion: [''],
-      capRefill: [false],
+      capRefill: false,
       pulses: this.fb.group({
         rue: [''],
         rle: [''],
@@ -83,7 +83,26 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
 
     // Musculoskeletal
     musculoskeletal: this.fb.group({
-      fallScale: [''],
+      // Refer to "Fall Risk Assessment Tool" provided by nursing professors
+      fallRisk: this.fb.group({
+        age: [''],
+        fallHistory: false,
+        // ebu = elimination, bowel, and urine
+        ebu: [''],   
+        medications: [''],
+        // pce = patient care equipment
+        pce: [''],
+        mobility: this.fb.group({
+          assistance: false,
+          gait: false,
+          impairment: false,
+        }),
+        cognition: this.fb.group({
+          awareness: false,
+          impulsive: false,
+          understanding: false,
+        })
+      }),
       mobility: [''],
       assistiveDevices: this.fb.group({
         gaitBelt: false,
@@ -120,7 +139,13 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         sediment: false,
         odor: false
       }),
-      urinaryPattern: [''],
+      urinaryPattern: this.fb.group({
+        frequency: [''],
+        nocturia: [''],
+        dysuria: [''],
+        incontinence: [''],
+        retention: [''],
+      }),
       foley: this.fb.group({
         justification: [''],
         securement: [''],
@@ -133,6 +158,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         nonInteractive: false,
         elated: false,
         tearful: false,
+        anxious: false,
+        agitated: false,
         withdrawn: false,
         flat: false,
       }),

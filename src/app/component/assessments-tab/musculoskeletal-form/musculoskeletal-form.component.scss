@@ -1,0 +1,26 @@
+.other {
+  margin-bottom: 3rem;
+}
+
+.fr-subcategory {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 1rem;
+}
+
+.fr-subcategory-header {
+  flex: 1;
+
+  h3 {
+    margin-bottom: 0;
+  }  
+}
+
+.fr-subcategory-input {
+  flex: 2;
+  margin: auto;
+}
+
+.fr-score, .fr-label {
+  color: #3f51b5;
+}

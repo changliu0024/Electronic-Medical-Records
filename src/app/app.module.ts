@@ -95,6 +95,7 @@ import { PsychosocialFormComponent } from './component/assessments-tab/psychosoc
 import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
 import { AssessmentsHistoryTabComponent } from './component/assessments-history-tab/assessments-history-tab.component';
 import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
+import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -198,6 +199,7 @@ initializeApp(firebaseConfig);
     IntegumentaryFormComponent,
     AssessmentsHistoryTabComponent,
     EmrCheckboxComponent,
+    EmrCheckboxGroupComponent,
   ],
   providers: [
     AuthService,

@@ -14,10 +14,10 @@
 <div [formGroup]="formGroup" class="form-container">
   <div class="urine-info">
     <div class="urine-characteristics">
-      <emr-checkbox [hasWNL]="true" label="Urine Characteristics" [group]="urineCharacteristicsFormGroup"
+      <emr-checkbox-group [hasWNL]="true" label="Urine Characteristics" [group]="urineCharacteristicsFormGroup"
         [options]="urineCharacteristicsOptions" [default]="urineCharacteristicsDefault" wnlLabel="WNL"
         [(wnl)]="this.controlList[characteristicsIndex].wnl" (wnlChange)="updateAllWNL()">
-      </emr-checkbox>
+      </emr-checkbox-group>
     </div>
     <div class="other-characteristics">
       <emr-input type="select" [hasWNL]="true" label="Urine Color" [control]="urineColorFormControl"
@@ -25,10 +25,10 @@
         (wnlChange)="updateAllWNL()">
       </emr-input>
   
-      <emr-input type="select" [hasWNL]="true" label="Urinary Pattern" [control]="urinaryPatternFormControl"
-        [options]="urinaryPatternOptions" [default]="urinaryPatternDefault" [(wnl)]="controlList[patternIndex].wnl"
-        (wnlChange)="updateAllWNL()">
-      </emr-input>
+      <emr-checkbox-group [hasWNL]="true" label="Urinary Pattern" [group]="urinaryPatternFormGroup"
+        [options]="urinaryPatternOptions" [default]="urinaryPatternDefault" wnlLabel="WNL" 
+        [(wnl)]="controlList[patternIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-checkbox-group>
     </div>
   </div>
 
