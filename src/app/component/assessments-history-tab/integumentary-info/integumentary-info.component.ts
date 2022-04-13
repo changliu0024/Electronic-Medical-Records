@@ -1,22 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Integumentary } from 'src/app/type/assessment.type';
+import { AssessmentInfoComponent } from '../assessment-info/assessment-info.component';
 
 @Component({
   selector: 'app-integumentary-info',
   templateUrl: './integumentary-info.component.html',
   styleUrls: ['./integumentary-info.component.scss']
 })
-export class IntegumentaryInfoComponent implements OnInit {
+export class IntegumentaryInfoComponent extends AssessmentInfoComponent<Integumentary> implements OnInit {
 
-  @Input() data!: Integumentary;
-
-  constructor() { }
+  constructor() { super(); }
 
   ngOnInit(): void {
   }
-
-  // get location() {
-  //   return this.data.wounds.location;
-  // }
-
 }

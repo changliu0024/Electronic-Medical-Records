@@ -1,18 +1,16 @@
-{{data | json}}
-
 <assessment-row title="Skin Appearance">
+  <emr-list [list]="data.skinAppearance"></emr-list>
 </assessment-row>
 
 <h2>Wounds</h2>
 <assessment-row title="Location">
-  <!-- <p>{{location}}</p> -->
-  <p>Hello</p>
+  <p>{{data.location}}</p>
 </assessment-row>
 
 <assessment-row title="Staging">
-  <!-- <p>{{data.staging}}</p> -->
+  <p>{{data.staging}}</p>
 </assessment-row>
 
 <assessment-row title="Care">
-
+  <emr-list [list]="data.care"></emr-list>
 </assessment-row>

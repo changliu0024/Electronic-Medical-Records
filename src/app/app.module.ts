@@ -103,6 +103,8 @@ import { GenitourinaryInfoComponent } from './component/assessments-history-tab/
 import { GastrointestinalInfoComponent } from './component/assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
 import { MusculoskeletalInfoComponent } from './component/assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
 import { RespiratoryInfoComponent } from './component/assessments-history-tab/respiratory-info/respiratory-info.component';
+import { EmrListComponent } from './shared/emr-list/emr-list.component';
+import { AssessmentInfoComponent } from './component/assessments-history-tab/assessment-info/assessment-info.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -214,6 +216,8 @@ initializeApp(firebaseConfig);
     GastrointestinalInfoComponent,
     MusculoskeletalInfoComponent,
     RespiratoryInfoComponent,
+    EmrListComponent,
+    AssessmentInfoComponent,
   ],
   providers: [
     AuthService,

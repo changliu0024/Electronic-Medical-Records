@@ -38,7 +38,23 @@ export function formToRespiratory(fg: FormGroup) {
 }
 
 export function formToMusculoskeletal(fg: FormGroup) {
-  return new Musculoskeletal();
+  // Fall Risk
+  let age = fg.get("fallRisk.age")?.value;
+  let fallHistory = fg.get("fallRisk.fallHistory")?.value;
+  let ebu = fg.get("fallRisk.ebu")?.value;
+  let medications = fg.get("fallRisk.medications")?.value;
+  let pce = fg.get("fallRisk.pce")?.value;
+  let fallRiskMobility = getAllTrueValues(fg.get("fallRisk.mobility")?.value);
+  let cognition = getAllTrueValues(fg.get("fallRisk.cognition")?.value);
+
+  // Mobility
+  let mobility = fg.controls.mobility.value;
+
+  // Assistive Devices
+  let assistiveDevices = getAllTrueValues(fg.controls.assistiveDevices.value);
+
+  return new Musculoskeletal(age, fallHistory, ebu, medications, pce, fallRiskMobility,
+    cognition, mobility, assistiveDevices);
 }
 
 export function formToGastrointestinal(fg: FormGroup) {

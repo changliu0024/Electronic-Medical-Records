@@ -115,7 +115,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
           awareness: false, // "altered awareness of immediate physical environment"
           impulsive: false, // "impulsive"
           understanding: false, // "lack of understanding of one's physical and cognitive limitations"
-        })
+        }),
       }),
       mobility: [''],
       assistiveDevices: this.fb.group({
@@ -218,15 +218,13 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     this.form.enable();
 
     let assessment = formToAssessment(this.form)
-    // this.assessments.push(assessment);
-   
-    console.log(assessment)
+    this.assessments.push(assessment);
+  
+    this.assessments = ([] as any[]).concat(this.assessments);
+    this.updatePatient("assessments", this.assessments)
 
-    // this.assessments = ([] as any[]).concat(this.assessments);
-    // this.updatePatient("assessments", this.assessments)
-
-    // this.form.reset();
-    // alert("Assessment submitted!")
+    this.form.reset();
+    alert("Assessment submitted!")
   }
 
   get cardiovascularFormGroup(): FormGroup {

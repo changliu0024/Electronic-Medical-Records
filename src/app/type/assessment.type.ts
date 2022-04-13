@@ -3,42 +3,65 @@ import { Timestamp } from "firebase/firestore";
 const noString = "N/A";
 
 export class Respiratory {
-  regularRhythm: boolean = true;
-  quality: string = "";
-  rul: string = "";
-  rll: string = "";
-  rml: string = "";
-  lul: string = "";
-  lll: string = "";
-  cough: boolean = false;
-  coughDescriptor: string = "";
-  // productiveDescriptor:
+  regularRhythm: boolean;
+  quality: string;
+  rul: string;
+  rll: string;
+  rml: string;
+  lul: string;
+  lll: string;
+  cough: boolean;
+  coughDescriptor: string;
+  productiveDescriptor: string[];
+
+  constructor(rhythm?: boolean, quality?: string, rul?: string, rll?: string, rml?: string, lul?: string, lll?: string,
+    cough?: boolean, coughDescriptor?: string, productiveDescriptor?: string[]) {
+      this.regularRhythm = rhythm ? rhythm : false;
+      this.quality = quality ? quality : noString;
+      this.rul = rul ? rul : noString;
+      this.rll = rll ? rll : noString;
+      this.rml = rml ? rml : noString;
+      this.lul = lul ? lul : noString;
+      this.lll = lll ? lll : noString;
+      this.cough = cough ? cough : false;
+      this.coughDescriptor = coughDescriptor ? coughDescriptor : noString;
+      this.productiveDescriptor = productiveDescriptor ? productiveDescriptor : [];
+  }
 }
 
 export class Musculoskeletal {
   // Fall risk
-  age: number = 0;
-  fallHistory: boolean = false;
-  ebu: string = ""; // AKA elimination, bowel and urine
-  medications: string = "";
-  pce: string = ""; // AKA patient care equipment
+  age: string;
+  fallHistory: boolean;
+  ebu: string; // AKA elimination, bowel and urine
+  medications: string;
+  pce: string; // AKA patient care equipment
+  mobilityFallRisk: string[];
+  cognition: string[];
 
-  mobilityTransfers: string = "";  // standby, one, two, max
-  assistiveDevices: string[] = []; // gait belt, walker, cane, trapeze
+  mobilityTransfers: string;  // standby, one, two, max
+  assistiveDevices: string[]; // gait belt, walker, cane, trapeze
 
-  // constructor(fs?: number, mt?: string, devices?: [string]) {
-  //   this.fallScale = fs ? fs : 0;
-  //   this.mobilityTransfers = mt ? mt : "";
-  //   this.assistiveDevices = devices ? devices : [];
-  // }
+  constructor(age?: string, fallHistory?: boolean, ebu?: string, medications?: string, pce?: string, 
+    mobilityFallRisk?: string[], cognition?: string[], mt?: string, devices?: string[]) {
+    this.age = age ? age : noString;
+    this.fallHistory = (fallHistory != null) ? fallHistory : false;
+    this.ebu = ebu ? ebu : noString;
+    this.medications = medications ? medications : noString;
+    this.pce = pce ? pce : noString;
+    this.mobilityFallRisk = mobilityFallRisk ? mobilityFallRisk : [];
+    this.cognition = cognition ? cognition : [];
+    this.mobilityTransfers = mt ? mt : "";
+    this.assistiveDevices = devices ? devices : [];
+  }
 }
 
 export class Gastrointestinal {
   // Bowel sounds (hypoactive, hyperactive, absent)
-  ruq: string = "";
-  rlq: string = "";
-  luq: string = "";
-  llq: string = "";
+  ruq: string;
+  rlq: string;
+  luq: string;
+  llq: string;
 
   dateLastBM: Timestamp | null;
   nausea: boolean;
@@ -47,11 +70,11 @@ export class Gastrointestinal {
   hemorrhoids: boolean;
 
   // Ostomy
-  stomaSiteColor: string; // pink, beefy red, pale, purple
+  stomaSite: string; // pink, beefy red, pale, purple
   output: string;
   
   constructor(ruq?: string, rlq?: string, luq?: string, llq?: string, date?: Timestamp, nausea?: boolean,
-              emesis?: string, incontinence?: boolean, hemorrhoids?: boolean, ssc?: string, output?: string) {
+              emesis?: string, incontinence?: boolean, hemorrhoids?: boolean, stomaSite?: string, output?: string) {
     this.ruq = ruq ? ruq : noString;
     this.rlq = rlq ? rlq : noString;
     this.luq = luq ? luq : noString;
@@ -61,7 +84,7 @@ export class Gastrointestinal {
     this.emesis = emesis ? emesis : noString;
     this.incontinence = (incontinence != null) ? incontinence : false;
     this.hemorrhoids = (hemorrhoids != null) ? hemorrhoids : false;
-    this.stomaSiteColor = ssc ? ssc : noString;
+    this.stomaSite = stomaSite ? stomaSite : noString;
     this.output = output ? output : noString;
   }
 }

@@ -23,21 +23,26 @@
       </app-expansion-panel>
     
       <app-expansion-panel title="Respiratory">
+        <app-respiratory-info [data]="assessments[selectedRow].respiratory"></app-respiratory-info>
       </app-expansion-panel>
     
       <app-expansion-panel title="Neurological">
       </app-expansion-panel>
     
       <app-expansion-panel title="Musculoskeletal">
+        <app-musculoskeletal-info [data]="assessments[selectedRow].musculoskeletal"></app-musculoskeletal-info>
       </app-expansion-panel>
     
       <app-expansion-panel title="Gastrointestinal">
+        <app-gastrointestinal-info [data]="assessments[selectedRow].gastrointestinal"></app-gastrointestinal-info>
       </app-expansion-panel>
     
       <app-expansion-panel title="Genitourinary">
+        <app-genitourinary-info [data]="assessments[selectedRow].genitourinary"></app-genitourinary-info>
       </app-expansion-panel>
     
       <app-expansion-panel title="Psychosocial">
+        <app-psychosocial-info [data]="assessments[selectedRow].psychosocial"></app-psychosocial-info>
       </app-expansion-panel>
     
       <app-expansion-panel title="Integumentary">
