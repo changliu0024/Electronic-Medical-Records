@@ -10,8 +10,8 @@ import { FormOption } from 'src/app/type/form-option.type';
 export class EmrCheckboxComponent implements OnInit {
 
   /** General Inputs */
-  @Input() label: string = "";  // Label for user to read what input is for
-  @Input() description: string = "" // Text to put next to checkbox
+  @Input() title: string = "";  // Title for user to read what input is for
+  @Input() label: string = "" // Text to put next to checkbox
 
   /** Form control inputs */
   @Input() control: FormControl = new FormControl();  // Form control to get value for

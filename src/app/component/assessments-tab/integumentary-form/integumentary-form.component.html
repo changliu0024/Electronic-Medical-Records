@@ -11,39 +11,24 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-checkbox-group
-    [hasWNL]="true"
-    label="Skin Appearance"
-    [group]="skinAppearanceFormGroup"
-    [options]="skinAppearanceOptions"
-    [default]="skinAppearanceDefault"
-    wnlLabel="WNL"
-    [(wnl)]="this.controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-checkbox-group>
+  <assessment-row title="Skin Appearance">
+    <emr-checkbox-group [hasWNL]="true" [group]="skinAppearanceFormGroup" [options]="skinAppearanceOptions"
+      [default]="skinAppearanceDefault" wnlLabel="WNL" [(wnl)]="this.controlList[0].wnl" (wnlChange)="updateAllWNL()">
+    </emr-checkbox-group>
+  </assessment-row>
 
   <h2>Wounds</h2>
-  <emr-input
-    type="text"
-    width="50%"
-    label="Location"
-    [control]="locationFormControl"
-    >
-  </emr-input>
 
-  <emr-input
-    type="select"
-    label="Staging"
-    [control]="stagingFormControl"
-    [options]="stagingOptions"
-  >
-  </emr-input>
+  <assessment-row title="Location">
+    <emr-input type="text" width="50%" label="Location" [control]="locationFormControl"></emr-input>
+  </assessment-row>
 
-  <emr-checkbox-group
-    label="Wound Care"
-    [group]="careFormGroup"
-    [options]="careOptions"
-  >
-  </emr-checkbox-group>
+  <assessment-row title="Staging">
+    <emr-input type="select" label="Staging" [control]="stagingFormControl" [options]="stagingOptions"></emr-input>
+  </assessment-row>
+
+  <assessment-row title="Wound Care">
+    <emr-checkbox-group [group]="careFormGroup" [options]="careOptions"></emr-checkbox-group>
+  </assessment-row>
+
 </div>

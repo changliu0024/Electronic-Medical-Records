@@ -14,14 +14,12 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     super();
     this.controlList = [
       {control: "mood", default: false,  wnl: false},
-      {control: "suicidal", default: "no", wnl: false},
     ];
   }
 
   ngOnInit(): void { }
 
   moodIndex = 0;
-  suicidalIndex = 1;
 
   moodOptions = [
     new FormOption("nonInteractive", "Non-interactive"),
@@ -33,17 +31,8 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     new FormOption("flat", "Flat"),
   ]
 
-  suicidalOptions = [
-    new FormOption("yes", "Yes"),
-    new FormOption("no", "No"),
-  ]
-
   get moodDefault() {
     return this.controlList[this.moodIndex].default;
-  }
-
-  get suicidalDefault() {
-    return this.controlList[this.suicidalIndex].default;
   }
 
   get moodFormGroup(): FormGroup {

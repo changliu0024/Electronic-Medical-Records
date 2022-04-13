@@ -27,7 +27,6 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
       {control: "bowelControl", default: "continence", wnl: false},
       {control: "stomaSite", default: "none", wnl: false},
       {control: "output", default: "formed", wnl: false},
-      {control: "hemorrhoids", default: "absent", wnl: false},
     ];
 
     const currentYear = new Date().getFullYear();
@@ -82,7 +81,6 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   nauseaIndex = 4;
   emesisIndex = 5;
   bowelControlIndex = 6;
-  hemorrhoidsIndex = 9;
 
   nauseaOptions = [
     new FormOption("no", "No"),
@@ -116,10 +114,6 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
 
   get bowelControlDefault() {
     return this.controlList[this.bowelControlIndex].default;
-  }
-
-  get hemorrhoidsDefault() {
-    return this.controlList[this.hemorrhoidsIndex].default;
   }
 
   get dateLastBMFormControl(): FormControl {

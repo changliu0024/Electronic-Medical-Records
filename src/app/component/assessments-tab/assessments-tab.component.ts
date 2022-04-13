@@ -12,7 +12,6 @@
 
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { PatientService } from 'src/app/services/patient.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/type/assessment.type';
 
@@ -29,8 +28,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
    * Overarching nursing assessment form
    * 
    * Notes:
-   *  o Checkbox forms should not include a "WNL" option; the "WNL" option will be
-   *    implemented on its own in the emr-input component.
+   *  o emr-checkbox-group elements should not include a "WNL" option; the "WNL" option will be
+   *    implemented on its own in the component.
    */
   form = this.fb.group({
     // Cardiovascular
@@ -63,17 +62,31 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     // Respiratory
     respiratory: this.fb.group({
       respiratoryPattern: this.fb.group({
-        rhythm: [''],
+        regularRhythm: false,
         quality: [''],
       }),
       lungSounds: this.fb.group({
-        rul: [''],
+        rul: [''],  // wnl, coarse rhonchi, crackles/rales, wheezes expiratory, wheezes inspiratory, other
         rll: [''],
         rml: [''],
         lul: [''],
         lll: [''],
       }),
-      cough: [''],
+      cough: false,
+      coughDescriptor: [''],  // productive, nonproductive, dry
+      productiveDescriptor: this.fb.group({
+        scant: false,
+        moderate: false,
+        large: false,
+        purulent: false,
+        bloodTinged: false,
+        black: false,
+        green: false,
+        yellow: false,
+        thick: false,
+        thin: false,
+        tenacious: false,
+      }),
     }),
 
     // Neurological
@@ -83,24 +96,24 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
 
     // Musculoskeletal
     musculoskeletal: this.fb.group({
-      // Refer to "Fall Risk Assessment Tool" provided by nursing professors
+      // Refer to the "Johns Hopkins Fall Risk Assessment Tool"
       fallRisk: this.fb.group({
         age: [''],
         fallHistory: false,
         // ebu = elimination, bowel, and urine
-        ebu: [''],   
+        ebu: [''],
         medications: [''],
         // pce = patient care equipment
-        pce: [''],
+        pce: [''],  // one present, two present, or 3 or more present
         mobility: this.fb.group({
-          assistance: false,
-          gait: false,
-          impairment: false,
+          assistance: false,  // "requires assistance..."
+          gait: false,  // "unsteady gait"
+          impairment: false,  // "visual or auditory impairment affecting mobility"
         }),
         cognition: this.fb.group({
-          awareness: false,
-          impulsive: false,
-          understanding: false,
+          awareness: false, // "altered awareness of immediate physical environment"
+          impulsive: false, // "impulsive"
+          understanding: false, // "lack of understanding of one's physical and cognitive limitations"
         })
       }),
       mobility: [''],
@@ -206,11 +219,11 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     let assessment = new Assessment();
     Object.assign(assessment, this.form.value)
     this.assessments.push(assessment);
-    this.form.reset();
    
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient("assessments", this.assessments);
+    this.updatePatient("assessments", this.assessments)
 
+    this.form.reset();
     alert("Assessment submitted!")
   }
 

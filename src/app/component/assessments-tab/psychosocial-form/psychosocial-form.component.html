@@ -4,25 +4,18 @@
     no suicidal ideation expressed. Mood stable and fitting for situation.
   </p>
 
-  <mat-checkbox
+  <!-- <mat-checkbox
     [checked]="allWNL"
     [indeterminate]="someWNL()"
     (change)="setAllWNL($event.checked)">
     All Within Normal Limits
-  </mat-checkbox>
+  </mat-checkbox> -->
 </div>
 
-<div [formGroup]="formGroup" class="form-container">
-  <div class="info-container">
-    <div class="mood-container">
-      <emr-checkbox-group label="Mood" [group]="moodFormGroup" [options]="moodOptions">
-      </emr-checkbox-group>
-    </div>
-    <div class="suicidal-container">
-      <emr-input type="select" [hasWNL]="true" label="Suicidal Thoughts/Expression?" [control]="suicidalFormControl" 
-      [options]="suicidalOptions" [default]="suicidalDefault" [(wnl)]="this.controlList[suicidalIndex].wnl" 
-      (wnlChange)="updateAllWNL()">
-      </emr-input>
-    </div>
-  </div>
-</div>
+<assessment-row title="Mood">
+  <emr-checkbox-group [group]="moodFormGroup" [options]="moodOptions"></emr-checkbox-group>
+</assessment-row>
+
+<assessment-row title="Suicidal thoughts/expression?">
+  <emr-checkbox [control]="suicidalFormControl" label="Yes"></emr-checkbox>
+</assessment-row>

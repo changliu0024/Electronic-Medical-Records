@@ -18,6 +18,31 @@
     </table>
   </div>
   <div class="assessment-info">
-    {{assessments[selectedRow] | json}}
+    <mat-accordion>
+      <app-expansion-panel title="Cardiovascular">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Respiratory">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Neurological">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Musculoskeletal">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Gastrointestinal">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Genitourinary">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Psychosocial">
+      </app-expansion-panel>
+    
+      <app-expansion-panel title="Integumentary">
+        <app-integumentary-info [data]="assessments[selectedRow].integumentary"></app-integumentary-info>
+      </app-expansion-panel>
+    </mat-accordion>
   </div>
 </div>

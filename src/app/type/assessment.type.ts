@@ -1,13 +1,16 @@
 import { Timestamp } from "firebase/firestore";
 
 export class Respiratory {
-  rhythm: string;
-  quality: string;
-
-  constructor(rhythm?: string, quality?: string) {
-    this.rhythm = rhythm ? rhythm : "";
-    this.quality = quality ? quality : "";
-  }
+  regularRhythm: boolean = true;
+  quality: string = "";
+  rul: string = "";
+  rll: string = "";
+  rml: string = "";
+  lul: string = "";
+  lll: string = "";
+  cough: boolean = false;
+  coughDescriptor: string = "";
+  // productiveDescriptor:
 }
 
 export class Musculoskeletal {

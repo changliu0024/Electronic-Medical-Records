@@ -27,4 +27,7 @@ export class AssessmentsHistoryTabComponent implements OnInit {
     return this.assessments.length > 0;
   }
 
+  get integumentary() {
+    return this.assessments[this.selectedRow].integumentary;
+  }
 }
