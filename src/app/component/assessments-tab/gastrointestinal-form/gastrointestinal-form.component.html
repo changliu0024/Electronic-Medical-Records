@@ -43,9 +43,7 @@
     </assessment-row>
 
     <assessment-row title="Nausea">
-      <emr-input type="select" [hasWNL]="true" label="Nausea" [control]="nauseaFormControl" [options]="nauseaOptions"
-        [default]="nauseaDefault" [(wnl)]="controlList[nauseaIndex].wnl" (wnlChange)="updateAllWNL()">
-      </emr-input>
+      <emr-checkbox [control]="nauseaFormControl" label="Yes"></emr-checkbox>
     </assessment-row>  
 
     <assessment-row title="Emesis">
@@ -55,10 +53,7 @@
     </assessment-row>  
 
     <assessment-row title="Bowel Control">
-      <emr-input type="select" [hasWNL]="true" label="Bowel Control" [control]="bowelControlFormControl"
-        [options]="bowelControlOptions" [default]="bowelControlDefault" [(wnl)]="controlList[bowelControlIndex].wnl"
-        (wnlChange)="updateAllWNL()">
-      </emr-input>
+      <emr-checkbox [control]="bowelControlFormControl" label="Incontinence"></emr-checkbox>
     </assessment-row>  
     
   <h2>Ostomy</h2>

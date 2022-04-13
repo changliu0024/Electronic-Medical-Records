@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Integumentary } from 'src/app/type/assessment.type';
 
 @Component({
   selector: 'app-integumentary-info',
@@ -6,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./integumentary-info.component.scss']
 })
 export class IntegumentaryInfoComponent implements OnInit {
+
+  @Input() data!: Integumentary;
 
   constructor() { }
 

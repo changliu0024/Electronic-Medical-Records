@@ -100,7 +100,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
       fallRisk: this.fb.group({
         age: [''],
         fallHistory: false,
-        // ebu = elimination, bowel, and urine
+        // ebu = elimination, bowel and urine
         ebu: [''],
         medications: [''],
         // pce = patient care equipment
@@ -134,14 +134,14 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         llq: [''],
       }),
       dateLastBM: [''],
-      nausea: [''],  // yes, no
+      nausea: false,  // yes (true), no (false)
       emesis: [''],  // small, medium, large
-      bowelControl: [''],  // continence, incontinence
+      incontinence: false,
       ostomy: this.fb.group({
         stomaSite: [''],  // pink, beefy red, pale, purple
         output: [''],  // loose, watery, formed
       }),
-      hemorrhoids: [''], // present, absent
+      hemorrhoids: false, // present (true), absent (false)
     }),
     
     // Genitourinary
@@ -153,11 +153,11 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         odor: false
       }),
       urinaryPattern: this.fb.group({
-        frequency: [''],
-        nocturia: [''],
-        dysuria: [''],
-        incontinence: [''],
-        retention: [''],
+        frequency: false,
+        nocturia: false,
+        dysuria: false,
+        incontinence: false,
+        retention: false,
       }),
       foley: this.fb.group({
         justification: [''],
@@ -176,7 +176,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         withdrawn: false,
         flat: false,
       }),
-      suicidal: [''], 
+      suicidal: false, 
     }),
 
     // Integumentary (wounds)
