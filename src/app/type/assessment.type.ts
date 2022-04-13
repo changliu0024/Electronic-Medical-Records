@@ -90,6 +90,22 @@ export class Integumentary {
   location: string = "";
   staging: string = "";
   care: string[] = [];
+
+  setSkinAppearance(skinAppearance: string[]) {
+    this.skinAppearance = skinAppearance;
+  }
+
+  setLocation(location: string) {
+    this.location = location;
+  }
+
+  setStaging(staging: string) {
+    this.staging = staging;
+  }
+
+  setCare(care: string[]) {
+    this.care = care;
+  }
 }
 
 export class Assessment {

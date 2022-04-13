@@ -13,7 +13,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Assessment } from 'src/app/type/assessment.type';
+import { Assessment, Integumentary } from 'src/app/type/assessment.type';
 
 @Component({
   selector: 'app-assessments-tab',
@@ -216,15 +216,55 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
   onSubmit(): void {
     this.form.enable();
 
-    let assessment = new Assessment();
-    Object.assign(assessment, this.form.value)
-    this.assessments.push(assessment);
-   
-    this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient("assessments", this.assessments)
+    let assessment = new Assessment(
 
-    this.form.reset();
-    alert("Assessment submitted!")
+      // this.getIntegumentary();
+    );
+
+    this.getIntegumentary();
+
+    // Object.assign(assessment, this.form.value)
+    // this.assessments.push(assessment);
+   
+    // this.assessments = ([] as any[]).concat(this.assessments);
+    // this.updatePatient("assessments", this.assessments)
+
+    // this.form.reset();
+    // alert("Assessment submitted!")
+  }
+
+  getIntegumentary(): Integumentary {
+    let integumentary = new Integumentary();
+
+    // Skin appearance
+    let skinAppearanceData = this.integumentaryFormGroup.get("skinAppearance")?.value
+    let skinAppearance = Object.keys(skinAppearanceData).filter(key => {
+      return skinAppearanceData[key] == true;
+    })
+    integumentary.setSkinAppearance(skinAppearance);
+
+    // Location
+    integumentary.setLocation(this.getValue(this.integumentaryFormGroup.get("location")?.value));
+
+    // Staging
+    integumentary.setStaging(this.getValue(this.integumentaryFormGroup.get("staging")?.value));
+
+    // Care appearance
+    // let skinAppearanceData = this.integumentaryFormGroup.get("skinAppearance")?.value
+    // let skinAppearance = Object.keys(skinAppearanceData).filter(key => {
+    //   return skinAppearanceData[key] == true;
+    // })
+    // integumentary.setSkinAppearance(skinAppearance);
+
+
+    
+    console.log(integumentary)
+    // Object.assign(integumentary, obj)
+    return integumentary
+  }
+
+  getValue(str: string): string {
+    return (str && str.trim() != "") ? str : "N/A";
   }
 
 
