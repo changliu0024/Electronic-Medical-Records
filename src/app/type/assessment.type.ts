@@ -1,5 +1,7 @@
 import { Timestamp } from "firebase/firestore";
 
+const noString = "N/A";
+
 export class Respiratory {
   regularRhythm: boolean = true;
   quality: string = "";
@@ -38,73 +40,73 @@ export class Gastrointestinal {
   luq: string = "";
   llq: string = "";
 
-  dateLastBM: Timestamp = Timestamp.now();
-  nausea: boolean = false;
-  emesis: string = "";   // small, medium, large
-  incontinence: boolean = false;
-  hemorrhoids: boolean = false;
+  dateLastBM: Timestamp | null;
+  nausea: boolean;
+  emesis: string;   // small, medium, large
+  incontinence: boolean;
+  hemorrhoids: boolean;
 
   // Ostomy
-  stomaSiteColor: string = ""; // pink, beefy red, pale, purple
-  output: string = "";
+  stomaSiteColor: string; // pink, beefy red, pale, purple
+  output: string;
   
-  // constructor(ruq?: string, rlq?: string, luq?: string, llq?: string, date?: Timestamp, nausea?: boolean,
-  //             emesis?: string, continence?: boolean, ssc?: string) {
-  //   this.ruq = ruq ? ruq : "";
-  //   this.rlq = rlq ? rlq : "";
-  //   this.luq = luq ? luq : "";
-  //   this.llq = llq ? llq : "";
-  //   this.dateLastBM = date ? date : Timestamp.fromDate(new Date());
-  //   this.nausea = (nausea != null) ? nausea : false;
-  //   this.emesis = emesis ? emesis : "";
-  //   this.continence = (continence != null) ? continence : false;
-  //   this.stomaSiteColor = ssc ? ssc : "";
-  // }
+  constructor(ruq?: string, rlq?: string, luq?: string, llq?: string, date?: Timestamp, nausea?: boolean,
+              emesis?: string, incontinence?: boolean, hemorrhoids?: boolean, ssc?: string, output?: string) {
+    this.ruq = ruq ? ruq : noString;
+    this.rlq = rlq ? rlq : noString;
+    this.luq = luq ? luq : noString;
+    this.llq = llq ? llq : noString;
+    this.dateLastBM = date ? date : null;
+    this.nausea = (nausea != null) ? nausea : false;
+    this.emesis = emesis ? emesis : noString;
+    this.incontinence = (incontinence != null) ? incontinence : false;
+    this.hemorrhoids = (hemorrhoids != null) ? hemorrhoids : false;
+    this.stomaSiteColor = ssc ? ssc : noString;
+    this.output = output ? output : noString;
+  }
 }
 
 export class Genitourinary {
-  urineColor: string = "";   // yellow, dark yellow, blood tinged
-  urineCharacteristics: string[] = []; // clear, cloudy, sediment, odor
-  urinaryPattern: string = ""; // frequency, nocturia, dysuria
+  urineColor: string;   // yellow, dark yellow, blood tinged
+  urineCharacteristics: string[]; // clear, cloudy, sediment, odor
+  urinaryPattern: string[]; // frequency, nocturia, dysuria
   
   // Foley
-  justification: string = "";
-  securement: string = "";
+  justification: string;
+  securement: string;
 
-  // constructor(uColor?: string, uCharacteristics?: [string], uPattern?: string) {
-  //   this.urineColor = uColor ? uColor : "";
-  //   this.urineCharacteristics = uCharacteristics ? uCharacteristics : [];
-  //   this.urinaryPattern = uPattern ? uPattern : "";
-  // }
+  constructor(uColor?: string, uCharacteristics?: string[], uPattern?: string[], justification?: string, securement?: string) {
+    this.urineColor = uColor ? uColor : noString;
+    this.urineCharacteristics = uCharacteristics ? uCharacteristics : [];
+    this.urinaryPattern = uPattern ? uPattern : [];
+    this.justification = justification ? justification : noString;
+    this.securement = securement ? securement : noString;
+  }
 }
 
 export class Psychosocial {
-  mood: string[] = [];
-  suicidal: boolean = false;
+  mood: string[];
+  suicidal: boolean;
+
+  constructor(mood?: string[], suicidal?: boolean) {
+    this.mood = mood ? mood : [];
+    this.suicidal = suicidal != null ? suicidal : false;
+  }
 }
 
 export class Integumentary {
-  skinAppearance: string[] = [];
+  skinAppearance: string[];
 
   // Wounds
-  location: string = "";
-  staging: string = "";
-  care: string[] = [];
+  location: string;
+  staging: string;
+  care: string[];
 
-  setSkinAppearance(skinAppearance: string[]) {
-    this.skinAppearance = skinAppearance;
-  }
-
-  setLocation(location: string) {
-    this.location = location;
-  }
-
-  setStaging(staging: string) {
-    this.staging = staging;
-  }
-
-  setCare(care: string[]) {
-    this.care = care;
+  constructor(skinAppearance?: string[], location?: string, staging?: string, care?: string[]) {
+    this.skinAppearance = skinAppearance ? skinAppearance : [];
+    this.location = location ? location : noString;
+    this.staging = staging ? staging : noString;
+    this.care = care ? care : [];
   }
 }
 

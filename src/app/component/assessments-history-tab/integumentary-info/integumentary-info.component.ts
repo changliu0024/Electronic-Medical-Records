@@ -15,4 +15,8 @@ export class IntegumentaryInfoComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  // get location() {
+  //   return this.data.wounds.location;
+  // }
+
 }
