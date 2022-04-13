@@ -128,8 +128,8 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.formGroup.controls.emesis as FormControl;
   }
 
-  get bowelControlFormControl(): FormControl {
-    return this.formGroup.controls.bowelControl as FormControl;
+  get incontinenceFormControl(): FormControl {
+    return this.formGroup.controls.incontinence as FormControl;
   }
 
   get hemorrhoidsFormControl(): FormControl {
