@@ -55,12 +55,12 @@
 
   <div *ngIf="isCoughPresent">
     <assessment-row title="Describe cough">
-      <emr-input type="select" label="Cough Descriptor" [control]="coughDescriptorFormControl" [options]="coughDescriptorOptions">
+      <emr-input type="select" label="Cough Description" [control]="coughDescriptionFormControl" [options]="coughDescriptionOptions">
       </emr-input>
     </assessment-row>
 
     <assessment-row *ngIf="isCoughProductive" title="Describe productive cough">
-      <emr-checkbox-group [group]="productiveDescriptorFormGroup" [options]="productiveDescriptorOptions">
+      <emr-checkbox-group [group]="productiveDescriptionFormGroup" [options]="productiveDescriptionOptions">
       </emr-checkbox-group>
     </assessment-row>
     

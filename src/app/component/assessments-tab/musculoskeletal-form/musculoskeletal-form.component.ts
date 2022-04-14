@@ -13,46 +13,51 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
   constructor() { 
     super();
     this.controlList = [
-      {control: "fallRisk", default: "None",  wnl: false},
-      {control: "mobility", default: "none" , wnl: false},
+      {control: "mobilityAndTransfers", default: "No assists" , wnl: false},
       {control: "assistiveDevices", default: false, wnl: false}
     ];
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    // Add listener to changes in the fall risk form, which updates
+    //  fall score each time a change occurs
+    this.fallRiskFormGroup.valueChanges.subscribe(() => {
+      this.fallScoreFormControl.setValue(this.fallRiskScore);
+    })
+  }
 
   /**
    * Other
    */
 
-  mobilityIndex = 1;
-  assistiveDevicesIndex = 2;
+  mobilityAndTransfersIndex = 0;
+  assistiveDevicesIndex = 1;
 
-  mobilityOptions = [
-    new FormOption("none", "No assists"),
-    new FormOption("standby", "Standby assist"),
-    new FormOption("one", "One assist"),
-    new FormOption("two", "Two assists"),
-    new FormOption("max", "Max assists"),
+  mobilityAndTransfersOptions = [
+    new FormOption("No assists"),
+    new FormOption("Standby assist"),
+    new FormOption("One assist"),
+    new FormOption("Two assists"),
+    new FormOption("Max assists"),
   ]
 
   deviceOptions = [
-    new FormOption("gaitBelt", "Gait Belt"),
-    new FormOption("walker", "Walker"),
-    new FormOption("cane", "Cane"),
-    new FormOption("trapeze", "Trapeze"),
+    new FormOption("Gait Belt", "gaitBelt"),
+    new FormOption("Walker", "walker"),
+    new FormOption("Cane", "cane"),
+    new FormOption("Trapeze", "trapeze"),
   ]
 
-  get mobilityDefault() {
-    return this.controlList[this.mobilityIndex].default;
+  get mobilityAndTransfersDefault() {
+    return this.controlList[this.mobilityAndTransfersIndex].default;
   }
 
   get assistiveDevicesDefault() {
     return this.controlList[this.assistiveDevicesIndex].default;
   }
 
-  get mobilityFormControl(): FormControl {
-    return this.formGroup.controls.mobility as FormControl;
+  get mobilityAndTransfersFormControl(): FormControl {
+    return this.formGroup.controls.mobilityAndTransfers as FormControl;
   }
 
   get assistiveDevicesFormGroup(): FormGroup {
@@ -65,45 +70,49 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
    */
 
    ageOptions = [
-    new FormOption("60 - 69 years", "60 - 69 years (1 point)"),
-    new FormOption("70 - 79 years", "70 - 79 years (2 points)"),
-    new FormOption("greater than or equal to 80 years", "greater than or equal to 80 years (3 points)"),
+    new FormOption("60 - 69 years (1 point)"),
+    new FormOption("70 - 79 years (2 points)"),
+    new FormOption("greater than or equal to 80 years (3 points)"),
   ]
 
   fallHistoryOption = "One fall within 6 months before admission (5 points)";
 
   ebuOptions = [
-    new FormOption("incontinence", "Incontinence (2 points)"),
-    new FormOption("urgency or frequency", "Urgency or frequency (2 points)"),
-    new FormOption("urgency/frequency and incontinence", "Urgency/frequency and incontinence (4 points)"),
+    new FormOption("Incontinence (2 points)"),
+    new FormOption("Urgency or frequency (2 points)"),
+    new FormOption("Urgency/frequency and incontinence (4 points)"),
   ]
 
   medicationsOptions = [
-    new FormOption("on 1 high fall risk drug", "On 1 high fall risk drug (3 points)"),
-    new FormOption("on 2 or more high fall risk drugs", "On 2 or more high fall risk drugs (5 points)"),
-    new FormOption("sedated procedure within past 24 hours", "Sedated procedure within past 24 hours (7 points)"),
+    new FormOption("On 1 high fall risk drug (3 points)"),
+    new FormOption("On 2 or more high fall risk drugs (5 points)"),
+    new FormOption("Sedated procedure within past 24 hours (7 points)"),
   ]
 
   pceOptions = [
-    new FormOption("one present", "One present (1 point)"),
-    new FormOption("two present", "Two present (2 points)"),
-    new FormOption("three or more present", "3 or more present (3 points)"),
+    new FormOption("One present (1 point)"),
+    new FormOption("Two present (2 points)"),
+    new FormOption("3 or more present (3 points)"),
   ]
 
-  fallRiskMobilityOptions = [
-    new FormOption("assistance", "Requires assistance or supervision for mobility, transfer, or ambulation (2 points)"),
-    new FormOption("gait", "Unsteady gait (2 points)"),
-    new FormOption("impairment", "Visual or auditory impairment affecting mobility (2 points)"),
+  mobilityFallRiskOptions = [
+    new FormOption("Requires assistance or supervision for mobility, transfer, or ambulation (2 points)", "assistance"),
+    new FormOption("Unsteady gait (2 points)", "gait"),
+    new FormOption("Visual or auditory impairment affecting mobility (2 points)", "impairment")
   ]
 
   cognitionOptions = [
-    new FormOption("awareness", "Altered awareness of immediate physical environment (1 point)"),
-    new FormOption("impulsive", "Impulsive (2 points)"),
-    new FormOption("understanding", "Lack of understanding of one's physical and cognitive limitations (4 points)"),
+    new FormOption("Altered awareness of immediate physical environment (1 point)", "awareness"),
+    new FormOption("Impulsive (2 points)", "impulsive"),
+    new FormOption("Lack of understanding of one's physical and cognitive limitations (4 points)", "understanding"),
   ]
 
   get fallRiskDefault() {
     return this.controlList[0].default;
+  }
+
+  get fallRiskFormGroup(): FormGroup {
+    return this.formGroup.controls.fallRisk as FormGroup;
   }
 
   get ageFormControl(): FormControl {
@@ -126,7 +135,7 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.formGroup.get("fallRisk.pce") as FormControl;
   }
 
-  get fallRiskMobilityFormGroup(): FormGroup {
+  get mobilityFallRiskFormGroup(): FormGroup {
     return this.formGroup.get("fallRisk.mobility") as FormGroup;
   }
 
@@ -134,49 +143,53 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.formGroup.get("fallRisk.cognition") as FormGroup;
   }
 
+  get fallScoreFormControl(): FormControl {
+    return this.formGroup.controls.fallScore as FormControl;
+  }
+
   get ageScore() {
     switch(this.ageFormControl.value) {
-      case "60 - 69 years": return 1;
-      case "70 - 79 years": return 2;
-      case "greater than or equal to 80 years": return 3;
+      case "60 - 69 years (1 point)": return 1;
+      case "70 - 79 years (2 points)": return 2;
+      case "greater than or equal to 80 years (3 points)": return 3;
       default: return 0;
     }
   }
 
-  get FallHistoryScore() {
+  get fallHistoryScore() {
     return this.fallHistoryFormControl.value ? 5 : 0;
   }
 
   get ebuScore() {
     switch(this.ebuFormControl.value) {
-      case "incontinence": return 2;
-      case "urgency or frequency": return 2;
-      case "urgency/frequency and incontinence": return 4;
+      case "Incontinence (2 points)": return 2;
+      case "Urgency or frequency (2 points)": return 2;
+      case "Urgency/frequency and incontinence (4 points)": return 4;
       default: return 0;
     }
   }
 
   get medicationsScore() {
     switch(this.medicationsFormControl.value) {
-      case "on 1 high fall risk drug": return 3;
-      case "on 2 or more high fall risk drugs": return 5;
-      case "sedated procedure within past 24 hours": return 7;
+      case "On 1 high fall risk drug (3 points)": return 3;
+      case "On 2 or more high fall risk drugs (5 points)": return 5;
+      case "Sedated procedure within past 24 hours (7 points)": return 7;
       default: return 0;
     }
   }
 
   get pceScore() {
     switch(this.pceFormControl.value) {
-      case "one present": return 1;
-      case "two present": return 2;
-      case "three or more present": return 3;
+      case "One present (1 point)": return 1;
+      case "Two present (2 points)": return 2;
+      case "3 or more present (3 points)": return 3;
       default: return 0;
     }
   }
 
-  get fallRiskMobilityScore() {
+  get mobilityFallRiskScore() {
     let score = 0;
-    let controls = this.fallRiskMobilityFormGroup.controls;
+    let controls = this.mobilityFallRiskFormGroup.controls;
 
     if(controls.assistance.value) { score += 2 };
     if(controls.gait.value) { score += 2 };
@@ -197,8 +210,8 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
   }
 
   get fallRiskScore() {
-    return this.ageScore + this.FallHistoryScore + this.ebuScore + this.medicationsScore
-      + this.pceScore + this.fallRiskMobilityScore + this.cognitionScore;
+    return this.ageScore + this.fallHistoryScore + this.ebuScore + this.medicationsScore
+      + this.pceScore + this.mobilityFallRiskScore + this.cognitionScore;
   }
 
   get fallRiskCategory(): string {

@@ -19,7 +19,7 @@ export function formToAssessment(fg: FormGroup): Assessment {
 
 export function formToRespiratory(fg: FormGroup) {
   // Respiratory Pattern
-  let regularRhythm = fg.get("respiratoryPattern.regularRhythm")?.value;
+  let irregularRhythm = fg.get("respiratoryPattern.irregularRhythm")?.value;
   let quality = fg.get("respiratoryPattern.quality")?.value;
 
   // Lung sounds
@@ -31,10 +31,10 @@ export function formToRespiratory(fg: FormGroup) {
 
   // Cough
   let cough = fg.controls.cough.value;
-  let coughDescriptor = fg.controls.coughDescriptor.value;
-  let productiveDescriptor = getAllTrueValues(fg.controls.productiveDescriptor.value);
+  let coughDescription = fg.controls.coughDescription.value;
+  let productiveDescription = getAllTrueValues(fg.controls.productiveDescription.value);
 
-  return new Respiratory(regularRhythm, quality, rul, rll, rml, lul, lll, cough, coughDescriptor, productiveDescriptor);
+  return new Respiratory(irregularRhythm, quality, rul, rll, rml, lul, lll, cough, coughDescription, productiveDescription);
 }
 
 export function formToMusculoskeletal(fg: FormGroup) {
@@ -46,15 +46,16 @@ export function formToMusculoskeletal(fg: FormGroup) {
   let pce = fg.get("fallRisk.pce")?.value;
   let fallRiskMobility = getAllTrueValues(fg.get("fallRisk.mobility")?.value);
   let cognition = getAllTrueValues(fg.get("fallRisk.cognition")?.value);
+  let fallScore = fg.controls.fallScore.value;
 
   // Mobility
-  let mobility = fg.controls.mobility.value;
+  let mobilityAndTransfers = fg.controls.mobilityAndTransfers.value;
 
   // Assistive Devices
   let assistiveDevices = getAllTrueValues(fg.controls.assistiveDevices.value);
 
   return new Musculoskeletal(age, fallHistory, ebu, medications, pce, fallRiskMobility,
-    cognition, mobility, assistiveDevices);
+    cognition, fallScore, mobilityAndTransfers, assistiveDevices);
 }
 
 export function formToGastrointestinal(fg: FormGroup) {

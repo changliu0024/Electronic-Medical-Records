@@ -22,13 +22,13 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
   moodIndex = 0;
 
   moodOptions = [
-    new FormOption("nonInteractive", "Non-interactive"),
-    new FormOption("elated", "Elated"),
-    new FormOption("tearful", "Tearful"),
-    new FormOption("anxious", "Anxious"),
-    new FormOption("agitated", "Agitated"),
-    new FormOption("withdrawn", "Withdrawn"),
-    new FormOption("flat", "Flat"),
+    new FormOption("Non-interactive", "nonInteractive"),
+    new FormOption("Elated", "elated"),
+    new FormOption("Tearful", "tearful"),
+    new FormOption("Anxious", "anxious"),
+    new FormOption("Agitated", "agitated"),
+    new FormOption("Withdrawn", "withdrawn"),
+    new FormOption("Flat", "flat"),
   ]
 
   get moodDefault() {

@@ -18,15 +18,15 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     super();
 
     this.controlList = [
-      {control: "ruq", default: "wnl", wnl: false},
-      {control: "rlq", default: "wnl", wnl: false},
-      {control: "luq", default: "wnl", wnl: false},
-      {control: "llq", default: "wnl", wnl: false},
-      {control: "nausea", default: "no", wnl: false},
-      {control: "emesis",default: "wnl", wnl: false},
-      {control: "bowelControl", default: "continence", wnl: false},
-      {control: "stomaSite", default: "none", wnl: false},
-      {control: "output", default: "formed", wnl: false},
+      {control: "ruq", default: "WNL", wnl: false},
+      {control: "rlq", default: "WNL", wnl: false},
+      {control: "luq", default: "WNL", wnl: false},
+      {control: "llq", default: "WNL", wnl: false},
+      {control: "nausea", default: false, wnl: false},
+      {control: "emesis",default: "WNL", wnl: false},
+      {control: "incontinence", default: false, wnl: false},
+      {control: "stomaSite", default: "None", wnl: false},
+      {control: "output", default: "Formed", wnl: false},
     ];
 
     const currentYear = new Date().getFullYear();
@@ -47,10 +47,10 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   llqIndex = 3;
 
   bowelSoundsOptions = [
-    new FormOption("hypoactive", "Hypoactive"),
-    new FormOption("hyperactive", "Hyperactive"),
-    new FormOption("absent", "Absent"),
-    new FormOption("wnl", "WNL"),
+    new FormOption("Hypoactive"),
+    new FormOption("Hyperactive"),
+    new FormOption("Absent"),
+    new FormOption("WNL"),
   ]
 
   get bowelSoundsDefault() {
@@ -82,26 +82,11 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   emesisIndex = 5;
   bowelControlIndex = 6;
 
-  nauseaOptions = [
-    new FormOption("no", "No"),
-    new FormOption("yes", "Yes"),
-  ]
-
   emesisOptions = [
-    new FormOption("small", "Small"),
-    new FormOption("medium", "Medium"),
-    new FormOption("large", "Large"),
-    new FormOption("wnl", "WNL"),
-  ]
-
-  bowelControlOptions = [
-    new FormOption("incontinence", "Incontinence"),
-    new FormOption("continence", "Continence"),
-  ]
-
-  hemorrhoidsOptions = [
-    new FormOption("present", "Present"),
-    new FormOption("absent", "Absent"),
+    new FormOption("Small"),
+    new FormOption("Medium"),
+    new FormOption("Large"),
+    new FormOption("WNL"),
   ]
 
   get nauseaDefault() {
@@ -145,17 +130,17 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   outputIndex = 8;
 
   stomaSiteOptions = [
-    new FormOption("pink", "Pink"),
-    new FormOption("beefy red", "Beefy red"),
-    new FormOption("pale", "Pale"),
-    new FormOption("purple", "Purple"),
-    new FormOption("none", "None"),
+    new FormOption("Pink"),
+    new FormOption("Beefy red"),
+    new FormOption( "Pale"),
+    new FormOption("Purple"),
+    new FormOption("None"),
   ]
 
   outputOptions = [
-    new FormOption("loose", "Loose"),
-    new FormOption("watery", "Watery"),
-    new FormOption("formed", "Formed"),
+    new FormOption("Loose"),
+    new FormOption("Watery"),
+    new FormOption("Formed"),
   ]
 
   get stomaSiteDefault() {

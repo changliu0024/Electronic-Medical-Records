@@ -6,7 +6,7 @@
 </div>
 <section [formGroup]="group">
 <p *ngFor="let option of options">
-  <mat-checkbox formControlName="{{option.value}}">
+  <mat-checkbox formControlName="{{option.controlName}}">
     {{option.viewValue}}
   </mat-checkbox>
 </p>

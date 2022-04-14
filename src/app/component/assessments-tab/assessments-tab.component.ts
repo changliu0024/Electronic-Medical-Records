@@ -13,7 +13,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Assessment, Integumentary } from 'src/app/type/assessment.type';
+import { Assessment } from 'src/app/type/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
 
 @Component({
@@ -63,7 +63,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     // Respiratory
     respiratory: this.fb.group({
       respiratoryPattern: this.fb.group({
-        regularRhythm: false,
+        irregularRhythm: false,
         quality: [''],
       }),
       lungSounds: this.fb.group({
@@ -74,8 +74,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         lll: [''],
       }),
       cough: false,
-      coughDescriptor: [''],  // productive, nonproductive, dry
-      productiveDescriptor: this.fb.group({
+      coughDescription: [''],  // productive, nonproductive, dry
+      productiveDescription: this.fb.group({
         scant: false,
         moderate: false,
         large: false,
@@ -117,7 +117,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
           understanding: false, // "lack of understanding of one's physical and cognitive limitations"
         }),
       }),
-      mobility: [''],
+      fallScore: [''],
+      mobilityAndTransfers: [''],
       assistiveDevices: this.fb.group({
         gaitBelt: false,
         walker: false,

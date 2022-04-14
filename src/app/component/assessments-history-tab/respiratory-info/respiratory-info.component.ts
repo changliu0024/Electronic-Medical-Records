@@ -14,4 +14,15 @@ export class RespiratoryInfoComponent extends AssessmentInfoComponent<Respirator
   ngOnInit(): void {
   }
 
+  get isRegularRhythm() {
+    return !this.data.irregularRhythm ? "Yes" : "No";
+  }
+
+  get isCoughPresent() {
+    return this.data.cough ? "Yes" : "No";
+  }
+
+  get isProductiveCough() {
+    return this.data.coughDescription.toLocaleLowerCase() == "productive";
+  }
 }

@@ -3,7 +3,7 @@ import { Timestamp } from "firebase/firestore";
 const noString = "N/A";
 
 export class Respiratory {
-  regularRhythm: boolean;
+  irregularRhythm: boolean;
   quality: string;
   rul: string;
   rll: string;
@@ -11,12 +11,12 @@ export class Respiratory {
   lul: string;
   lll: string;
   cough: boolean;
-  coughDescriptor: string;
-  productiveDescriptor: string[];
+  coughDescription: string;
+  productiveDescription: string[];
 
   constructor(rhythm?: boolean, quality?: string, rul?: string, rll?: string, rml?: string, lul?: string, lll?: string,
-    cough?: boolean, coughDescriptor?: string, productiveDescriptor?: string[]) {
-      this.regularRhythm = rhythm ? rhythm : false;
+    cough?: boolean, coughDescription?: string, productiveDescription?: string[]) {
+      this.irregularRhythm = rhythm ? rhythm : false;
       this.quality = quality ? quality : noString;
       this.rul = rul ? rul : noString;
       this.rll = rll ? rll : noString;
@@ -24,8 +24,8 @@ export class Respiratory {
       this.lul = lul ? lul : noString;
       this.lll = lll ? lll : noString;
       this.cough = cough ? cough : false;
-      this.coughDescriptor = coughDescriptor ? coughDescriptor : noString;
-      this.productiveDescriptor = productiveDescriptor ? productiveDescriptor : [];
+      this.coughDescription = coughDescription ? coughDescription : noString;
+      this.productiveDescription = productiveDescription ? productiveDescription : [];
   }
 }
 
@@ -38,12 +38,13 @@ export class Musculoskeletal {
   pce: string; // AKA patient care equipment
   mobilityFallRisk: string[];
   cognition: string[];
+  fallScore: number;
 
-  mobilityTransfers: string;  // standby, one, two, max
+  mobilityAndTransfers: string;  // standby, one, two, max
   assistiveDevices: string[]; // gait belt, walker, cane, trapeze
 
   constructor(age?: string, fallHistory?: boolean, ebu?: string, medications?: string, pce?: string, 
-    mobilityFallRisk?: string[], cognition?: string[], mt?: string, devices?: string[]) {
+    mobilityFallRisk?: string[], cognition?: string[], fallScore?: number, mobilityAndTransfers?: string, devices?: string[]) {
     this.age = age ? age : noString;
     this.fallHistory = (fallHistory != null) ? fallHistory : false;
     this.ebu = ebu ? ebu : noString;
@@ -51,7 +52,8 @@ export class Musculoskeletal {
     this.pce = pce ? pce : noString;
     this.mobilityFallRisk = mobilityFallRisk ? mobilityFallRisk : [];
     this.cognition = cognition ? cognition : [];
-    this.mobilityTransfers = mt ? mt : "";
+    this.fallScore = fallScore ? fallScore : 0;
+    this.mobilityAndTransfers = mobilityAndTransfers ? mobilityAndTransfers : noString;
     this.assistiveDevices = devices ? devices : [];
   }
 }

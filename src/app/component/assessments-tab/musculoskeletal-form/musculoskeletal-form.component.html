@@ -13,8 +13,8 @@
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Mobility/Transfers">
-    <emr-input type="select" [hasWNL]="true" label="Mobility/Transfers" [control]="mobilityFormControl" [options]="mobilityOptions"
-      [default]="mobilityDefault" [(wnl)]="this.controlList[mobilityIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input type="select" [hasWNL]="true" label="Mobility/Transfers" [control]="mobilityAndTransfersFormControl" [options]="mobilityAndTransfersOptions"
+      [default]="mobilityAndTransfersDefault" [(wnl)]="this.controlList[mobilityAndTransfersIndex].wnl" (wnlChange)="updateAllWNL()">
     </emr-input>
   </assessment-row>
   
@@ -53,7 +53,7 @@
     </assessment-row>
 
     <assessment-row title="Mobility" subtitle="(multi-select; choose all that apply)">
-      <emr-checkbox-group [group]="fallRiskMobilityFormGroup" [options]="fallRiskMobilityOptions"></emr-checkbox-group>
+      <emr-checkbox-group [group]="mobilityFallRiskFormGroup" [options]="mobilityFallRiskOptions"></emr-checkbox-group>
     </assessment-row>
 
     <assessment-row title="Cognition" subtitle="(multi-select; choose all that apply)">
@@ -62,6 +62,7 @@
 
     <assessment-row title="Total Fall Risk Score" description="Sum of all points per category">
       <h3 class="fr-score">{{fallRiskScore}}</h3>
+      {{fallScoreFormControl.value}}
     </assessment-row>
 
     <assessment-row title="Fall Risk">

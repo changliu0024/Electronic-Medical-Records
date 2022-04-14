@@ -1,3 +1,39 @@
-<assessment-row title="Incontinence">
-  
+<h2>Respiratory Pattern</h2>
+<assessment-row title="Regular Rhythm">
+  <p>{{isRegularRhythm}}</p>
 </assessment-row>
+<assessment-row title="Quality">
+  <p>{{data.quality}}</p>
+</assessment-row>
+
+<h2>Lung Sounds</h2>
+<assessment-row title="RUL">
+  <p>{{data.rul}}</p>
+</assessment-row>
+<assessment-row title="RLL">
+  <p>{{data.rll}}</p>
+</assessment-row>
+<assessment-row title="RML">
+  <p>{{data.rml}}</p>
+</assessment-row>
+<assessment-row title="LUL">
+  <p>{{data.lul}}</p>
+</assessment-row>
+<assessment-row title="LLL">
+  <p>{{data.lll}}</p>
+</assessment-row>
+
+<h2>Cough</h2>
+<assessment-row title="Cough Present">
+  <p>{{isCoughPresent}}</p>
+</assessment-row>
+
+<div *ngIf="data.cough">
+  <assessment-row title="Description of Cough">
+    <p>{{data.coughDescription}}</p>
+  </assessment-row>
+  
+  <assessment-row *ngIf="isProductiveCough" title="Productive Description">
+    <emr-list [list]="data.productiveDescription" emptyText="N/A"></emr-list>
+  </assessment-row>
+</div>

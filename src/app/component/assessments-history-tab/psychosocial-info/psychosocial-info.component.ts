@@ -14,4 +14,8 @@ export class PsychosocialInfoComponent extends AssessmentInfoComponent<Psychosoc
   ngOnInit(): void {
   }
 
+  get isSuicidal() {
+    return this.data.suicidal ? "Yes" : "No";
+  }
+
 }

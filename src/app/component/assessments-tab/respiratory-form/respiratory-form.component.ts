@@ -13,23 +13,23 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   constructor() { 
     super() 
     this.controlList = [
-      {control: "quality", default: "wnl", wnl: false},
-      {control: "rul", default: "wnl", wnl: false},
-      {control: "rll", default: "wnl", wnl: false},
-      {control: "rml", default: "wnl", wnl: false},
-      {control: "lul", default: "wnl", wnl: false},
-      {control: "lll", default: "wnl", wnl: false},
+      {control: "quality", default: "WNL", wnl: false},
+      {control: "rul", default: "WNL", wnl: false},
+      {control: "rll", default: "WNL", wnl: false},
+      {control: "rml", default: "WNL", wnl: false},
+      {control: "lul", default: "WNL", wnl: false},
+      {control: "lll", default: "WNL", wnl: false},
     ]
   }
 
   ngOnInit(): void {
-    // Create listener on cough form control to reset cough descriptor form control value
+    // Create listener on cough form control to reset cough Description form control value
     this.coughFormControl.valueChanges.subscribe(() => {
       // Only reset the other controls if the current value is false
       if(this.coughFormControl.value == false) {
-        this.coughDescriptorFormControl.setValue('');
-        Object.keys(this.productiveDescriptorFormGroup.controls).forEach(key => {
-          this.productiveDescriptorFormGroup.controls[key].setValue(false);
+        this.coughDescriptionFormControl.setValue('');
+        Object.keys(this.productiveDescriptionFormGroup.controls).forEach(key => {
+          this.productiveDescriptionFormGroup.controls[key].setValue(false);
         });
       }
     })
@@ -42,11 +42,11 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   qualityIndex = 0;
 
   qualityOptions = [
-    new FormOption("dyspnea", "Dyspnea"),
-    new FormOption("tachypnea", "Tachypnea"),
-    new FormOption("bradypnea", "Bradypnea"),
-    new FormOption("apnea", "Apnea"),
-    new FormOption("wnl", "WNL"),
+    new FormOption("Dyspnea", "dyspnea"),
+    new FormOption("Tachypnea", "tachypnea"),
+    new FormOption("Bradypnea", "bradypnea"),
+    new FormOption("Apnea", "apnea"),
+    new FormOption("WNL"),
   ]
 
   get qualityDefault() {
@@ -54,7 +54,7 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   }
 
   get rhythmFormControl(): FormControl {
-    return this.formGroup.get("respiratoryPattern.regularRhythm") as FormControl;
+    return this.formGroup.get("respiratoryPattern.irregularRhythm") as FormControl;
   }
 
   get qualityFormControl(): FormControl {
@@ -72,12 +72,12 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   lllIndex = 5;
 
   lungSoundOptions = [
-    new FormOption("coarse rhonchi", "Coarse rhonchi"),
-    new FormOption("crackles/rales", "Crackles/rales"),
-    new FormOption("wheezes expiratory", "Wheezes expiratory"),
-    new FormOption("wheezes inspiratory", "Wheezes inspiratory"),
-    new FormOption("other", "Other"),
-    new FormOption("wnl", "WNL"),
+    new FormOption("Coarse rhonchi"),
+    new FormOption("Crackles/rales"),
+    new FormOption("Wheezes expiratory"),
+    new FormOption("Wheezes inspiratory"),
+    new FormOption("Other"),
+    new FormOption("WNL"),
   ]
 
   get lungSoundDefault() {
@@ -108,36 +108,36 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
    * Cough
    */
 
-  coughDescriptorOptions = [
-    new FormOption("productive", "Productive"),
-    new FormOption("nonproductive", "Nonproductive"),
-    new FormOption("dry", "Dry"),
+  coughDescriptionOptions = [
+    new FormOption("Productive"),
+    new FormOption("Nonproductive"),
+    new FormOption("Dry"),
   ]
 
-  productiveDescriptorOptions = [
-    new FormOption("scant", "Scant"),
-    new FormOption("moderate", "Moderate"),
-    new FormOption("large", "Large"),
-    new FormOption("purulent", "Purulent"),
-    new FormOption("bloodTinged", "Blood tinged"),
-    new FormOption("black", "Black"),
-    new FormOption("green", "Green"),
-    new FormOption("yellow", "Yellow"),
-    new FormOption("thick", "Thick"),
-    new FormOption("thin", "Thin"),
-    new FormOption("tenacious", "Tenacious"),
+  productiveDescriptionOptions = [
+    new FormOption("Scant", "scant"),
+    new FormOption("Moderate", "moderate"),
+    new FormOption("Large", "large"),
+    new FormOption("Purulent", "purulent"),
+    new FormOption("Blood tinged", "bloodTinged"),
+    new FormOption("Black", "black"),
+    new FormOption("Green", "green"),
+    new FormOption("Yellow", "yellow"),
+    new FormOption("Thick", "thick"),
+    new FormOption("Thin", "thin"),
+    new FormOption("Tenacious", "tenacious"),
   ]
 
   get coughFormControl(): FormControl {
     return this.formGroup.controls.cough as FormControl;
   }
 
-  get coughDescriptorFormControl(): FormControl {
-    return this.formGroup.controls.coughDescriptor as FormControl;
+  get coughDescriptionFormControl(): FormControl {
+    return this.formGroup.controls.coughDescription as FormControl;
   }
 
-  get productiveDescriptorFormGroup(): FormGroup {
-    return this.formGroup.controls.productiveDescriptor as FormGroup;
+  get productiveDescriptionFormGroup(): FormGroup {
+    return this.formGroup.controls.productiveDescription as FormGroup;
   }
 
   get isCoughPresent(): boolean {
@@ -145,6 +145,6 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   }
 
   get isCoughProductive(): boolean {
-    return (this.coughDescriptorFormControl.value as string).toLocaleLowerCase() == "productive";
+    return (this.coughDescriptionFormControl.value as string).toLocaleLowerCase() == "productive";
   }
 }

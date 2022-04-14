@@ -14,7 +14,7 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   constructor() { 
     super()
     this.controlList = [
-      {control: "urineColor", default: "wnl", wnl: false},
+      {control: "urineColor", default: "WNL", wnl: false},
       {control: "urineCharacteristics", default: false, wnl: false},
       {control: "urinaryPattern", default: false, wnl: false},
     ]
@@ -28,24 +28,24 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   patternIndex = 2;
 
   urineColorOptions = [
-    new FormOption("wnl", "WNL"),
-    new FormOption("yellow", "Yellow"),
-    new FormOption("dark yellow", "Dark Yellow"),
-    new FormOption("blood tinged", "Blood Tinged"),
+    new FormOption("Yellow"),
+    new FormOption("Dark Yellow"),
+    new FormOption("Blood Tinged"),
+    new FormOption("WNL"),
   ]
 
   urineCharacteristicsOptions = [
-    new FormOption("cloudy", "Cloudy"),
-    new FormOption("sediment", "Sediment"),
-    new FormOption("odor", "Odor"),
+    new FormOption("Cloudy", "cloudy"),
+    new FormOption("Sediment", "sediment"),
+    new FormOption("Odor", "odor"),
   ]
 
   urinaryPatternOptions = [
-    new FormOption("frequency", "Frequency"),
-    new FormOption("nocturia", "Nocturia"),
-    new FormOption("dysuria", "Dysuria"),
-    new FormOption("incontinence", "Incontinence"),
-    new FormOption("retention", "Retention"),
+    new FormOption("Frequency", "frequency"),
+    new FormOption("Nocturia", "nocturia"),
+    new FormOption("Dysuria", "dysuria"),
+    new FormOption("Incontinence", "incontinence"),
+    new FormOption("Retention", "retention"),
   ]
 
   get urineColorDefault() {

@@ -14,4 +14,14 @@ export class MusculoskeletalInfoComponent extends AssessmentInfoComponent<Muscul
   ngOnInit(): void {
   }
 
+  get hasFallHistory() {
+    return this.data.fallHistory ? "Yes - one fall within 6 months before admission" : "No";
+  }
+
+  get fallRiskCategory(): string {
+    if(this.data.fallScore < 6) { return "Low"}
+    else if(this.data.fallScore >= 6 && this.data.fallScore <= 13) { return "Medium"}
+    else { return "High"}
+  }
+
 }
