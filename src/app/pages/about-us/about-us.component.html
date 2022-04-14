@@ -43,9 +43,9 @@
             <mat-card-title>
               {{dev.firstName}} {{dev.lastName}}
             </mat-card-title>
-            <mat-card-subtitle>
+            <mat-card-subtitle *ngIf="dev.isStudent; else notStudentMajor">
               {{dev.degreeFirst}} in {{dev.majorFirst}}
-              <div *ngIf="dev.degreeSecond!=''">{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
+              <div *ngIf="(dev.degreeSecond!='')">{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
               <div *ngIf="dev.minors != ''">
                 <div *ngIf="dev.minors.split(' ').length == 1">
                   with a minor in {{dev.minors}}
@@ -55,13 +55,27 @@
                 </div>
               </div>
             </mat-card-subtitle>
+            <ng-template #notStudentMajor>
+              <mat-card-subtitle>
+                {{dev.degreeFirst}}
+                <div>{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
+              </mat-card-subtitle>
+            </ng-template>
           </mat-card-header>
           <mat-card-content>
             <b>Hobbies:</b> {{dev.hobby}}
+            <div *ngIf="dev.isStudent">
+              <b>Graduating on:</b> {{dev.graduation.toDate().toDateString()}}
+            </div>
           </mat-card-content>
-          <div class="li-button" >
+          <div class="li-button" *ngIf="dev.isStudent; else notStudentLinkedIn">
             <a [href]="dev.linkedIn" mat-flat-button color="primary">Add Me on LinkedIn</a>
           </div>
+          <ng-template #notStudentLinkedIn>
+            <div class="li-button">
+              <a [href]="dev.linkedIn" mat-flat-button color="primary">Calvin Directory</a>
+            </div>
+          </ng-template>
         </mat-card>
 
   </div>
