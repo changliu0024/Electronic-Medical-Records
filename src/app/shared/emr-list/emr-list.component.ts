@@ -16,6 +16,6 @@ export class EmrListComponent implements OnInit {
   }
 
   get isEmpty() {
-    return this.list && this.list.length > 0;
+    return !(this.list && this.list.length > 0);
   }
 }
