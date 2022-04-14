@@ -1,3 +1,9 @@
+/**
+ * Page responsible for handling all the student/user/nurse related activities
+ * including assgining or deleting patient(s) from the user or uploading more students
+ */
+
+
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../type/user.type';
 import { Patient } from 'src/app/type/patient.type';
@@ -55,7 +61,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       }
       // User is not logged in (Currently used for guest login)
       else {
-        this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
+        this.getCurrentUser("MR2H0y5piRSpCF7Ty8KtiS9ai0X2")   // TODO: remove id
       }
     })
     console.log("current user: ", this.students)
@@ -232,7 +238,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
         title: "List of Patients",
         prompt: "Which patients would you like to assign to students?",
         buttonLabel: "Assign Patients",
-        patients: this.patients
+        patients: this.patients,
+        type: "studentPatient"
       }
     });
 
@@ -241,13 +248,26 @@ export class StudentListComponent extends PageComponent implements OnInit {
       obj => tempStudentList.push(obj.user.getId())
     )
 
-    // Retrieve data from the dialog
-    dialogRef.afterClosed().subscribe(result => {
-      if (result && operation == "assign") {
-        this.assignPatient(result, tempStudentList)
-      } else if (result && operation == "delete") {
-        this.deletePatients(result.getId(), tempStudentList, "studentPatients")
-      }
+    dialogRef.afterClosed().subscribe(results => {
+      results.forEach(
+        (result: Patient) => {
+          if(result){
+            switch(operation) {
+              case "assign":
+                this.assignPatient(result, tempStudentList);
+                break
+              case "delete":
+                this.deletePatients(result.getId(), tempStudentList, "studentPatients")
+                break;
+              case "update":
+                console.log("update works!")
+                break;
+              default:
+                alert("Invalid operation")
+            }
+          }
+        }
+      )
       console.log('The dialog was closed');
     });
   }
@@ -261,6 +281,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     if(studentList.length > 0){
       studentList.forEach(student => {
         // Checks for student having a patient assigned before
+        console.log("patient: ", patient)
         this.patientService.patientDuplicateCheck(student, patient.getId(), "studentPatients").then(
           res => {
             console.log("res: ", res)
@@ -284,10 +305,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   /**
    * 
-   * 
-   * @param patientUid 
-   * @param studentList 
-   * @param col 
    */
   deletePatients(patientUid: string, studentList: string[], col: string): void {
     // Check if any student is selected

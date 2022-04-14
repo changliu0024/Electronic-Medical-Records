@@ -3,40 +3,24 @@
   <mat-sidenav #drawer class="sidenav" fixedInViewport>
     <mat-toolbar>Menu</mat-toolbar>
     <mat-nav-list>
-      <!-- <a mat-list-item routerLink="/home" (click)="drawer.toggle()">Home</a> -->
       <a mat-list-item routerLink="/login" (click)="logout(); drawer.toggle()">Logout</a>
-      <!-- if logged in, display My Account button -->
-      <!-- <a mat-list-item routerLink="/account" *ngIf="loggedIn && !isGuest" (click)="drawer.toggle()">Account Info</a> -->
-      <!-- if not logged in, display Login/Register buttons -->
-      <!-- <a mat-list-item routerLink="/login" *ngIf="!loggedIn" (click)="drawer.toggle()">Login</a> -->
-      <!-- <a mat-list-item routerLink="/register" *ngIf="!loggedIn" (click)="drawer.toggle()">Register</a> -->
-      <!-- <a mat-list-item routerLink="/datasets" (click)="drawer.toggle()">My Datasets</a> -->
-      <!-- <a mat-list-item routerLink="/models" (click)="drawer.toggle()">My Models</a> -->
-      <!-- <a mat-list-item routerLink="/fits" (click)="drawer.toggle()">My Fits</a> -->
       <a mat-list-item routerLink="/users" (click)="drawer.toggle()">Users</a>
       <a mat-list-item routerLink="/patients" (click)="drawer.toggle()">Patients</a>
       <a mat-list-item routerLink="/about-us" (click)="drawer.toggle()">About</a>
-      <!-- <a mat-list-item (click)="logOut(); drawer.toggle()" *ngIf="loggedIn">Log Out&emsp;<mat-icon>logout</mat-icon></a> -->
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>
     <mat-toolbar color="primary">
       <button class="drawerbutton" type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()">
-        <!-- <button class="drawerbutton" type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()"
-        *ngIf="isHandset$ | async"> -->
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
 
       <a id='emr-nav-text' routerLink="/patients"><img src='../assets/logos/calvin-university-full-color-inverse.png'
           class="logo"></a>
       <div id="nav-button-container" class="myNav">
-        <!-- <a mat-button routerLink="/home" class="btn home">Home</a> -->
         <a mat-button routerLink="/patients">Patients</a>
         <a mat-button routerLink="/users">Users</a>
-        <!-- <button mat-button class="btn navbutton" [matMenuTriggerFor]="account" class="btn account">Account</button> -->
         <a mat-button routerLink="/about-us">About</a>
-        <!-- <button mat-button class="btnnavbutton" [matMenuTriggerFor]="mywork" class="btn my-work analyze">My
-          Work</button> -->
         <a mat-button routerLink="/login" (click)="logout()">Logout</a>
       </div>
     </mat-toolbar>
