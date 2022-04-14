@@ -36,9 +36,9 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     // Cardiovascular
     cardiovascular: this.fb.group({
       heartTones: this.fb.group({
-        pulsePattern: [''],
-        heartTones: [''],
-        rhythm: [''],
+        pulsePattern: false, // is pulse pattern irregular?
+        heartTones: [''], // murmur, gallup
+        rhythm: [''], // NSR, atrial fibrillation, PVC's, PAC's, SVT, Atrial flutter, other
       }),
       edema: this.fb.group({
         jvd: false,  // presence of JVD
@@ -50,10 +50,10 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
           leftHand: [''],
         })
       }),
-      generalizedPerfusion: [''],
-      capRefill: false,
+      generalizedPerfusion: [''], // cold, pale, cyanotic, palpitations
+      capRefill: false, // is cap refill > 3 seconds?
       pulses: this.fb.group({
-        rue: [''],
+        rue: [''],  // +3 strong, +2 normal, +1 weak, thready, 0 absent
         rle: [''],
         lue: [''],
         lle: [''],

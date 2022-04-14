@@ -7,7 +7,7 @@
  * which when checked, disables the input and fills it with a provided default value.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChange } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/type/form-option.type';
 
@@ -49,8 +49,10 @@ export class EmrInputComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  ngOnChanges(): void {
-    this.toggleWNL();
+  ngOnChanges(changes: SimpleChange): void {
+    if(this.hasWNL) {
+      this.toggleWNL();
+    }
   }
 
 
