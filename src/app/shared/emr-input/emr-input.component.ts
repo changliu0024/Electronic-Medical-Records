@@ -64,18 +64,32 @@ export class EmrInputComponent implements OnInit {
    */
   toggleWNL() {
     if(this.wnl) {
-      // use {onlySelf: true} to restrict validity checking to the current control,
-      // rather than the entire form
-      this.control?.setValue(this.default, {onlySelf: true});
-      this.control?.disable({onlySelf: true});
-      
+      this.toDefaultValue();
     }
-    // If not, enable control and clear it of any value
     else {
-      this.control?.enable({onlySelf: true});
-      this.control?.setValue('', {onlySelf: true});
+      this.clearControl();
     }
+  }
 
-    this.wnlChange.emit(this.wnl)
+  toDefaultValue() {
+    // use {onlySelf: true} to restrict validity checking to the current control,
+    // rather than the entire form
+    this.control?.setValue(this.default, {onlySelf: true});
+    this.control?.disable({onlySelf: true});
+    this.wnlChange.emit(this.wnl);
+  }
+
+  clearControl() {
+    // Enable control and clear it of any value
+    this.control?.enable({onlySelf: true});
+    this.control?.setValue('', {onlySelf: true});
+    this.wnlChange.emit(this.wnl);
+  }
+
+  selectionChanged(event: any) {
+    if(event.value == this.default) {
+      this.wnl = !this.wnl;
+      this.toDefaultValue();
+    }
   }
 }

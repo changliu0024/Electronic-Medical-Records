@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/type/form-option.type';
+import { FormControlData } from '../assessments-tab.component';
 
 @Component({
   selector: 'app-cardiovascular-form',
@@ -15,12 +16,19 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     this.controlList = [
       {control: "heartTones", default: "WNL" , wnl: false},
       {control: "rhythm", default: "NSR", wnl: false},
+      {control: "rightHand", default: "WNL", wnl: false},
+      {control: "rightFoot", default: "WNL", wnl: false},
+      {control: "leftFoot", default: "WNL", wnl: false},
+      {control: "leftHand", default: "WNL", wnl: false},
       {control: "generalizedPerfusion", default: "WNL", wnl: false},
+      {control: "rue", default: "+2 normal", wnl: false},
+      {control: "rle", default: "+2 normal", wnl: false},
+      {control: "lue", default: "+2 normal", wnl: false},
+      {control: "lle", default: "+2 normal", wnl: false},
     ];
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   /**
    * Heart Tones
@@ -69,15 +77,10 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
    * Edema
    */
 
-  // For displaying edema one at a time based on user's selection
-  pittingEdemaControl = new FormControl('');
-
-  edemaControlOptions = [
-    new FormOption("Right hand"),
-    new FormOption("Right foot"),
-    new FormOption("Left foot"),
-    new FormOption("Left hand"),
-  ]
+  rightHandIndex = 2;
+  rightFootIndex = 3;
+  leftFootIndex = 4;
+  leftHandIndex = 5;
 
   pittingEdemaOptions = [
     new FormOption("1+"),
@@ -87,20 +90,9 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     new FormOption("WNL"),
   ]
 
-  // edemaControlList = [
-  //   {control: this.rightHandFormControl, default: "WNL", wnl: false},
-  //   {control: this.rightFootFormControl, default: "WNL", wnl: false},
-  //   {control: this.leftFootFormControl, default: "WNL", wnl: false},
-  //   {control: this.leftHandFormControl, default: "WNL", wnl: false},
-  // ]
-
-  get currentEdemaName(): string {
-    return this.pittingEdemaControl.value;
+  get pittingEdemaDefault() {
+    return this.controlList[this.rightHandIndex].default;
   }
-
-  // get pittingEdemaDefault() {
-  //   return this.edemaControlList[0].default;
-  // }
 
   get jvdFormControl(): FormControl {
     return this.formGroup.get("edema.jvd") as FormControl;
@@ -109,10 +101,6 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
   get gnpeFormControl(): FormControl {
     return this.formGroup.get("edema.gnpe") as FormControl;
   }
-
-  // get edemaFormControlsArray() {
-  //   return Object.keys(this.formGroup.get("edema.pittingEdema")?.value);
-  // }
 
   get rightHandFormControl(): FormControl {
     return this.formGroup.get("edema.pittingEdema.rightHand") as FormControl;
@@ -134,7 +122,11 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
    * Other
    */
 
-  generalizedPerfusionIndex = 2;
+  generalizedPerfusionIndex = 6;
+  rueIndex = 7;
+  rleIndex = 8;
+  lueIndex = 9;
+  lleIndex = 10;
 
   generalizedPerfusionOptions = [
     new FormOption("Cold"),
@@ -158,24 +150,13 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     new FormOption("0 absent"),
   ]
 
-  pulseControlList = [
-    {control: this.formGroup.get("pulses.rue")}
-    // {control: this.rueFormControl, default: "+2 normal", wnl: false},
-    // {control: this.rleFormControl, default: "+2 normal", wnl: false},
-    // {control: this.lueFormControl, default: "+2 normal", wnl: false},
-    // {control: this.lleFormControl, default: "+2 normal", wnl: false},
-  ]
-
-  // For displaying extremity pulses one at a time based on user's selection
-  extremityControl = new FormControl('');
-
   get generalizedPerfusionDefault() {
-    return this.controlList[this.generalizedPerfusionIndex].default;
+    return this.controlList[this.generalizedPerfusionIndex].default
   }
 
-  // get pulseDefault() {
-  //   return this.pulseControlList[0].default;
-  // }
+  get pulseDefault() {
+    return this.controlList[this.rueIndex].default;
+  }
 
   get generalizedPerfusionFormControl(): FormControl {
     return this.formGroup.get("generalizedPerfusion") as FormControl;
@@ -183,10 +164,6 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
 
   get capRefillFormControl(): FormControl {
     return this.formGroup.get("capRefill") as FormControl;
-  }
-
-  get pulseFormControlsArray() {
-    return Object.keys(this.formGroup.controls.pulses.value);
   }
 
   get rueFormControl(): FormControl {

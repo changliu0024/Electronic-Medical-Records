@@ -33,7 +33,7 @@
 
   <mat-form-field *ngIf="type == 'select'" appearance="fill" [ngStyle]="width ? {'width': width} : {}">
     <mat-label>{{label}}</mat-label>
-    <mat-select [formControl]="control">
+    <mat-select [formControl]="control" (selectionChange)="selectionChanged($event)">
       <mat-option *ngFor="let option of options" [value]="option.key">
         {{option.viewValue}}
       </mat-option>

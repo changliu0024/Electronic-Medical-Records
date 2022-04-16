@@ -9,12 +9,17 @@
  * inputs to the forms to immediately update the main Assessment object.
  */
 
-
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/type/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
+
+export interface FormControlData {
+  control: FormControl, 
+  default: string, 
+  wnl: any
+}
 
 @Component({
   selector: 'app-assessments-tab',
@@ -92,7 +97,29 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
 
     // Neurological
     neurological: this.fb.group({
-
+      loc: [''],  // lethargic, somnolent
+      orientation: this.fb.group({  // Not to person/place/time/situation
+        person: false,
+        place: false,
+        time: false,
+        situation: false,
+      }),
+      extremityMovement: [''],
+      handGrips: [''],  // moderate, weak
+      lePushPull: [''], // moderate, weak
+      pupillaryResponse: [''],  // sluggish, absent
+      pupillaryDilation: this.fb.group({
+        left: [''],  // 2mm, 4mm, 6mm, 8mm
+        right: [''],
+      }),
+      gcss: [''],  // AKA Glasgow Coma Scale score
+      sensation: this.fb.group({
+        rue: [''],  // numbness, tingling, full sensation
+        rle: [''],
+        lle: [''],
+        lue: [''],
+      }),
+      tremors: [''],  // RUE, LUE, LLE, LUE
     }),
 
     // Musculoskeletal

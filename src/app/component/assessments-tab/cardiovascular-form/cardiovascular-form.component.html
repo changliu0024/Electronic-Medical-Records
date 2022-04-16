@@ -41,14 +41,26 @@
     <assessment-row title="Generalized Non-Pitting Edema">
       <emr-checkbox [control]="gnpeFormControl" label="Yes"></emr-checkbox>
     </assessment-row>
-    <assessment-row title="Pitting Edema">
-      <emr-input type="select" label="Pitting Edema" [control]="pittingEdemaControl" [options]="edemaControlOptions"></emr-input>
-      <!-- <div *ngFor="let name of edemaFormControlsArray; let i = index">
-        <emr-input *ngIf="name == pittingEdemaControl.value" type="select" [hasWNL]="true" [label]="name" [control]="edemaControlList[i].control" [options]="pittingEdemaOptions"
-          [default]="edemaControlList[i].default" [(wnl)]="edemaControlList[i].wnl" (wnlChange)="updateAllWNL()">
-        </emr-input>
-      </div> -->
-    </assessment-row>
+
+    <h3>Pitting Edema</h3>
+    <div class="pitting-edema">
+      <emr-input type="select" [hasWNL]="true" label="Right Hand" [control]="rightHandFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[rightHandIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Left Hand" [control]="leftHandFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[leftHandIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Right Foot" [control]="rightFootFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[rightFootIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Left Foot" [control]="leftFootFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[leftFootIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
   </div>
 
   <div class="Other">
@@ -61,13 +73,25 @@
     <assessment-row title="Cap Refill">
       <emr-checkbox [control]="capRefillFormControl" label="> 3 seconds"></emr-checkbox>
     </assessment-row>
-    <assessment-row title="Pulses">
-      <emr-input type="select" label="Extremity" [control]="extremityControl" [options]="extremityOptions"></emr-input>
-      <!-- <div *ngFor="let name of pulseFormControlsArray; let i = index">
-        <emr-input *ngIf="name == extremityControl.value" type="select" [hasWNL]="true" [label]="name" [control]="pulseControlList[i].control" [options]="pulseOptions"
-          [default]="pulseControlList[i].default" [(wnl)]="pulseControlList[i].wnl" (wnlChange)="updateAllWNL()">
-        </emr-input>
-      </div> -->
-    </assessment-row>
+    
+    <h2>Pulses</h2>
+    <div class="pulses">
+      <emr-input type="select" [hasWNL]="true" label="RUE" [control]="rueFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[rueIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="LUE" [control]="lueFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[lueIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="RLE" [control]="rleFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[rleIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="LLE" [control]="lleFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[lleIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
   </div>
 </div>
