@@ -67,9 +67,6 @@ export class AdministerMedDialogComponent implements OnInit {
    * The error messages are checked below in descending precedence.
    */
    getError(): string {
-    // if(!this.correctPatientId) {
-    //   return "Wristband ID does not match patient!"
-    // }
     if(!this.correctMedId) {
       return "This is the incorrect medication to administer!"
     }
@@ -81,7 +78,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   get correctMedId(): boolean {
-    return (this.medIdFormControl.value as string).trim() === this.data.med.getId();
+    return (this.medIdFormControl.value as string).trim() === this.data.med.getMedId();
   }
 
   /**
