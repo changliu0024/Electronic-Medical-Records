@@ -21,7 +21,6 @@ export class AssessmentsHistoryTabComponent implements OnInit {
 
   selectRow(row: any, index: number): void {
     this.selectedRow = index
-    console.log(this.musculoskeletal)
   }
 
   get hasAssessments(): boolean {

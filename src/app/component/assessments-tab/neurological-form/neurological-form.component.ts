@@ -180,10 +180,10 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
   tremorsIndex = 10;
 
   tremorsOptions = [
-    new FormOption("RUE"),
-    new FormOption("RLE"),
-    new FormOption("LLE"),
-    new FormOption("LUE"),
+    new FormOption("RUE", "rue"),
+    new FormOption("RLE", "rle"),
+    new FormOption("LLE", "lle"),
+    new FormOption("LUE", "lue"),
   ]
 
   get tremorsFormGroup(): FormGroup {
