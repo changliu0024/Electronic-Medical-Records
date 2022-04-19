@@ -29,6 +29,8 @@
       <emr-input type="select" [hasWNL]="true" label="Rhythm" [control]="rhythmFormControl" [options]="rhythmOptions"
         [default]="rhythmDefault" [(wnl)]="this.controlList[rhythmIndex].wnl" (wnlChange)="updateAllWNL()">
       </emr-input>
+      <emr-input *ngIf="isOtherRhythm" type="text" label="Other" [control]="otherRhythmFormControl">
+      </emr-input>
     </assessment-row>
 
   </div>

@@ -83,8 +83,7 @@
   </div>
 
   <assessment-row title="Tremors">
-    <emr-input type="select" [hasWNL]="true" label="Tremors" [control]="tremorsFormControl" [options]="tremorsOptions"
-      [default]="tremorsDefault" [(wnl)]="this.controlList[tremorsIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
+    <emr-checkbox-group [group]="tremorsFormGroup" [options]="tremorsOptions">
+    </emr-checkbox-group>
   </assessment-row>
 </div>

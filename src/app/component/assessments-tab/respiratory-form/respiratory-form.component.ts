@@ -33,6 +33,33 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
         });
       }
     })
+
+    // Clear the "Other Lung Sound" controls if the user switches from "Other" to a different option
+    this.rulFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherRULFormControl.setValue('');
+      }
+    });
+    this.rmlFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherRMLFormControl.setValue('');
+      }
+    });
+    this.rllFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherRLLFormControl.setValue('');
+      }
+    });
+    this.lulFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherLULFormControl.setValue('');
+      }
+    });
+    this.lllFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherLLLFormControl.setValue('');
+      }
+    });
   }
 
   /**
@@ -88,20 +115,60 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
     return this.formGroup.get("lungSounds.rul") as FormControl;
   }
 
+  get otherRULFormControl(): FormControl {
+    return this.formGroup.get("lungSounds.otherRul") as FormControl;
+  }
+
+  get isOtherRUL() {
+    return this.rulFormControl.value == "Other";
+  }
+
   get rllFormControl(): FormControl {
     return this.formGroup.get("lungSounds.rll") as FormControl;
+  }
+
+  get otherRLLFormControl(): FormControl {
+    return this.formGroup.get("lungSounds.otherRll") as FormControl;
+  }
+
+  get isOtherRLL() {
+    return this.rllFormControl.value == "Other";
   }
 
   get rmlFormControl(): FormControl {
     return this.formGroup.get("lungSounds.rml") as FormControl;
   }
 
+  get otherRMLFormControl(): FormControl {
+    return this.formGroup.get("lungSounds.otherRml") as FormControl;
+  }
+
+  get isOtherRML() {
+    return this.rmlFormControl.value == "Other";
+  }
+
   get lulFormControl(): FormControl {
     return this.formGroup.get("lungSounds.lul") as FormControl;
   }
 
+  get otherLULFormControl(): FormControl {
+    return this.formGroup.get("lungSounds.otherLul") as FormControl;
+  }
+
+  get isOtherLUL() {
+    return this.lulFormControl.value == "Other";
+  }
+
   get lllFormControl(): FormControl {
     return this.formGroup.get("lungSounds.lll") as FormControl;
+  }
+
+  get otherLLLFormControl(): FormControl {
+    return this.formGroup.get("lungSounds.otherLll") as FormControl;
+  }
+
+  get isOtherLLL() {
+    return this.lllFormControl.value == "Other";
   }
 
   /**

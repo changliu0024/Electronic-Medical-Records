@@ -4,17 +4,48 @@
  */
 
 import { FormGroup } from "@angular/forms";
-import { Assessment, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Psychosocial, Respiratory } from "src/app/type/assessment.type";
+import { Assessment, Cardiovascular, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Neurological, Psychosocial, Respiratory } from "src/app/type/assessment.type";
 
 export function formToAssessment(fg: FormGroup): Assessment {
   return new Assessment(
+    formToCardiovascular(fg.controls.cardiovascular as FormGroup),
     formToRespiratory(fg.controls.respiratory as FormGroup),
+    formToNeurological(fg.controls.neurological as FormGroup),
     formToMusculoskeletal(fg.controls.musculoskeletal as FormGroup),
     formToGastrointestinal(fg.controls.gastrointestinal as FormGroup),
     formToGenitourinary(fg.controls.genitourinary as FormGroup),
     formToPsychosocial(fg.controls.psychosocial as FormGroup),
     formToIntegumentary(fg.controls.integumentary as FormGroup)
   )
+}
+
+export function formToCardiovascular(fg: FormGroup) {
+  // Heart tones
+  let pulsePattern = fg.get("heartTones.pulsePattern")?.value;
+  let heartTones = fg.get("heartTones.heartTones")?.value;
+  let rhythm = fg.get("heartTones.rhythm")?.value;
+
+  // Append other text to form values that are "Other"
+  if(rhythm == "Other") { rhythm = rhythm + " - " + fg.get("heartTones.otherRhythm")?.value; }
+
+  // Edema
+  let jvd = fg.get("edema.jvd")?.value;
+  let gnpe = fg.get("edema.gnpe")?.value;
+  let rightHand = fg.get("edema.pittingEdema.rightHand")?.value;
+  let rightFoot = fg.get("edema.pittingEdema.rightFoot")?.value;
+  let leftFoot = fg.get("edema.pittingEdema.leftFoot")?.value;
+  let leftHand = fg.get("edema.pittingEdema.leftHand")?.value;
+
+  // Other
+  let generalizedPerfusion = fg.controls.generalizedPerfusion.value;
+  let capRefill = fg.controls.capRefill.value;
+  let rue = fg.get("pulses.rue")?.value;
+  let rle = fg.get("pulses.rle")?.value;
+  let lue = fg.get("pulses.lue")?.value;
+  let lle = fg.get("pulses.lle")?.value;
+
+  return new Cardiovascular(pulsePattern, heartTones, rhythm, jvd, gnpe, rightHand, rightFoot, leftFoot, leftHand,
+    generalizedPerfusion, capRefill, rue, rle, lue, lle);
 }
 
 export function formToRespiratory(fg: FormGroup) {
@@ -29,12 +60,42 @@ export function formToRespiratory(fg: FormGroup) {
   let lul = fg.get("lungSounds.lul")?.value;
   let lll = fg.get("lungSounds.lll")?.value;
 
+  // Append other text to form values that are "Other"
+  if(rul == "Other") { rul = rul + " - " + fg.get("lungSounds.otherRul")?.value; }
+  if(rll == "Other") { rll = rll + " - " + fg.get("lungSounds.otherRll")?.value; }
+  if(rml == "Other") { rml = rml + " - " + fg.get("lungSounds.otherRml")?.value; }
+  if(lul == "Other") { lul = lul + " - " + fg.get("lungSounds.otherLul")?.value; }
+  if(lll == "Other") { lll = lll + " - " + fg.get("lungSounds.otherLll")?.value; }
+
   // Cough
   let cough = fg.controls.cough.value;
   let coughDescription = fg.controls.coughDescription.value;
   let productiveDescription = getAllTrueValues(fg.controls.productiveDescription.value);
 
   return new Respiratory(irregularRhythm, quality, rul, rll, rml, lul, lll, cough, coughDescription, productiveDescription);
+}
+
+export function formToNeurological(fg: FormGroup) {
+  let loc = fg.controls.loc.value;
+  let orientation = getAllTrueValues(fg.controls.orientation.value);
+  let extremityMovement = fg.controls.extremityMovement.value;
+  let handGrips = fg.controls.handGrips.value;
+  let lePushPull = fg.controls.lePushPull.value;
+  let pupillaryResponse = fg.controls.pupillaryResponse.value;
+  let leftPupillaryDilation = fg.get("pupillaryDilation.left")?.value;
+  let rightPupillaryDilation = fg.get("pupillaryDilation.right")?.value;
+  let gcss = fg.controls.gcss.value;
+
+  // Sensation
+  let rue = fg.get("sensation.rue")?.value;
+  let rle = fg.get("sensation.rle")?.value;
+  let lle = fg.get("sensation.lle")?.value;
+  let lue = fg.get("sensation.lue")?.value;
+
+  let tremors = getAllTrueValues(fg.controls.tremors.value);
+
+  return new Neurological(loc, orientation, extremityMovement, handGrips, lePushPull, pupillaryResponse,
+    leftPupillaryDilation, rightPupillaryDilation, gcss, rue, rle, lle, lue, tremors);
 }
 
 export function formToMusculoskeletal(fg: FormGroup) {

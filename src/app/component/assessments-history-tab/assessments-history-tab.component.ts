@@ -28,8 +28,16 @@ export class AssessmentsHistoryTabComponent implements OnInit {
     return this.assessments.length > 0;
   }
 
+  get cardiovascular() {
+    return this.assessments[this.selectedRow].cardiovascular;
+  }
+
   get respiratory() {
     return this.assessments[this.selectedRow].respiratory;
+  }
+
+  get neurological() {
+    return this.assessments[this.selectedRow].neurological;
   }
 
   get musculoskeletal() {

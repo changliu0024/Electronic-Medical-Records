@@ -2,6 +2,49 @@ import { Timestamp } from "firebase/firestore";
 
 const noString = "N/A";
 
+export class Cardiovascular {
+  // Heart tones
+  pulsePattern: boolean;
+  heartTones: string;
+  rhythm: string;
+
+  // Edema
+  jvd: boolean;
+  gnpe: boolean;
+  rightHand: string;
+  rightFoot: string;
+  leftFoot: string;
+  leftHand: string;
+
+  // Other
+  generalizedPerfusion: string;
+  capRefill: boolean;
+  rue: string;
+  rle: string;
+  lue: string;
+  lle: string;
+
+  constructor(pulsePattern?: boolean, heartTones?: string, rhythm?: string, jvd?: boolean, gnpe?: boolean,
+    rightHand?: string, rightFoot?: string, leftFoot?: string, leftHand?: string, generalizedPerfusion?: string,
+    capRefill?: boolean, rue?: string, rle?: string, lue?: string, lle?: string) {
+      this.pulsePattern = (pulsePattern != null) ? pulsePattern : false;
+      this.heartTones = heartTones ? heartTones : noString;
+      this.rhythm = rhythm ? rhythm : noString;
+      this.jvd = (jvd != null) ? jvd : false;
+      this.gnpe = (gnpe != null) ? gnpe : false;
+      this.rightHand = rightHand ? rightHand : noString;
+      this.rightFoot = rightFoot ? rightFoot : noString;
+      this.leftFoot = leftFoot ? leftFoot : noString;
+      this.leftHand = leftHand ? leftHand : noString;
+      this.generalizedPerfusion = generalizedPerfusion ? generalizedPerfusion : noString;
+      this.capRefill = (capRefill != null) ? capRefill : false;
+      this.rue = rue ? rue : noString;
+      this.rle = rle ? rle : noString;
+      this.lue = lue ? lue : noString;
+      this.lle = lle ? lle : noString;   
+  }
+}
+
 export class Respiratory {
   irregularRhythm: boolean;
   quality: string;
@@ -26,6 +69,45 @@ export class Respiratory {
       this.cough = cough ? cough : false;
       this.coughDescription = coughDescription ? coughDescription : noString;
       this.productiveDescription = productiveDescription ? productiveDescription : [];
+  }
+}
+
+export class Neurological {
+  loc: string;
+  orientation: string[];
+  extremityMovement: string;
+  handGrips: string;
+  lePushPull: string;
+  pupillaryResponse: string;
+  leftPupillaryDilation: string;
+  rightPupillaryDilation: string;
+  gcss: string;
+
+  // Sensation
+  rue: string;
+  rle: string;
+  lle: string;
+  lue: string;
+
+  tremors: string[];
+
+  constructor(loc?: string, orientation?: string[], extremityMovement?: string, handGrips?: string, lePushPull?: string,
+    pupillaryResponse?: string, leftPupillaryDilation?: string, rightPupillaryDilation?: string, gcss?: string,
+    rue?: string, rle?: string, lle?: string ,lue?: string, tremors?: string[]) {
+    this.loc = loc ? loc : noString;
+    this.orientation = orientation ? orientation : [];
+    this.extremityMovement = extremityMovement ? extremityMovement : noString;
+    this.handGrips = handGrips ? handGrips : noString;
+    this.lePushPull = lePushPull ? lePushPull : noString;
+    this.pupillaryResponse = pupillaryResponse ? pupillaryResponse : noString;
+    this.leftPupillaryDilation = leftPupillaryDilation ? leftPupillaryDilation : noString;
+    this.rightPupillaryDilation = rightPupillaryDilation ? rightPupillaryDilation : noString;
+    this.gcss = gcss ? gcss : noString;
+    this.rue = rue ? rue : noString;
+    this.rle = rle ? rle : noString;
+    this.lle = lle ? lle : noString;
+    this.lue = lue ? lue : noString;
+    this.tremors = tremors ? tremors : [];
   }
 }
 
@@ -137,17 +219,22 @@ export class Integumentary {
 
 export class Assessment {
   date: Timestamp;
+  cardiovascular: Cardiovascular;
   respiratory: Respiratory;
+  neurological: Neurological;
   musculoskeletal: Musculoskeletal;
   gastrointestinal: Gastrointestinal;
   genitourinary: Genitourinary;
   psychosocial: Psychosocial;
   integumentary: Integumentary;
 
-  constructor(respiratory?: Respiratory, musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary,
+  constructor(cardiovascular?: Cardiovascular, respiratory?: Respiratory, neurological?: Neurological,
+    musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary,
     psychosocial?: Psychosocial, integumentary?: Integumentary) {
     this.date = Timestamp.now();
+    this.cardiovascular = cardiovascular ? cardiovascular : new Cardiovascular();
     this.respiratory = respiratory ? respiratory : new Respiratory();
+    this.neurological = neurological ? neurological : new Neurological();
     this.musculoskeletal = musculoskeletal ? musculoskeletal : new Musculoskeletal();
     this.gastrointestinal = gastrointestinal ? gastrointestinal : new Gastrointestinal();
     this.genitourinary = genitourinary ? genitourinary : new Genitourinary();

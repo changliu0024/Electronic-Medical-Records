@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/type/form-option.type';
-import { FormControlData } from '../assessments-tab.component';
 
 @Component({
   selector: 'app-cardiovascular-form',
@@ -28,7 +27,14 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     ];
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // Clear the "Other Rhythm" control if the user switches from "Other" to a different option
+    this.rhythmFormControl.valueChanges.subscribe((value: string) => {
+      if(value != "Other") {
+        this.otherRhythmFormControl.setValue('');
+      }
+    })
+  }
 
   /**
    * Heart Tones
@@ -71,6 +77,14 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
 
   get rhythmFormControl(): FormControl {
     return this.formGroup.get("heartTones.rhythm") as FormControl;
+  }
+
+  get otherRhythmFormControl(): FormControl {
+    return this.formGroup.get("heartTones.otherRhythm") as FormControl;
+  }
+
+  get isOtherRhythm() {
+    return this.rhythmFormControl.value == "Other";
   }
   
   /**

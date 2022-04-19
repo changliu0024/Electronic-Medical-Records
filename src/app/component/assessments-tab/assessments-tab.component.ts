@@ -44,6 +44,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         pulsePattern: false, // is pulse pattern irregular?
         heartTones: [''], // murmur, gallup
         rhythm: [''], // NSR, atrial fibrillation, PVC's, PAC's, SVT, Atrial flutter, other
+        otherRhythm: [''],  // for nurse to fill out if rhythm is "Other"
       }),
       edema: this.fb.group({
         jvd: false,  // presence of JVD
@@ -73,10 +74,15 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
       }),
       lungSounds: this.fb.group({
         rul: [''],  // wnl, coarse rhonchi, crackles/rales, wheezes expiratory, wheezes inspiratory, other
+        otherRul: [''], // for nurse to fill out if lung sound is "Other"
         rll: [''],
+        otherRll: [''],
         rml: [''],
+        otherRml: [''],
         lul: [''],
+        otherLul: [''],
         lll: [''],
+        otherLll: [''],
       }),
       cough: false,
       coughDescription: [''],  // productive, nonproductive, dry
@@ -119,7 +125,12 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         lle: [''],
         lue: [''],
       }),
-      tremors: [''],  // RUE, LUE, LLE, LUE
+      tremors: this.fb.group({  // RUE, RLE, LLE, LUE
+        rue: false,
+        rle: false,
+        lle: false,
+        lue: false
+      }),
     }),
 
     // Musculoskeletal

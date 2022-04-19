@@ -106,6 +106,8 @@ import { RespiratoryInfoComponent } from './component/assessments-history-tab/re
 import { EmrListComponent } from './shared/emr-list/emr-list.component';
 import { AssessmentInfoComponent } from './component/assessments-history-tab/assessment-info/assessment-info.component';
 import { NeurologicalFormComponent } from './component/assessments-tab/neurological-form/neurological-form.component';
+import { CardiovascularInfoComponent } from './component/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
+import { NeurologicalInfoComponent } from './component/assessments-history-tab/neurological-info/neurological-info.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -220,6 +222,8 @@ initializeApp(firebaseConfig);
     EmrListComponent,
     AssessmentInfoComponent,
     NeurologicalFormComponent,
+    CardiovascularInfoComponent,
+    NeurologicalInfoComponent,
   ],
   providers: [
     AuthService,

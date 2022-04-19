@@ -26,26 +26,41 @@
   </assessment-row>
 
   <h2>Lung Sounds</h2>
-  <div class="lung-sounds">
-    <emr-input type="select" [hasWNL]="true" label="LUL" [control]="lulFormControl" [options]="lungSoundOptions" 
-      [default]="lungSoundDefault" [(wnl)]="controlList[lulIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
+  <div>
+    <div class="lung-sound">
+      <emr-input type="select" [hasWNL]="true" label="RUL" [control]="rulFormControl" [options]="lungSoundOptions" 
+        [default]="lungSoundDefault" [(wnl)]="controlList[rulIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherRUL" type="text" label="Other" [control]="otherRULFormControl"></emr-input>
+    </div>
 
-    <emr-input type="select" [hasWNL]="true" label="RUL" [control]="rulFormControl" [options]="lungSoundOptions" 
-      [default]="lungSoundDefault" [(wnl)]="controlList[rulIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
+    <div class="lung-sound">
+      <emr-input type="select" [hasWNL]="true" label="RML" [control]="rmlFormControl" [options]="lungSoundOptions" 
+        [default]="lungSoundDefault" [(wnl)]="controlList[rmlIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherRML" type="text" label="Other" [control]="otherRMLFormControl"></emr-input>
+    </div>
+    
+    <div class="lung-sound">
+      <emr-input type="select" [hasWNL]="true" label="RLL" [control]="rllFormControl" [options]="lungSoundOptions" 
+        [default]="lungSoundDefault" [(wnl)]="controlList[rllIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherRLL" type="text" label="Other" [control]="otherRLLFormControl"></emr-input>
+    </div>
 
-    <emr-input type="select" [hasWNL]="true" label="RML" [control]="rmlFormControl" [options]="lungSoundOptions" 
-      [default]="lungSoundDefault" [(wnl)]="controlList[rmlIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
+    <div class="lung-sound">
+      <emr-input type="select" [hasWNL]="true" label="LUL" [control]="lulFormControl" [options]="lungSoundOptions" 
+        [default]="lungSoundDefault" [(wnl)]="controlList[lulIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherLUL" type="text" label="Other" [control]="otherLULFormControl"></emr-input>
+    </div>
 
-    <emr-input type="select" [hasWNL]="true" label="RLL" [control]="rllFormControl" [options]="lungSoundOptions" 
-      [default]="lungSoundDefault" [(wnl)]="controlList[rllIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
-
-    <emr-input type="select" [hasWNL]="true" label="LLL" [control]="lllFormControl" [options]="lungSoundOptions" 
-      [default]="lungSoundDefault" [(wnl)]="controlList[lllIndex].wnl" (wnlChange)="updateAllWNL()">
-    </emr-input>
+    <div class="lung-sound">
+      <emr-input type="select" [hasWNL]="true" label="LLL" [control]="lllFormControl" [options]="lungSoundOptions" 
+        [default]="lungSoundDefault" [(wnl)]="controlList[lllIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherLLL" type="text" label="Other" [control]="otherLLLFormControl"></emr-input>
+    </div>
   </div>
 
   <h2>Cough</h2>

@@ -181,18 +181,13 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
 
   tremorsOptions = [
     new FormOption("RUE"),
-    new FormOption("LUE"),
+    new FormOption("RLE"),
     new FormOption("LLE"),
     new FormOption("LUE"),
-    new FormOption("None"),
   ]
 
-  get tremorsDefault() {
-    return this.controlList[this.tremorsIndex].default;
-  }
-
-  get tremorsFormControl(): FormControl {
-    return this.formGroup.controls.tremors as FormControl;
+  get tremorsFormGroup(): FormGroup {
+    return this.formGroup.controls.tremors as FormGroup;
   }
  
 }
