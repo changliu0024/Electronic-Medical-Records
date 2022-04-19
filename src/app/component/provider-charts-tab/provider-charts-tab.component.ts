@@ -7,7 +7,6 @@ import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { Update } from 'src/app/type/update.type';
 import { Timestamp } from 'firebase/firestore';
-import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { Patient } from 'src/app/type/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { MatDialog } from '@angular/material/dialog';
@@ -148,7 +147,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.progressNotes = ([] as any[]).concat(this.progressNotes);
-    this.updatePatient("progressNotes", this.progressNotes);
+    super.updatePatient("progressNotes", this.progressNotes);
   }
 
   updatePatient(field: string, data: any[]): void {
