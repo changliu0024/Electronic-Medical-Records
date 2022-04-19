@@ -13,4 +13,11 @@ export class ProgressNotes {
     this.signature = signature ? signature : ""
     this.deleted = deleted != null ? deleted : false;
   }
+  
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+
+    return obj;
+  }
 }

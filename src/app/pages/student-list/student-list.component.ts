@@ -281,10 +281,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
     if(studentList.length > 0){
       studentList.forEach(student => {
         // Checks for student having a patient assigned before
-        console.log("patient: ", patient)
         this.patientService.patientDuplicateCheck(student, patient.getId(), "studentPatients").then(
           res => {
-            console.log("res: ", res)
+            // console.log("res: ", res)
             // If not assigned
             if(res.empty) {
               patient.setStudentId(student) // getStduentId() for studentId, getId() for uid
@@ -292,7 +291,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
             }
             // If assigned 
             else {
-              alert("student already has patient assigned")
+              alert("Student already has this patient assigned!")
             }
           }
         )

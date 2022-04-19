@@ -10,35 +10,29 @@ import { FormOption } from 'src/app/type/form-option.type';
 })
 export class PsychosocialFormComponent extends AssessmentForm implements OnInit {
 
-  moodOptions = [
-    new FormOption("nonInteractive", "Non-interactive"),
-    new FormOption("elated", "Elated"),
-    new FormOption("tearful", "Tearful"),
-    new FormOption("withdrawn", "Withdrawn"),
-    new FormOption("flat", "Flat"),
-  ]
-
-  suicidalOptions = [
-    new FormOption("no", "No"),
-    new FormOption("yes", "Yes")
-  ]
-
   constructor() { 
     super();
     this.controlList = [
       {control: "mood", default: false,  wnl: false},
-      {control: "suicidal", default: "no", wnl: false},
     ];
   }
 
   ngOnInit(): void { }
 
-  get moodDefault() {
-    return this.controlList[0].default;
-  }
+  moodIndex = 0;
 
-  get suicidalDefault() {
-    return this.controlList[1].default;
+  moodOptions = [
+    new FormOption("Non-interactive", "nonInteractive"),
+    new FormOption("Elated", "elated"),
+    new FormOption("Tearful", "tearful"),
+    new FormOption("Anxious", "anxious"),
+    new FormOption("Agitated", "agitated"),
+    new FormOption("Withdrawn", "withdrawn"),
+    new FormOption("Flat", "flat"),
+  ]
+
+  get moodDefault() {
+    return this.controlList[this.moodIndex].default;
   }
 
   get moodFormGroup(): FormGroup {

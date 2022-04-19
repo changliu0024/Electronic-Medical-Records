@@ -9,12 +9,17 @@
  * inputs to the forms to immediately update the main Assessment object.
  */
 
-
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { PatientService } from 'src/app/services/patient.service';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/type/assessment.type';
+import { formToAssessment } from './assessment-converter.helper';
+
+export interface FormControlData {
+  control: FormControl, 
+  default: string, 
+  wnl: any
+}
 
 @Component({
   selector: 'app-assessments-tab',
@@ -29,44 +34,129 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
    * Overarching nursing assessment form
    * 
    * Notes:
-   *  o Checkbox forms should not include a "WNL" option; the "WNL" option will be
-   *    implemented on its own in the emr-input component.
+   *  o emr-checkbox-group elements should not include a "WNL" option; the "WNL" option will be
+   *    implemented on its own in the component.
    */
   form = this.fb.group({
     // Cardiovascular
     cardiovascular: this.fb.group({
       heartTones: this.fb.group({
-        pulsePattern: [''],
-        pulseQuality: [''],
-        rhythm: [''],
+        pulsePattern: false, // is pulse pattern irregular?
+        heartTones: [''], // murmur, gallup
+        rhythm: [''], // NSR, atrial fibrillation, PVC's, PAC's, SVT, Atrial flutter, other
+        otherRhythm: [''],  // for nurse to fill out if rhythm is "Other"
+      }),
+      edema: this.fb.group({
+        jvd: false,  // presence of JVD
+        gnpe: false, // generalized non-pitting edema
+        pittingEdema: this.fb.group({
+          rightHand: [''],
+          rightFoot: [''],
+          leftFoot: [''],
+          leftHand: [''],
+        })
+      }),
+      generalizedPerfusion: [''], // cold, pale, cyanotic, palpitations
+      capRefill: false, // is cap refill > 3 seconds?
+      pulses: this.fb.group({
+        rue: [''],  // +3 strong, +2 normal, +1 weak, thready, 0 absent
+        rle: [''],
+        lue: [''],
+        lle: [''],
       })
     }),
 
     // Respiratory
     respiratory: this.fb.group({
       respiratoryPattern: this.fb.group({
-        rhythm: [''],
+        irregularRhythm: false,
         quality: [''],
       }),
       lungSounds: this.fb.group({
-        rul: [''],
+        rul: [''],  // wnl, coarse rhonchi, crackles/rales, wheezes expiratory, wheezes inspiratory, other
+        otherRul: [''], // for nurse to fill out if lung sound is "Other"
         rll: [''],
+        otherRll: [''],
         rml: [''],
+        otherRml: [''],
         lul: [''],
+        otherLul: [''],
         lll: [''],
+        otherLll: [''],
       }),
-      cough: [''],
+      cough: false,
+      coughDescription: [''],  // productive, nonproductive, dry
+      productiveDescription: this.fb.group({
+        scant: false,
+        moderate: false,
+        large: false,
+        purulent: false,
+        bloodTinged: false,
+        black: false,
+        green: false,
+        yellow: false,
+        thick: false,
+        thin: false,
+        tenacious: false,
+      }),
     }),
 
     // Neurological
     neurological: this.fb.group({
-
+      loc: [''],  // lethargic, somnolent
+      orientation: this.fb.group({  // Not to person/place/time/situation
+        person: false,
+        place: false,
+        time: false,
+        situation: false,
+      }),
+      extremityMovement: [''],
+      handGrips: [''],  // moderate, weak
+      lePushPull: [''], // moderate, weak
+      pupillaryResponse: [''],  // sluggish, absent
+      pupillaryDilation: this.fb.group({
+        left: [''],  // 2mm, 4mm, 6mm, 8mm
+        right: [''],
+      }),
+      gcss: [''],  // AKA Glasgow Coma Scale score
+      sensation: this.fb.group({
+        rue: [''],  // numbness, tingling, full sensation
+        rle: [''],
+        lle: [''],
+        lue: [''],
+      }),
+      tremors: this.fb.group({  // RUE, RLE, LLE, LUE
+        rue: false,
+        rle: false,
+        lle: false,
+        lue: false
+      }),
     }),
 
     // Musculoskeletal
     musculoskeletal: this.fb.group({
-      fallScale: [''],
-      mobility: [''],
+      // Refer to the "Johns Hopkins Fall Risk Assessment Tool"
+      fallRisk: this.fb.group({
+        age: [''],
+        fallHistory: false,
+        // ebu = elimination, bowel and urine
+        ebu: [''],
+        medications: [''],
+        // pce = patient care equipment
+        pce: [''],  // one present, two present, or 3 or more present
+        mobility: this.fb.group({
+          assistance: false,  // "requires assistance..."
+          gait: false,  // "unsteady gait"
+          impairment: false,  // "visual or auditory impairment affecting mobility"
+        }),
+        cognition: this.fb.group({
+          awareness: false, // "altered awareness of immediate physical environment"
+          impulsive: false, // "impulsive"
+          understanding: false, // "lack of understanding of one's physical and cognitive limitations"
+        }),
+      }),
+      fallScore: [''],
+      mobilityAndTransfers: [''],
       assistiveDevices: this.fb.group({
         gaitBelt: false,
         walker: false,
@@ -84,14 +174,14 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         llq: [''],
       }),
       dateLastBM: [''],
-      nausea: [''],  // yes, no
+      nausea: false,  // yes (true), no (false)
       emesis: [''],  // small, medium, large
-      bowelControl: [''],  // continence, incontinence
+      incontinence: false,
       ostomy: this.fb.group({
         stomaSite: [''],  // pink, beefy red, pale, purple
         output: [''],  // loose, watery, formed
       }),
-      hemorrhoids: [''], // present, absent
+      hemorrhoids: false, // present (true), absent (false)
     }),
     
     // Genitourinary
@@ -102,7 +192,13 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         sediment: false,
         odor: false
       }),
-      urinaryPattern: [''],
+      urinaryPattern: this.fb.group({
+        frequency: false,
+        nocturia: false,
+        dysuria: false,
+        incontinence: false,
+        retention: false,
+      }),
       foley: this.fb.group({
         justification: [''],
         securement: [''],
@@ -115,10 +211,12 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         nonInteractive: false,
         elated: false,
         tearful: false,
+        anxious: false,
+        agitated: false,
         withdrawn: false,
         flat: false,
       }),
-      suicidal: [''], 
+      suicidal: false, 
     }),
 
     // Integumentary (wounds)
@@ -146,11 +244,6 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         }),
       })
     }),
-
-    // Drains/Tubes
-    drainsAndTubes: this.fb.group({
-
-    }),
   })
 
   constructor(private fb: FormBuilder) { 
@@ -163,17 +256,15 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
   onSubmit(): void {
     this.form.enable();
 
-    let assessment = new Assessment();
-    Object.assign(assessment, this.form.value)
+    let assessment = formToAssessment(this.form)
     this.assessments.push(assessment);
-    this.form.reset();
-   
+  
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient("assessments", this.assessments);
+    this.updatePatient("assessments", this.assessments)
 
+    this.form.reset();
     alert("Assessment submitted!")
   }
-
 
   get cardiovascularFormGroup(): FormGroup {
     return this.form.controls.cardiovascular as FormGroup;

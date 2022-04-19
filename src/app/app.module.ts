@@ -93,6 +93,20 @@ import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confir
 import { PsychosocialFormComponent } from './component/assessments-tab/psychosocial-form/psychosocial-form.component';
 import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
 import { AssessmentsHistoryTabComponent } from './component/assessments-history-tab/assessments-history-tab.component';
+import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
+import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
+import { AssessmentRowComponent } from './component/assessments-tab/assessment-row/assessment-row.component';
+import { IntegumentaryInfoComponent } from './component/assessments-history-tab/integumentary-info/integumentary-info.component';
+import { PsychosocialInfoComponent } from './component/assessments-history-tab/psychosocial-info/psychosocial-info.component';
+import { GenitourinaryInfoComponent } from './component/assessments-history-tab/genitourinary-info/genitourinary-info.component';
+import { GastrointestinalInfoComponent } from './component/assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
+import { MusculoskeletalInfoComponent } from './component/assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
+import { RespiratoryInfoComponent } from './component/assessments-history-tab/respiratory-info/respiratory-info.component';
+import { EmrListComponent } from './shared/emr-list/emr-list.component';
+import { AssessmentInfoComponent } from './component/assessments-history-tab/assessment-info/assessment-info.component';
+import { NeurologicalFormComponent } from './component/assessments-tab/neurological-form/neurological-form.component';
+import { CardiovascularInfoComponent } from './component/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
+import { NeurologicalInfoComponent } from './component/assessments-history-tab/neurological-info/neurological-info.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -196,6 +210,20 @@ initializeApp(firebaseConfig);
     PsychosocialFormComponent,
     IntegumentaryFormComponent,
     AssessmentsHistoryTabComponent,
+    EmrCheckboxComponent,
+    EmrCheckboxGroupComponent,
+    AssessmentRowComponent,
+    IntegumentaryInfoComponent,
+    PsychosocialInfoComponent,
+    GenitourinaryInfoComponent,
+    GastrointestinalInfoComponent,
+    MusculoskeletalInfoComponent,
+    RespiratoryInfoComponent,
+    EmrListComponent,
+    AssessmentInfoComponent,
+    NeurologicalFormComponent,
+    CardiovascularInfoComponent,
+    NeurologicalInfoComponent,
   ],
   providers: [
     AuthService,

@@ -12,65 +12,35 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Urine Color"
-    [control]="urineColorFormControl"
-    [options]="urineColorOptions"
-    [default]="urineColorDefault"
-    [(wnl)]="controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <assessment-row title="Urine Characteristics">
+    <emr-checkbox-group [hasWNL]="true" [group]="urineCharacteristicsFormGroup"
+      [options]="urineCharacteristicsOptions" [default]="urineCharacteristicsDefault" wnlLabel="WNL"
+      [(wnl)]="this.controlList[characteristicsIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-checkbox-group>
+  </assessment-row>
 
-  <emr-input
-    type="checkbox"
-    [assessmentInput]="true"
-    label="Urine Characteristics"
-    [group]="urineCharacteristicsFormGroup"
-    [options]="urineCharacteristicsOptions"
-    [default]="urineCharacteristicsDefault"
-    wnlLabel="Clear"
-    [(wnl)]="this.controlList[1].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-input>
+  <assessment-row title="Urine Color">
+    <emr-input type="select" [hasWNL]="true" label="Urine Color" [control]="urineColorFormControl"
+      [options]="urineColorOptions" [default]="urineColorDefault" [(wnl)]="controlList[colorIndex].wnl"
+      (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </assessment-row>
 
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Urinary Patterns"
-    [control]="urinaryPatternFormControl"
-    [options]="urinaryPatternOptions"
-    [default]="urinaryPatternDefault"
-    [(wnl)]="controlList[2].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <assessment-row title="Urinary Pattern">
+    <emr-checkbox-group [hasWNL]="true" [group]="urinaryPatternFormGroup"
+      [options]="urinaryPatternOptions" [default]="urinaryPatternDefault" wnlLabel="WNL" 
+      [(wnl)]="controlList[patternIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-checkbox-group>
+  </assessment-row>
 
   <h2>Foley</h2>
-  <emr-input
-    type="text"
-    [assessmentInput]="true"
-    width="50%"
-    label="Justification"
-    [control]="foleyJustificationFormControl"
-    [default]="foleyJustificationDefault"
-    [(wnl)]="controlList[3].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <assessment-row title="Justification">
+    <emr-input type="text" [hasWNL]="false" width="50%" label="Justification" [control]="foleyJustificationFormControl">
+    </emr-input>
+  </assessment-row>
 
-  <emr-input
-    type="text"
-    [assessmentInput]="true"
-    width="50%"
-    label="Securement"
-    [control]="foleySecurementFormControl"
-    [default]="foleySecurementDefault"
-    [(wnl)]="controlList[4].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <assessment-row title="Securement">
+    <emr-input type="text" [hasWNL]="false" width="50%" label="Securement" [control]="foleySecurementFormControl">
+    </emr-input>
+  </assessment-row>
 </div>

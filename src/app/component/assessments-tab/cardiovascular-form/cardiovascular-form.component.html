@@ -14,39 +14,86 @@
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Pulse Pattern"
-    [control]="pulsePatternFormControl"
-    [options]="pulsePatternOptions"
-    [default]="pulsePatternDefault"
-    [(wnl)]="this.controlList[0].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+  <div class="heartTones">
+    <h2>Heart Tones</h2>
 
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Pulse Quality"
-    [control]="pulseQualityFormControl"
-    [options]="pulseQualityOptions"
-    [default]="pulseQualityDefault"
-    [(wnl)]="this.controlList[1].wnl"
-    (wnlChange)="updateAllWNL()"
-    >
-  </emr-input>
+    <assessment-row title="Pulse Pattern">
+      <emr-checkbox [control]="pulsePatternFormControl" label="Irregular"></emr-checkbox>
+    </assessment-row>
+    <assessment-row title="Heart Tones">      
+      <emr-input type="select" [hasWNL]="true" label="Heart Tones" [control]="heartTonesFormControl" [options]="heartTonesOptions"
+        [default]="heartTonesDefault" [(wnl)]="this.controlList[heartTonesIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </assessment-row>
+    <assessment-row title="Rhythm">      
+      <emr-input type="select" [hasWNL]="true" label="Rhythm" [control]="rhythmFormControl" [options]="rhythmOptions"
+        [default]="rhythmDefault" [(wnl)]="this.controlList[rhythmIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input *ngIf="isOtherRhythm" type="text" label="Other" [control]="otherRhythmFormControl">
+      </emr-input>
+    </assessment-row>
 
-  <emr-input
-    type="select"
-    [assessmentInput]="true"
-    label="Rhythm"
-    [control]="rhythmFormControl"
-    [options]="rhythmOptions"
-    [default]="rhythmDefault"
-    [(wnl)]="this.controlList[2].wnl"
-    (wnlChange)="updateAllWNL()"
-  >
-  </emr-input>
+  </div>
+  
+  <div class="Edema">
+    <h2>Edema</h2>
+    <assessment-row title="Presence of JVD">
+      <emr-checkbox [control]="jvdFormControl" label="Yes"></emr-checkbox>
+    </assessment-row>
+    <assessment-row title="Generalized Non-Pitting Edema">
+      <emr-checkbox [control]="gnpeFormControl" label="Yes"></emr-checkbox>
+    </assessment-row>
+
+    <h3>Pitting Edema</h3>
+    <div class="pitting-edema">
+      <emr-input type="select" [hasWNL]="true" label="Right Hand" [control]="rightHandFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[rightHandIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Left Hand" [control]="leftHandFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[leftHandIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Right Foot" [control]="rightFootFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[rightFootIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="Left Foot" [control]="leftFootFormControl" 
+        [options]="pittingEdemaOptions" [default]="pittingEdemaDefault" 
+        [(wnl)]="this.controlList[leftFootIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
+  </div>
+
+  <div class="Other">
+    <assessment-row title="Generalized Perfusion">      
+      <emr-input type="select" [hasWNL]="true" label="Generalized Perfusion" [control]="generalizedPerfusionFormControl" 
+        [options]="generalizedPerfusionOptions" [default]="generalizedPerfusionDefault" 
+        [(wnl)]="this.controlList[generalizedPerfusionIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </assessment-row>
+    <assessment-row title="Cap Refill">
+      <emr-checkbox [control]="capRefillFormControl" label="> 3 seconds"></emr-checkbox>
+    </assessment-row>
+    
+    <h2>Pulses</h2>
+    <div class="pulses">
+      <emr-input type="select" [hasWNL]="true" label="RUE" [control]="rueFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[rueIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="LUE" [control]="lueFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[lueIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="RLE" [control]="rleFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[rleIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+      <emr-input type="select" [hasWNL]="true" label="LLE" [control]="lleFormControl" 
+        [options]="pulseOptions" [default]="pulseDefault" 
+        [(wnl)]="this.controlList[lleIndex].wnl" (wnlChange)="updateAllWNL()">
+      </emr-input>
+    </div>
+  </div>
 </div>

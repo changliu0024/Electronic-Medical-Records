@@ -21,10 +21,42 @@ export class AssessmentsHistoryTabComponent implements OnInit {
 
   selectRow(row: any, index: number): void {
     this.selectedRow = index
+    console.log(this.musculoskeletal)
   }
 
   get hasAssessments(): boolean {
     return this.assessments.length > 0;
   }
 
+  get cardiovascular() {
+    return this.assessments[this.selectedRow].cardiovascular;
+  }
+
+  get respiratory() {
+    return this.assessments[this.selectedRow].respiratory;
+  }
+
+  get neurological() {
+    return this.assessments[this.selectedRow].neurological;
+  }
+
+  get musculoskeletal() {
+    return this.assessments[this.selectedRow].musculoskeletal;
+  }
+
+  get gastrointestinal() {
+    return this.assessments[this.selectedRow].gastrointestinal;
+  }
+
+  get genitourinary() {
+    return this.assessments[this.selectedRow].genitourinary;
+  }
+
+  get psychosocial() {
+    return this.assessments[this.selectedRow].psychosocial;
+  }
+
+  get integumentary() {
+    return this.assessments[this.selectedRow].integumentary;
+  }
 }
