@@ -59,15 +59,15 @@ export class CreatePatientComponent implements OnInit {
   profilePic?: File;
 
   codeStatusOptions = [
-    new FormOption("full", "Full"),
-    new FormOption("limited", "Limited"),
-    new FormOption("dnr", "DNR"),
-    new FormOption("comfort", "Comfort Care")
+    new FormOption("Full"),
+    new FormOption("Limited"),
+    new FormOption("DNR"),
+    new FormOption("Comfort Care")
   ]
 
   sexOptions = [
-    new FormOption("female", "Female"),
-    new FormOption("male", "Male")
+    new FormOption("Female"),
+    new FormOption("Male")
   ];
 
   constructor(private router: Router,
