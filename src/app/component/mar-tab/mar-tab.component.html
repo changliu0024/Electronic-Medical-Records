@@ -18,12 +18,11 @@
     <p *ngIf="error && (error != '')" class="error-msg">{{error}}</p>
   </div>
 
-  <!-- for student views -->
   <dx-scheduler *ngIf="isVerified && !isLoading" id="scheduler"
     [dataSource]="aptsCopy"
     textExpr="medName"
-    allDayExpr="dayLong"
-    recurrenceRuleExpr="recurrence"
+    startDateExpr="startDate"
+    endDateExpr="endDate"
     [startDayHour]="7"
     [(currentDate)]="currentDate"
     currentView="week"
