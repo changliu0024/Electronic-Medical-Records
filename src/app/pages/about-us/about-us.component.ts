@@ -35,7 +35,9 @@ export class AboutUsComponent implements OnInit {
         Object.assign(dev, obj)
         // Get profile picture
         const storage = getStorage();
+        // Retrieve url from the specified path
         getDownloadURL(ref(storage, `about-us-pictures/${dev.imageName}`))
+          // If file exists set imageURL to returned url
           .then((url) => {
             dev.imageURL = url;
           })

@@ -41,54 +41,6 @@ import { User } from 'src/app/type/user.type';
       ])
     ]),
 
-    // trigger('openCloseSnapshot', [
-    //   state('open', style({ opacity: '100%' })),
-    //   state('closed', style({ opacity: '50%' })),
-    //   transition('closed => open', [
-    //     group([
-    //       animate('1s ease-in-out',
-    //         style({ backgroundColor: 'red' })
-    //       ),
-    //       query(':enter', [
-    //         style({ transform: 'translateX(-100%)' }),
-    //         animate('1s ease-in-out'),
-    //       ]),
-    //     ])
-    //   ]),
-    //   transition('open => closed', [
-    //     group([
-    //       query(':leave', [
-    //         style({ transform: 'translateX(-150%)' }),
-    //         animate('1s ease-in-out'),
-    //       ]),
-    //     ])
-    //   ]),
-    // ]),
-
-      // transition(':enter', [
-      //   query('.arrow', [
-      //     style({ transform: 'translateX(-100%)' }),
-      //     animate('1s ease-in-out')
-      //   ]),
-      //   query('.snapshot', [
-      //     style({ transform: 'translateX(-100%)' }),
-      //     animate('1s ease-in-out')
-      //   ])
-      // ]),
-      // transition(':leave', [
-      //   stagger(100, [
-      //     query('.arrow', [
-      //       style({ transform: 'translateX(-100%)' }),
-      //       animate('1s ease-in-out')
-      //     ]),
-      //     query('.snapshot', [
-      //       style({ transform: 'translateX(-100%)' }),
-      //       animate('1s ease-in-out')
-      //     ])
-      //   ])
-      // ])
-    // ])
-
     trigger('expandMainDiv', [
       state('open', style({ flex: '3', backgroundColor: 'white' })),
       state('closed', style({ flex: '10', backgroundColor: 'white' })),
