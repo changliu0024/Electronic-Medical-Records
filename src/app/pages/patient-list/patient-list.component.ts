@@ -116,7 +116,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
             let obj = { id: action.payload.id, ...action.payload.data() as object };
             Object.assign(patient, obj)
             this.patients.push(patient);
-            console.log("patient: ", patient);
+            // console.log("patient: ", patient);
 
             if(this.patients.length == this.currentUser.patientIds.length) {
               this.stopLoading();

@@ -20,7 +20,7 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { inspect } from 'util'
-import { isEqual, transform, isArray, isObject } from 'lodash';
+import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 
 @Component({
   selector: 'app-student-list',
@@ -61,6 +61,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       // User is logged in
       if (user) {
         this.getCurrentUser(user.uid)
+        this.getAllStudents();
       }
       // User is not logged in (Currently used for guest login)
       else {
@@ -82,7 +83,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
         // Success
         (action) => {
           this.setCurrentUser(action);
-          this.getAllStudents();
         },
         // Error
         (err) => console.error("Error loading user data!"),
@@ -102,7 +102,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     this.students[index].checked = this.students[index].checked? false : true;
   }
 
-  // For accessing patient data specific to the individual student
+  // For accessing patient object specific to the individual student
   goToStudentPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let studentId = event.data  // id is passed from emr-table
@@ -174,6 +174,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * from the "users" document
    */
   getAllStudents(){
+    // TODO: may need to change how getAllUsers is handled
+    // i.e. Only retrieve students assigned to an admin acct
     this.userService.getAllUsers().then(
       (res) => {
         res.forEach((doc: any) => 
@@ -294,8 +296,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
           res => {
             // If not assigned
             if(res.empty) {
+              // append student id value to the studentPatient to identify who is responsible for this student patient
               patient.setStudentId(student)
               this.patientService.createStudentPatient(patient)
+              this.assignStudentPatientToUser(student)
             }
             // If assigned 
             else {
@@ -310,6 +314,22 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
+  // Add studentPatient to the patient list array on the user
+  assignStudentPatientToUser(studentId:string){
+    console.log("studentId: ", studentId)
+    
+    this.patientService.getStudentPatientbyId(studentId).then(
+      res => {
+        if(!res.empty){
+          res.forEach(docs => {
+            // TODO: figure out how to use addPatientId() method to replace this function
+            this.userService.tempAddPatientId(docs.id, studentId);
+          })
+        }
+      }
+    )
+  }
+
   /**
    * 
    */
@@ -320,8 +340,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     } else{
       alert("no student was selected")
     }
-
-    console.log("deletePatients work!")
   }
 
   arrayUnionTest(data: any, data2: any){
@@ -333,16 +351,21 @@ export class StudentListComponent extends PageComponent implements OnInit {
    */
   updatePatient(patientUid: string, data: Patient, studentList: string[], col: string){
     let tempObj: Object = {}
-    // Object.assign(tempObj, data)
+
+    // Check if any student is selected
     if(studentList.length) {
       studentList.forEach(studId => {
+        // Checks if student has a assigned studentPatient document
         this.patientService.patientDuplicateCheck(studId, patientUid, col).then(
           res => {
-            Object.assign(tempObj, {...data, studentId: studId})
+            // Student has a studentPatient document
             if(!res.empty){
-              res.forEach(docs => console.log(this.objectDifference(data as Object, docs.data() as Object)))
-                // this.patientService.setPatient(docs.id, tempObj, col)
-                // )
+              res.docs.forEach(doc => {
+                tempObj = merge(doc.data(), this.objectDifference(data, doc.data()))
+                console.log(tempObj);
+                // Update studentPatient document
+                // this.patientService.setPatient(doc.id, tempObj, "studentPatients")
+              })
             }
             else {
               alert("patient not available")
@@ -379,13 +402,27 @@ export class StudentListComponent extends PageComponent implements OnInit {
     })
   }
 
-  // Return difference between two objects
+  // Compare two objects and return the differences and common values
+  // Potentially used for the updating studentPatient object in firebase
   // Code URL: https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example
   objectDifference(origObj:Object, newObj:Object) {
     let changes = (newObj:Object, origObj:Object) => {
       let arrayIndexCounter = 0;
       return transform(newObj, function(result: any, value, key) {
         if (!isEqual(value, origObj[key])) {
+          let resultKey = isArray(origObj) ? arrayIndexCounter++ : key
+          result[resultKey] = (isObject(value) && isObject(origObj[key])) ? changes(value, origObj[key]) : value
+        }
+      })
+    }
+    return changes(newObj, origObj)
+  }
+
+  objectSame(origObj:Object, newObj:Object) {
+    let changes = (newObj:Object, origObj:Object) => {
+      let arrayIndexCounter = 0;
+      return transform(newObj, function(result: any, value, key) {
+        if (isEqual(value, origObj[key])) {
           let resultKey = isArray(origObj) ? arrayIndexCounter++ : key
           result[resultKey] = (isObject(value) && isObject(origObj[key])) ? changes(value, origObj[key]) : value
         }

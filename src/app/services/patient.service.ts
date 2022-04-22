@@ -24,7 +24,7 @@ export class PatientService {
   // Create
   createPatient(patient: Patient, img?: File, fn?: () => void) {
     // Convert Patient object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+    let obj = patient.toFirebase();
     if(img) {
       patient.setProfilePicName(img.name);
       const storage = getStorage();
@@ -62,7 +62,7 @@ export class PatientService {
 
   createStudentPatient(patient: Patient) {
     // Convert Patient object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, patient)))
+    let obj = patient.toFirebase();
 
     // Use "add" method to create unique ID as 
     // patient ID cannot be used for the document ID
@@ -88,8 +88,8 @@ export class PatientService {
   }
 
   // Update
-  updateField(id: string, field: string, data: any) {
-    const updateRef = this.db.collection("patients").doc(id);
+  updateField(id: string, field: string, data: any, col: string) {
+    const updateRef = this.db.collection(col).doc(id);
     updateRef.update({
       [field]: arrayUnion(data)
     })

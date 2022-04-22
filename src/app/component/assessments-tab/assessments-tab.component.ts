@@ -37,7 +37,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     cardiovascular: this.fb.group({
       heartTones: this.fb.group({
         pulsePattern: [''],
-        pulseQuality: [''],
+        heartTones: [''],
         rhythm: [''],
       })
     }),

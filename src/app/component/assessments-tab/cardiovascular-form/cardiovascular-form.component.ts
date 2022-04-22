@@ -16,7 +16,8 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     new FormOption("irregular", "Irregular"),
   ]
 
-  pulseQualityOptions = [
+  heartTonesOptions = [
+    new FormOption("wnl", "WNL"),
     new FormOption("murmur", "Murmur"),
     new FormOption("gallup", "Gallup"),
   ]
@@ -35,7 +36,7 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     super();
     this.controlList = [
       {control: "pulsePattern", default: "regular",  wnl: false},
-      {control: "pulseQuality", default: "murmur" , wnl: false},
+      {control: "heartTones", default: "wnl" , wnl: false},
       {control: "rhythm", default: "nsr", wnl: false}
     ];
   }
@@ -47,7 +48,7 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     return this.controlList[0].default;
   }
 
-  get pulseQualityDefault() {
+  get heartTonesDefault() {
     return this.controlList[1].default;
   }
 
@@ -59,8 +60,8 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     return this.formGroup.get("heartTones.pulsePattern") as FormControl;
   }
 
-  get pulseQualityFormControl(): FormControl {
-    return this.formGroup.get("heartTones.pulseQuality") as FormControl;
+  get heartTonesFormControl(): FormControl {
+    return this.formGroup.get("heartTones.heartTones") as FormControl;
   }
 
   get rhythmFormControl(): FormControl {

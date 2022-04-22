@@ -31,6 +31,7 @@
     "lodash": "^4.17.21",
     "ngx-echarts": "^7.0.2",
     "qrcode": "^1.5.0",
+    "react-modal": "^3.14.4",
     "rxfire": "^6.0.0",
     "rxjs": "^6.6.7",
     "zone.js": "~0.11.4"

@@ -21,6 +21,13 @@ export class Vital {
     this.deleted = deleted != null ? deleted : false;
   }
 
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+
+    return obj;
+  }
+
   isHeartRateWithinNormalRange(): boolean {
     return this.heartRate >= 40 && this.heartRate <= 100;
   }

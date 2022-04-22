@@ -12,6 +12,7 @@ import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {
 
   urineColorOptions = [
+    new FormOption("wnl", "WNL"),
     new FormOption("yellow", "Yellow"),
     new FormOption("dark yellow", "Dark Yellow"),
     new FormOption("blood tinged", "Blood Tinged"),
@@ -35,11 +36,9 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   constructor() { 
     super()
     this.controlList = [
-      {control: "urineColor", default: "yellow", wnl: false},
+      {control: "urineColor", default: "wnl", wnl: false},
       {control: "urineCharacteristics", default: false, wnl: false},
       {control: "urinaryPattern", default: "wnl", wnl: false},
-      {control: "urinaryPattern", default: "", wnl: false},
-      {control: "urinaryPattern", default: "", wnl: false},
     ]
   }
 
@@ -56,14 +55,6 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
 
   get urinaryPatternDefault() {
     return this.controlList[2].default;
-  }
-
-  get foleyJustificationDefault() {
-    return this.controlList[3].default;
-  }
-
-  get foleySecurementDefault() {
-    return this.controlList[4].default;
   }
 
   get urineColorFormControl(): FormControl {
