@@ -1,0 +1,1943 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>calvin-emr documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+
+        <div class="navbar navbar-default navbar-fixed-top visible-xs">
+            <a href="../" class="navbar-brand">calvin-emr documentation</a>
+            <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="hidden-xs menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li>Components</li>
+  <li
+  >
+  GastrointestinalFormComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#info" role="tab" id="info-tab" data-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li >
+            <a href="#source" role="tab" id="source-tab" data-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li >
+            <a href="#templateData" role="tab" id="templateData-tab" data-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li >
+            <a href="#styleData" role="tab" id="styleData-tab" data-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li >
+            <a href="#tree" role="tab" id="tree-tab" data-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="c-info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts</code>
+</p>
+
+
+
+    <p class="comment">
+        <h3>Extends</h3>
+    </p>
+    <p class="comment">
+                <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section>
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-gastrointestinal-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./gastrointestinal-form.component.scss,<br>../assessments-tab.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./gastrointestinal-form.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section>
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#bowelControlIndex" >bowelControlIndex</a>
+                            </li>
+                            <li>
+                                <a href="#bowelSoundsOptions" >bowelSoundsOptions</a>
+                            </li>
+                            <li>
+                                <a href="#emesisIndex" >emesisIndex</a>
+                            </li>
+                            <li>
+                                <a href="#emesisOptions" >emesisOptions</a>
+                            </li>
+                            <li>
+                                <a href="#llqIndex" >llqIndex</a>
+                            </li>
+                            <li>
+                                <a href="#luqIndex" >luqIndex</a>
+                            </li>
+                            <li>
+                                <a href="#maxDate" >maxDate</a>
+                            </li>
+                            <li>
+                                <a href="#minDate" >minDate</a>
+                            </li>
+                            <li>
+                                <a href="#nauseaIndex" >nauseaIndex</a>
+                            </li>
+                            <li>
+                                <a href="#outputIndex" >outputIndex</a>
+                            </li>
+                            <li>
+                                <a href="#outputOptions" >outputOptions</a>
+                            </li>
+                            <li>
+                                <a href="#rlqIndex" >rlqIndex</a>
+                            </li>
+                            <li>
+                                <a href="#ruqIndex" >ruqIndex</a>
+                            </li>
+                            <li>
+                                <a href="#stomaSiteIndex" >stomaSiteIndex</a>
+                            </li>
+                            <li>
+                                <a href="#stomaSiteOptions" >stomaSiteOptions</a>
+                            </li>
+                            <li>
+                                <a href="#allWNL" >allWNL</a>
+                            </li>
+                            <li>
+                                <a href="#controlList" >controlList</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#setAllWNL" >setAllWNL</a>
+                            </li>
+                            <li>
+                                <a href="#someWNL" >someWNL</a>
+                            </li>
+                            <li>
+                                <a href="#updateAllWNL" >updateAllWNL</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#formGroup" >formGroup</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#bowelSoundsDefault" >bowelSoundsDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#ruqFormControl" >ruqFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#rlqFormControl" >rlqFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#luqFormControl" >luqFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#llqFormControl" >llqFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#nauseaDefault" >nauseaDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#emesisDefault" >emesisDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#bowelControlDefault" >bowelControlDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#dateLastBMFormControl" >dateLastBMFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#nauseaFormControl" >nauseaFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#emesisFormControl" >emesisFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#incontinenceFormControl" >incontinenceFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#hemorrhoidsFormControl" >hemorrhoidsFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#stomaSiteDefault" >stomaSiteDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#outputDefault" >outputDefault</a>
+                                </li>
+                                <li>
+                                    <a href="#stomaSiteFormControl" >stomaSiteFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#outputFormControl" >outputFormControl</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section>
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:15</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+    <section>
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="formGroup"></a>
+                        <b>formGroup</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4" colspan="2">
+                                    <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                                </td>
+                            </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:25</a></code>
+</div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section>
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:37</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setAllWNL"></a>
+                    <span class="name">
+                        <span ><b>setAllWNL</b></span>
+                        <a href="#setAllWNL"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setAllWNL(checked: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:74</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>setAllWNL</p>
+<p>Sets all &quot;wnl&quot; properties in the controlList to the value of the &quot;All WNL&quot; box</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>checked</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>boolean that represents whether the &quot;All WNL&quot; box is checked or not</p>
+<p>Sets all &quot;wnl&quot; properties in the controlList to the value of the &quot;All WNL&quot; box</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="someWNL"></a>
+                    <span class="name">
+                        <span ><b>someWNL</b></span>
+                        <a href="#someWNL"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>someWNL()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:63</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>someWNL</p>
+<p>the controlList are all true)</p>
+</div>
+
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        <p>boolean indicating whether or not the &quot;WNL&quot; options in
+the controlList are all true)</p>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateAllWNL"></a>
+                    <span class="name">
+                        <span ><b>updateAllWNL</b></span>
+                        <a href="#updateAllWNL"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateAllWNL()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:53</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>updateAllWNL</p>
+<p>Sets allWNL to true if all wnl properties in the controlList are true; otherwise,
+allWNL is set to false.</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section>
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bowelControlIndex"></a>
+                    <span class="name">
+                        <span ><b>bowelControlIndex</b></span>
+                        <a href="#bowelControlIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>6</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bowelSoundsOptions"></a>
+                    <span class="name">
+                        <span ><b>bowelSoundsOptions</b></span>
+                        <a href="#bowelSoundsOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new FormOption(&quot;Hypoactive&quot;),
+    new FormOption(&quot;Hyperactive&quot;),
+    new FormOption(&quot;Absent&quot;),
+    new FormOption(&quot;WNL&quot;),
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emesisIndex"></a>
+                    <span class="name">
+                        <span ><b>emesisIndex</b></span>
+                        <a href="#emesisIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>5</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emesisOptions"></a>
+                    <span class="name">
+                        <span ><b>emesisOptions</b></span>
+                        <a href="#emesisOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new FormOption(&quot;Small&quot;),
+    new FormOption(&quot;Medium&quot;),
+    new FormOption(&quot;Large&quot;),
+    new FormOption(&quot;WNL&quot;),
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="llqIndex"></a>
+                    <span class="name">
+                        <span ><b>llqIndex</b></span>
+                        <a href="#llqIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>3</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="luqIndex"></a>
+                    <span class="name">
+                        <span ><b>luqIndex</b></span>
+                        <a href="#luqIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>2</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="maxDate"></a>
+                    <span class="name">
+                        <span ><b>maxDate</b></span>
+                        <a href="#maxDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="minDate"></a>
+                    <span class="name">
+                        <span ><b>minDate</b></span>
+                        <a href="#minDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="nauseaIndex"></a>
+                    <span class="name">
+                        <span ><b>nauseaIndex</b></span>
+                        <a href="#nauseaIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>4</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:81</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Other</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="outputIndex"></a>
+                    <span class="name">
+                        <span ><b>outputIndex</b></span>
+                        <a href="#outputIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>8</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="130" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="outputOptions"></a>
+                    <span class="name">
+                        <span ><b>outputOptions</b></span>
+                        <a href="#outputOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new FormOption(&quot;Loose&quot;),
+    new FormOption(&quot;Watery&quot;),
+    new FormOption(&quot;Formed&quot;),
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="140" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:140</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rlqIndex"></a>
+                    <span class="name">
+                        <span ><b>rlqIndex</b></span>
+                        <a href="#rlqIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ruqIndex"></a>
+                    <span class="name">
+                        <span ><b>ruqIndex</b></span>
+                        <a href="#ruqIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Bowel Sounds</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stomaSiteIndex"></a>
+                    <span class="name">
+                        <span ><b>stomaSiteIndex</b></span>
+                        <a href="#stomaSiteIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>7</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:129</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Ostomy</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stomaSiteOptions"></a>
+                    <span class="name">
+                        <span ><b>stomaSiteOptions</b></span>
+                        <a href="#stomaSiteOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new FormOption(&quot;Pink&quot;),
+    new FormOption(&quot;Beefy red&quot;),
+    new FormOption( &quot;Pale&quot;),
+    new FormOption(&quot;Purple&quot;),
+    new FormOption(&quot;None&quot;),
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allWNL"></a>
+                    <span class="name">
+                        <span ><b>allWNL</b></span>
+                        <a href="#allWNL"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:28</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="controlList"></a>
+                    <span class="name">
+                        <span ><b>controlList</b></span>
+                        <a href="#controlList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../classes/Assessment.html" target="_self" >AssessmentForm</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../classes/Assessment.html#source" target="_self" >AssessmentForm:40</a></code>
+</div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>controlList</p>
+<p>List to store data about each control in a sub-form</p>
+<p>control: a string naming the specific control
+default: the default value of the control should &quot;WNL&quot; be true; should match the
+ &#39;value&#39; property of the default FormOption object
+wnl: whether or not the control is &quot;within normal limits&quot;</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section>
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="bowelSoundsDefault"></a>
+                        <span class="name"><b>bowelSoundsDefault</b><a href="#bowelSoundsDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>bowelSoundsDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:56</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="ruqFormControl"></a>
+                        <span class="name"><b>ruqFormControl</b><a href="#ruqFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>ruqFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:60</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="rlqFormControl"></a>
+                        <span class="name"><b>rlqFormControl</b><a href="#rlqFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>rlqFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:64</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="luqFormControl"></a>
+                        <span class="name"><b>luqFormControl</b><a href="#luqFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>luqFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:68</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="llqFormControl"></a>
+                        <span class="name"><b>llqFormControl</b><a href="#llqFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>llqFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:72</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="nauseaDefault"></a>
+                        <span class="name"><b>nauseaDefault</b><a href="#nauseaDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>nauseaDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:92</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="emesisDefault"></a>
+                        <span class="name"><b>emesisDefault</b><a href="#emesisDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>emesisDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:96</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="bowelControlDefault"></a>
+                        <span class="name"><b>bowelControlDefault</b><a href="#bowelControlDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>bowelControlDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:100</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="dateLastBMFormControl"></a>
+                        <span class="name"><b>dateLastBMFormControl</b><a href="#dateLastBMFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>dateLastBMFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:104</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="nauseaFormControl"></a>
+                        <span class="name"><b>nauseaFormControl</b><a href="#nauseaFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>nauseaFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:108</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="emesisFormControl"></a>
+                        <span class="name"><b>emesisFormControl</b><a href="#emesisFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>emesisFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="112" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:112</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="incontinenceFormControl"></a>
+                        <span class="name"><b>incontinenceFormControl</b><a href="#incontinenceFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>incontinenceFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="116" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:116</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="hemorrhoidsFormControl"></a>
+                        <span class="name"><b>hemorrhoidsFormControl</b><a href="#hemorrhoidsFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>hemorrhoidsFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="120" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:120</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="stomaSiteDefault"></a>
+                        <span class="name"><b>stomaSiteDefault</b><a href="#stomaSiteDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>stomaSiteDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="146" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:146</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="outputDefault"></a>
+                        <span class="name"><b>outputDefault</b><a href="#outputDefault"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>outputDefault()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:150</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="stomaSiteFormControl"></a>
+                        <span class="name"><b>stomaSiteFormControl</b><a href="#stomaSiteFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>stomaSiteFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:154</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="outputFormControl"></a>
+                        <span class="name"><b>outputFormControl</b><a href="#outputFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>outputFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="158" class="link-to-prism">src/app/component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component.ts:158</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="c-source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { AssessmentForm } from &#x27;src/app/shared/assessment-form.component&#x27;;
+import { FormOption } from &#x27;src/app/type/form-option.type&#x27;;
+import { FormControl } from &#x27;@angular/forms&#x27;;
+
+@Component({
+  selector: &#x27;app-gastrointestinal-form&#x27;,
+  templateUrl: &#x27;./gastrointestinal-form.component.html&#x27;,
+  styleUrls: [&#x27;./gastrointestinal-form.component.scss&#x27;, &#x27;../assessments-tab.component.scss&#x27;]
+})
+export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
+
+  // Options for DatePicker
+  minDate: Date;
+  maxDate: Date;
+
+  constructor() { 
+    super();
+
+    this.controlList &#x3D; [
+      {control: &quot;ruq&quot;, default: &quot;WNL&quot;, wnl: false},
+      {control: &quot;rlq&quot;, default: &quot;WNL&quot;, wnl: false},
+      {control: &quot;luq&quot;, default: &quot;WNL&quot;, wnl: false},
+      {control: &quot;llq&quot;, default: &quot;WNL&quot;, wnl: false},
+      {control: &quot;nausea&quot;, default: false, wnl: false},
+      {control: &quot;emesis&quot;,default: &quot;WNL&quot;, wnl: false},
+      {control: &quot;incontinence&quot;, default: false, wnl: false},
+      {control: &quot;stomaSite&quot;, default: &quot;None&quot;, wnl: false},
+      {control: &quot;output&quot;, default: &quot;Formed&quot;, wnl: false},
+    ];
+
+    const currentYear &#x3D; new Date().getFullYear();
+    this.minDate &#x3D; new Date(currentYear - 20, 0, 1);
+    this.maxDate &#x3D; new Date();
+  }
+
+  ngOnInit(): void {
+  }
+
+  /**
+   * Bowel Sounds
+   */
+
+  ruqIndex &#x3D; 0;
+  rlqIndex &#x3D; 1;
+  luqIndex &#x3D; 2;
+  llqIndex &#x3D; 3;
+
+  bowelSoundsOptions &#x3D; [
+    new FormOption(&quot;Hypoactive&quot;),
+    new FormOption(&quot;Hyperactive&quot;),
+    new FormOption(&quot;Absent&quot;),
+    new FormOption(&quot;WNL&quot;),
+  ]
+
+  get bowelSoundsDefault() {
+    return this.controlList[0].default;
+  }
+
+  get ruqFormControl(): FormControl {
+    return this.formGroup.get(&#x27;bowelSounds.ruq&#x27;) as FormControl;
+  }
+
+  get rlqFormControl(): FormControl {
+    return this.formGroup.get(&#x27;bowelSounds.rlq&#x27;) as FormControl;
+  }
+
+  get luqFormControl(): FormControl {
+    return this.formGroup.get(&#x27;bowelSounds.luq&#x27;) as FormControl;
+  }
+
+  get llqFormControl(): FormControl {
+    return this.formGroup.get(&#x27;bowelSounds.llq&#x27;) as FormControl;
+  }
+
+
+  /**
+   * Other
+   */
+
+  nauseaIndex &#x3D; 4;
+  emesisIndex &#x3D; 5;
+  bowelControlIndex &#x3D; 6;
+
+  emesisOptions &#x3D; [
+    new FormOption(&quot;Small&quot;),
+    new FormOption(&quot;Medium&quot;),
+    new FormOption(&quot;Large&quot;),
+    new FormOption(&quot;WNL&quot;),
+  ]
+
+  get nauseaDefault() {
+    return this.controlList[this.nauseaIndex].default;
+  }
+
+  get emesisDefault() {
+    return this.controlList[this.emesisIndex].default;
+  }
+
+  get bowelControlDefault() {
+    return this.controlList[this.bowelControlIndex].default;
+  }
+
+  get dateLastBMFormControl(): FormControl {
+    return this.formGroup.controls.dateLastBM as FormControl;
+  }
+
+  get nauseaFormControl(): FormControl {
+    return this.formGroup.controls.nausea as FormControl;
+  }
+
+  get emesisFormControl(): FormControl {
+    return this.formGroup.controls.emesis as FormControl;
+  }
+
+  get incontinenceFormControl(): FormControl {
+    return this.formGroup.controls.incontinence as FormControl;
+  }
+
+  get hemorrhoidsFormControl(): FormControl {
+    return this.formGroup.controls.hemorrhoids as FormControl;
+  }
+
+
+  /**
+   * Ostomy
+   */
+
+  stomaSiteIndex &#x3D; 7;
+  outputIndex &#x3D; 8;
+
+  stomaSiteOptions &#x3D; [
+    new FormOption(&quot;Pink&quot;),
+    new FormOption(&quot;Beefy red&quot;),
+    new FormOption( &quot;Pale&quot;),
+    new FormOption(&quot;Purple&quot;),
+    new FormOption(&quot;None&quot;),
+  ]
+
+  outputOptions &#x3D; [
+    new FormOption(&quot;Loose&quot;),
+    new FormOption(&quot;Watery&quot;),
+    new FormOption(&quot;Formed&quot;),
+  ]
+
+  get stomaSiteDefault() {
+    return this.controlList[this.stomaSiteIndex].default;
+  }
+  
+  get outputDefault() {
+    return this.controlList[this.outputIndex].default;
+  }
+
+  get stomaSiteFormControl(): FormControl {
+    return this.formGroup.get(&#x27;ostomy.stomaSite&#x27;) as FormControl;
+  }
+
+  get outputFormControl(): FormControl {
+    return this.formGroup.get(&#x27;ostomy.output&#x27;) as FormControl;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;wnl-header&quot;&gt;
+  &lt;p&gt;
+    WDL: No constipation, diarrhea or nausea. BM brown and formed. 
+    BS present and active. Full bowel control. Abdomen not tender to palpation.
+  &lt;/p&gt;
+
+  &lt;mat-checkbox
+    [checked]&#x3D;&quot;allWNL&quot;
+    [indeterminate]&#x3D;&quot;someWNL()&quot;
+    (change)&#x3D;&quot;setAllWNL($event.checked)&quot;&gt;
+    All Within Normal Limits
+  &lt;/mat-checkbox&gt;
+&lt;/div&gt;
+
+&lt;div [formGroup]&#x3D;&quot;formGroup&quot; class&#x3D;&quot;form-container&quot;&gt;
+  &lt;h2&gt;Bowel Sounds&lt;/h2&gt;
+  &lt;div class&#x3D;&quot;bowel-sounds&quot;&gt;
+    &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;LUQ&quot; [control]&#x3D;&quot;luqFormControl&quot; [options]&#x3D;&quot;bowelSoundsOptions&quot; 
+      [default]&#x3D;&quot;bowelSoundsDefault&quot; [(wnl)]&#x3D;&quot;controlList[luqIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+    &lt;/emr-input&gt;
+
+    &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;RUQ&quot; [control]&#x3D;&quot;ruqFormControl&quot; [options]&#x3D;&quot;bowelSoundsOptions&quot; 
+      [default]&#x3D;&quot;bowelSoundsDefault&quot; [(wnl)]&#x3D;&quot;controlList[ruqIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+    &lt;/emr-input&gt;
+
+    &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;LLQ&quot; [control]&#x3D;&quot;llqFormControl&quot; [options]&#x3D;&quot;bowelSoundsOptions&quot; 
+      [default]&#x3D;&quot;bowelSoundsDefault&quot; [(wnl)]&#x3D;&quot;controlList[llqIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+    &lt;/emr-input&gt;
+
+    &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;RLQ&quot; [control]&#x3D;&quot;rlqFormControl&quot; [options]&#x3D;&quot;bowelSoundsOptions&quot; 
+      [default]&#x3D;&quot;bowelSoundsDefault&quot; [(wnl)]&#x3D;&quot;controlList[rlqIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+    &lt;/emr-input&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;other&quot;&gt;
+    &lt;assessment-row title&#x3D;&quot;Date of Last Bowel Movement&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;fill&quot;&gt;
+        &lt;mat-label&gt;Date of Last Bowel Movement&lt;/mat-label&gt;
+        &lt;input matInput formControlName&#x3D;&quot;dateLastBM&quot; [min]&#x3D;&quot;minDate&quot; [max]&#x3D;&quot;maxDate&quot; [matDatepicker]&#x3D;&quot;picker&quot; name&#x3D;&quot;dateLastBM&quot;&gt;
+        &lt;mat-datepicker-toggle matSuffix [for]&#x3D;&quot;picker&quot;&gt;&lt;/mat-datepicker-toggle&gt;
+        &lt;mat-datepicker #picker&gt;&lt;/mat-datepicker&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/assessment-row&gt;
+
+    &lt;assessment-row title&#x3D;&quot;Nausea&quot;&gt;
+      &lt;emr-checkbox [control]&#x3D;&quot;nauseaFormControl&quot; label&#x3D;&quot;Yes&quot;&gt;&lt;/emr-checkbox&gt;
+    &lt;/assessment-row&gt;  
+
+    &lt;assessment-row title&#x3D;&quot;Emesis&quot;&gt;
+      &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;Emesis&quot; [control]&#x3D;&quot;emesisFormControl&quot; [options]&#x3D;&quot;emesisOptions&quot;
+        [default]&#x3D;&quot;emesisDefault&quot; [(wnl)]&#x3D;&quot;controlList[emesisIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+      &lt;/emr-input&gt;
+    &lt;/assessment-row&gt;  
+
+    &lt;assessment-row title&#x3D;&quot;Bowel Control&quot;&gt;
+      &lt;emr-checkbox [control]&#x3D;&quot;incontinenceFormControl&quot; label&#x3D;&quot;Incontinence&quot;&gt;&lt;/emr-checkbox&gt;
+    &lt;/assessment-row&gt;  
+    
+  &lt;h2&gt;Ostomy&lt;/h2&gt;
+  &lt;div class&#x3D;&quot;ostomy&quot;&gt;
+    &lt;assessment-row title&#x3D;&quot;Stoma Site&quot;&gt;
+      &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;Stoma Site&quot; [control]&#x3D;&quot;stomaSiteFormControl&quot; [options]&#x3D;&quot;stomaSiteOptions&quot;
+        [default]&#x3D;&quot;stomaSiteDefault&quot; [(wnl)]&#x3D;&quot;controlList[stomaSiteIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+      &lt;/emr-input&gt;    
+    &lt;/assessment-row&gt;
+
+    &lt;assessment-row title&#x3D;&quot;Output&quot;&gt;
+      &lt;emr-input type&#x3D;&quot;select&quot; [hasWNL]&#x3D;&quot;true&quot; label&#x3D;&quot;Output&quot; [control]&#x3D;&quot;outputFormControl&quot; [options]&#x3D;&quot;outputOptions&quot; 
+        [default]&#x3D;&quot;outputDefault&quot; [(wnl)]&#x3D;&quot;controlList[outputIndex].wnl&quot; (wnlChange)&#x3D;&quot;updateAllWNL()&quot;&gt;
+      &lt;/emr-input&gt;    
+    &lt;/assessment-row&gt;    
+  &lt;/div&gt;
+
+  &lt;h2&gt;Hemorrhoids&lt;/h2&gt;
+  &lt;assessment-row title&#x3D;&quot;Hemorrhoids&quot;&gt;
+    &lt;emr-checkbox [control]&#x3D;&quot;hemorrhoidsFormControl&quot; label&#x3D;&quot;Present&quot;&gt;&lt;/emr-checkbox&gt;
+  &lt;/assessment-row&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-styleData">
+                <p class="comment">
+                    <code>./gastrointestinal-form.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.bowel-sounds {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+
+  emr-input {
+    margin-right: 2rem;
+  }
+}</code></pre>
+                <p class="comment">
+                    <code>../assessments-tab.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.wnl-header {
+  margin-bottom: 2rem;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-assessment-btn {
+  margin-top: 1rem;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="wnl-header">  <p>    WDL: No constipation, diarrhea or nausea. BM brown and formed.     BS present and active. Full bowel control. Abdomen not tender to palpation.  </p>  <mat-checkbox    [checked]="allWNL"    [indeterminate]="someWNL()"    (change)="setAllWNL($event.checked)">    All Within Normal Limits  </mat-checkbox></div><div [formGroup]="formGroup" class="form-container">  <h2>Bowel Sounds</h2>  <div class="bowel-sounds">    <emr-input type="select" [hasWNL]="true" label="LUQ" [control]="luqFormControl" [options]="bowelSoundsOptions"       [default]="bowelSoundsDefault" [(wnl)]="controlList[luqIndex].wnl" (wnlChange)="updateAllWNL()">    </emr-input>    <emr-input type="select" [hasWNL]="true" label="RUQ" [control]="ruqFormControl" [options]="bowelSoundsOptions"       [default]="bowelSoundsDefault" [(wnl)]="controlList[ruqIndex].wnl" (wnlChange)="updateAllWNL()">    </emr-input>    <emr-input type="select" [hasWNL]="true" label="LLQ" [control]="llqFormControl" [options]="bowelSoundsOptions"       [default]="bowelSoundsDefault" [(wnl)]="controlList[llqIndex].wnl" (wnlChange)="updateAllWNL()">    </emr-input>    <emr-input type="select" [hasWNL]="true" label="RLQ" [control]="rlqFormControl" [options]="bowelSoundsOptions"       [default]="bowelSoundsDefault" [(wnl)]="controlList[rlqIndex].wnl" (wnlChange)="updateAllWNL()">    </emr-input>  </div>  <div class="other">    <assessment-row title="Date of Last Bowel Movement">      <mat-form-field appearance="fill">        <mat-label>Date of Last Bowel Movement</mat-label>        <input matInput formControlName="dateLastBM" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" name="dateLastBM">        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>        <mat-datepicker #picker></mat-datepicker>      </mat-form-field>    </assessment-row>    <assessment-row title="Nausea">      <emr-checkbox [control]="nauseaFormControl" label="Yes"></emr-checkbox>    </assessment-row>      <assessment-row title="Emesis">      <emr-input type="select" [hasWNL]="true" label="Emesis" [control]="emesisFormControl" [options]="emesisOptions"        [default]="emesisDefault" [(wnl)]="controlList[emesisIndex].wnl" (wnlChange)="updateAllWNL()">      </emr-input>    </assessment-row>      <assessment-row title="Bowel Control">      <emr-checkbox [control]="incontinenceFormControl" label="Incontinence"></emr-checkbox>    </assessment-row>        <h2>Ostomy</h2>  <div class="ostomy">    <assessment-row title="Stoma Site">      <emr-input type="select" [hasWNL]="true" label="Stoma Site" [control]="stomaSiteFormControl" [options]="stomaSiteOptions"        [default]="stomaSiteDefault" [(wnl)]="controlList[stomaSiteIndex].wnl" (wnlChange)="updateAllWNL()">      </emr-input>        </assessment-row>    <assessment-row title="Output">      <emr-input type="select" [hasWNL]="true" label="Output" [control]="outputFormControl" [options]="outputOptions"         [default]="outputDefault" [(wnl)]="controlList[outputIndex].wnl" (wnlChange)="updateAllWNL()">      </emr-input>        </assessment-row>      </div>  <h2>Hemorrhoids</h2>  <assessment-row title="Hemorrhoids">    <emr-checkbox [control]="hemorrhoidsFormControl" label="Present"></emr-checkbox>  </assessment-row></div></div>'
+    var COMPONENTS = [{'name': 'AboutUsComponent', 'selector': 'app-about-us'},{'name': 'AdministerMedDialogComponent', 'selector': 'app-administer-med-dialog'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AssessmentForm', 'selector': 'app-base'},{'name': 'AssessmentInfoComponent', 'selector': 'app-assessment-info'},{'name': 'AssessmentRowComponent', 'selector': 'assessment-row'},{'name': 'AssessmentsHistoryTabComponent', 'selector': 'app-assessments-history-tab'},{'name': 'AssessmentsTabComponent', 'selector': 'app-assessments-tab'},{'name': 'CardiovascularFormComponent', 'selector': 'app-cardiovascular-form'},{'name': 'CardiovascularInfoComponent', 'selector': 'app-cardiovascular-info'},{'name': 'ChangePasswordComponent', 'selector': 'app-change-password'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'CreatePatientComponent', 'selector': 'app-create-patient'},{'name': 'EmrCheckboxComponent', 'selector': 'emr-checkbox'},{'name': 'EmrCheckboxGroupComponent', 'selector': 'emr-checkbox-group'},{'name': 'EmrInputComponent', 'selector': 'emr-input'},{'name': 'EmrListComponent', 'selector': 'emr-list'},{'name': 'EmrTableComponent', 'selector': 'app-emr-table'},{'name': 'ExpansionPanelComponent', 'selector': 'app-expansion-panel'},{'name': 'FileUploadDialogComponent', 'selector': 'app-file-upload-dialog'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'GastrointestinalFormComponent', 'selector': 'app-gastrointestinal-form'},{'name': 'GastrointestinalInfoComponent', 'selector': 'app-gastrointestinal-info'},{'name': 'GenitourinaryFormComponent', 'selector': 'app-genitourinary-form'},{'name': 'GenitourinaryInfoComponent', 'selector': 'app-genitourinary-info'},{'name': 'IntegumentaryFormComponent', 'selector': 'app-integumentary-form'},{'name': 'IntegumentaryInfoComponent', 'selector': 'app-integumentary-info'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MainNavComponent', 'selector': 'app-main-nav'},{'name': 'MarTabComponent', 'selector': 'app-mar-tab'},{'name': 'MedDialogComponent', 'selector': 'app-med-dialog'},{'name': 'MedicationListComponent', 'selector': 'app-medication-list'},{'name': 'MusculoskeletalFormComponent', 'selector': 'app-musculoskeletal-form'},{'name': 'MusculoskeletalInfoComponent', 'selector': 'app-musculoskeletal-info'},{'name': 'NeurologicalFormComponent', 'selector': 'app-neurological-form'},{'name': 'NeurologicalInfoComponent', 'selector': 'app-neurological-info'},{'name': 'NoteFormComponent', 'selector': 'app-note-form'},{'name': 'OrderEditDialog', 'selector': 'app-order-edit-dialog'},{'name': 'OrderFormComponent', 'selector': 'app-order-form'},{'name': 'PageComponent', 'selector': 'app-base'},{'name': 'PageNotFoundComponent', 'selector': 'app-page-not-found'},{'name': 'PatientDashboardComponent', 'selector': 'app-patient-dashboard'},{'name': 'PatientHistoryFormComponent', 'selector': 'app-patient-history-form'},{'name': 'PatientListComponent', 'selector': 'app-patient-list'},{'name': 'PatientListDialogComponent', 'selector': 'app-patient-list-dialog'},{'name': 'ProviderChartsTabComponent', 'selector': 'app-provider-charts-tab'},{'name': 'PsychosocialFormComponent', 'selector': 'app-psychosocial-form'},{'name': 'PsychosocialInfoComponent', 'selector': 'app-psychosocial-info'},{'name': 'RespiratoryFormComponent', 'selector': 'app-respiratory-form'},{'name': 'RespiratoryInfoComponent', 'selector': 'app-respiratory-info'},{'name': 'StudentListComponent', 'selector': 'app-student-list'},{'name': 'StudentPatientSelectDialogComponent', 'selector': 'app-student-patient-select-dialog'},{'name': 'TabComponent', 'selector': 'app-base'},{'name': 'UserProfileComponent', 'selector': 'app-user-profile'},{'name': 'UserRegistrationComponent', 'selector': 'app-user-registration'},{'name': 'VitalsChartComponent', 'selector': 'app-vitals-chart'},{'name': 'VitalsFormComponent', 'selector': 'app-vitals-form'},{'name': 'VitalsTabComponent', 'selector': 'app-vitals-tab'}];
+    var DIRECTIVES = [{'name': 'UniqueEntryValidatorDirective', 'selector': '[uniqueEntry]'}];
+    var ACTUAL_COMPONENT = {'name': 'GastrointestinalFormComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'GastrointestinalFormComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
