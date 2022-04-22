@@ -36,8 +36,8 @@ export class Order {
     // this.givenDate = givenDate ? givenDate : new Date(); // might not need this
   }
 
-  getId() {
-    return this.id;
+  getMedId() {
+    return this.medId;
   }
 
   isAdministered() {

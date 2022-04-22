@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+}
+
+.title {
+  flex: 1;
+}
+
+.checkbox {
+  flex: 4;
+}

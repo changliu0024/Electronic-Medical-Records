@@ -101,9 +101,9 @@ export class Patient {
   }
 
   getSex() {
-    switch (this.generalInfo.sex.toUpperCase()) {
-      case "F": return "Female";
-      case "M": return "Male";
+    switch (this.generalInfo.sex.toLocaleLowerCase()) {
+      case "female": return "Female";
+      case "male": return "Male";
       default: return "Other";
     }
   }
@@ -114,9 +114,8 @@ export class Patient {
 
   getBMI(): number {
     try {
-      return Math.round(703 * this.generalInfo.weight /
-        Math.pow(this.generalInfo.heightInches, 2)
-        * 100) / 100; // to get 2 decimal precision
+      let heightMeters = 0.0254 * this.generalInfo.heightInches
+      return Math.round(this.generalInfo.weight / Math.pow(heightMeters, 2) * 100) / 100; // to get 2 decimal precision
     } catch (err) {
       console.error(err)
       return -1;
@@ -129,7 +128,7 @@ export class Patient {
 
   getHeightString(): string {
     let feet = Math.floor(this.generalInfo.heightInches / 12);
-    let inches = this.generalInfo.heightInches % feet;
+    let inches = this.generalInfo.heightInches % 12;
     return "" + feet + "\'" + inches + "\"";
   }
 

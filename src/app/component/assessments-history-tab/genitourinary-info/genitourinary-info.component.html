@@ -1,0 +1,21 @@
+<assessment-row title="Urine Color">
+  <p>{{data.urineColor}}</p>
+</assessment-row>
+
+<assessment-row title="Urine Characteristics">
+  <emr-list [list]="data.urineCharacteristics" emptyText="N/A"></emr-list>
+</assessment-row>
+
+<assessment-row title="Urinary Pattern">
+  <emr-list [list]="data.urinaryPattern" emptyText="N/A"></emr-list>
+</assessment-row>
+
+<h2>Foley</h2>
+
+<assessment-row title="Justification">
+  <p>{{data.justification}}</p>
+</assessment-row>
+
+<assessment-row title="Securement">
+  <p>{{data.securement}}</p>
+</assessment-row>

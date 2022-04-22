@@ -1,4 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { AboutService } from 'src/app/services/about.service';
+import { PageComponent } from 'src/app/shared/page.component';
+import { DeveloperProfile } from 'src/app/type/dev-profile.type';
+import { getStorage, ref, getDownloadURL } from "firebase/storage";
 
 @Component({
   selector: 'app-about-us',
@@ -6,10 +10,41 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./about-us.component.scss']
 })
 export class AboutUsComponent implements OnInit {
+  developers: DeveloperProfile[] = [];
+  bannerImageName: string = "../../../assets/images/EHR_students_photo_2022-04-06.jpg";
 
-  constructor() { }
+  constructor(private aboutService: AboutService) { }
+  
   gridColumns = 3;
+  
   ngOnInit(): void {
+    this.getDevelopers();
   }
 
+  /**
+   * getDevelopers
+   *
+   * @description Gets all objects from the "developers" collection in Firestore and converts
+   * them into DeveloperProfile objects.
+   */
+  getDevelopers(): void {
+    this.aboutService.getDevelopers().subscribe(actionArray => {
+      this.developers = actionArray.map(item => {
+        let dev = new DeveloperProfile();
+        let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
+        Object.assign(dev, obj)
+        // Get profile picture
+        const storage = getStorage();
+        getDownloadURL(ref(storage, `about-us-pictures/${dev.imageName}`))
+          .then((url) => {
+            dev.imageURL = url;
+          })
+          .catch((error) => {
+            console.error("Error in loading profile picture:", error);
+          });
+        return dev;
+      })
+    }
+    )
+  }
 }

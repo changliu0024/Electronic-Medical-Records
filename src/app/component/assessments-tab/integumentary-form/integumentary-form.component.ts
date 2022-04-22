@@ -10,34 +10,6 @@ import { FormOption } from 'src/app/type/form-option.type';
 })
 export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
 
-  skinAppearanceOptions = [
-    new FormOption("diaphoresis", "Diaphoresis"),
-    new FormOption("pallor", "Pallor"),
-    new FormOption("poorTurgor", "Poor Turgor"),
-    new FormOption("cool", "Cool"),
-    new FormOption("modeling", "Modeling"),
-    new FormOption("jaundice", "Jaundice"),
-  ];
-
-  stagingOptions = [
-    new FormOption("stageOne", "Stage One"),
-    new FormOption("stageTwo", "Stage Two"),
-    new FormOption("stageThree", "Stage Three"),
-    new FormOption("stageFour", "Stage Four"),
-    new FormOption("unstageable", "Unstageable"),
-  ];
-
-  careOptions = [
-    new FormOption("abd", "ABD"),
-    new FormOption("gauze", "Gauze"),
-    new FormOption("dressingChange", "Wet to dry dressing change"),
-    new FormOption("pharmAgent", "Pharmaceutical agent (See MAR)"),
-    new FormOption("steriStrips", "Steri strips"),
-    new FormOption("staples", "Staples"),
-    new FormOption("wellApproximated", "Well approximated"),
-    new FormOption("dehiscence", "Dehiscence"),
-  ];
-
   constructor() {
     super();
     this.controlList = [
@@ -47,6 +19,34 @@ export class IntegumentaryFormComponent extends AssessmentForm implements OnInit
 
   ngOnInit(): void {
   }
+
+  skinAppearanceOptions = [
+    new FormOption("Diaphoresis", "diaphoresis"),
+    new FormOption("Pallor", "pallor"),
+    new FormOption("Poor turgor", "poorTurgor"),
+    new FormOption("Cool", "cool"),
+    new FormOption("Modeling", "modeling"),
+    new FormOption("Jaundice", "jaundice"),
+  ];
+
+  stagingOptions = [
+    new FormOption("Stage One", "stageOne"),
+    new FormOption("Stage Two", "stageTwo"),
+    new FormOption("Stage Three", "stageThree"),
+    new FormOption("Stage Four", "stageFour"),
+    new FormOption("Unstageable", "unstageable"),
+  ];
+
+  careOptions = [
+    new FormOption("ABD", "abd"),
+    new FormOption("Gauze", "gauze"),
+    new FormOption("Wet to dry dressing change", "dressingChange"),
+    new FormOption("Pharmaceutical agent (See MAR)", "pharmAgent"),
+    new FormOption("Steri strips", "steriStrips"),
+    new FormOption("Staples", "staples"),
+    new FormOption("Well Approximated", "wellApproximated"),
+    new FormOption("Dehiscence", "dehiscence"),
+  ];
 
   get skinAppearanceDefault() {
     return this.controlList[0].default;

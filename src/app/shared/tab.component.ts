@@ -70,7 +70,7 @@ export class TabComponent implements OnInit {
    * Children of the Tab component should override this function if
    * objects do not have a "date" property
    */ 
-  updatePatient(field: string, data: any[]): void {
+  updatePatient(field: string, data: any[], fn?: () => void): void {
     // Create new update object
     let update = new Update(field, data);
 

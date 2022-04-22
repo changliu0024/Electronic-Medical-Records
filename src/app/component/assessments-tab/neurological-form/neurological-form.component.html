@@ -1,0 +1,88 @@
+<div class="wnl-header">
+  <p>
+    WNL: Alert and oriented to person, place time and situation.  Strong movement of all extremities.  PERRLA.  No tremors noted. 
+  </p>
+  <mat-checkbox
+    [checked]="allWNL"
+    [indeterminate]="someWNL()"
+    (change)="setAllWNL($event.checked)">
+    All Within Normal Limits
+  </mat-checkbox>
+</div>
+
+<div [formGroup]="formGroup" class="form-container">
+  <assessment-row title="LOC">
+    <emr-input type="select" [hasWNL]="true" label="LOC" [control]="locFormControl" [options]="locOptions"
+      [default]="locDefault" [(wnl)]="this.controlList[locIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </assessment-row>
+  
+  <assessment-row title="Orientation">
+    <emr-checkbox-group [group]="orientationFormGroup" [options]="orientationOptions">
+    </emr-checkbox-group>
+  </assessment-row>
+
+  <assessment-row title="Extremity Movement">
+    <emr-input type="text" label="Extremity Movement" [control]="extremityMovementFormControl">
+    </emr-input>
+  </assessment-row>
+
+  <assessment-row title="Hand Grips">
+    <emr-input type="select" [hasWNL]="true" label="Hand Grips" [control]="handGripsFormControl" [options]="extremityStrengthOptions"
+      [default]="handGripsDefault" [(wnl)]="this.controlList[handGripsIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </assessment-row>
+
+  <assessment-row title="LE Push/Pull">
+    <emr-input type="select" [hasWNL]="true" label="LE Push/Pull" [control]="lePushPullFormControl" [options]="extremityStrengthOptions"
+      [default]="lePushPullDefault" [(wnl)]="this.controlList[lePushPullIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </assessment-row>
+
+  <assessment-row title="Pupillary Response">
+    <emr-input type="select" [hasWNL]="true" label="Pupillary Response" [control]="pupillaryResponseFormControl" [options]="pupillaryResponseOptions"
+      [default]="pupillaryResponseDefault" [(wnl)]="this.controlList[pupillaryResponseIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </assessment-row>
+
+  <h2>Pupillary Dilation</h2>
+  <div class="sensation">
+    <emr-input type="select" [hasWNL]="true" label="Left" [control]="leftPupillaryDilationFormControl" 
+      [options]="pupillaryDilationOptions" [default]="sensationDefault" 
+      [(wnl)]="this.controlList[leftPupillaryDilationIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+    <emr-input type="select" [hasWNL]="true" label="Right" [control]="rightPupillaryDilationFormControl" 
+      [options]="pupillaryDilationOptions" [default]="pupillaryDilationDefault" 
+      [(wnl)]="this.controlList[rightPupillaryDilationIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </div>
+
+  <assessment-row title="Glascow Coma Scale Score">
+    <emr-input type="text" label="Glascow Coma Scale Score" [control]="gcssFormControl">
+    </emr-input>
+  </assessment-row>
+
+  <h2>Sensation</h2>
+  <div class="sensation">
+    <emr-input type="select" [hasWNL]="true" label="RUE" [control]="rueFormControl" 
+      [options]="sensationOptions" [default]="sensationDefault" 
+      [(wnl)]="this.controlList[rueIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+    <emr-input type="select" [hasWNL]="true" label="LUE" [control]="lueFormControl" 
+      [options]="sensationOptions" [default]="sensationDefault" 
+      [(wnl)]="this.controlList[lueIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+    <emr-input type="select" [hasWNL]="true" label="RLE" [control]="rleFormControl" 
+      [options]="sensationOptions" [default]="sensationDefault" 
+      [(wnl)]="this.controlList[rleIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+    <emr-input type="select" [hasWNL]="true" label="LLE" [control]="lleFormControl" 
+      [options]="sensationOptions" [default]="sensationDefault" 
+      [(wnl)]="this.controlList[lleIndex].wnl" (wnlChange)="updateAllWNL()">
+    </emr-input>
+  </div>
+
+  <assessment-row title="Tremors">
+    <emr-checkbox-group [group]="tremorsFormGroup" [options]="tremorsOptions"></emr-checkbox-group>
+  </assessment-row>
+</div>

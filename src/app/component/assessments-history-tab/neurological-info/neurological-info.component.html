@@ -1,0 +1,51 @@
+<assessment-row title="LOC">
+  <p>{{data.loc}}</p>
+</assessment-row>
+
+<assessment-row title="Orientation">
+  <emr-list [list]="data.orientation" emptyText="WNL"></emr-list>
+</assessment-row>
+
+<assessment-row title="Extremity Movement">
+  <p>{{data.extremityMovement}}</p>
+</assessment-row>
+
+<assessment-row title="Hand Grips">
+  <p>{{data.handGrips}}</p>
+</assessment-row>
+<assessment-row title="LE Push/Pull">
+  <p>{{data.lePushPull}}</p>
+</assessment-row>
+<assessment-row title="Pupillary Response">
+  <p>{{data.pupillaryResponse}}</p>
+</assessment-row>
+
+<h2>Pupillary Dilation</h2>
+<assessment-row title="Left">
+  <p>{{data.leftPupillaryDilation}}</p>
+</assessment-row>
+<assessment-row title="Left">
+  <p>{{data.rightPupillaryDilation}}</p>
+</assessment-row>
+
+<assessment-row title="Glasgow Coma Scale Score">
+  <p>{{data.gcss}}</p>
+</assessment-row>
+
+<h2>Sensation</h2>
+<assessment-row title="RUE">
+  <p>{{data.rue}}</p>
+</assessment-row>
+<assessment-row title="RLE">
+  <p>{{data.rle}}</p>
+</assessment-row>
+<assessment-row title="LLE">
+  <p>{{data.lle}}</p>
+</assessment-row>
+<assessment-row title="LUE">
+  <p>{{data.lue}}</p>
+</assessment-row>
+
+<assessment-row title="Tremors">
+  <emr-list [list]="data.tremors" emptyText="None"></emr-list>
+</assessment-row>

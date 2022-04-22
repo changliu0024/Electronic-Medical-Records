@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 1rem;
+}
+
+.header {
+  flex: 1;
+
+  h3 {
+    margin-bottom: 0;
+  }  
+}
+
+.content-container {
+  flex: 2;
+  align-items: center;
+}
