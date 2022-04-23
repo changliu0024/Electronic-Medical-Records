@@ -8,22 +8,45 @@ After a branch is merged into main, Firebase automatically builds and deploys th
 
 You can read more about Firebase Hosting [here](https://firebase.google.com/docs/hosting).
 
+## Deploying Cloud Functions
+
+The application uses Firebase Cloud Functions to handle user account creation and deletion. You can read more about Firebase Cloud Functions [here](cloud-functions.html).
+
+To deploy the Cloud Functions, run the following command:
+
+```
+firebase deploy --only functions
+```
+
+This will run a linter on the files containing the function code to ensure the code is formatted correctly. This check may fail, so be sure to fix all errors that are displayed in the console before running the command again (luckily, the errors are pretty informational).
+
+After the code passes the formatting test, it will be packaged and deployed to Firebase. You can view the functions and the function logs under the `Functions` tab in the Firebase project.
+
 ## Generating Documentation
 
-The documentation that you are currently looking at was generated using [Compodoc](https://compodoc.app/). All files are located in the "documentation" and "markdown" directories.
+The documentation that you are currently looking at was generated using [Compodoc](https://compodoc.app/). All files are located in the `documentation` and `markdown` directories.
 
 ### Building the Documentation Site
 
+The documentation is compiled manually via npm scripts. The scripts are described below: 
 
+- `npm run compodoc:build`: builds (or rebuilds) the static site that contains all documentation. Stores the site's files into a folder named `documentation`. Documentation is generated based on (1) JSDoc comments in the source code and (2) Markdown files in the `markdown` directory. See below for more information on both directories.
 
-### "documentation" Directory
+- `npm run compodoc:serve`: serves the generated documentation site on the local machine.
 
-This directory and its files are generated each time `npm run compodoc:build` and `npm run compodoc:build-and-serve` are run. The commands rebuild the documentation site based on the JSDoc comments and tags in the src folder. As a result, **do not place any additional files in this directory**. They will be overwritten the next time the documentation is generated.
+- `npm run compodoc:build-and-serve`: builds and serves the documentation site in sequence.
 
-If you need to extend the documentation, reference the "markdown" directory section below.
+### `documentation` Directory
 
-### "markdown" Directory
+The static site is served from this directory. This directory and its files are generated each time `npm run compodoc:build` and `npm run compodoc:build-and-serve` are run. The two commands rebuild the documentation site based on the JSDoc comments and tags in the src folder, as well as Markdown files specified in the `markdown` directory. As a result, **do not place any additional files in this directory**. They will be overwritten the next time the documentation is generated.
 
-This is the directory to put all .md files that you wish to include under the *Additional Documentation* tab in the final static site. This directory contains the *summary.json* file, which specifies which Markdown files to compile and display in the final documentation. All of the .md files listed in *summary.json* should be placed in the "markdown" directory.
+If you need to extend the documentation, reference the `markdown` directory section below.
+
+### `markdown` Directory
+
+This is the directory to put all .md files that you wish to include under the *Additional Documentation* tab in the final static site. This directory contains the *summary.json* file, which specifies which Markdown files to compile and display in the final documentation. All of the .md files listed in *summary.json* should be placed in the `markdown` directory.
 
 You can read more about using the *Additional Documentation* tab [here](https://compodoc.app/guides/tips-and-tricks.html#additional-documentation).
+
+
+

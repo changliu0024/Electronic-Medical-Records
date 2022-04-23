@@ -59,7 +59,10 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="additional-pages"' : 'id="xs-additional-pages"' }>
                                     <li class="link ">
-                                        <a href="additional-documentation/test-page.html" data-type="entity-link" data-context-id="additional">Test Page</a>
+                                        <a href="additional-documentation/workflow.html" data-type="entity-link" data-context-id="additional">Workflow</a>
+                                    </li>
+                                    <li class="link ">
+                                        <a href="additional-documentation/cloud-functions.html" data-type="entity-link" data-context-id="additional">Cloud Functions</a>
                                     </li>
                         </ul>
                     </li>

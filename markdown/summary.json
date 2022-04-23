@@ -2,5 +2,9 @@
   {
       "title": "Workflow",
       "file": "workflow.md"
+  },
+  {
+      "title": "Cloud Functions",
+      "file": "cloud-functions.md"
   }
 ]
