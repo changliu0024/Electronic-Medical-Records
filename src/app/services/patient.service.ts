@@ -12,7 +12,13 @@ export class PatientService {
 
   constructor(private db: AngularFirestore) { }
 
-  // Read full patient information
+  /**
+   * Get patient data that matches document id and collection name from firebase.
+   * 
+   * @param id  Patient unique document id value
+   * @param col Collection name
+   * @returns   Observable<Action<DocumentSnapshot<unknown>>>
+   */
   getPatient(id: string, col: string) {
     // col for specific collections (patients || studentPatients)
     return this.db
@@ -21,7 +27,14 @@ export class PatientService {
       .snapshotChanges();
   }
 
-  // Create
+  /**
+   * Create patient document based on the provided patient argument and image file.
+   * Use callback function to do a task after patient is created.
+   * 
+   * @param patient Patient object that contains all the necessary data
+   * @param img     Image of the patient (optional)
+   * @param fn      callback function (optional)
+   */
   createPatient(patient: Patient, img?: File, fn?: () => void) {
     // Convert Patient object to a JSON object
     let obj = patient.toFirebase();
@@ -50,7 +63,11 @@ export class PatientService {
     });
   }
 
-  // Delete
+  /**
+   * @description Delete patient document that matches document id from patients collection
+   * 
+   * @param id  Patient unique document id value 
+   */
   async deletePatient(id: string) {
     this.db.collection('patients')
       .doc(id)
@@ -60,6 +77,11 @@ export class PatientService {
       })
   }
 
+  /**
+   * Create studentPatient document based on the provided patient argument and image file.
+   * 
+   * @param patient Patient object that contains all the necessary data
+   */
   createStudentPatient(patient: Patient) {
     // Convert Patient object to a JSON object
     let obj = patient.toFirebase();
@@ -75,7 +97,13 @@ export class PatientService {
     })
   }
 
-  // Update
+  /**
+   * Update the specified document with the provided data (Document will be entirely updated)
+   * 
+   * @param id    Patient unique document id value
+   * @param data  Data used to update the document
+   * @param col   Collection name to perform update
+   */
   async setPatient(id: string, data: any, col: string) {
     try {
       const res = await this.db
@@ -87,7 +115,15 @@ export class PatientService {
     }
   }
 
-  // Update
+  /**
+   * Update the specific field value of the firebase document. Only different value
+   * will be added at the end of the field
+   * 
+   * @param id    Patient unique document id value
+   * @param field Key name of the field that will be updated
+   * @param data  Data used to update the document
+   * @param col   Collection name to perform update
+   */
   updateField(id: string, field: string, data: any, col: string) {
     const updateRef = this.db.collection(col).doc(id);
     updateRef.update({
@@ -95,21 +131,33 @@ export class PatientService {
     })
   }
 
-  // Check both student id and patient id and returns querySnapshot of document that fits condition
-  // Used 
-  async patientDuplicateCheck(id: string, patientId:string, col: string) {
+  /**
+   * @description Check both student id and patient id and returns querySnapshot of 
+   * document that fits condition
+   * 
+   * @param {string} sId   string constraint value for thet "studentId" field
+   * @param {string} pId   string constraint value for thet "id" field (patientId)
+   * @param col Collection name 
+   * @returns 
+   */
+  async patientDuplicateCheck(sId: string, pId:string, col: string) {
     const db = getFirestore();
 
     // query(collectionReference, condition)
     // Goes through studentpatients collection and find a patient assigned to a specific user
-    const q = query(collection(db, col), where("studentId", "==", id), where("id", "==", patientId));
+    const q = query(collection(db, col), where("studentId", "==", sId), where("id", "==", pId));
 
     const querySnapshot = await getDocs(q);
 
     return querySnapshot
   }
 
-  // Find studentPatient specific for a student
+  /**
+   * Check studentId with the provided id and return querySnapshot of document that fits the condition
+   * 
+   * @param {string} id   string constraint value for thet "studentId" field
+   * @returns QuerySnapshot of DocumentData
+   */
   async getStudentPatientbyId(id: string) {
     const db = getFirestore();
 
@@ -122,10 +170,12 @@ export class PatientService {
     return querySnapshot
   }
 
-  /*
-   * @parameter: studentList: string, patientId: string, col: string
+  /**
+   * @param {string} studentList
+   * @param {string} patientId 
+   * @param {string} col
    *
-   * @Description: Delete patients/studentPatients document based on student id and patient id
+   * @description: Delete patients/studentPatients document based on student id and patient id
    */
   deleteStudentPatient(studentId: string, patientuid: string, col: string) {
     const db = getFirestore();

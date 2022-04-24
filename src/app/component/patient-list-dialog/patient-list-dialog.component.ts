@@ -2,14 +2,6 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Patient } from 'src/app/type/patient.type';
 
-export interface PatientListDialogData {
-  type: string;
-  title: string;
-  prompt: string;
-  buttonLabel: string;
-  patients: Patient[];
-}
-
 @Component({
   selector: 'app-patient-list-dialog',
   templateUrl: './patient-list-dialog.component.html',
@@ -40,17 +32,21 @@ export class PatientListDialogComponent implements OnInit {
 
     console.log("type: ", this.type)
   }
-
-  // Quits dialog without assigning patient to the student
+  /**
+   * Quits dialog without assigning patient to the student
+   */
   onNoClick(): void {
     this.dialogRef.close();
   }
 
+
   /**
+   * Add selected row into the selected patient array to be returned once dialog closes.
+   * Different logic applies for studentPatient type as it requires entire patient data
+   * whereas default (patient) type only requires patient's uid
    * 
-   * @param row patient object passed by the row that was clicked
-   * @param index index of the row that was clicked
-   * @description Pushes 
+   * @param {Patient} row   Patient data of the selected row 
+   * @param {number} index  Index number of selected row
    */
   selectPatient(row: Patient, index: number): void {
     let pid = row.getId();
@@ -79,7 +75,22 @@ export class PatientListDialogComponent implements OnInit {
     }
   }
 
+  /**
+   * Returns appropriate boolean value if the index value of the row 
+   * is included in the selectedRows array
+   * 
+   * @param {number} index  Row's index number    
+   * @returns {bool}        
+   */
   isSelected(index: number) {
     return this.selectedRows.includes(index);
   }
+}
+
+export interface PatientListDialogData {
+  type: string;
+  title: string;
+  prompt: string;
+  buttonLabel: string;
+  patients: Patient[];
 }

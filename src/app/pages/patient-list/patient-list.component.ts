@@ -70,10 +70,15 @@ export class PatientListComponent extends PageComponent implements OnInit {
     console.log(event)
   }
 
-  // For accessing template patient data
+  /**
+   * Route to the patient page
+   * 
+   * @param {TableEvent} event 
+   */
   goToPatient(event: TableEvent) {
     if (event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
+
       this.router.navigate(['/patient', "patients", patientId]);
     }
     else {
@@ -81,6 +86,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * Retrieve a user information from the firebase
+   * 
+   * @param {string} uid 
+   */
   getCurrentUser(uid: string) {
     this.userService.getUser(uid)
       .subscribe(
@@ -91,6 +101,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
       )
   }
 
+  /**
+   * 
+   * 
+   * @param action 
+   */
   setCurrentUser(action: any) {
     // Put JSON data into JavaScript object
     let obj = { id: action.payload.id, ...action.payload.data() as object };
@@ -107,6 +122,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * Retrieve patient information from the firebase and add it to patients array 
+   */
   getPatients() {
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getPatient(id, "patients")
@@ -125,16 +143,6 @@ export class PatientListComponent extends PageComponent implements OnInit {
           (err) => console.error("Error loading patient data!"),
         )
     })
-  }
-
-  addPatient(res: any) {
-    let patient = new Patient();
-    Object.assign(patient, res.data());
-    patient.setId(res.id)
-
-    this.patients.push(
-      patient
-    );
   }
 
   // ----  operations for uploading History and Physical Form ----

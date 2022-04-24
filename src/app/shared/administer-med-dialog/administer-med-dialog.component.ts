@@ -45,11 +45,17 @@ export class AdministerMedDialogComponent implements OnInit {
     this.med = this.data.med;
   }
 
+  /**
+   * @description close the dialog and sends medication data to the parent component
+   */
   onCloseClick(): void {
     // Pass back 'false' to MAR tab to indicate cancelling of administration
     this.dialogRef.close(this.med);
   }
 
+  /**
+   * @description Submit the form and checks to see correct medication is administered
+   */
   onSubmit(): void {
     if(this.correctMedId) {
       this.med.quantityGiven += 1;
@@ -61,9 +67,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * getError
-   * 
-   * Returns various error messages to be displayed on client side.
+   * @description Returns various error messages to be displayed on client side.
    * The error messages are checked below in descending precedence.
    */
    getError(): string {

@@ -1,0 +1,508 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>calvin-emr documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+
+        <div class="navbar navbar-default navbar-fixed-top visible-xs">
+            <a href="../" class="navbar-brand">calvin-emr documentation</a>
+            <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="hidden-xs menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li>Interfaces</li>
+  <li
+  >
+  RouteForm</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#info" role="tab" id="info-tab" data-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li >
+            <a href="#source" role="tab" id="source-tab" data-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="c-info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/component/med-dialog/med-dialog.component.ts</code>
+        </p>
+
+
+
+
+        <section>
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#otherName" 
+>
+                                            otherName
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#routeName" 
+>
+                                            routeName
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section>
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="otherName"></a>
+                                        <span class="name "><b>otherName</b>
+                                            <a href="#otherName">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>otherName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="routeName"></a>
+                                        <span class="name "><b>routeName</b>
+                                            <a href="#routeName">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>routeName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="c-source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Inject, OnInit, ViewChild } from &#x27;@angular/core&#x27;;
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroupDirective, Validators } from &#x27;@angular/forms&#x27;;
+import { MatDialogRef, MAT_DIALOG_DATA } from &#x27;@angular/material/dialog&#x27;;
+import { FormOption } from &#x27;src/app/type/form-option.type&#x27;;
+import { Medication } from &#x27;src/app/type/medication.type&#x27;;
+import { ActionName, TableEvent } from &#x27;src/app/type/table-action.enum&#x27;;
+import { uniqueEntryValidator } from &#x27;src/app/shared/unique-entry.directive&#x27;;
+
+export interface RouteForm {
+  routeName: string;
+  otherName: string;
+}
+
+@Component({
+  selector: &#x27;app-med-dialog&#x27;,
+  templateUrl: &#x27;./med-dialog.component.html&#x27;,
+  styleUrls: [&#x27;./med-dialog.component.scss&#x27;]
+})
+export class MedDialogComponent implements OnInit {
+
+  @ViewChild(&#x27;documentEditForm&#x27;) documentEditForm!: FormGroupDirective; 
+
+  // List of medication ids passed from parent (medication-list) to validate id input
+  ids: string[] &#x3D; [];
+
+  // Form group for the dialog&#x27;s form
+  medForm &#x3D; this.fb.group({
+    name: [&#x27;&#x27;, Validators.required],
+    id: [&#x27;&#x27;, [Validators.required, Validators.minLength(4)]],
+    routes: this.fb.array([]),
+  });
+
+  // List of medication administration routes
+  routes &#x3D; [
+    new FormOption(&quot;im&quot;, &quot;IM&quot;),
+    new FormOption(&quot;inhalation&quot;, &quot;Inhalation&quot;),
+    new FormOption(&quot;iv&quot;, &quot;IV&quot;),
+    new FormOption(&quot;ns&quot;, &quot;NS&quot;),
+    new FormOption(&quot;oral&quot;, &quot;Oral&quot;),
+    new FormOption(&quot;sl&quot;, &quot;SL&quot;),
+    new FormOption(&quot;sq&quot;, &quot;SQ&quot;),
+    new FormOption(&quot;topical&quot;, &quot;Topical&quot;),
+    new FormOption(&quot;rectal&quot;, &quot;Rectal&quot;),
+    new FormOption(&quot;other&quot;, &quot;Other&quot;),
+  ]
+  
+  
+  /**
+   * Dialog type
+   * 
+   * Specifies the content to render within the dialog. Three types:
+   *  o Add
+   *  o Edit
+   *  o Delete
+   */
+  
+  type: string &#x3D; &quot;&quot;;
+  title: string &#x3D; &quot;&quot;; // Title of the dialog box
+  btnLabel: string &#x3D; &quot;&quot;; // Text in the form&#x27;s submit button
+
+  // Local variable representation of ActionName enum; allows us to use
+  // the enum in the template file
+  action &#x3D; ActionName;
+
+  // Medication that is being added/edited/deleted
+  med: Medication &#x3D; new Medication();
+
+  constructor(
+    public dialogRef: MatDialogRef&lt;MedDialogComponent&gt;,
+    @Inject(MAT_DIALOG_DATA) public data: TableEvent,
+    private fb: FormBuilder
+  ) { }
+
+  /**
+   * ngOnInit
+   * 
+   * Assigns the dialog&#x27;s properties values based on the action passed to it.
+   */
+  ngOnInit(): void {
+    // Split the passed data into the medication and the list of medication IDs
+    let obj &#x3D; this.data.data as {medication: Medication, ids: string[]}
+    Object.assign(this.med, obj.medication);
+
+    switch(this.data.action.name) {
+      case ActionName.Add: {
+        this.type &#x3D; ActionName.Add;
+        this.title &#x3D; &quot;New Medication&quot;;
+        this.btnLabel &#x3D; &quot;Add&quot;;
+        this.ids &#x3D; obj.ids;
+        this.addRoute();    // Add a route to routes FormArray
+        break;
+      }
+      case ActionName.Edit: {
+        this.type &#x3D; ActionName.Edit;
+        this.title &#x3D; &quot;Edit Medication&quot;;
+        this.btnLabel &#x3D; &quot;Update&quot;;
+        this.medForm.get(&quot;id&quot;)?.setValue(this.med.id);
+        this.medForm.get(&quot;name&quot;)?.setValue(this.med.name);
+
+        // Set route controls
+        this.med.getRoutes().forEach((route) &#x3D;&gt; {
+          this.addRoute(route);
+        })
+
+        break;
+      }
+      case ActionName.Delete: {
+        this.type &#x3D; ActionName.Delete;
+        this.title &#x3D; &quot;Delete Medication&quot;;
+        this.btnLabel &#x3D; &quot;Delete&quot;;
+        break;
+      }
+      default: {
+        this.title &#x3D; &quot;Error&quot;;
+      }
+    }
+
+    // Add validator to medication id to ensure it is unique
+    this.medForm.controls[&#x27;id&#x27;].addValidators([uniqueEntryValidator(this.ids)]);
+  }
+
+  generateID() {
+    let id &#x3D; (&quot;D9&quot; + Date.now()).slice(0, 14);
+    this.medForm.controls.id.setValue(id);
+  }
+
+  /**
+   * 
+   * addRoute
+   * 
+   * @param name route name as string
+   * 
+   * Adds a route FormControl to the routes FormArray. Default values are empty strings,
+   * but if name is specified, the FormControls will be pre-filled based on the name.
+   * If name is &quot;Other - ...&quot;, with the &quot;...&quot; being a custom route string, then the 
+   * otherName FormControl will be set to whatever &quot;...&quot; is.
+   */
+  addRoute(name?: string) {
+    // Defaults for a route that has not been filled in
+    let rName &#x3D; &quot;&quot;;
+    let oName &#x3D; &quot;&quot;;
+    let disabled &#x3D; true;
+
+    // Get route name; if route name is &quot;Other&quot;, get other name as well
+    if(name) {
+      let routeNames &#x3D; name.split(&#x27; - &#x27;);
+      rName &#x3D; routeNames[0];
+
+      if(rName &#x3D;&#x3D; &quot;Other&quot;) {
+        if(routeNames.length &gt; 1) {
+          oName &#x3D; routeNames[1];
+        }
+        disabled &#x3D; false;
+      } 
+    }
+
+    // Create form group to push to form array
+    const routeForm &#x3D; this.fb.group({ 
+      routeName: [rName],
+      otherName: [{value: oName, disabled: disabled}]
+    });
+    this.routesFormArray.push(routeForm);
+  }
+
+  /**
+   * 
+   * @param routeIndex the index of the route FormControl in the FormArray
+   * 
+   * Deletes the FormControl at the specified index.
+   */
+  deleteRoute(routeIndex: number) {
+    this.routesFormArray.removeAt(routeIndex);
+  }
+
+  /**
+   * 
+   * @param fg FormGroup passed from template (assumed to be the FormGroups added to routes FormArray)
+   * 
+   * Enables the secondary input if user selects &quot;Other&quot; as the route.
+   */
+  routeChanged(fg: AbstractControl) {
+    if(this.isOther(fg)) {
+      fg.get(&#x27;otherName&#x27;)?.enable();
+    }
+    else {
+      fg.get(&#x27;otherName&#x27;)?.disable();
+      fg.get(&#x27;otherName&#x27;)?.setValue(&#x27;&#x27;);
+    }
+  }
+
+  /**
+   * Checks if routeName contol is &quot;Other&quot;
+   * 
+   * @param fg FormGroup (assumed to be the FormGroups added to routes FormArray)
+   * @returns boolean value
+   */
+  isOther(fg: AbstractControl) {
+    return fg.get(&#x27;routeName&#x27;)?.value &#x3D;&#x3D; &quot;Other&quot;;
+  }
+
+  /**
+   * onSubmit
+   * 
+   * Sets values of medication to pass back to caller based on the type of dialog that is open.
+   */
+  onSubmit(): void {
+    // Set medication values based on form
+    if(this.type &#x3D;&#x3D; ActionName.Add || this.type &#x3D;&#x3D; ActionName.Edit) {
+      this.med.id &#x3D; this.medForm.get(&#x27;id&#x27;)?.value
+      this.med.name &#x3D; this.medForm.get(&#x27;name&#x27;)?.value
+      this.med.routes &#x3D; this.getRoutes();  
+    }
+
+    this.dialogRef.close(this.med);
+  }
+
+  /**
+   * @returns array of routes as strings
+   * 
+   * Gets the RouteForm objects from the routes FormArray and
+   * transforms them into strings.
+   * If the route name is &quot;Other&quot; and the other route name is &quot;...&quot;,
+   * then they will be combined into one string: &quot;Other - ...&quot;
+   */
+  getRoutes(): string[] {
+    let routeObjs &#x3D; this.medForm.get(&#x27;routes&#x27;)?.value
+    let routeStr &#x3D; &quot;&quot;;
+    let routes: string[] &#x3D; []
+
+    routes &#x3D; routeObjs.map((obj: RouteForm) &#x3D;&gt; {
+      routeStr &#x3D; obj.routeName;
+      if(routeStr &#x3D;&#x3D; &quot;Other&quot;) {
+        routeStr +&#x3D; &quot; - &quot; + obj.otherName
+      }
+      return routeStr;
+    }).filter((routeStr: string) &#x3D;&gt; {
+      return routeStr !&#x3D; &quot;&quot;;
+    })
+
+    return routes;
+  }
+
+
+  /**
+   * 
+   * Sets the (nonempty) Medication object&#x27;s properties to the current values
+   * in the form group and passes the updated object to the MedicationService.
+   * The ID is not changed, since we want to update and not create a new object.
+   * Closes the dialog.
+   */
+  updateMedication(): void {
+    this.med.name &#x3D; this.medForm.get(&#x27;name&#x27;)?.value
+    this.med.routes &#x3D; this.getRoutes();
+  }
+
+  get routesFormArray(): FormArray {
+    return this.medForm.controls[&quot;routes&quot;] as FormArray;
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'RouteForm.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
