@@ -337,7 +337,9 @@ export class PatientListDialogComponent implements OnInit {
 
 
   /**
-   * Add selected row into the selected patient array
+   * Add selected row into the selected patient array to be returned once dialog closes.
+   * Different logic applies for studentPatient type as it requires entire patient data
+   * whereas default (patient) type only requires patient&#x27;s uid
    * 
    * @param {Patient} row   Patient data of the selected row 
    * @param {number} index  Index number of selected row

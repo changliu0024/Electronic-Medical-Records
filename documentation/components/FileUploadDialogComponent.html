@@ -316,14 +316,16 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="31"
-                            class="link-to-prism">src/app/shared/file-upload-dialog/file-upload-dialog.component.ts:31</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="35"
+                            class="link-to-prism">src/app/shared/file-upload-dialog/file-upload-dialog.component.ts:35</a></div>
                 </td>
             </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                    <div class="io-description"><p>Reads imported file and convert it into string with an appropriate format</p>
+</div>
 
                     <div class="io-description">
                         <b>Parameters :</b>
@@ -655,7 +657,11 @@ export class FileUploadDialogComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  // commented out Zach&#x27;s code (changed name of function)
+  /**
+   * Reads imported file and convert it into string with an appropriate format
+   * 
+   * @param event 
+   */
   onFileChange(event: any) {
     this.file &#x3D; event.target.files[0];
     this.fileName &#x3D; event.target.files[0].name;

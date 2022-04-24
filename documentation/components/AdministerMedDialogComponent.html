@@ -317,17 +317,15 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="69"
-                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:69</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="73"
+                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:73</a></div>
                 </td>
             </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>getError</p>
-<p>Returns various error messages to be displayed on client side.
-The error messages are checked below in descending precedence.</p>
+                    <div class="io-description"><p>The error messages are checked below in descending precedence.</p>
 </div>
 
                     <div class="io-description">
@@ -395,8 +393,8 @@ The error messages are checked below in descending precedence.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="48"
-                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:48</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="51"
+                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:51</a></div>
                 </td>
             </tr>
 
@@ -432,8 +430,8 @@ The error messages are checked below in descending precedence.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="53"
-                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:53</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="59"
+                            class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:59</a></div>
                 </td>
             </tr>
 
@@ -717,7 +715,7 @@ The error messages are checked below in descending precedence.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:76</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:80</a></div>
                                 </td>
                             </tr>
 
@@ -739,7 +737,7 @@ The error messages are checked below in descending precedence.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:80</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:84</a></div>
                                 </td>
                             </tr>
 
@@ -761,7 +759,7 @@ The error messages are checked below in descending precedence.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:88</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/shared/administer-med-dialog/administer-med-dialog.component.ts:92</a></div>
                                 </td>
                             </tr>
                     <tr>
@@ -832,11 +830,17 @@ export class AdministerMedDialogComponent implements OnInit {
     this.med &#x3D; this.data.med;
   }
 
+  /**
+   * @description close the dialog and sends medication data to the parent component
+   */
   onCloseClick(): void {
     // Pass back &#x27;false&#x27; to MAR tab to indicate cancelling of administration
     this.dialogRef.close(this.med);
   }
 
+  /**
+   * @description Submit the form and checks to see correct medication is administered
+   */
   onSubmit(): void {
     if(this.correctMedId) {
       this.med.quantityGiven +&#x3D; 1;
@@ -848,9 +852,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * getError
-   * 
-   * Returns various error messages to be displayed on client side.
+   * @description Returns various error messages to be displayed on client side.
    * The error messages are checked below in descending precedence.
    */
    getError(): string {

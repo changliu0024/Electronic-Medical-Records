@@ -206,7 +206,11 @@ export class FileUploadDialogComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  // commented out Zach&#x27;s code (changed name of function)
+  /**
+   * Reads imported file and convert it into string with an appropriate format
+   * 
+   * @param event 
+   */
   onFileChange(event: any) {
     this.file &#x3D; event.target.files[0];
     this.fileName &#x3D; event.target.files[0].name;

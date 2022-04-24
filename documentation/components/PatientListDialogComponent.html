@@ -291,8 +291,8 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="83"
-                            class="link-to-prism">src/app/component/patient-list-dialog/patient-list-dialog.component.ts:83</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="85"
+                            class="link-to-prism">src/app/component/patient-list-dialog/patient-list-dialog.component.ts:85</a></div>
                 </td>
             </tr>
 
@@ -444,15 +444,17 @@ is included in the selectedRows array</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="49"
-                            class="link-to-prism">src/app/component/patient-list-dialog/patient-list-dialog.component.ts:49</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="51"
+                            class="link-to-prism">src/app/component/patient-list-dialog/patient-list-dialog.component.ts:51</a></div>
                 </td>
             </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Add selected row into the selected patient array</p>
+                    <div class="io-description"><p>Add selected row into the selected patient array to be returned once dialog closes.
+Different logic applies for studentPatient type as it requires entire patient data
+whereas default (patient) type only requires patient&#39;s uid</p>
 </div>
 
                     <div class="io-description">
@@ -882,7 +884,9 @@ export class PatientListDialogComponent implements OnInit {
 
 
   /**
-   * Add selected row into the selected patient array
+   * Add selected row into the selected patient array to be returned once dialog closes.
+   * Different logic applies for studentPatient type as it requires entire patient data
+   * whereas default (patient) type only requires patient&#x27;s uid
    * 
    * @param {Patient} row   Patient data of the selected row 
    * @param {number} index  Index number of selected row
