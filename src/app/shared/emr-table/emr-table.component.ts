@@ -1,6 +1,4 @@
 /**
- * EmrTable component
- * 
  * Inspiration: https://stackblitz.com/edit/angular-reusable-table?file=src%2Fapp%2Fapp.component.ts
  * 
  * Reusable table component. Can customize the following:
@@ -12,7 +10,7 @@
  * The table assumes that input data is stored in an array [] object.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';

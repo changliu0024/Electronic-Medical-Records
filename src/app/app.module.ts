@@ -34,7 +34,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
-import { EmrTableComponent } from './component/emr-table/emr-table.component';
+import { EmrTableComponent } from './shared/emr-table/emr-table.component';
 import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
 import { saveAs } from 'file-saver';
@@ -73,7 +73,7 @@ import { GastrointestinalFormComponent } from './component/assessments-tab/gastr
 import { RespiratoryFormComponent } from './component/assessments-tab/respiratory-form/respiratory-form.component';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
-import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
+import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
 import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
 // Drag and Drop
 import {DragDropModule} from '@angular/cdk/drag-drop';
@@ -170,7 +170,6 @@ initializeApp(firebaseConfig);
     PageNotFoundComponent,
     PatientDashboardComponent,
     UserRegistrationComponent,
-    EmrTableComponent,
     ProviderChartsTabComponent,
     MarTabComponent,
     OrderFormComponent,

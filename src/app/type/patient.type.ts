@@ -13,7 +13,7 @@ import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
 import { Assessment } from "./assessment.type";
-import { Order } from "./appointment.type";
+import { Order } from "./order.type";
 
 
 export class Patient {
@@ -199,7 +199,7 @@ export class Patient {
    * setProfilePicName
    *
    * @param imgName name of the image used for the user's profile picture
-   * @description in Firebase, image paths are of the form <id>/profile.<jpg|png|gif>
+   *  in Firebase, image paths are of the form <id>/profile.<jpg|png|gif>
    *
    */
   setProfilePicName(imgName: string) {
@@ -245,6 +245,12 @@ export class Patient {
     })
   }
 
+  /**
+   * Prepares the Vital's format for Firebase by converting the vital to an object, 
+   * with the object's date being a Timestamp.
+   * 
+   * @returns a Vital represented as JSON.
+   */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
 

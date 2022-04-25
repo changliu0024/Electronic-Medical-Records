@@ -82,7 +82,7 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * @description Generate a random 6-digit number, where the first digit
+   *  Generate a random 6-digit number, where the first digit
    * is never 0. Set the ID form control to this value.
    */
   generateMRN() {

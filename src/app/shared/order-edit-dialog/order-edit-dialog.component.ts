@@ -2,7 +2,7 @@ import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { OrderFormComponent } from 'src/app/component/order-form/order-form.component';
-import { Order } from 'src/app/type/appointment.type';
+import { Order } from 'src/app/type/order.type';
 
 @Component({
   selector: 'app-order-edit-dialog',
@@ -23,7 +23,7 @@ export class OrderEditDialog implements OnInit {
   }
 
   /**
-   * @description Submit the order form and send the order data to the patient component
+   *  Submit the order form and send the order data to the patient component
    */
   onSubmit() {
     this.order = this.providerOrderForm.getOrderFromForm();

@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-
 import { TabComponent } from 'src/app/shared/tab.component';
 import { TableColumn } from 'src/app/type/table-column.type';
-import { Order } from 'src/app/type/appointment.type';
+import { Order } from 'src/app/type/order.type';
 import { ProgressNotes } from 'src/app/type/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { Update } from 'src/app/type/update.type';

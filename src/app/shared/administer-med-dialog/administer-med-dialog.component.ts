@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Order } from 'src/app/type/appointment.type';
+import { Order } from 'src/app/type/order.type';
 
 export interface AdministerMedDialogData {
   patientName: string;
@@ -46,7 +46,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * @description close the dialog and sends medication data to the parent component
+   *  close the dialog and sends medication data to the parent component
    */
   onCloseClick(): void {
     // Pass back 'false' to MAR tab to indicate cancelling of administration
@@ -54,7 +54,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * @description Submit the form and checks to see correct medication is administered
+   *  Submit the form and checks to see correct medication is administered
    */
   onSubmit(): void {
     if(this.correctMedId) {
@@ -67,7 +67,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * @description Returns various error messages to be displayed on client side.
+   *  Returns various error messages to be displayed on client side.
    * The error messages are checked below in descending precedence.
    */
    getError(): string {
@@ -86,7 +86,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * @description Returns whether the administered quantity is greater than the 
+   *  Returns whether the administered quantity is greater than the 
    * provider order quantity.
    */
   get isOverdosed(): boolean {

@@ -1,10 +1,16 @@
 /**
- * Medical Condition interface
- * 
  * Represents a medical condition, such as an active medical problem or allergy.
  */
-
 export interface MedicalCondition {
-  name: string;           // name of condition
-  altName: string | null; // alternate name for condition (displayed in parentheses next to name)
+  /**
+   * The name of the condition.
+   */
+  name: string;
+
+  /**
+   * The alternative name for the condition. This is displayed in parentheses
+   * next to the name.
+   * Example: Urinary Tract Infection (UTI)
+   */
+  altName: string | null;
 }
