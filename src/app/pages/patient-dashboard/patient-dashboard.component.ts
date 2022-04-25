@@ -97,7 +97,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * 
    * @param patientId The ID of the patient to retrieve from Firebase.
    * @param collection The collection to get the patient from.
-   * @description Subscribes to specified patient object in Firebase; converts any data
+   *  Subscribes to specified patient object in Firebase; converts any data
    * coming through to a Patient object for use within the app. Gets the patient's profile
    * picture from Firebase Storage.
    */
@@ -129,7 +129,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   /**
    * 
    * @param update Update passed upwards by one of the child tab components.
-   * @description Calls the PatientService to update the specified field of the 
+   *  Calls the PatientService to update the specified field of the 
    * current patient. Assumes update is pre-formatted for Firebase.
    */
   updateCurrentPatient(update: Update) {
@@ -146,7 +146,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   /**
    * 
    * @param event object sent by openCloseSnapshot animation on complete.
-   * @description Realigns the tab ink bar when the size of the tab group changes due to
+   *  Realigns the tab ink bar when the size of the tab group changes due to
    * snapshot open/close animation.
    */
   onAnimationEvent(event: any) {
@@ -169,7 +169,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * @description Downloads the current patient's MRN as a QR code image.
+   *  Downloads the current patient's MRN as a QR code image.
    */
   downloadQR() {
     QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {

@@ -1,6 +1,6 @@
-import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Order } from 'src/app/type/appointment.type';
+import { Order } from 'src/app/type/order.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/type/medication.type';

@@ -22,7 +22,7 @@ export class LoginComponent implements OnInit {
   }
 
   /**
-   * @description returns appropriate error message for the e-mail form
+   *  returns appropriate error message for the e-mail form
    * @returns {string} error message for the wrong e-mail credential
    */
   getEmailErrorMessage() {
@@ -33,7 +33,7 @@ export class LoginComponent implements OnInit {
   }
 
   /**
-   * @description returns appropriate error message related to the password form
+   *  returns appropriate error message related to the password form
    * @returns {string} error message for the wrong password credential
    */
   getPasswordErrorMessage() {
@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit {
   //        where it will accept string-literal value for guest id and password
 
   /**
-   * @description login as a guest account (Currently used for the debugging purpose)
+   *  login as a guest account (Currently used for the debugging purpose)
    */
   guestLogin() {
     // Use appropriate e-mail and password credential for the guest login
@@ -73,7 +73,7 @@ export class LoginComponent implements OnInit {
   }
 
   /**
-   * @description login using email and password value
+   *  login using email and password value
    */
   login() {
     this.auth.login(this.email.value, this.password.value)

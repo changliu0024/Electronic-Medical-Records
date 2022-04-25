@@ -1,14 +1,23 @@
 /**
- * FormOption class
- * 
- * Used to define options for form inputs (e.g. select inputs).
+ * Holds information about options for form inputs (e.g. select inputs).
  */
-
 export class FormOption {
-  key: string;        // the key that is used by Angular to add option to option list
-  viewValue: string;  // the value that is displayed on the client end
-  controlName?: string // the name of the FormControl that the form option refers to, if any
-                        // this must be provided if it is used in emr-checkbox-group
+  /**
+   * The value that is displayed on the client end.
+   */
+  viewValue: string;
+    
+  /**
+   * The key that is used by Angular to add the option to the list of valid options.
+   * Defaults to the passed viewValue if no key is provided in the constructor.
+   */
+  key: string;
+
+  /**
+   * The name of the FormControl that the option refers to, if any.
+   * This MUST be provided if the option is used in the emr-checkbox-group.
+   */
+  controlName?: string;
 
   constructor(viewValue: string, controlName?: string, key?: string) {
     this.key = key ? key : viewValue;  // key defaults to viewValue if no key is provided

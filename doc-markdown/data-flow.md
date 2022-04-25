@@ -2,7 +2,7 @@
 
 ## System Data Flow
 
-![System Data Flowchart](../doc-images/data-flow.png)
+![System Data Flowchart](../doc-images/system-data-flow.png)
 
 ## Frontend Data Flow
 

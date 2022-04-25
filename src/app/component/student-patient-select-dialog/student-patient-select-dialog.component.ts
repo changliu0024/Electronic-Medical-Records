@@ -26,7 +26,7 @@ export class StudentPatientSelectDialogComponent implements OnInit {
   }
 
   /**
-   * @description Routes to the patient page and pass down the appropriate UID value
+   *  Routes to the patient page and pass down the appropriate UID value
    * bound to the row and close the dialog
    * 
    * @param {Patient} row   Patient data of the selected row 

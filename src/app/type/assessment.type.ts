@@ -1,6 +1,6 @@
 import { Timestamp } from "firebase/firestore";
 
-const noString = "N/A";
+const noString = "N/A"; // the default string to use if no value is provided for string variables
 
 export class Cardiovascular {
   // Heart tones

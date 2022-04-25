@@ -64,7 +64,7 @@ export class PatientService {
   }
 
   /**
-   * @description Delete patient document that matches document id from patients collection
+   *  Delete patient document that matches document id from patients collection
    * 
    * @param id  Patient unique document id value 
    */
@@ -132,7 +132,7 @@ export class PatientService {
   }
 
   /**
-   * @description Check both student id and patient id and returns querySnapshot of 
+   *  Check both student id and patient id and returns querySnapshot of 
    * document that fits condition
    * 
    * @param {string} sId   string constraint value for thet "studentId" field
@@ -175,7 +175,7 @@ export class PatientService {
    * @param {string} patientId 
    * @param {string} col
    *
-   * @description: Delete patients/studentPatients document based on student id and patient id
+   * : Delete patients/studentPatients document based on student id and patient id
    */
   deleteStudentPatient(studentId: string, patientuid: string, col: string) {
     const db = getFirestore();

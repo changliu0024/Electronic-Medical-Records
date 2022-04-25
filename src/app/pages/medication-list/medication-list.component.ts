@@ -7,7 +7,6 @@ import { Medication } from 'src/app/type/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
 import { TableColumn } from 'src/app/type/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-// import * as JsBarcode from 'jsbarcode';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 // To download barcodes
@@ -17,6 +16,11 @@ import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
 
 
+/**
+ * The page that fetches all medications from the backend and displays them in a table.
+ * The Medication List page also handles the creation of dialogs that are used to create, 
+ * update, delete, and import medications. 
+ */
 @Component({
   selector: 'app-medication-list',
   templateUrl: './medication-list.component.html',
@@ -24,17 +28,38 @@ import { UserService } from 'src/app/services/user.service';
 })
 export class MedicationListComponent extends PageComponent implements OnInit {
 
+  /**
+   * List containing all Medication objects.
+   */
   medications: Medication[] = [];
+
+  /**
+   * List containing only the IDs for all medications.
+   */
   ids: string[] = [];
 
-  importedMeds: string = "";
-  importErrors: string[] = [];
 
-  // Local variable representation of ActionName enum; allows us to use
-  // the enum in the template file
+  /**
+   * String that stores the Medication information of a parsed CSV file.
+   * The string is parsed line-by-line to create put each medication's
+   * information in a Medication object.
+   */
+  private importedMeds: string = "";
+
+  /**
+   * Columns to show up in the Medication table.
+   */
+  private importErrors: string[] = [];
+
+  /**
+   * Local variable representation of ActionName enumeration.
+   * Allows us to use the enumeration in the template file.
+   * */ 
   action = ActionName;
 
-  // Medication table configurations
+  /**
+   * Columns to show up in the Medication table.
+   */
   columns: TableColumn[] = [
     new TableColumn("Name", "name",
       (element: Medication) => element.getName()),
@@ -44,6 +69,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       (element: Medication) => element.getRoutesAsCSV()),
   ];
 
+  /**
+   * Actions to show up in the Medication table's row buttons.
+   */
   actions: TableAction[] = [
     new TableAction("Download Barcode", "get_app"),
     new TableAction("Edit", "edit"),
@@ -56,17 +84,18 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     super(userService);
   }
 
+  /**
+   * Calls function to load medications.
+   */
   ngOnInit(): void {
     super.ngOnInit();
     this.getMedications();
   }
 
   /**
-   * getMedications
-   *
-   * @description Gets all objects from the "medications" collection in Firestore and converts
+   * Gets all objects from the "medications" collection in Firestore and converts
    * them into Medication objects. Sorts the medications by name and assigns the
-   * 'id' property an array of medication ids (for use in the dialog form validation).
+   * 'ids' property an array of medication ids (for use in the dialog form validation).
    */
   getMedications(): void {
     this.medService.getMedications().subscribe(actionArray => {
@@ -86,11 +115,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Interprets the event passed by the user clicking a button in the table.
+   * Essentially, it calls a specific function based on the button pressed.
    * 
-   * @param event Specifies the action to carry out and the Medication object to act upon
-   * 
-   * @description Interprets the event passed by the user clicking a button in the table by calling
-   * a specific function based on the button pressed.
+   * @param event Specifies the action to carry out and the Medication object to act upon.
    */
   handleAction(event?: TableEvent) {
     if(event?.action.name == "Download Barcode") {
@@ -102,6 +130,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Creates a hidden HTMLCanvasElement that contains the barcode image.
    * 
    * @param med 
    * @returns HTMLCanvasElement of the generated barcode
@@ -118,10 +147,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Saves a PNG of the specified medication's barcode to the user's Downloads folder.
    * 
    * @param med Medication to download barcode for
-   * 
-   * @description Saves a .png of a barcode to the user's Downloads folder
    */
   public downloadBarcode(med: Medication) {
     let barcode = this.generateHTMLCanvasElement(med);
@@ -136,10 +164,8 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * downloadAllBarcodes
-   * 
-   * @description Downloads all barcodes in the medication list in a PDF.
-   * Reference: https://github.com/parallax/jsPDF
+   * Downloads all barcodes in the medication list into a PDF.
+   * Reference: https://github.com/parallax/jsPDF.
    */
   public downloadAllBarcodes() {
     const pdf = new jsPDF();  // create PDF object
@@ -166,17 +192,17 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * openMedDialog
-   *
-   * @param event Specifies the action to carry out and the Medication object to act upon
-   * @description Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
+   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
    * The TableEvent object contains:
-   *    o A TableAction object
-   *    o An object containing a Medication object and an array of ids
-   * The array of ids is used to in the "Add" action to check an inputted medication ID
-   * against currently existing medication IDs.
-   * After the dialog is closed, execute a REST operation on the current medication
+   *    (1) a TableAction object, and
+   *    (2) an object containing a Medication object and an array of ids.
+   * The array of ids is used in the "Add" action to check an inputted medication ID
+   * against currently existing medication IDs. This is to ensure the user does not
+   * enter an aleady-existing medication ID.
+   * After the dialog is closed, executes a REST operation on the current medication
    * based on what action was selected.
+   * 
+   * @param event Specifies the action to carry out and the Medication object to act upon.
    */
   public openMedDialog(event?: TableEvent) {
     // If event was not specified, assume action is an "Add medication"
@@ -227,9 +253,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * openImportMedDialog
-   *
-   * @description Opens a FileUploadDialogComponent.
+   * Opens a FileUploadDialogComponent for the user to upload a CSV.
    */
   openImportMedDialog() {
     this.importErrors = [];
@@ -246,11 +270,11 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * 
-   * @param medListString string of the list of medications imported from a CSV
-   * @description Function that is called when user imports medications via CSV.
+   * Function that is called when the user imports medications via CSV.
    * Cleans and creates new medications based on the data.
    * Errors are put into the "importErrors" array.
+   * 
+   * @param medListString string of the list of medications imported from a CSV
    */
   createMeds(medListString: string) {
     // Ignore first row, since first row is column headers
@@ -283,9 +307,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * deleteAllMeds
-   * 
-   * @description Deletes all medications within the medication list from the backend.
+   * Deletes all medications within the medication list from the backend.
    */
   deleteAllMeds() {
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, {

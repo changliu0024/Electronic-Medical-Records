@@ -1,15 +1,38 @@
 /**
- * User class
- * 
  * Represents a user for the application.
  */
-
 export class User {
+  /**
+   * The user's unique identifier. This is their document ID in Firestore, as well
+   * as the ID of their authentication account.
+   */
   id: string;
+
+  /**
+   * The user's email.
+   */
   email: string;
+
+  /**
+   * The user's first name.
+   */
   firstName: string;
+
+  /**
+   * The user's last name.
+   */
   lastName: string;
-  role: string; // permission level
+
+  /**
+   * The user's role. Role determines the user's permissions level, enabling or disabling
+   * them from seeing specific pages and components.
+   */
+  role: string;
+
+  /**
+   * A list of IDs representing the user's assigned patients. The IDs are used to get the 
+   * full patient document from Firestore.
+   */
   patientIds: string[]
 
   constructor(id?: string, email?: string, firstName?: string, lastName?: string,
@@ -22,19 +45,36 @@ export class User {
     this.patientIds = [];
   }
 
+  /**
+   * Sets the user's ID to the ID passed to the function.
+   * 
+   * @param id the user's new unique identifier.
+   */
   setId(id: string) {
     this.id = id;
   }
 
+  /**
+   * @returns the user's ID.
+   */
   getId() {
     return this.id;
   }
 
-  getLastFirstName() {
+  /**
+   * @returns the user's last name followed by a comma, followed by their first name.
+   */
+  get lastNameFirstName() {
     return this.lastName + ", " + this.firstName;
   }
 
-  hasValidEmail() {
+  /**
+   * Used when creating new users through uploading a CSV. See the student-list component
+   * for more information in how this accessor is used.
+   * 
+   * @returns Whether the user's email is a Calvin University email or not.
+   */
+  get hasValidEmail() {
     return this.email.match("@calvin.edu") || this.email.match("@students.calvin.edu");
   }
 }

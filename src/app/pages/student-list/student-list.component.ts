@@ -40,7 +40,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     new TableColumn("UID", "uid",
       (element: any) => element.user.getId()),
     new TableColumn("Student Name", "studentName",
-      (element: any) => element.user.getLastFirstName()),
+      (element: any) => element.user.lastNameFirstName),
   ];
 
   // Used for importing users
@@ -217,7 +217,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
         // Parameter order: id, email, first name, last name, role
         let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
                                 "student");
-        if(!student.hasValidEmail()) {
+        if(!student.hasValidEmail) {
           throw new Error();
         }
 

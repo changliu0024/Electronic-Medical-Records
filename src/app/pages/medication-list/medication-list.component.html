@@ -1,8 +1,9 @@
+<!-- Loading indicator -->
 <div class="loading-wrapper" *ngIf="isLoading">
-  <!-- Loading indicator -->
   <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
   </mat-progress-spinner>
 </div>
+
 <div class="wrapper" *ngIf="! isLoading">
   <div class="med-list-container">
     <div>

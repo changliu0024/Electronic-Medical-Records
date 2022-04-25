@@ -24,7 +24,7 @@ export class AboutUsComponent implements OnInit {
   /**
    * getDevelopers
    *
-   * @description Gets all objects from the "developers" collection in Firestore and converts
+   *  Gets all objects from the "developers" collection in Firestore and converts
    * them into DeveloperProfile objects.
    */
   getDevelopers(): void {
