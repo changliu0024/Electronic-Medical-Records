@@ -61,8 +61,6 @@ export class ChangePasswordComponent implements OnInit {
   }
 
   /**
-   * getError
-   * 
    * Returns various error messages to be displayed on client side.
    * The error messages are checked below in descending precedence.
    */

@@ -43,6 +43,9 @@ export class ForgotPasswordComponent implements OnInit {
     }
   }
 
+  /**
+   * Send password reset email and redirect user to the login page after the reset
+   */
   sendEmail() {
     const auth = getAuth();
 

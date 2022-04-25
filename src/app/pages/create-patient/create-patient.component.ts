@@ -91,9 +91,6 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * 
-   * addFormGroup
-   * 
    * Adds a FormGroup to a FormArray, depending on the desired FormArray. 
    * Default values of the controls in the FormGroup are empty strings.
    */
@@ -134,9 +131,6 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * 
-   * deleteFormGroup
-   * 
    * @param index the index of the FormGroup to delete in the FormArray
    * 
    * Deletes the FormGroup at the specified index in the specified FormArray.
@@ -161,6 +155,11 @@ export class CreatePatientComponent implements OnInit {
     }
   }
 
+  /**
+   * Show uploaded file as a small image
+   * 
+   * @param event 
+   */
   onFileChange(event: any) {
     // Display image below upload area
     let image = document.getElementById('img') as HTMLImageElement;
@@ -181,6 +180,9 @@ export class CreatePatientComponent implements OnInit {
     this.profilePicNameFormControl.setValue(this.profilePic?.name);
   }
 
+  /**
+   * Create patient using the patient form and stores height information as inch unit
+   */
   createPatient(): void {
     // Format form as Patient object
     let newPatient = new Patient();
