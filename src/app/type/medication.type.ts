@@ -1,5 +1,4 @@
 /**
- * Medication class
  * 
  * Class used to represent a medication.
  */

@@ -21,42 +21,41 @@ import { ChangePasswordComponent } from './pages/change-password/change-password
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 // TODO: remove flag
-let devMode = false;
+// let devMode = false;
 
-const appRoutes: Routes = !devMode ? [
-    { path: '', redirectTo: '/login', pathMatch: 'full' },
-    { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
-    { path: 'forgot-password', component: ForgotPasswordComponent },
-    { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
-    { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
-    { path: 'users', component: StudentListComponent, canActivate: [AuthGuard]},
-    { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
-    { path: 'create-patient', component: CreatePatientComponent },
-    { path: 'medications', component: MedicationListComponent},
-    { path: 'registration', component: UserRegistrationComponent},
-    { path: 'profile', component: UserProfileComponent},
-    { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
-    { path: 'about-us', component: AboutUsComponent },
-    { path: 'page-not-found', component: PageNotFoundComponent},
-    { path: '**', redirectTo: '/page-not-found' }
-    ] :
-    [
-    { path: '', redirectTo: '/patients', pathMatch: 'full' },
-    { path: 'login', component: PatientListComponent},
-    { path: 'patients', component: PatientListComponent},
-    { path: 'patient/:collection/:id', component: PatientDashboardComponent},
-    { path: 'create-patient', component: CreatePatientComponent },
-    { path: 'users', component: StudentListComponent},
-    { path: 'medications', component: MedicationListComponent },
-    { path: 'user-profile', component: UserProfileComponent },
-    { path: 'about-us', component: AboutUsComponent },
-    { path: 'registration', component: UserRegistrationComponent },
-    { path: 'profile', component: UserProfileComponent },
-    { path: 'page-not-found', component: PageNotFoundComponent},
-    { path: '**', redirectTo: '/page-not-found' },
-  ]
+// const appRoutes: Routes = devMode ? [
+//     { path: '', redirectTo: '/patients', pathMatch: 'full' },
+//     { path: 'login', component: PatientListComponent},
+//     { path: 'patients', component: PatientListComponent},
+//     { path: 'patient/:collection/:id', component: PatientDashboardComponent},
+//     { path: 'create-patient', component: CreatePatientComponent },
+//     { path: 'users', component: StudentListComponent},
+//     { path: 'medications', component: MedicationListComponent },
+//     { path: 'user-profile', component: UserProfileComponent },
+//     { path: 'about-us', component: AboutUsComponent },
+//     { path: 'registration', component: UserRegistrationComponent },
+//     { path: 'profile', component: UserProfileComponent },
+//     { path: 'page-not-found', component: PageNotFoundComponent},
+//     { path: '**', redirectTo: '/page-not-found' }
+//   ];
 
-  ;
+const appRoutes: Routes = [
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'change-password', component: ChangePasswordComponent, canActivate: [AuthGuard] },
+  { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: StudentListComponent, canActivate: [AuthGuard]},
+  { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
+  { path: 'create-patient', component: CreatePatientComponent },
+  { path: 'medications', component: MedicationListComponent},
+  { path: 'registration', component: UserRegistrationComponent},
+  { path: 'profile', component: UserProfileComponent},
+  { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
+  { path: 'about-us', component: AboutUsComponent },
+  { path: 'page-not-found', component: PageNotFoundComponent},
+  { path: '**', redirectTo: '/page-not-found' }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(appRoutes)],

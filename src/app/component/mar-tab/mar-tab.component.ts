@@ -6,8 +6,6 @@ import { Timestamp } from 'firebase/firestore';
 import { AdministerMedDialogComponent } from 'src/app/shared/administer-med-dialog/administer-med-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Order } from 'src/app/type/appointment.type';
-import { Medication } from 'src/app/type/medication.type';
-import { MedicationService } from 'src/app/services/medication.service';
 import { Update } from 'src/app/type/update.type';
 
 import { UserService } from 'src/app/services/user.service';
@@ -25,7 +23,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
   showCurrentTimeIndicator : boolean = true;
   shadeUntilCurrentTime : boolean = true;
 
-  medications: Medication[] = [];
   aptsCopy: any[] = []; // array for passing appointment data into dx-scheduler
 
   // currentDate is s|n|D because there will be compilation errors
@@ -38,23 +35,12 @@ export class MarTabComponent extends TabComponent implements OnInit {
   @ViewChild(DxSchedulerComponent, {static: false}) scheduler!: DxSchedulerComponent;
 
   constructor(public dialog: MatDialog,
-    private medService: MedicationService,
     private userSerivce: UserService){
     super();
     this.isVerified = this.userSerivce.getCurrentUserRole() == "admin";
   }
 
-  // Get medications that will be used in the "Create Appointment" dialog
   ngOnInit(): void {
-    this.medService.getMedications().subscribe(res => {
-      this.medications = res.map(item => {
-        let med = new Medication();
-        let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
-        Object.assign(med, obj)
-        return med;
-      })
-    });
-
     this.copyApts();
 
     this.stopLoading();
@@ -224,6 +210,8 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * 
    * @param apt Order object
    * @returns hex code of "administered"/"not administered" color
+   * 
+   * Hello
    */
   getBackgroundColor(apt: any) {
     if(apt.administered) {
@@ -233,8 +221,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
   }
 
   /**
-   * isAdmin
-   * 
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
