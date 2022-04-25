@@ -7,7 +7,7 @@
  */
 
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroupDirective, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormOption } from 'src/app/type/form-option.type';
 import { Medication } from 'src/app/type/medication.type';

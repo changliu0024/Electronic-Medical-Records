@@ -73,7 +73,7 @@ import { GastrointestinalFormComponent } from './component/assessments-tab/gastr
 import { RespiratoryFormComponent } from './component/assessments-tab/respiratory-form/respiratory-form.component';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
-import { MedDialogComponent } from './component/med-dialog/med-dialog.component';
+import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
 import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
 // Drag and Drop
 import {DragDropModule} from '@angular/cdk/drag-drop';

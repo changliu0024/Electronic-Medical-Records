@@ -112,8 +112,8 @@ export class Order {
   }
 
   /**
-   * Prepares the Order's format for Firebase by converting the order to an object, 
-   * with the object's dates being Timestamps.
+   * Prepares the Order's format for Firebase by converting the order to a JSON object, 
+   * with the JSON object's dates being Timestamps.
    * 
    * @returns an Order represented as JSON.
    */

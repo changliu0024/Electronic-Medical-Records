@@ -56,8 +56,8 @@ export class Vital {
   }
 
   /**
-   * Prepares the Vital's format for Firebase by converting the vital to an object, 
-   * with the object's date being a Timestamp.
+   * Prepares the Vital's format for Firebase by converting the vital to a JSON object, 
+   * with the JSON object's date being a Timestamp.
    * 
    * @returns a Vital represented as JSON.
    */

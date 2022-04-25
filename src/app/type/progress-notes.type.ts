@@ -33,8 +33,8 @@ export class ProgressNotes {
   }
   
   /**
-   * Prepares the ProgressNotes's format for Firebase by converting the note to an object, 
-   * with the object's date being a Timestamp.
+   * Prepares the ProgressNotes's format for Firebase by converting the note to a JSON object, 
+   * with the JSON object's date being a Timestamp.
    * 
    * @returns a ProgressNote represented as JSON.
    */
