@@ -71,7 +71,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Route to the patient page
+   * Route to the patient page with the clicked row's patient id
    * 
    * @param {TableEvent} event 
    */
@@ -79,6 +79,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     if (event.action.name == ActionName.Navigate) {
       let patientId = event.data  // id is passed from emr-table
 
+      // allows patient page to show appropriate patient using patientId in URL
       this.router.navigate(['/patient', "patients", patientId]);
     }
     else {
@@ -102,9 +103,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Set currentUser from the retrieved information. 
+   * currentUser data is used to get the linked patient documents.
    * 
-   * 
-   * @param action 
+   * @param action user documents from the firebase
    */
   setCurrentUser(action: any) {
     // Put JSON data into JavaScript object
@@ -197,6 +199,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * Open up the dialog for uploading history and physical form
+   */
   openUploadPatientHistoryDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
@@ -210,6 +215,9 @@ export class PatientListComponent extends PageComponent implements OnInit {
     })
   }
 
+  /**
+   * Open up the dialog for deleting patient template
+   */
   openDeletePatientsDialog() {
     // Open the dialog to select patients to delete
     const deletePatientsDialogRef = this.dialog.open(PatientListDialogComponent, {

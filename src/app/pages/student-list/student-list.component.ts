@@ -99,16 +99,21 @@ export class StudentListComponent extends PageComponent implements OnInit {
   studentCheckToggle(event: any) {
     // Get the index value of checked student row
     let index = this.students.findIndex(obj => obj.user.getId() == event);
+    // flip checked boolean value of a index row
     this.students[index].checked = this.students[index].checked? false : true;
   }
 
-  // For accessing patient object specific to the individual student
+  /**
+   * Populate the array with the 
+   * 
+   * @param event 
+   */
   goToStudentPatient(event: TableEvent) {
     if(event.action.name == ActionName.Navigate) {
       let studentId = event.data  // id is passed from emr-table
-      let tempData: any[] = []
+      let tempData: any[] = []    // temporarily store patient's full name and uid to be passed down to the dialog
 
-      // Retrieve patient document linked to the uID
+      // Retrieve studentPatient document from firebase linked to the template patient uID
       this.patientService.getStudentPatientbyId(studentId as any).then(
         (res) => {
           res.forEach(doc => 
@@ -133,7 +138,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   *  Get all "patient" documents linked to logged in user
+   *  Get all "patient" documents linked to current user
    */
   getPatients() {
     this.currentUser.patientIds.forEach((id) => {
@@ -153,7 +158,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
         )
     })
   }
-
+  
+  /**
+   * Set student-list page's current user using DocumentSnapshot data from the firebase 
+   * @param {DocumentSnapshot} res 
+   */
   setCurrentUser(res: any) {
     // Put JSON data into JavaScript object
     Object.assign(this.currentUser, res.payload.data());
@@ -174,8 +183,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * from the "users" document
    */
   getAllStudents(){
-    // TODO: may need to change how getAllUsers is handled
-    // i.e. Only retrieve students assigned to an admin acct
     this.userService.getAllUsers().then(
       (res) => {
         res.forEach((doc: any) => 
@@ -190,7 +197,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
     )
   }
 
-  // Add student object to the students list
+  /**
+   * Add student object to the students list
+   * 
+   * @param res User firebase document
+   */
   addStudent(res: any) {
     let student = new User();
     Object.assign(student, res.data())
@@ -203,9 +214,12 @@ export class StudentListComponent extends PageComponent implements OnInit {
     )
   }
 
-  /*
-    TODO: Add documentation
-  */
+  /**
+   * Create student credentials using uploaded student credential data
+   * from student upload dialog
+   * 
+   * @param {string} studentListString 
+   */
   createStudents(studentListString: string) {
     // Ignore first row, since first row is column headers
     let newStudents = studentListString.split('\r').slice(1);
@@ -288,6 +302,12 @@ export class StudentListComponent extends PageComponent implements OnInit {
     return user.checked
   }
 
+  /**
+   * Assign studentPatient associated with the selected patient template
+   * 
+   * @param patientUid  identification number for the selected patient template
+   * @param studentList list of selected students
+   */
   assignPatient(patient: Patient, studentList: string[]): void {
     if(studentList.length > 0){
       studentList.forEach(student => {
@@ -331,7 +351,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Delete studentPatient associated with the selected patient template
    * 
+   * @param patientUid  identification number for the selected patient template
+   * @param studentList list of selected students
+   * @param col         collection value for the firebase
    */
   deletePatients(patientUid: string, studentList: string[], col: string): void {
     // Check if any student is selected
@@ -345,9 +369,13 @@ export class StudentListComponent extends PageComponent implements OnInit {
   arrayUnionTest(data: any, data2: any){
     console.log("arrayUnion: ", arrayUnion(data, data2))
   }
-
   /**
+   * Update studentPatient document in the firebase
    * 
+   * @param patientUid  identification number for the selected patient template
+   * @param data        patient data for the selected patient template 
+   * @param studentList list of selected students
+   * @param col         collection value for the firebase
    */
   updatePatient(patientUid: string, data: Patient, studentList: string[], col: string){
     let tempObj: Object = {}
