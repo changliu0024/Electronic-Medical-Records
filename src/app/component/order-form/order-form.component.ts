@@ -52,7 +52,7 @@ export class OrderFormComponent implements OnInit {
 
     // For pre-filling form in OrderEditDialogComponent
     if(this.isPrefilled && this.order) {
-      let date = this.order?.startDate.toDate()
+      let date = new Date(this.order?.startDate.seconds * 1000)
       let start = date?.toLocaleDateString("en-CA", {
         year: 'numeric',
         month: '2-digit',

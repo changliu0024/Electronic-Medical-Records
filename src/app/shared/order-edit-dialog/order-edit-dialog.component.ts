@@ -22,6 +22,9 @@ export class OrderEditDialog implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * @description Submit the order form and send the order data to the patient component
+   */
   onSubmit() {
     this.order = this.providerOrderForm.getOrderFromForm();
     this.dialogRef.close(this.order);

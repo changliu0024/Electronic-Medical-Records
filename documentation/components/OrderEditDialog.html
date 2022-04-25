@@ -316,8 +316,8 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="25"
-                            class="link-to-prism">src/app/shared/order-edit-dialog/order-edit-dialog.component.ts:25</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="28"
+                            class="link-to-prism">src/app/shared/order-edit-dialog/order-edit-dialog.component.ts:28</a></div>
                 </td>
             </tr>
 
@@ -498,6 +498,9 @@ export class OrderEditDialog implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * @description Submit the order form and send the order data to the patient component
+   */
   onSubmit() {
     this.order &#x3D; this.providerOrderForm.getOrderFromForm();
     this.dialogRef.close(this.order);

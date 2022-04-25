@@ -298,14 +298,6 @@
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from &#x27;@angular/material/dialog&#x27;;
 import { Patient } from &#x27;src/app/type/patient.type&#x27;;
 
-export interface PatientListDialogData {
-  type: string;
-  title: string;
-  prompt: string;
-  buttonLabel: string;
-  patients: Patient[];
-}
-
 @Component({
   selector: &#x27;app-patient-list-dialog&#x27;,
   templateUrl: &#x27;./patient-list-dialog.component.html&#x27;,
@@ -319,7 +311,6 @@ export class PatientListDialogComponent implements OnInit {
   type: string &#x3D; &quot;&quot;;
   displayedColumns: string[] &#x3D; [&quot;id&quot;, &quot;name&quot;];
   dataSource: Patient[] &#x3D; [];
-  // TODO: 
   selectedPatients: any[] &#x3D; [];
   selectedRows: number[] &#x3D; [];
 
@@ -334,18 +325,24 @@ export class PatientListDialogComponent implements OnInit {
     this.buttonLabel &#x3D; this.data.buttonLabel;
     this.dataSource &#x3D; this.data.patients;
     this.type &#x3D; this.data.type;
-  }
 
-  // Quits dialog without assigning patient to the student
+    console.log(&quot;type: &quot;, this.type)
+  }
+  /**
+   * Quits dialog without assigning patient to the student
+   */
   onNoClick(): void {
     this.dialogRef.close();
   }
 
+
   /**
+   * Add selected row into the selected patient array to be returned once dialog closes.
+   * Different logic applies for studentPatient type as it requires entire patient data
+   * whereas default (patient) type only requires patient&#x27;s uid
    * 
-   * @param row patient object passed by the row that was clicked
-   * @param index index of the row that was clicked
-   * @description Pushes 
+   * @param {Patient} row   Patient data of the selected row 
+   * @param {number} index  Index number of selected row
    */
   selectPatient(row: Patient, index: number): void {
     let pid &#x3D; row.getId();
@@ -356,21 +353,43 @@ export class PatientListDialogComponent implements OnInit {
       this.selectedPatients &#x3D; this.selectedPatients.filter((id) &#x3D;&gt; id !&#x3D; pid)
       this.selectedRows &#x3D; this.selectedRows.filter((i) &#x3D;&gt; i !&#x3D; index)
     }
-    else if(this.type &#x3D;&#x3D;&#x3D; &quot;studentPatient&quot;){
-      this.selectedPatients.push(row);
-      this.selectedRows.push(index);
+    // Same as above, but modified conditional statement for studentPatient
+    else if(this.selectedPatients.find(x &#x3D;&gt; x.id &#x3D;&#x3D;&#x3D; pid)){
+      this.selectedPatients &#x3D; this.selectedPatients.filter((row) &#x3D;&gt; row.getId() !&#x3D; pid)
+      this.selectedRows &#x3D; this.selectedRows.filter((i) &#x3D;&gt; i !&#x3D; index)
     }
     else {
-      this.selectedPatients.push(row.getId());
-      this.selectedRows.push(index);
+      switch(this.type){
+        case &quot;studentPatient&quot;:
+          this.selectedPatients.push(row);
+          this.selectedRows.push(index);
+          break
+        default:
+          this.selectedPatients.push(row.getId());
+          this.selectedRows.push(index);
+      }
     }
   }
 
+  /**
+   * Returns appropriate boolean value if the index value of the row 
+   * is included in the selectedRows array
+   * 
+   * @param {number} index  Row&#x27;s index number    
+   * @returns {bool}        
+   */
   isSelected(index: number) {
     return this.selectedRows.includes(index);
   }
 }
-</code></pre>
+
+export interface PatientListDialogData {
+  type: string;
+  title: string;
+  prompt: string;
+  buttonLabel: string;
+  patients: Patient[];
+}</code></pre>
     </div>
 </div>
 

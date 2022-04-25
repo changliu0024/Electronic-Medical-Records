@@ -322,14 +322,16 @@
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-line">Defined in <a href="" data-line="28"
-                            class="link-to-prism">src/app/component/student-patient-select-dialog/student-patient-select-dialog.component.ts:28</a></div>
+                    <div class="io-line">Defined in <a href="" data-line="35"
+                            class="link-to-prism">src/app/component/student-patient-select-dialog/student-patient-select-dialog.component.ts:35</a></div>
                 </td>
             </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                    <div class="io-description"><p>bound to the row and close the dialog</p>
+</div>
 
                     <div class="io-description">
                         <b>Parameters :</b>
@@ -340,6 +342,7 @@
                                     <td>Name</td>
                                     <td>Type</td>
                                     <td>Optional</td>
+                                    <td>Description</td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -354,6 +357,10 @@
                                     </td>
 
 
+                                    <td>
+                                        <p>Patient data of the selected row</p>
+
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>index</td>
@@ -366,6 +373,10 @@
                                     </td>
 
 
+                                    <td>
+                                        <p>Index number of selected row</p>
+
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -609,6 +620,13 @@ export class StudentPatientSelectDialogComponent implements OnInit {
     this.dataSource &#x3D; this.data;
   }
 
+  /**
+   * @description Routes to the patient page and pass down the appropriate UID value
+   * bound to the row and close the dialog
+   * 
+   * @param {Patient} row   Patient data of the selected row 
+   * @param {number} index  Index number of selected row
+   */
   selectPatient(row: any, index: number): void {
     // Information in clicked row gets stored in &#x27;selectedPatient&#x27;
     this.selectedRow &#x3D; index

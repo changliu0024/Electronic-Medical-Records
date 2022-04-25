@@ -32,8 +32,10 @@
     "firebase": "^9.0.0",
     "jsbarcode": "^3.11.5",
     "jspdf": "^2.5.1",
+    "lodash": "^4.17.21",
     "ngx-echarts": "^7.0.2",
     "qrcode": "^1.5.0",
+    "react-modal": "^3.14.4",
     "rxfire": "^6.0.0",
     "rxjs": "^6.6.7",
     "zone.js": "~0.11.4"
@@ -43,6 +45,7 @@
     "@angular/cli": "^12.2.9",
     "@angular/compiler-cli": "^12.2.9",
     "@types/file-saver": "^2.0.5",
+    "@types/lodash": "^4.14.181",
     "@types/qrcode": "^1.4.2",
     "firebase-tools": "^9.19.0",
     "jasmine-core": "~3.8.0",

@@ -25,6 +25,13 @@ export class StudentPatientSelectDialogComponent implements OnInit {
     this.dataSource = this.data;
   }
 
+  /**
+   * @description Routes to the patient page and pass down the appropriate UID value
+   * bound to the row and close the dialog
+   * 
+   * @param {Patient} row   Patient data of the selected row 
+   * @param {number} index  Index number of selected row
+   */
   selectPatient(row: any, index: number): void {
     // Information in clicked row gets stored in 'selectedPatient'
     this.selectedRow = index

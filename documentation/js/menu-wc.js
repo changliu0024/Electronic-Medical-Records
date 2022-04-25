@@ -77,13 +77,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="modules/AppModule.html" data-type="entity-link" >AppModule</a>
                                     <li class="chapter inner">
                                         <div class="simple menu-toggler" data-toggle="collapse" ${ isNormalMode ?
-                                            'data-target="#components-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' : 'data-target="#xs-components-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                            'data-target="#components-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' : 'data-target="#xs-components-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                             <span class="icon ion-md-cog"></span>
                                             <span>Components</span>
                                             <span class="icon ion-ios-arrow-down"></span>
                                         </div>
-                                        <ul class="links collapse" ${ isNormalMode ? 'id="components-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' :
-                                            'id="xs-components-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                        <ul class="links collapse" ${ isNormalMode ? 'id="components-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' :
+                                            'id="xs-components-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                             <li class="link">
                                                 <a href="components/AboutUsComponent.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >AboutUsComponent</a>
                                             </li>
@@ -259,13 +259,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                     </li>
                                 <li class="chapter inner">
                                     <div class="simple menu-toggler" data-toggle="collapse" ${ isNormalMode ?
-                                        'data-target="#directives-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' : 'data-target="#xs-directives-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                        'data-target="#directives-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' : 'data-target="#xs-directives-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                         <span class="icon ion-md-code-working"></span>
                                         <span>Directives</span>
                                         <span class="icon ion-ios-arrow-down"></span>
                                     </div>
-                                    <ul class="links collapse" ${ isNormalMode ? 'id="directives-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' :
-                                        'id="xs-directives-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                    <ul class="links collapse" ${ isNormalMode ? 'id="directives-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' :
+                                        'id="xs-directives-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                         <li class="link">
                                             <a href="directives/UniqueEntryValidatorDirective.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >UniqueEntryValidatorDirective</a>
                                         </li>
@@ -273,13 +273,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 </li>
                                 <li class="chapter inner">
                                     <div class="simple menu-toggler" data-toggle="collapse" ${ isNormalMode ?
-                                        'data-target="#injectables-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' : 'data-target="#xs-injectables-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                        'data-target="#injectables-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' : 'data-target="#xs-injectables-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                         <span class="icon ion-md-arrow-round-down"></span>
                                         <span>Injectables</span>
                                         <span class="icon ion-ios-arrow-down"></span>
                                     </div>
-                                    <ul class="links collapse" ${ isNormalMode ? 'id="injectables-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' :
-                                        'id="xs-injectables-links-module-AppModule-8ee55b39490b7acf3187dfaa719101bca1cfe77977c029d8bdaacdd91ec1da9269803b613d00f32506c581ad0b5e114757a0aacaf61ba5d233104c1dd0dc3d97"' }>
+                                    <ul class="links collapse" ${ isNormalMode ? 'id="injectables-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' :
+                                        'id="xs-injectables-links-module-AppModule-2f2e2b50ca785d5066afd060cbb0641d85b7b326c97cac1ff16979dd9e086b49f860f7ebce387fc66dca2a4879676ea891458b52c5ad1b0b368c6d95fd17f8fa"' }>
                                         <li class="link">
                                             <a href="injectables/AuthService.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >AuthService</a>
                                         </li>
@@ -399,6 +399,15 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             <ul class="links collapse " ${ isNormalMode ? 'id="injectables-links"' : 'id="xs-injectables-links"' }>
                                 <li class="link">
                                     <a href="injectables/AboutService.html" data-type="entity-link" >AboutService</a>
+                                </li>
+                                <li class="link">
+                                    <a href="injectables/AuthService.html" data-type="entity-link" >AuthService</a>
+                                </li>
+                                <li class="link">
+                                    <a href="injectables/MedicationService.html" data-type="entity-link" >MedicationService</a>
+                                </li>
+                                <li class="link">
+                                    <a href="injectables/PatientService.html" data-type="entity-link" >PatientService</a>
                                 </li>
                                 <li class="link">
                                     <a href="injectables/UserService.html" data-type="entity-link" >UserService</a>

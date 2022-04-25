@@ -172,8 +172,6 @@ export class MedDialogComponent implements OnInit {
 
   /**
    * 
-   * deleteRoute
-   * 
    * @param routeIndex the index of the route FormControl in the FormArray
    * 
    * Deletes the FormControl at the specified index.
@@ -183,8 +181,6 @@ export class MedDialogComponent implements OnInit {
   }
 
   /**
-   * 
-   * routeChanged
    * 
    * @param fg FormGroup passed from template (assumed to be the FormGroups added to routes FormArray)
    * 
@@ -201,9 +197,10 @@ export class MedDialogComponent implements OnInit {
   }
 
   /**
+   * Checks if routeName contol is "Other"
    * 
    * @param fg FormGroup (assumed to be the FormGroups added to routes FormArray)
-   * @returns true if routeName control is "Other"; false otherwise
+   * @returns boolean value
    */
   isOther(fg: AbstractControl) {
     return fg.get('routeName')?.value == "Other";
@@ -226,9 +223,6 @@ export class MedDialogComponent implements OnInit {
   }
 
   /**
-   * 
-   * getRoutes
-   * 
    * @returns array of routes as strings
    * 
    * Gets the RouteForm objects from the routes FormArray and
@@ -256,7 +250,6 @@ export class MedDialogComponent implements OnInit {
 
 
   /**
-   * updateMedication
    * 
    * Sets the (nonempty) Medication object's properties to the current values
    * in the form group and passes the updated object to the MedicationService.

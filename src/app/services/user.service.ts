@@ -31,6 +31,14 @@ export class UserService {
     )
   }
 
+  // Temporary function until Won-Seok understands how addPatientId() works
+  tempAddPatientId(id: string, userId: string){
+    const updateRef = this.db.collection(this.userCollection).doc(userId);
+    updateRef.update({
+      patientIds: arrayUnion(id)
+    });
+  }
+
   addPatientId(id: string) {
     const updateRef = this.db.collection(this.userCollection).doc(this.currentUser?.getId());
     updateRef.update({
