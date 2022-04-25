@@ -1,0 +1,2972 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>calvin-emr documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+
+        <div class="navbar navbar-default navbar-fixed-top visible-xs">
+            <a href="../" class="navbar-brand">calvin-emr documentation</a>
+            <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="hidden-xs menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li>Components</li>
+  <li
+  >
+  StudentListComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#info" role="tab" id="info-tab" data-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li >
+            <a href="#source" role="tab" id="source-tab" data-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li >
+            <a href="#templateData" role="tab" id="templateData-tab" data-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li >
+            <a href="#styleData" role="tab" id="styleData-tab" data-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li >
+            <a href="#tree" role="tab" id="tree-tab" data-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="c-info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/pages/student-list/student-list.component.ts</code>
+</p>
+
+
+
+    <p class="comment">
+        <h3>Extends</h3>
+    </p>
+    <p class="comment">
+                <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section>
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-student-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./student-list.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./student-list.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section>
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#currentUser" >currentUser</a>
+                            </li>
+                            <li>
+                                <a href="#importedStudents" >importedStudents</a>
+                            </li>
+                            <li>
+                                <a href="#importErrors" >importErrors</a>
+                            </li>
+                            <li>
+                                <a href="#patients" >patients</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPatient" >selectedPatient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#studentColumns" >studentColumns</a>
+                            </li>
+                            <li>
+                                <a href="#students" >students</a>
+                            </li>
+                            <li>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <a href="#mode" >mode</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#userService" >userService</a>
+                            </li>
+                            <li>
+                                <a href="#value" >value</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addStudent" >addStudent</a>
+                            </li>
+                            <li>
+                                <a href="#arrayUnionTest" >arrayUnionTest</a>
+                            </li>
+                            <li>
+                                <a href="#assignPatient" >assignPatient</a>
+                            </li>
+                            <li>
+                                <a href="#assignStudentPatientToUser" >assignStudentPatientToUser</a>
+                            </li>
+                            <li>
+                                <a href="#createStudents" >createStudents</a>
+                            </li>
+                            <li>
+                                <a href="#deletePatients" >deletePatients</a>
+                            </li>
+                            <li>
+                                <a href="#getAllStudents" >getAllStudents</a>
+                            </li>
+                            <li>
+                                <a href="#getCurrentUser" >getCurrentUser</a>
+                            </li>
+                            <li>
+                                <a href="#getPatients" >getPatients</a>
+                            </li>
+                            <li>
+                                <a href="#goToStudentPatient" >goToStudentPatient</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#objectDifference" >objectDifference</a>
+                            </li>
+                            <li>
+                                <a href="#objectSame" >objectSame</a>
+                            </li>
+                            <li>
+                                <a href="#openDialog" >openDialog</a>
+                            </li>
+                            <li>
+                                <a href="#openStudentPatientSelectDialog" >openStudentPatientSelectDialog</a>
+                            </li>
+                            <li>
+                                <a href="#openUploadStudentDialog" >openUploadStudentDialog</a>
+                            </li>
+                            <li>
+                                <a href="#setCurrentUser" >setCurrentUser</a>
+                            </li>
+                            <li>
+                                <a href="#studentChecked" >studentChecked</a>
+                            </li>
+                            <li>
+                                <a href="#studentCheckToggle" >studentCheckToggle</a>
+                            </li>
+                            <li>
+                                <a href="#updatePatient" >updatePatient</a>
+                            </li>
+                            <li>
+                                <a href="#startLoading" >startLoading</a>
+                            </li>
+                            <li>
+                                <a href="#stopLoading" >stopLoading</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section>
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, patientService: <a href="../injectables/PatientService.html" target="_self">PatientService</a>, dialog: MatDialog)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:48</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>patientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PatientService.html" target="_self" >PatientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section>
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addStudent"></a>
+                    <span class="name">
+                        <span ><b>addStudent</b></span>
+                        <a href="#addStudent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addStudent(res: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="205"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:205</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Add student object to the &quot;students&quot; array</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>res</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>User firebase document containing user information</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="arrayUnionTest"></a>
+                    <span class="name">
+                        <span ><b>arrayUnionTest</b></span>
+                        <a href="#arrayUnionTest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>arrayUnionTest(data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, data2: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="378"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:378</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>data</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                                <tr>
+                                    <td>data2</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assignPatient"></a>
+                    <span class="name">
+                        <span ><b>assignPatient</b></span>
+                        <a href="#assignPatient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>assignPatient(patient: <a href="../classes/Patient.html" target="_self">Patient</a>, studentList: string[])</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="317"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:317</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Assign studentPatient associated with the selected patient template</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>patient</td>
+                                    <td>
+                                                <code><a href="../classes/Patient.html" target="_self" >Patient</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>studentList</td>
+                                    <td>
+                                            <code>string[]</code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>list of selected students</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assignStudentPatientToUser"></a>
+                    <span class="name">
+                        <span ><b>assignStudentPatientToUser</b></span>
+                        <a href="#assignStudentPatientToUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>assignStudentPatientToUser(studentId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="347"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:347</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>studentId</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createStudents"></a>
+                    <span class="name">
+                        <span ><b>createStudents</b></span>
+                        <a href="#createStudents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createStudents(studentListString: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="223"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:223</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Create student credentials using uploaded student credential data
+from student upload dialog</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>studentListString</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deletePatients"></a>
+                    <span class="name">
+                        <span ><b>deletePatients</b></span>
+                        <a href="#deletePatients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deletePatients(patientUid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, studentList: string[], col: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="369"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:369</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Delete studentPatient associated with the selected patient template</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>patientUid</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>identification number for the selected patient template</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>studentList</td>
+                                    <td>
+                                            <code>string[]</code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>list of selected students</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>col</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>collection value for the firebase</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAllStudents"></a>
+                    <span class="name">
+                        <span ><b>getAllStudents</b></span>
+                        <a href="#getAllStudents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getAllStudents()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="185"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:185</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Retrieve QuerySnapshot from the firebase backend
+that meets the condition of role being a &quot;student&quot;
+from the &quot;users&quot; document</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentUser"></a>
+                    <span class="name">
+                        <span ><b>getCurrentUser</b></span>
+                        <a href="#getCurrentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getCurrentUser(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="79"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:79</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Get logged in user data from the firebase based on user&#39;s id.</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>uid</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPatients"></a>
+                    <span class="name">
+                        <span ><b>getPatients</b></span>
+                        <a href="#getPatients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPatients()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="143"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:143</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p> Get all &quot;patient&quot; documents linked to current user</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToStudentPatient"></a>
+                    <span class="name">
+                        <span ><b>goToStudentPatient</b></span>
+                        <a href="#goToStudentPatient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goToStudentPatient(event: <a href="../classes/TableEvent.html" target="_self">TableEvent</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="111"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:111</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Populate the array with the</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>event</td>
+                                    <td>
+                                                <code><a href="../classes/TableEvent.html" target="_self" >TableEvent</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:57</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="objectDifference"></a>
+                    <span class="name">
+                        <span ><b>objectDifference</b></span>
+                        <a href="#objectDifference"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>objectDifference(origObj: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank">Object</a>, newObj: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank">Object</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="460"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:460</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Compare two objects and return the differences and common values
+Potentially used for the updating studentPatient object in firebase
+Code URL: <a href="https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example">https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example</a></p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>origObj</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" >Object</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>Object 1 for comparison</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>newObj</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" >Object</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>Object 2 for comparison</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        <p>object type that contains difference or commonality of two objects</p>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="objectSame"></a>
+                    <span class="name">
+                        <span ><b>objectSame</b></span>
+                        <a href="#objectSame"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>objectSame(origObj: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank">Object</a>, newObj: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank">Object</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="473"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:473</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>origObj</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" >Object</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                                <tr>
+                                    <td>newObj</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object" target="_blank" >Object</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openDialog"></a>
+                    <span class="name">
+                        <span ><b>openDialog</b></span>
+                        <a href="#openDialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openDialog(operation: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="257"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:257</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>operation</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openStudentPatientSelectDialog"></a>
+                    <span class="name">
+                        <span ><b>openStudentPatientSelectDialog</b></span>
+                        <a href="#openStudentPatientSelectDialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openStudentPatientSelectDialog(studentPatients: any[])</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="427"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:427</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Open dialog box for selecting studentPatient. studentPatients data is
+transfered to the studentPatientSelectDialog component</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>studentPatients</td>
+                                    <td>
+                                            <code>any[]</code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openUploadStudentDialog"></a>
+                    <span class="name">
+                        <span ><b>openUploadStudentDialog</b></span>
+                        <a href="#openUploadStudentDialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openUploadStudentDialog()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="437"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:437</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Open dialog box for the importing student</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setCurrentUser"></a>
+                    <span class="name">
+                        <span ><b>setCurrentUser</b></span>
+                        <a href="#setCurrentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setCurrentUser(res: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="166"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:166</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Set student-list page&#39;s current user using DocumentSnapshot data from the firebase</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>res</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="studentChecked"></a>
+                    <span class="name">
+                        <span ><b>studentChecked</b></span>
+                        <a href="#studentChecked"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>studentChecked(user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="307"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:307</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Function used for filter function. Returns true for users checked
+at the student list table and false for otherwise.</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>user</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        <p>boolean</p>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="studentCheckToggle"></a>
+                    <span class="name">
+                        <span ><b>studentCheckToggle</b></span>
+                        <a href="#studentCheckToggle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>studentCheckToggle(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="99"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:99</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Flip &quot;checked&quot; boolean value of the student after clicking the checkbox</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>event</td>
+                                    <td>
+                                                <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updatePatient"></a>
+                    <span class="name">
+                        <span ><b>updatePatient</b></span>
+                        <a href="#updatePatient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updatePatient(patientUid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, data: <a href="../classes/Patient.html" target="_self">Patient</a>, studentList: string[], col: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="391"
+                            class="link-to-prism">src/app/pages/student-list/student-list.component.ts:391</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Update studentPatient document in the firebase
+Currently work in progress (Need a way to only update the difference between
+the template patient data and studentPatient data)</p>
+</div>
+
+                    <div class="io-description">
+                        <b>Parameters :</b>
+                        
+                        <table class="params">
+                            <thead>
+                                <tr>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Optional</td>
+                                    <td>Description</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>patientUid</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>identification number for the selected patient template</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>data</td>
+                                    <td>
+                                                <code><a href="../classes/Patient.html" target="_self" >Patient</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>patient data for the selected patient template</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>studentList</td>
+                                    <td>
+                                            <code>string[]</code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>list of selected students</p>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>col</td>
+                                    <td>
+                                                <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                    </td>
+
+                                    <td>
+                                        No
+                                    </td>
+
+
+                                    <td>
+                                        <p>collection value for the firebase</p>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                    </div>
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                    <div class="io-description">
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startLoading"></a>
+                    <span class="name">
+                        <span ><b>startLoading</b></span>
+                        <a href="#startLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>startLoading()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:44</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stopLoading"></a>
+                    <span class="name">
+                        <span ><b>stopLoading</b></span>
+                        <a href="#stopLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>stopLoading()</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:48</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                    <div class="io-description">
+                        <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section>
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUser"></a>
+                    <span class="name">
+                        <span ><b>currentUser</b></span>
+                        <a href="#currentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new User()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="importedStudents"></a>
+                    <span class="name">
+                        <span ><b>importedStudents</b></span>
+                        <a href="#importedStudents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="importErrors"></a>
+                    <span class="name">
+                        <span ><b>importErrors</b></span>
+                        <a href="#importErrors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="patients"></a>
+                    <span class="name">
+                        <span ><b>patients</b></span>
+                        <a href="#patients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/Patient.html" target="_self" >Patient[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPatient"></a>
+                    <span class="name">
+                        <span ><b>selectedPatient</b></span>
+                        <a href="#selectedPatient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&quot;&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="studentColumns"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>studentColumns</b></span>
+                        <a href="#studentColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/TableColumn.html" target="_self" >TableColumn[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    new TableColumn(&quot;UID&quot;, &quot;uid&quot;,
+      (element: any) &#x3D;&gt; element.user.getId()),
+    new TableColumn(&quot;Student Name&quot;, &quot;studentName&quot;,
+      (element: any) &#x3D;&gt; element.user.getLastFirstName()),
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="students"></a>
+                    <span class="name">
+                        <span ><b>students</b></span>
+                        <a href="#students"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/pages/student-list/student-list.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:26</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mode"></a>
+                    <span class="name">
+                        <span ><b>mode</b></span>
+                        <a href="#mode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ProgressSpinnerMode</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;indeterminate&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:27</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>userService</b></span>
+                        <a href="#userService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:30</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="value"></a>
+                    <span class="name">
+                        <span ><b>value</b></span>
+                        <a href="#value"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>50</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Inherited from         <code><a href="../components/PageComponent.html" target="_self" >PageComponent</a></code>
+</div>
+                            </td>
+                        </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in         <code><a href="../components/PageComponent.html#source" target="_self" >PageComponent:28</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="c-source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { User } from &#x27;../../type/user.type&#x27;;
+import { Patient } from &#x27;src/app/type/patient.type&#x27;;
+import { UserService } from &#x27;src/app/services/user.service&#x27;;
+import { PageComponent } from &#x27;src/app/shared/page.component&#x27;;
+import { PatientService } from &#x27;src/app/services/patient.service&#x27;;
+import { TableColumn } from &#x27;src/app/type/table-column.type&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { onAuthStateChanged, getAuth } from &#x27;firebase/auth&#x27;;
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from &#x27;@angular/material/dialog&#x27;;
+import { PatientListDialogComponent } from &#x27;src/app/component/patient-list-dialog/patient-list-dialog.component&#x27;;
+import { ActionName, TableEvent } from &#x27;src/app/type/table-action.enum&#x27;;
+import { FileUploadDialogComponent } from &#x27;src/app/shared/file-upload-dialog/file-upload-dialog.component&#x27;;
+import { StudentPatientSelectDialogComponent } from &#x27;src/app/component/student-patient-select-dialog/student-patient-select-dialog.component&#x27;;
+import { arrayUnion } from &#x27;firebase/firestore&#x27;;
+import { inspect } from &#x27;util&#x27;
+import { isEqual, transform, isArray, isObject, merge } from &#x27;lodash&#x27;;
+
+@Component({
+  selector: &#x27;app-student-list&#x27;,
+  templateUrl: &#x27;./student-list.component.html&#x27;,
+  styleUrls: [&#x27;./student-list.component.scss&#x27;]
+})
+export class StudentListComponent extends PageComponent implements OnInit {
+  currentUser &#x3D; new User();
+  patients: Patient[] &#x3D; [];
+  students: any[] &#x3D; [];
+  
+  // Variable used for accepting return value from modal
+  selectedPatient: string &#x3D; &quot;&quot;;
+
+  // Student table configuration
+  public studentColumns: TableColumn[] &#x3D; [
+    new TableColumn(&quot;UID&quot;, &quot;uid&quot;,
+      (element: any) &#x3D;&gt; element.user.getId()),
+    new TableColumn(&quot;Student Name&quot;, &quot;studentName&quot;,
+      (element: any) &#x3D;&gt; element.user.getLastFirstName()),
+  ];
+
+  // Used for importing users
+  importedStudents: string[] &#x3D; [];
+  importErrors: string[] &#x3D; [];
+
+  constructor(private router: Router,
+              userService: UserService, 
+              private patientService: PatientService,
+              private dialog: MatDialog) { 
+    super(userService);
+  }
+
+  ngOnInit(): void {
+    super.ngOnInit();
+    // Checks for login status
+    onAuthStateChanged(getAuth(), (user) &#x3D;&gt; {
+      // User is logged in
+      if (user) {
+        this.getCurrentUser(user.uid)
+        this.getAllStudents();
+      }
+      // User is not logged in (Currently used for guest login)
+      else {
+        this.getCurrentUser(&quot;MR2H0y5piRSpCF7Ty8KtiS9ai0X2&quot;)   // TODO: remove id
+      }
+    })
+    console.log(&quot;current user: &quot;, this.students)
+  }
+
+  /**
+   * Get logged in user data from the firebase based on user&#x27;s id.
+   * 
+   * @param uid
+   */
+  getCurrentUser(uid: string) {
+    // Get logged in user data from the firebase
+    this.userService.getUser(uid)
+      .subscribe(
+        // Success
+        (action) &#x3D;&gt; {
+          this.setCurrentUser(action);
+        },
+        // Error
+        (err) &#x3D;&gt; console.error(&quot;Error loading user data!&quot;),
+        // Completion Handler
+        () &#x3D;&gt; console.log(&quot;User loaded successfully!&quot;)
+      );
+  }
+
+  /**
+   * Flip &quot;checked&quot; boolean value of the student after clicking the checkbox
+   * 
+   * @param event 
+   */
+  studentCheckToggle(event: any) {
+    // Get the index value of checked student row
+    let index &#x3D; this.students.findIndex(obj &#x3D;&gt; obj.user.getId() &#x3D;&#x3D; event);
+    // flip checked boolean value of a index row
+    this.students[index].checked &#x3D; this.students[index].checked? false : true;
+  }
+
+  /**
+   * Populate the array with the 
+   * 
+   * @param event 
+   */
+  goToStudentPatient(event: TableEvent) {
+    if(event.action.name &#x3D;&#x3D; ActionName.Navigate) {
+      let studentId &#x3D; event.data  // id is passed from emr-table
+      let tempData: any[] &#x3D; []    // temporarily store patient&#x27;s full name and uid to be passed down to the dialog
+
+      // Retrieve studentPatient document from firebase linked to the template patient uID
+      this.patientService.getStudentPatientbyId(studentId as any).then(
+        (res) &#x3D;&gt; {
+          res.forEach(doc &#x3D;&gt; 
+            {
+              tempData.push({
+                name: doc.get(&quot;firstName&quot;) + 
+                  &quot; &quot; + doc.get(&quot;middleName&quot;) + 
+                  &quot; &quot; + doc.get(&quot;lastName&quot;), 
+                uid: doc.id})
+            })
+          // Open dialog to allow admin to select from the list of patients assigned to student
+          this.openStudentPatientSelectDialog(tempData)
+        },
+        (err) &#x3D;&gt; {
+          console.log(err);
+        }
+      )
+    }
+    else{
+      console.error(&quot;Error in navigating to patient: event is not category &#x27;Navigate&quot;)
+    }
+  }
+
+  /**
+   *  Get all &quot;patient&quot; documents linked to current user
+   */
+  getPatients() {
+    this.currentUser.patientIds.forEach((id) &#x3D;&gt; {
+      this.patientService.getPatient(id, &quot;patients&quot;)
+        .subscribe(
+          (action) &#x3D;&gt; {
+            let patient &#x3D; new Patient();
+            let obj &#x3D; { id: action.payload.id, ...action.payload.data() as object };
+            Object.assign(patient, obj)
+            this.patients.push(patient);
+
+            if(this.patients.length &#x3D;&#x3D; this.currentUser.patientIds.length) {
+              this.stopLoading();
+            }
+          },
+          (err) &#x3D;&gt; console.error(&quot;Error loading patient data!&quot;),
+        )
+    })
+  }
+  
+  /**
+   * Set student-list page&#x27;s current user using DocumentSnapshot data from the firebase 
+   * @param {DocumentSnapshot} res 
+   */
+  setCurrentUser(res: any) {
+    // Put JSON data into JavaScript object
+    Object.assign(this.currentUser, res.payload.data());
+    this.currentUser.setId(res.payload.id);
+
+    // Get each patient that the user has
+    if(this.currentUser.patientIds.length &gt; 0) {
+      this.getPatients();
+    }
+    else {
+      this.isLoading &#x3D; false;
+    }
+  }
+
+  /**
+   * Retrieve QuerySnapshot from the firebase backend
+   * that meets the condition of role being a &quot;student&quot;
+   * from the &quot;users&quot; document
+   */
+  getAllStudents(){
+    this.userService.getAllUsers().then(
+      (res) &#x3D;&gt; {
+        res.forEach((doc: any) &#x3D;&gt; 
+          {
+            this.addStudent(doc)
+          })
+      },
+      // When no data is received
+      (err) &#x3D;&gt; {
+        console.log(err);
+      }
+    )
+  }
+
+  /**
+   * Add student object to the &quot;students&quot; array
+   * 
+   * @param res User firebase document containing user information
+   */
+  addStudent(res: any) {
+    let student &#x3D; new User();
+    Object.assign(student, res.data())
+
+    this.students.push(
+      {
+        user: new User(res.id, student.email, student.firstName, student.lastName, student.role),
+        checked:false
+      }
+    )
+  }
+
+  /**
+   * Create student credentials using uploaded student credential data
+   * from student upload dialog
+   * 
+   * @param {string} studentListString 
+   */
+  createStudents(studentListString: string) {
+    // Ignore first row, since first row is column headers
+    let newStudents &#x3D; studentListString.split(&#x27;\r&#x27;).slice(1);
+    this.isLoading &#x3D; true;
+    newStudents.forEach((studentString) &#x3D;&gt; {
+      // Try to add data; if data is not valid, add to errors array
+      try {
+        let userParams &#x3D; studentString.split(&#x27;,&#x27;).filter(x &#x3D;&gt; x !&#x3D; &quot;&quot;).map(x &#x3D;&gt; x.trim());
+        // Parameter order: id, email, first name, last name, role
+        let student &#x3D; new User(userParams[0], userParams[1], userParams[2], userParams[3],
+                                &quot;student&quot;);
+        if(!student.hasValidEmail()) {
+          throw new Error();
+        }
+
+        this.userService.createUser(student);
+      }
+      catch(e) {
+        this.importErrors.push(studentString)
+      }
+    })
+
+    this.isLoading &#x3D; false;
+
+    // Display errors, if any
+    if(this.importErrors.length &gt; 0) {
+      let errorString &#x3D; this.importErrors.join(&quot;\n&quot;)
+      console.error(&quot;Could not import the following data:&quot;, errorString, 
+                    &quot;\nVerify that your file is correctly formatted and that no data is missing.&quot;)
+      // TODO: make this a dialog box
+    }
+  }
+
+  // Open modal dialog
+  openDialog(operation: string): void {
+    const dialogRef &#x3D; this.dialog.open(PatientListDialogComponent, {
+      width: &#x27;500px&#x27;,
+      data: {
+        title: &quot;List of Patients&quot;,
+        prompt: &#x60;Which patients would you like to ${operation}?&#x60;,
+        buttonLabel: &#x60;${operation} Patients&#x60;,
+        patients: this.patients,
+        type: &quot;studentPatient&quot;
+      }
+    });
+
+    // Temporary studentList to perform action to selected users
+    let tempStudentList: string[] &#x3D; []
+    this.students.filter(this.studentChecked).forEach(
+      obj &#x3D;&gt; tempStudentList.push(obj.user.getId())
+    )
+
+    // Ater dialog is closed, perform an appropriate action based on the operation
+    dialogRef.afterClosed().subscribe(results &#x3D;&gt; {
+      results.forEach(
+        (result: Patient) &#x3D;&gt; {
+          if(result){
+            switch(operation) {
+              case &quot;assign&quot;:
+                this.assignPatient(result, tempStudentList);
+                break
+              case &quot;delete&quot;:
+                this.deletePatients(result.getId(), tempStudentList, &quot;studentPatients&quot;)
+                break;
+              case &quot;update&quot;:
+                this.updatePatient(result.getId(), result, tempStudentList, &quot;studentPatients&quot;)
+                break;
+              default:
+                alert(&quot;Invalid operation&quot;)
+            }
+          }
+        }
+      )
+      console.log(&#x27;The dialog was closed&#x27;);
+    });
+  }
+
+  /**
+   * Function used for filter function. Returns true for users checked
+   * at the student list table and false for otherwise.
+   * 
+   * @param user
+   * @returns boolean
+   */
+  studentChecked(user: any) {
+    return user.checked
+  }
+
+  /**
+   * Assign studentPatient associated with the selected patient template
+   * 
+   * @param patientUid  identification number for the selected patient template
+   * @param studentList list of selected students
+   */
+  assignPatient(patient: Patient, studentList: string[]): void {
+    if(studentList.length &gt; 0){
+      studentList.forEach(student &#x3D;&gt; {
+        // Checks if student already had a patient assigned
+        this.patientService.patientDuplicateCheck(student, patient.getId(), &quot;studentPatients&quot;).then(
+          res &#x3D;&gt; {
+            // If not assigned
+            if(res.empty) {
+              // append student id value to the studentPatient to identify who is responsible for this student patient
+              patient.setStudentId(student)
+              this.patientService.createStudentPatient(patient)
+              this.assignStudentPatientToUser(student)
+            }
+            // If assigned 
+            else {
+              alert(&#x60;student ${student} already has patient ${patient.getId()} assigned&#x60;)
+            }
+          }
+        )
+      })
+    }
+    else {
+      alert(&quot;no student was selected&quot;)
+    }
+  }
+
+  /**
+   * @description Add studentPatient to the patient list array on the user when assigning a patient
+   * @param studentId 
+   */
+  assignStudentPatientToUser(studentId:string){
+    console.log(&quot;studentId: &quot;, studentId)
+    
+    this.patientService.getStudentPatientbyId(studentId).then(
+      res &#x3D;&gt; {
+        if(!res.empty){
+          res.forEach(docs &#x3D;&gt; {
+            // TODO: figure out how to use addPatientId() method to replace this function
+            this.userService.tempAddPatientId(docs.id, studentId);
+          })
+        }
+      }
+    )
+  }
+
+  /**
+   * Delete studentPatient associated with the selected patient template
+   * 
+   * @param patientUid  identification number for the selected patient template
+   * @param studentList list of selected students
+   * @param col         collection value for the firebase
+   */
+  deletePatients(patientUid: string, studentList: string[], col: string): void {
+    // Check if any student is selected
+    if(studentList.length) {
+      studentList.forEach(studentId &#x3D;&gt; this.patientService.deleteStudentPatient(studentId, patientUid, col))
+    } else{
+      alert(&quot;no student was selected&quot;)
+    }
+  }
+
+  arrayUnionTest(data: any, data2: any){
+    console.log(&quot;arrayUnion: &quot;, arrayUnion(data, data2))
+  }
+  /**
+   * Update studentPatient document in the firebase
+   * Currently work in progress (Need a way to only update the difference between
+   * the template patient data and studentPatient data)
+   * 
+   * @param patientUid  identification number for the selected patient template
+   * @param data        patient data for the selected patient template 
+   * @param studentList list of selected students
+   * @param col         collection value for the firebase
+   */
+  updatePatient(patientUid: string, data: Patient, studentList: string[], col: string){
+    let tempObj: Object &#x3D; {}
+
+    // Check if any student is selected
+    if(studentList.length) {
+      studentList.forEach(studId &#x3D;&gt; {
+        // Checks if student has a assigned studentPatient document
+        this.patientService.patientDuplicateCheck(studId, patientUid, col).then(
+          res &#x3D;&gt; {
+            // Student has a studentPatient document
+            if(!res.empty){
+              res.docs.forEach(doc &#x3D;&gt; {
+                tempObj &#x3D; merge(doc.data(), this.objectDifference(data, doc.data()))
+                console.log(tempObj);
+                // Update studentPatient document
+                // this.patientService.setPatient(doc.id, tempObj, &quot;studentPatients&quot;)
+              })
+            }
+            else {
+              alert(&quot;patient not available&quot;)
+            }
+          }
+        )
+      })
+    } else{
+      alert(&quot;no student was selected&quot;)
+    }
+
+    console.log(&quot;updatePatient work!&quot;)
+  }
+
+  /**
+   * Open dialog box for selecting studentPatient. studentPatients data is
+   * transfered to the studentPatientSelectDialog component
+   * @param studentPatients 
+   */
+  openStudentPatientSelectDialog(studentPatients: any[]): void {
+    const dialogRef &#x3D; this.dialog.open(StudentPatientSelectDialogComponent, {
+      width: &#x27;500px&#x27;,
+      data: studentPatients
+    });
+  }
+
+  /**
+   * Open dialog box for the importing student
+   */
+  openUploadStudentDialog() {
+    this.importErrors &#x3D; [];
+    const dialogRef &#x3D; this.dialog.open(FileUploadDialogComponent, {
+      width: &#x27;500px&#x27;,
+      data: {title: &quot;Import Students&quot;, fileResult: this.importedStudents}
+    })
+
+    // result is string, since fileReader returns string after parsing file
+    dialogRef.afterClosed().subscribe((result: string) &#x3D;&gt; {
+      this.createStudents(result);
+    })
+  }
+
+  /**
+   * Compare two objects and return the differences and common values
+   * Potentially used for the updating studentPatient object in firebase
+   * Code URL: https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example
+   * 
+   * @param origObj   Object 1 for comparison
+   * @param newObj    Object 2 for comparison
+   * @returns object type that contains difference or commonality of two objects
+   */
+
+  objectDifference(origObj:Object, newObj:Object) {
+    let changes &#x3D; (newObj:Object, origObj:Object) &#x3D;&gt; {
+      let arrayIndexCounter &#x3D; 0;
+      return transform(newObj, function(result: any, value, key) {
+        if (!isEqual(value, origObj[key])) {
+          let resultKey &#x3D; isArray(origObj) ? arrayIndexCounter++ : key
+          result[resultKey] &#x3D; (isObject(value) &amp;&amp; isObject(origObj[key])) ? changes(value, origObj[key]) : value
+        }
+      })
+    }
+    return changes(newObj, origObj)
+  }
+
+  objectSame(origObj:Object, newObj:Object) {
+    let changes &#x3D; (newObj:Object, origObj:Object) &#x3D;&gt; {
+      let arrayIndexCounter &#x3D; 0;
+      return transform(newObj, function(result: any, value, key) {
+        if (isEqual(value, origObj[key])) {
+          let resultKey &#x3D; isArray(origObj) ? arrayIndexCounter++ : key
+          result[resultKey] &#x3D; (isObject(value) &amp;&amp; isObject(origObj[key])) ? changes(value, origObj[key]) : value
+        }
+      })
+    }
+    return changes(newObj, origObj)
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;wrapper&quot;&gt;
+    &lt;!-- Loading indicator --&gt;
+    &lt;mat-progress-spinner
+    *ngIf&#x3D;&quot;isLoading&quot;
+    class&#x3D;&quot;loading-indicator&quot;
+    [mode]&#x3D;&quot;mode&quot;
+    [value]&#x3D;&quot;value&quot;&gt;
+    &lt;/mat-progress-spinner&gt;
+
+    &lt;div class&#x3D;&quot;patient-list-container&quot; *ngIf&#x3D;&quot;! isLoading&quot;&gt;
+        &lt;h1&gt;{{currentUser.firstName}}&#x27;s Student List&lt;/h1&gt;
+        &lt;div class&#x3D;&quot;patient-list-header&quot;&gt;
+          &lt;div *ngIf&#x3D;&quot;currentUser.role &#x3D;&#x3D; &#x27;admin&#x27;&quot;&gt;
+            &lt;button mat-raised-button
+            *ngIf&#x3D;&quot;currentUser.role &#x3D;&#x3D; &#x27;admin&#x27;&quot;
+            [matMenuTriggerFor]&#x3D;&quot;addPtMenu&quot;
+            aria-label&#x3D;&quot;Show actions&quot;&gt;
+              &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+              &lt;span&gt;Patient Management&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;mat-menu #addPtMenu&#x3D;&quot;matMenu&quot;&gt;
+              &lt;button mat-menu-item (click)&#x3D;&quot;openDialog(&#x27;assign&#x27;)&quot;&gt;
+                &lt;span&gt;Add patient to students&lt;/span&gt;
+              &lt;/button&gt;
+              &lt;button mat-menu-item (click)&#x3D;&quot;openDialog(&#x27;delete&#x27;)&quot;&gt;
+                &lt;span&gt;Remove patient from students&lt;/span&gt;
+              &lt;/button&gt;
+              &lt;button mat-menu-item (click)&#x3D;&quot;openDialog(&#x27;update&#x27;)&quot;&gt;
+                &lt;span&gt;Update patient information&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/mat-menu&gt;
+            &lt;button mat-raised-button (click)&#x3D;&quot;openUploadStudentDialog()&quot;
+            aria-label&#x3D;&quot;Upload students&quot;&gt;
+            Upload students
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class&#x3D;&quot;table-subtitle&quot;&gt;Student List (temporary)&lt;/p&gt;
+        &lt;app-emr-table
+        [tableData]&#x3D;&quot;students&quot;
+        [tableColumns]&#x3D;&quot;studentColumns&quot;
+        [tableType]&#x3D;&quot;&#x27;student-list&#x27;&quot;
+        [checked]&#x3D;&quot;true&quot;
+        (rowAction)&#x3D;&quot;goToStudentPatient($event)&quot;
+        (checkboxAction)&#x3D;&quot;studentCheckToggle($event)&quot;
+        &gt;  
+
+        &lt;ng-template #noStudents&gt;
+            &lt;h3&gt;You currently have no Student.&lt;/h3&gt;
+          &lt;/ng-template&gt;
+        &lt;/app-emr-table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-styleData">
+                <p class="comment">
+                    <code>./student-list.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.wrapper {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .patient-list-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .mat-raised-button {
+    margin: 10px;
+  }
+  .patient-list-header {
+    padding-top: 65px;
+    display: flex;
+    flex-direction: row;
+  }
+  
+  table {
+    width: 75vw;
+  }
+  
+  .mat-header-cell {
+    padding: 0 1rem 0 1rem;
+  }
+  
+  .mat-row {
+    height: auto;
+  }
+  
+  .mat-cell {
+    padding: 0 1rem 0 1rem;
+  }
+  
+  ol {
+    list-style-position: inside;
+    padding-left: 0;
+  }
+  
+  .table-subtitle {
+    margin-top:15px;
+  }</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="c-tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="wrapper">    <!-- Loading indicator -->    <mat-progress-spinner    *ngIf="isLoading"    class="loading-indicator"    [mode]="mode"    [value]="value">    </mat-progress-spinner>    <div class="patient-list-container" *ngIf="! isLoading">        <h1>{{currentUser.firstName}}\'s Student List</h1>        <div class="patient-list-header">          <div *ngIf="currentUser.role == \'admin\'">            <button mat-raised-button            *ngIf="currentUser.role == \'admin\'"            [matMenuTriggerFor]="addPtMenu"            aria-label="Show actions">              <mat-icon>add</mat-icon>              <span>Patient Management</span>            </button>            <mat-menu #addPtMenu="matMenu">              <button mat-menu-item (click)="openDialog(\'assign\')">                <span>Add patient to students</span>              </button>              <button mat-menu-item (click)="openDialog(\'delete\')">                <span>Remove patient from students</span>              </button>              <button mat-menu-item (click)="openDialog(\'update\')">                <span>Update patient information</span>              </button>            </mat-menu>            <button mat-raised-button (click)="openUploadStudentDialog()"            aria-label="Upload students">            Upload students            </button>          </div>        </div>        <p class="table-subtitle">Student List (temporary)</p>        <app-emr-table        [tableData]="students"        [tableColumns]="studentColumns"        [tableType]="\'student-list\'"        [checked]="true"        (rowAction)="goToStudentPatient($event)"        (checkboxAction)="studentCheckToggle($event)"        >          <ng-template #noStudents>            <h3>You currently have no Student.</h3>          </ng-template>        </app-emr-table>    </div></div></div>'
+    var COMPONENTS = [{'name': 'AboutUsComponent', 'selector': 'app-about-us'},{'name': 'AdministerMedDialogComponent', 'selector': 'app-administer-med-dialog'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AssessmentForm', 'selector': 'app-base'},{'name': 'AssessmentInfoComponent', 'selector': 'app-assessment-info'},{'name': 'AssessmentRowComponent', 'selector': 'assessment-row'},{'name': 'AssessmentsHistoryTabComponent', 'selector': 'app-assessments-history-tab'},{'name': 'AssessmentsTabComponent', 'selector': 'app-assessments-tab'},{'name': 'CardiovascularFormComponent', 'selector': 'app-cardiovascular-form'},{'name': 'CardiovascularInfoComponent', 'selector': 'app-cardiovascular-info'},{'name': 'ChangePasswordComponent', 'selector': 'app-change-password'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'CreatePatientComponent', 'selector': 'app-create-patient'},{'name': 'EmrCheckboxComponent', 'selector': 'emr-checkbox'},{'name': 'EmrCheckboxGroupComponent', 'selector': 'emr-checkbox-group'},{'name': 'EmrInputComponent', 'selector': 'emr-input'},{'name': 'EmrListComponent', 'selector': 'emr-list'},{'name': 'EmrTableComponent', 'selector': 'app-emr-table'},{'name': 'ExpansionPanelComponent', 'selector': 'app-expansion-panel'},{'name': 'FileUploadDialogComponent', 'selector': 'app-file-upload-dialog'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'GastrointestinalFormComponent', 'selector': 'app-gastrointestinal-form'},{'name': 'GastrointestinalInfoComponent', 'selector': 'app-gastrointestinal-info'},{'name': 'GenitourinaryFormComponent', 'selector': 'app-genitourinary-form'},{'name': 'GenitourinaryInfoComponent', 'selector': 'app-genitourinary-info'},{'name': 'IntegumentaryFormComponent', 'selector': 'app-integumentary-form'},{'name': 'IntegumentaryInfoComponent', 'selector': 'app-integumentary-info'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MainNavComponent', 'selector': 'app-main-nav'},{'name': 'MarTabComponent', 'selector': 'app-mar-tab'},{'name': 'MedDialogComponent', 'selector': 'app-med-dialog'},{'name': 'MedicationListComponent', 'selector': 'app-medication-list'},{'name': 'MusculoskeletalFormComponent', 'selector': 'app-musculoskeletal-form'},{'name': 'MusculoskeletalInfoComponent', 'selector': 'app-musculoskeletal-info'},{'name': 'NeurologicalFormComponent', 'selector': 'app-neurological-form'},{'name': 'NeurologicalInfoComponent', 'selector': 'app-neurological-info'},{'name': 'NoteFormComponent', 'selector': 'app-note-form'},{'name': 'OrderEditDialog', 'selector': 'app-order-edit-dialog'},{'name': 'OrderFormComponent', 'selector': 'app-order-form'},{'name': 'PageComponent', 'selector': 'app-base'},{'name': 'PageNotFoundComponent', 'selector': 'app-page-not-found'},{'name': 'PatientDashboardComponent', 'selector': 'app-patient-dashboard'},{'name': 'PatientHistoryFormComponent', 'selector': 'app-patient-history-form'},{'name': 'PatientListComponent', 'selector': 'app-patient-list'},{'name': 'PatientListDialogComponent', 'selector': 'app-patient-list-dialog'},{'name': 'ProviderChartsTabComponent', 'selector': 'app-provider-charts-tab'},{'name': 'PsychosocialFormComponent', 'selector': 'app-psychosocial-form'},{'name': 'PsychosocialInfoComponent', 'selector': 'app-psychosocial-info'},{'name': 'RespiratoryFormComponent', 'selector': 'app-respiratory-form'},{'name': 'RespiratoryInfoComponent', 'selector': 'app-respiratory-info'},{'name': 'StudentListComponent', 'selector': 'app-student-list'},{'name': 'StudentPatientSelectDialogComponent', 'selector': 'app-student-patient-select-dialog'},{'name': 'TabComponent', 'selector': 'app-base'},{'name': 'UserProfileComponent', 'selector': 'app-user-profile'},{'name': 'UserRegistrationComponent', 'selector': 'app-user-registration'},{'name': 'VitalsChartComponent', 'selector': 'app-vitals-chart'},{'name': 'VitalsFormComponent', 'selector': 'app-vitals-form'},{'name': 'VitalsTabComponent', 'selector': 'app-vitals-tab'}];
+    var DIRECTIVES = [{'name': 'UniqueEntryValidatorDirective', 'selector': '[uniqueEntry]'}];
+    var ACTUAL_COMPONENT = {'name': 'StudentListComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'StudentListComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

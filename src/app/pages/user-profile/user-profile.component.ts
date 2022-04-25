@@ -59,6 +59,17 @@ export class UserProfileComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Create firebase user document that is linked to the user's authentication uid.
+   * Document ID is used as a "foreign key" to link with the user account's UID
+   * 
+   * @param uid             Unique identification number assigned to the registered user
+   * @param fName           First name of the user
+   * @param lName           Last name of the user
+   * @param calvinID        Calvin Identification Number (Can be replaced with other form of id)
+   * @param permissionLevel User's role (student vs professor/admin)
+   * @param mName           Middle name of the user
+   */
   async addUserProfile(uid: string, fName: string, lName: string, calvinID: number, permissionLevel: string, mName:string) {
     // link to DB
     const db = getFirestore();

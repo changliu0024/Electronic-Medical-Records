@@ -198,9 +198,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Add student object to the students list
+   * Add student object to the "students" array
    * 
-   * @param res User firebase document
+   * @param res User firebase document containing user information
    */
   addStudent(res: any) {
     let student = new User();
@@ -297,7 +297,13 @@ export class StudentListComponent extends PageComponent implements OnInit {
     });
   }
 
-  // Function used for the filter in openDialog
+  /**
+   * Function used for filter function. Returns true for users checked
+   * at the student list table and false for otherwise.
+   * 
+   * @param user
+   * @returns boolean
+   */
   studentChecked(user: any) {
     return user.checked
   }
@@ -334,7 +340,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
-  // Add studentPatient to the patient list array on the user
+  /**
+   * @description Add studentPatient to the patient list array on the user when assigning a patient
+   * @param studentId 
+   */
   assignStudentPatientToUser(studentId:string){
     console.log("studentId: ", studentId)
     
@@ -371,6 +380,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
   /**
    * Update studentPatient document in the firebase
+   * Currently work in progress (Need a way to only update the difference between
+   * the template patient data and studentPatient data)
    * 
    * @param patientUid  identification number for the selected patient template
    * @param data        patient data for the selected patient template 
@@ -408,7 +419,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
     console.log("updatePatient work!")
   }
 
-  // Open dialog for selecting studentPatient 
+  /**
+   * Open dialog box for selecting studentPatient. studentPatients data is
+   * transfered to the studentPatientSelectDialog component
+   * @param studentPatients 
+   */
   openStudentPatientSelectDialog(studentPatients: any[]): void {
     const dialogRef = this.dialog.open(StudentPatientSelectDialogComponent, {
       width: '500px',
@@ -416,7 +431,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
     });
   }
 
-  // Open dialog for the student import
+  /**
+   * Open dialog box for the importing student
+   */
   openUploadStudentDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
@@ -430,9 +447,16 @@ export class StudentListComponent extends PageComponent implements OnInit {
     })
   }
 
-  // Compare two objects and return the differences and common values
-  // Potentially used for the updating studentPatient object in firebase
-  // Code URL: https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example
+  /**
+   * Compare two objects and return the differences and common values
+   * Potentially used for the updating studentPatient object in firebase
+   * Code URL: https://newbedev.com/javascript-typescript-get-difference-between-two-objects-code-example
+   * 
+   * @param origObj   Object 1 for comparison
+   * @param newObj    Object 2 for comparison
+   * @returns object type that contains difference or commonality of two objects
+   */
+
   objectDifference(origObj:Object, newObj:Object) {
     let changes = (newObj:Object, origObj:Object) => {
       let arrayIndexCounter = 0;

@@ -88,7 +88,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Retrieve a user information from the firebase
+   * Retrieve a user information from the firebase with the specified uid
    * 
    * @param {string} uid 
    */
@@ -125,7 +125,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Retrieve patient information from the firebase and add it to patients array 
+   * Subscribe to the firebase observable that contains patient information 
+   * and add resulting data to the "patients" array 
    */
   getPatients() {
     this.currentUser.patientIds.forEach((id) => {
