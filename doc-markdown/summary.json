@@ -1,11 +1,7 @@
 [
   {
-      "title": "Workflow",
-      "file": "workflow.md"
-  },
-  {
-      "title": "Data Flow",
-      "file": "data-flow.md"
+    "title": "Data Flow",
+    "file": "data-flow.md"
   },
   {
     "title": "Special Components",
@@ -14,5 +10,13 @@
   {
       "title": "Cloud Functions",
       "file": "cloud-functions.md"
+  },
+  {
+      "title": "Deployment",
+      "file": "deployment.md"
+  },
+  {
+      "title": "Generating Documentation",
+      "file:": "generate-docs.md"
   }
 ]

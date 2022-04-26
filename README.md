@@ -6,9 +6,37 @@ The project was generated with [Angular CLI](https://github.com/angular/angular-
 
 ## Contributing to the Project
 
-Before you start writing code for the project, please read the *Additional Documentation* section of this documentation. Each of the *Additional Documentation* pages details an important aspect about the app: the entire tech stack, the frontend's data flow, and more. Reading these pages will hopefully give you a better sense of how to navigate our app and make changes accordingly.
+Before you start writing code for the project, please read the *Important* section of this documentation. Each of the *Important* pages details an important aspect about the app: the entire tech stack, the frontend's data flow, and more. Reading these pages will hopefully give you a better sense of how to navigate our app and make changes accordingly.
+
+Additionally, make sure to read up on the section of the EMR you plan to make changes on. For example, if you are looking to change the Nursing Assessment, read the documentation on the Assessment classes (e.g. Genitourinary, Gastrointestinal, etc.) and how they are used to send data to Firestore. The documentation for the classes and functions involved may have important tips on how to use them.
 
 The following section describes how to use the Angular CLI to build, serve, and test the app.
+
+## Environment Set-Up
+
+Before you get started, make sure you have the following installed:
+  - [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+  - [Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-node-js-and-npm)
+  - [Angular CLI](https://angular.io/cli)
+
+1. Clone the application repo to your local machine:
+
+```
+git clone https://github.com/CS396-398-EMR/calvin-emr.git
+```
+
+2. Install all npm packages:
+
+```
+npm install
+```
+
+3. Serve the application:
+
+```
+ng serve
+```
+
 
 ## The Angular CLI
 
