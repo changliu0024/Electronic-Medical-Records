@@ -19,19 +19,29 @@ Before you get started, make sure you have the following installed:
   - [Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-node-js-and-npm)
   - [Angular CLI](https://angular.io/cli)
 
+**Notes**: 
+  - It is strongly recommended to install [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) to manage different versions of Node.js and npm. As of the time of writing, we use Node v14.19.1 (npm v6.14.16).
+  - When installing the Angular CLI, you may need to use `sudo npm install -g @angular/cli`.
+
 1. Clone the application repo to your local machine:
 
 ```
 git clone https://github.com/CS396-398-EMR/calvin-emr.git
 ```
 
-2. Install all npm packages:
+2. Enter into the `calvin-emr` directory:
+
+```
+cd calvin-emr
+```
+
+3. Install all npm packages:
 
 ```
 npm install
 ```
 
-3. Serve the application:
+4. Serve the application!
 
 ```
 ng serve
