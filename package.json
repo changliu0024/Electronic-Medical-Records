@@ -7,8 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "compodoc:build": "compodoc -p tsconfig.doc.json --includes doc-markdown -a doc-images",
-    "compodoc:build-and-serve": "compodoc -p tsconfig.doc.json --includes doc-markdown -a doc-images -s",
+    "compodoc:build": "compodoc -p tsconfig.doc.json --includes doc-markdown --includesName 'Important' -a doc-images -d docs",
+    "compodoc:build-and-serve": "compodoc -p tsconfig.doc.json --includes doc-markdown --includesName 'Important' -a doc-images -d docs -s",
     "compodoc:serve": "compodoc -s"
   },
   "private": true,
