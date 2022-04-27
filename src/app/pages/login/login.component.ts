@@ -56,22 +56,6 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  // TODO: combine login and guestLogin function to reduce number of methods
-  //        it can be done with adding optional parameter for login function
-  //        where it will accept string-literal value for guest id and password
-
-  /**
-   *  login as a guest account (Currently used for the debugging purpose)
-   */
-  guestLogin() {
-    // Use appropriate e-mail and password credential for the guest login
-    this.auth.login("admin@gmail.com", "111111")
-    .catch((error: any) => {
-      console.error(error)
-      this.invalidLogin = true;
-    })
-  }
-
   /**
    *  login using email and password value
    */

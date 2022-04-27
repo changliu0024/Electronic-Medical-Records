@@ -65,6 +65,10 @@ export class UserService {
     return this.currentUser.role;
   }
 
+  isCurrentUserAdmin() {
+    return this.currentUser.role.toLocaleLowerCase() == "admin";
+  }
+
   // Returns query snapshot of all "student" role user in the database
   async getAllUsers() {
     const db = getFirestore();

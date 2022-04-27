@@ -6,7 +6,6 @@
       <mat-label>Enter your Calvin email</mat-label>
       <input matInput placeholder="abc123@students.calvin.com" [formControl]="email"
         (keyup)="handleKeyUp($event)">
-      <!-- <mat-error *ngIf="email.invalid">{{getEmailErrorMessage()}}</mat-error> -->
     </mat-form-field>
 
     <!-- ask for password -->
@@ -15,7 +14,6 @@
       <mat-label>Enter your password</mat-label>
       <input matInput [type]="hide ? 'password' : 'text'" [formControl]="password"
         (keyup)="handleKeyUp($event)">
-      <!-- <mat-error *ngIf="password.invalid">{{getPasswordErrorMessage()}}</mat-error> -->
       <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
         [attr.aria-pressed]="hide">
         <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
@@ -26,9 +24,6 @@
 
     <!-- various buttons for logging in -->
     <button mat-raised-button color="primary" (click)="login()">Login</button>
-    <button mat-flat-button color="accent" (click)="guestLogin()">Login as Guest</button>
-    <!-- <button mat-stroked-button color="warn" (click)="login()" class="google">Login or Signup With Google</button> -->
-    <!-- <a routerLink="/registration" routerLinkActive="active" id="create-account-txt">No account? <strong>Create one here</strong></a> -->
     <a routerLink="/forgot-password" routerLinkActive="active" class="forgot-password-text"><strong>Forgot Password</strong></a>
   </mat-card>
 </div>

@@ -19,27 +19,11 @@
           class="logo"></a>
       <div id="nav-button-container" class="myNav">
         <a mat-button routerLink="/patients">Patients</a>
-        <a mat-button routerLink="/users">Users</a>
+        <a mat-button routerLink="/users" *ngIf="isAdmin">Users</a>
         <a mat-button routerLink="/about-us">About</a>
         <a mat-button routerLink="/login" (click)="logout()">Logout</a>
       </div>
     </mat-toolbar>
-
-    <!-- <mat-menu #mywork="matMenu">
-      <a mat-menu-item routerLink="/datasets" class="hov-but">My Datasets</a>
-      <a mat-menu-item routerLink="/models" class="hov-but">My Models</a>
-      <a mat-menu-item routerLink="/fits" class="hov-but">My Fits</a>
-    </mat-menu> -->
-
-    <!-- Menu if they're not logged in -->
-    <!-- <mat-menu #account="matMenu">
-    <a mat-menu-item routerLink="/login" class="hov-but" *ngIf="!loggedIn">Login</a>
-    <a mat-menu-item routerLink="/register" class="hov-but" *ngIf="!loggedIn">Register</a>
-    <a mat-menu-item routerLink="/account" class="hov-but" *ngIf="loggedIn && !isGuest">My Account</a>
-    <a mat-menu-item routerLink="/login" (click)="logOut()" class="hov-but" *ngIf="loggedIn">Log Out</a>
-    </mat-menu> -->
-
-    <!-- Add Content Here -->
     <router-outlet></router-outlet>
   </mat-sidenav-content>
 </mat-sidenav-container>

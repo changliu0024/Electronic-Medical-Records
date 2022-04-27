@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
+import { UserService } from '../services/user.service';
 
 @Component({
   selector: 'app-main-nav',
@@ -8,12 +9,17 @@ import { AuthService } from '../services/auth.service';
 })
 export class MainNavComponent implements OnInit {
 
-  constructor(private auth: AuthService) { }
+  constructor(private auth: AuthService,
+    private userService: UserService) { }
 
   ngOnInit(): void {
   }
 
   logout() {
     this.auth.logout();
+  }
+
+  get isAdmin() {
+    return this.userService.isCurrentUserAdmin();
   }
 }

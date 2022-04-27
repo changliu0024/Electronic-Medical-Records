@@ -46,8 +46,9 @@ import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { AuthService } from './services/auth.service';
 
 // Import canActivate guards
-import { AuthGuard } from "./auth/guard/auth.guard";
-import { LoginGuard } from './auth/guard/login.guard';
+import { AuthGuard } from './guard/auth.guard';
+import { LoginGuard } from './guard/login.guard';
+import { AdminGuard } from './guard/admin.guard';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -228,6 +229,7 @@ initializeApp(firebaseConfig);
     AuthService,
     AuthGuard,
     LoginGuard,
+    AdminGuard,
     PatientService,
     MedicationService,
     UserProfileComponent,

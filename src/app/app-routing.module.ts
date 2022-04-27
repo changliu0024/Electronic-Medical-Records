@@ -14,11 +14,12 @@ import { LoginComponent } from './pages/login/login.component';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 
 // Import canActivate guards
-import { LoginGuard } from './auth/guard/login.guard';
-import { AuthGuard } from './auth/guard/auth.guard';
+import { LoginGuard } from './guard/login.guard';
+import { AuthGuard } from './guard/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
+import { AdminGuard } from './guard/admin.guard';
 
 // TODO: remove flag
 // let devMode = false;
@@ -47,8 +48,8 @@ const appRoutes: Routes = [
   { path: 'patients', component: PatientListComponent, canActivate: [AuthGuard] },
   { path: 'users', component: StudentListComponent, canActivate: [AuthGuard]},
   { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
-  { path: 'create-patient', component: CreatePatientComponent },
-  { path: 'medications', component: MedicationListComponent},
+  { path: 'create-patient', component: CreatePatientComponent, canActivate: [AdminGuard] },
+  { path: 'medications', component: MedicationListComponent, canActivate: [AdminGuard]},
   { path: 'registration', component: UserRegistrationComponent},
   { path: 'profile', component: UserProfileComponent},
   { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
