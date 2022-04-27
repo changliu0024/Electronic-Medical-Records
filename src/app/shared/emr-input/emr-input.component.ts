@@ -28,6 +28,7 @@ export class EmrInputComponent implements OnInit {
   @Input() type: string = "";
 
   /** General Inputs */
+
   /**
    * Controls whether or not to display the "WNL" checkbox next to the input.
    */
@@ -54,9 +55,22 @@ export class EmrInputComponent implements OnInit {
   @Input() suffix?: string;
 
   /** Form control inputs */
-  @Input() control: FormControl = new FormControl();  // Form control to get value for
-  @Input() default: any;  // Value that should be entered when "Within Normal Limits" is checked
-  @Input() wnl: boolean = false;  // Boolean that is used to toggle whether input is within normal limits (WNL).
+
+  /**
+   * The FormControl to get/set the value for.
+   */
+  @Input() control: FormControl = new FormControl();
+
+  /**
+   * The value that should be automatically entered when the "Within Normal Limits" checkbox
+   * is checked.
+   */
+  @Input() default: any;
+
+  /**
+   * Used to toggle whether the form control is within normal limits or not.
+   */
+  @Input() wnl: boolean = false;
 
   /** Inputs for "number" type */
   

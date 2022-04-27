@@ -42,7 +42,8 @@ export class EmrCheckboxGroupComponent implements OnInit {
   @Input() default: any;
   
   /**
-   * Used to toggle whether the form control is within normal limits or not.
+   * Used to toggle whether the form group is within normal limits or not. If true,
+   * all of the FormControls within the FormGroup will be set to false.
    */
   @Input() wnl: boolean = false;
 
