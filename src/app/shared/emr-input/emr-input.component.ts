@@ -1,16 +1,18 @@
-/**
- * EMRInputComponent
- * 
- * Customizable input used throughout the app (but mostly for nursing assessments tab). 
- * Input can be rendered as a numerical input or select input. 
- * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox, 
- * which when checked, disables the input and fills it with a provided default value.
- */
-
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChange } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { FormOption } from 'src/app/type/form-option.type';
 
+/**
+ * Customizable input used throughout the app (but mostly for the Nursing Assessments tab). 
+ * Input can be rendered as a text, numerical, select, or date input. 
+ * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox, 
+ * which when checked, disables the input and fills it with a provided default value.
+ * 
+ * To see examples where this component is used, visit the any of the classes that extend the
+ * AssessmentForm class (e.g. Neurological, Gastrointestinal, Cardiovascular).
+ * 
+ * Note: WNL = "Within Normal Limits"
+ */
 @Component({
   selector: 'emr-input',
   templateUrl: './emr-input.component.html',
@@ -18,30 +20,83 @@ import { FormOption } from 'src/app/type/form-option.type';
 })
 export class EmrInputComponent implements OnInit {
 
-  // Type of input control to render
-  // Available options: "text", "number", "select", "date"
+  /**
+   * The type of HTML input to display.
+   * 
+   * Available options: "text", "number", "select", "date"
+   */
   @Input() type: string = "";
 
   /** General Inputs */
-  @Input() hasWNL: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
-  @Input() width?: string;  // Controls the width of the mat-form-field that is displayed
-  @Input() label: string = "";  // Label for user to read what input is for
-  @Input() hint?: string; // Hint that appears under the input box
-  @Input() suffix?: string; // text that appears at the end of the mat-input
+
+  /**
+   * Controls whether or not to display the "WNL" checkbox next to the input.
+   */
+  @Input() hasWNL: boolean = false;
+
+  /**
+   * Controls the width of the mat-form-field element that is displayed.
+   */
+  @Input() width?: string;
+
+  /**
+   * Label displayed next to the input element that describes what the input is for.
+   */
+  @Input() label: string = "";
+  
+  /**
+   * Hint that appears under the input box.
+   */
+  @Input() hint?: string;
+
+  /**
+   * Text that appears at the end of the mat-input.
+   */
+  @Input() suffix?: string;
 
   /** Form control inputs */
-  @Input() control: FormControl = new FormControl();  // Form control to get value for
-  @Input() default: any;  // Value that should be entered when "Within Normal Limits" is checked
-  @Input() wnl: boolean = false;  // Boolean that is used to toggle whether input is within normal limits (WNL).
+
+  /**
+   * The FormControl to get/set the value for.
+   */
+  @Input() control: FormControl = new FormControl();
+
+  /**
+   * The value that should be automatically entered when the "Within Normal Limits" checkbox
+   * is checked.
+   */
+  @Input() default: any;
+
+  /**
+   * Used to toggle whether the form control is within normal limits or not.
+   */
+  @Input() wnl: boolean = false;
 
   /** Inputs for "number" type */
+  
+  /**
+   * The minimum value that can be entered in the input.
+   * Only used with the "number" type.
+   */
   @Input() min?: number;
+
+  /**
+   * The maximum value that can be entered in the input.
+   * Only used with the "number" type.
+   */
   @Input() max?: number;
 
   /** Inputs for "select" type */
-  @Input() options: FormOption[] = [];  // Option list for "select" type
 
-  // Event emitter that emits when the "WNL" checkbox is changed
+  /**
+   * The options to display in the list the user can select from.
+   * Only used with the "select" type.
+   */
+  @Input() options: FormOption[] = [];
+
+  /**
+   * Emits when the "WNL" checkbox is changed.
+   */
   @Output() wnlChange = new EventEmitter<boolean>();
 
   constructor() { }
@@ -49,7 +104,11 @@ export class EmrInputComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  ngOnChanges(changes: SimpleChange): void {
+  /**
+   * Run when the "Set All WNL" checkbox has been set to true, so that
+   * the input's value can be set to the default value.
+   */
+  ngOnChanges(): void {
     if(this.hasWNL) {
       this.toggleWNL();
     }
@@ -57,10 +116,8 @@ export class EmrInputComponent implements OnInit {
 
 
   /**
-   * toggleWNL
-   * 
    * Toggles the wnl property. Enables/disables input and autofills/clears
-   * default value depending on value of WNL checkbox.
+   * the default value depending on the value of WNL checkbox.
    */
   toggleWNL() {
     if(this.wnl) {
@@ -71,6 +128,11 @@ export class EmrInputComponent implements OnInit {
     }
   }
 
+  /**
+   * Disables the FormControl and sets its value to be the default value.
+   * Emits the value of the wnl property for the parent to handle the
+   * "Set All WNL" checkbox display.
+   */
   toDefaultValue() {
     // use {onlySelf: true} to restrict validity checking to the current control,
     // rather than the entire form
@@ -79,6 +141,11 @@ export class EmrInputComponent implements OnInit {
     this.wnlChange.emit(this.wnl);
   }
 
+  /**
+   * Enables the FormControl and clears its value.
+   * Emits the value of the wnl property for the parent to handle the
+   * "Set All WNL" checkbox display.
+   */
   clearControl() {
     // Enable control and clear it of any value
     this.control?.enable({onlySelf: true});
@@ -86,6 +153,13 @@ export class EmrInputComponent implements OnInit {
     this.wnlChange.emit(this.wnl);
   }
 
+  /**
+   * Event handler that is called whenever the input has been changed,
+   * if the input is the "select" type. This is used to toggle the
+   * "WNL" checkbox whenever the default/WNL option has been selected.
+   * 
+   * @param event The value that the select input has been changed to.
+   */
   selectionChanged(event: any) {
     if(event.value == this.default) {
       this.wnl = !this.wnl;
