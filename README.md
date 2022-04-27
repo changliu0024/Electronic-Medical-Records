@@ -77,7 +77,7 @@ Verify that the version matches the one below.
 v14.19.1
 ```
 
-Node and npm is now ready for use in the EMR project!
+Node and npm are now ready for use in the EMR project!
 
 ### Angular CLI
 
