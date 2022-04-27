@@ -12,6 +12,10 @@
       "file": "cloud-functions.md"
   },
   {
+      "title": "Angular CLI",
+      "file": "angular-cli.md"
+  },
+  {
       "title": "Deployment",
       "file": "deployment.md"
   },
