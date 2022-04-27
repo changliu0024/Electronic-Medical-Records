@@ -2,6 +2,18 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/type/form-option.type';
 
+/**
+ * Component to help manage multi-select form inputs. It generates a list
+ * of checkboxes, with each checkbox associated with an option and a FormControl
+ * that takes a boolean value. The component is compatible with "Set All WNL" checkboxes,
+ * meaning that if the checkbox group is specified to have a "WNL" option, it will 
+ * enable/disable the other checkboxes if the "WNL option is checked."
+ * 
+ * To see examples where this component is used, visit some of the classes that extend the
+ * AssessmentForm class (e.g. Neurological, Genitourinary, Musculoskeletal).
+ * 
+ * Note: WNL = "Within Normal Limits"
+ */
 @Component({
   selector: 'emr-checkbox-group',
   templateUrl: './emr-checkbox-group.component.html',
@@ -9,26 +21,57 @@ import { FormOption } from 'src/app/type/form-option.type';
 })
 export class EmrCheckboxGroupComponent implements OnInit {
 
-  /** General Inputs */
-  @Input() hasWNL: boolean = false;  // Boolean to control whether or not to display "WNL" checkbox
-  @Input() label: string = "";  // Label for user to read what input is for
+  // General Inputs
 
-  /** Form control inputs */
-  @Input() default: any;  // Value that should be entered when "Within Normal Limits" is checked
-  @Input() wnl: boolean = false;  // Boolean that is used to toggle whether input is within normal limits (WNL).
+  /**
+   * Controls whether or not to display the "WNL" checkbox.
+   */
+  @Input() hasWNL: boolean = false;
 
-  /** Form group inputs (to handle multiple checkboxes) */
+  /**
+   * Label that describes to the user what the input is for.
+   */
+  @Input() label: string = "";
+
+  // Form control inputs
+
+  /**
+   * The value that should automatically fill the form input when "Within Normal Limits" (WNL)
+   * is checked.
+   */
+  @Input() default: any;
+  
+  /**
+   * Used to toggle whether the form control is within normal limits or not.
+   */
+  @Input() wnl: boolean = false;
+
+  /**
+   * The FormGroup to render as checkboxes. To use this properly, the FormGroup should
+   * contain one or more FormControls, each initialized to a boolean value (true or false).
+   */
   @Input() group: FormGroup = new FormGroup({});
+
+  /**
+   * The label to display next to the checkbox representing the default option.
+   */
   @Input() wnlLabel: string = ""; // label for the default option
 
-  /** The options that will be displayed */
+  /**
+   * The options that will be displayed next to the checkboxes.
+   */
   @Input() options: FormOption[] = [];
 
-  // Event emitter that emits when the "WNL" checkbox is changed
+  /**
+   * Emits when the "WNL" checkbox is changed.
+   */
   @Output() wnlChange = new EventEmitter<boolean>();
 
   constructor() { }
 
+  /**
+   * Sets the components wnl property to true if the "wnl" checkbox defaults to being checked.
+   */
   ngOnInit(): void {
     if(this.default == "true") {
       this.wnl = true;
@@ -38,15 +81,18 @@ export class EmrCheckboxGroupComponent implements OnInit {
     }
   }
 
+  /**
+   * Tells the FormControl to change based on whether the WNL property is set
+   * or not. This runs each time the "Set All WNL" box is checked, and re-configures
+   * the component according to the value of the wnl property.
+   */
   ngOnChanges(): void {
     this.toggleWNL();
   }
 
   /**
-   * toggleWNL
-   * 
    * Toggles the wnl property. Enables/disables input and autofills/clears
-   * default value depending on value of WNL checkbox.
+   * the default value depending on the value of the WNL checkbox.
    */
   toggleWNL() {
     if(this.wnl) {
