@@ -16,6 +16,8 @@ import {
   browserLocalPersistence
 } from 'firebase/auth'
 import { UserService } from './user.service';
+import { changePasswordPath, loginPath, patientsPath, usersCollectionName } from '../global';
+import { ReplaySubject } from 'rxjs';
 
 
 @Injectable({
@@ -26,17 +28,23 @@ import { UserService } from './user.service';
 
 export class AuthService {
 
-  // ------ modified code below from https://angular.io/guide/router-tutorial-toh#milestone-5-route-guards -------
-  isLoggedIn: boolean;
-
-  // store the URL so we can redirect after logging in
-  redirectUrl: string | null = null;
+  private _loggedIn = new ReplaySubject<boolean>(1);
+  loggedIn$ = this._loggedIn.asObservable();
 
   constructor(private router: Router, private db: AngularFirestore, private userService: UserService) { 
-    this.isLoggedIn = false;
+    const auth = getAuth();
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log("User is logged in.")
+        this.emitLoggedIn();
+      } else {
+        console.log("User is not logged in.")
+        this.emitLoggedOut();
+
+      }
+    });
   }
 
-  // TODO: modify login() so it's dynamic with Firebase, etc.
   login(email: string, password: string) {
     const auth = getAuth();
 
@@ -50,16 +58,16 @@ export class AuthService {
     //   })
 
     result.then((value: UserCredential) => {
-      this.isLoggedIn = true;
+      this.emitLoggedIn();
       this.userService.setUser(value.user.uid);
 
       // If this is user's first sign-in, route to change-password component.
       // Otherwise, route to their patient list.
       if(auth.currentUser?.metadata.lastSignInTime) {
-        this.router.navigateByUrl('/patients');
+        this.router.navigateByUrl(patientsPath);
       }
       else {
-        this.router.navigateByUrl('/change-password')
+        this.router.navigateByUrl(changePasswordPath)
       }
     })
     .catch(err => {
@@ -69,31 +77,14 @@ export class AuthService {
     return result;
   }
 
-  getUser(): any {
-    const auth = getAuth();
-
-    // Retrieve user's uid to use it for creating user document
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        this.isLoggedIn = true;
-        return this.db
-        .collection("users")
-        .doc(user.uid)
-        .get();
-      } else {
-        console.log("User not logged in!")
-        return null;
-      }
-    });
-  }
-
   logout(): void {
     const auth = getAuth();
     const result = signOut(auth);
 
     result.then(() => {
-      this.isLoggedIn = false;
-      this.router.navigate(['/']);
+      this.emitLoggedOut();
+      this.router.navigateByUrl(loginPath);
+      console.log("navigate to login")
     });
   }
 
@@ -112,57 +103,11 @@ export class AuthService {
       });
   }
 
+  emitLoggedIn() {
+    this._loggedIn.next(true);
+  }
 
-  // ------ code below from tutorial in Teams, Resources Channel -------------
-  // userData: any;
-
-  // constructor(
-  //   public afAuth: AngularFireAuth,
-  //   public router: Router,
-  //   public ngZone: NgZone // NgZone service to remove outside scope warning
-  // ) {
-  //   // set logged-in user in localStorage else null
-  //   this.afAuth.authState.subscribe(user => {
-  //     if (user) {
-  //       this.userData = user;
-  //       localStorage.setItem('user', JSON.stringify(this.userData));
-  //       JSON.parse(localStorage.getItem('user') || '{}');
-  //     } else {
-  //       localStorage.setItem('user', '');
-  //       JSON.parse(localStorage.getItem('user') || '{}');
-  //     }
-  //   })
-  // }
-
-  // Returns true when user is looged in and email is verified
-  // get isLoggedIn(): boolean {
-  //   const user = JSON.parse(localStorage.getItem('user') || '{}');
-  //   return (user !== null) ? true : false;
-  // }
-
-  // Sign in with Google
-  // GoogleAuth() {
-  //   return this.AuthLogin(new GoogleAuthProvider());
-  // }
-
-  // Auth logic to run auth providers
-  // AuthLogin(provider: any) {
-  //   return this.afAuth.signInWithPopup(provider)
-  //     .then((result) => {
-  //       this.ngZone.run(() => {
-  //         this.router.navigate(['user-profile']);
-  //       })
-  //     }).catch((error) => {
-  //       window.alert(error)
-  //     })
-  // }
-
-  // Sign out
-  // SignOut() {
-  //   return this.afAuth.signOut().then(() => {
-  //     localStorage.removeItem('user');
-  //     this.router.navigate(['sign-in']);
-  //   })
-  // }
-
+  emitLoggedOut() {
+    this._loggedIn.next(false);
+  }
 }

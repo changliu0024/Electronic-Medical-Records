@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
+import { patientsPath } from '../global';
 import { UserService } from '../services/user.service';
 
 @Injectable({
@@ -25,6 +26,6 @@ export class AdminGuard implements CanActivate {
     }
 
     // Redirect to the Patient Dashboard page
-    return this.router.parseUrl('/patients');
+    return this.router.parseUrl(patientsPath);
   }
 }

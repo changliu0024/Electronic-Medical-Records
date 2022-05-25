@@ -2,6 +2,7 @@ import { Component, OnInit, SimpleChange } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { getAuth, updatePassword } from 'firebase/auth';
+import { patientsPath } from 'src/app/global';
 
 @Component({
   selector: 'app-change-password',
@@ -48,7 +49,7 @@ export class ChangePasswordComponent implements OnInit {
         // Update user's password with new password information
         updatePassword(user, this.password.value).then(() => {
           // Update successful
-          this.router.navigateByUrl('/patients');
+          this.router.navigateByUrl(patientsPath);
         }).catch((error) => {
           error = error.message;
         });

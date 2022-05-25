@@ -1,0 +1,11 @@
+<div class="wrapper">
+  <mat-card class="side-menu">
+    <a mat-button class="settings-btn" [routerLink]="profilePath"><mat-icon>person</mat-icon> My Profile</a>
+    <a mat-button class="settings-btn" [routerLink]="generalPath"><mat-icon>settings</mat-icon> General</a>
+    <hr class="divider">
+    <a mat-button class="settings-btn" [routerLink]="helpPath"><mat-icon>help</mat-icon> Help</a>
+  </mat-card>
+  <mat-card class="main-content">
+    <router-outlet></router-outlet>
+  </mat-card>
+</div> 

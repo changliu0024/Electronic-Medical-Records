@@ -29,7 +29,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { LoginComponent } from './pages/login/login.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
@@ -108,6 +107,10 @@ import { AssessmentInfoComponent } from './component/assessments-history-tab/ass
 import { NeurologicalFormComponent } from './component/assessments-tab/neurological-form/neurological-form.component';
 import { CardiovascularInfoComponent } from './component/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
 import { NeurologicalInfoComponent } from './component/assessments-history-tab/neurological-info/neurological-info.component';
+import { SettingsComponent } from './pages/settings/settings.component';
+import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
+import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
+import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -174,7 +177,6 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     MarTabComponent,
     OrderFormComponent,
-    UserProfileComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
@@ -224,6 +226,10 @@ initializeApp(firebaseConfig);
     NeurologicalFormComponent,
     CardiovascularInfoComponent,
     NeurologicalInfoComponent,
+    SettingsComponent,
+    SettingsProfileComponent,
+    SettingsGeneralComponent,
+    SettingsHelpComponent,
   ],
   providers: [
     AuthService,
@@ -232,7 +238,6 @@ initializeApp(firebaseConfig);
     AdminGuard,
     PatientService,
     MedicationService,
-    UserProfileComponent,
   ],
   bootstrap: [AppComponent]
 })

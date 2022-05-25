@@ -74,7 +74,7 @@ export class PatientHistoryFormComponent extends TabComponent implements OnInit 
       console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
       alert("Your history and physical form has been uploaded!");
       // Try to add data; if data is not valid, add to errors array
-      this.isLoading = false;
+      this.stopLoading();
     } else {
       alert("MRN in the uploaded file does not match the current patient!")
     }

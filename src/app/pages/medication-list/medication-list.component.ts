@@ -110,7 +110,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
       this.ids = this.medications.map(med => med.id);
 
-      this.isLoading = false;
+      this.stopLoading();
     })
   }
 
@@ -295,7 +295,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       }
     })
 
-    this.isLoading = false;
+    this.stopLoading();
 
     // Display errors, if any
     if (this.importErrors.length > 0) {
@@ -322,7 +322,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         this.medications.forEach((med) => {
           this.medService.deleteMedication(med.id);
         })
-        this.isLoading = false;
+        this.stopLoading();
       }
     })
   }

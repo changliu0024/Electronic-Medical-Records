@@ -24,6 +24,7 @@ import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { getAuth } from 'firebase/auth';
 import { User } from 'src/app/type/user.type';
+import { patientsCollectionName } from 'src/app/global';
 
 
 @Component({
@@ -88,7 +89,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     // }
     // else {
       this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
-      this.collection = col ? col : "patients"
+      this.collection = col ? col : patientsCollectionName
       this.getCurrentPatient(this.patientId, this.collection);
     // }
   }

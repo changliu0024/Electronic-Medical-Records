@@ -17,9 +17,7 @@ export class LoginComponent implements OnInit {
   
   constructor(private auth: AuthService) { }
 
-  ngOnInit(): void { 
-    this.auth.getUser()
-  }
+  ngOnInit(): void { }
 
   /**
    *  returns appropriate error message for the e-mail form

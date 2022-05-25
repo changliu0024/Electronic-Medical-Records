@@ -4,6 +4,7 @@ import { getFirestore, collection, query, where, getDocs, doc } from '@angular/f
 import { Patient } from '../type/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import { arrayUnion, deleteDoc } from 'firebase/firestore';
+import { patientsCollectionName, studentPatientsCollectionName } from '../global';
 
 @Injectable({
   providedIn: 'root'
@@ -54,7 +55,7 @@ export class PatientService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection('patients')
+    this.db.collection(patientsCollectionName)
       .doc(patient.getId())
       .set(obj)
       .then(fn)
@@ -69,7 +70,7 @@ export class PatientService {
    * @param id  Patient unique document id value 
    */
   async deletePatient(id: string) {
-    this.db.collection('patients')
+    this.db.collection(patientsCollectionName)
       .doc(id)
       .delete()
       .catch((err) => {
@@ -88,7 +89,7 @@ export class PatientService {
 
     // Use "add" method to create unique ID as 
     // patient ID cannot be used for the document ID
-    this.db.collection('studentPatients').add(obj)
+    this.db.collection(studentPatientsCollectionName).add(obj)
     .then(res => {
         console.log(res);
     })
@@ -163,7 +164,7 @@ export class PatientService {
 
     // query(collectionReference, condition)
     // Goes through studentpatients collection and find a patient assigned to a specific user
-    const q = query(collection(db, "studentPatients"), where("studentId", "==", id));
+    const q = query(collection(db, studentPatientsCollectionName), where("studentId", "==", id));
 
     const querySnapshot = await getDocs(q);
 

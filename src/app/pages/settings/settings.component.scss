@@ -1,0 +1,30 @@
+.wrapper {
+  padding-top: 65px;
+  display: flex;
+  flex-direction: row;
+  width: auto;
+  // justify-content: row;
+  align-items: center;
+}
+
+.side-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #3f51b5;
+  color: white;
+  height: 90%;
+  margin: 0.5rem;
+}
+
+.divider {
+  color: white;
+  width: 100%;
+}
+
+.main-content {
+  flex: 6;
+  background-color: #eee;
+  height: 90%;
+  margin: 0.5rem;
+} 

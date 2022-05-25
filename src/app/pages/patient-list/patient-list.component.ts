@@ -53,21 +53,14 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   ngOnInit(): void {
     super.ngOnInit();
+
+    // Get the new user each time a user logs in
     onAuthStateChanged(getAuth(), (user) => {
       // User login
       if (user) {
         this.getCurrentUser(user.uid)
       }
-
-      // Guest login
-      else {
-        this.getCurrentUser("lNKFBDVYH5ZToKW93hviSiNFkOt2")   // TODO: remove id
-      }
     })
-  }
-
-  onActionClick(event: any) {
-    console.log(event)
   }
 
   /**
@@ -83,7 +76,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
       this.router.navigate(['/patient', "patients", patientId]);
     }
     else {
-      console.error("Error in navigating to patient: event is not category 'Navigate")
+      console.error("Error in navigating to patient: event is not category 'Navigate'")
     }
   }
 
@@ -120,7 +113,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
       this.getPatients();
     }
     else {
-      this.isLoading = false;
+      this.stopLoading();
     }
   }
 
@@ -189,7 +182,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
     alert("Your history and physical form has been uploaded!");
     // Try to add data; if data is not valid, add to errors array
-    this.isLoading = false;
+    this.stopLoading();
 
     // Display errors, if any
     if (this.importErrors.length > 0) {

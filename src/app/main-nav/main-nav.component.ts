@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+import { homePath, loginPath, usersPath, patientsPath, aboutUsPath, settingsPath } from '../global';
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
 
@@ -9,14 +11,26 @@ import { UserService } from '../services/user.service';
 })
 export class MainNavComponent implements OnInit {
 
-  constructor(private auth: AuthService,
-    private userService: UserService) { }
+  // Local constants
+  homePath = homePath;
+  loginPath = loginPath;
+  usersPath = usersPath;
+  patientsPath = patientsPath;
+  aboutUsPath = aboutUsPath;
+  profilePath = settingsPath;
+
+  loggedIn: Observable<boolean>;
+
+  constructor(private authService: AuthService,
+    private userService: UserService) { 
+    this.loggedIn = authService.loggedIn$;
+  }
 
   ngOnInit(): void {
   }
 
   logout() {
-    this.auth.logout();
+    this.authService.logout();
   }
 
   get isAdmin() {

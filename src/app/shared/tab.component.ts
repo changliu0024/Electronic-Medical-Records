@@ -39,7 +39,7 @@ export class TabComponent implements OnInit {
   }
 
   stopLoading(): void {
-    this.isLoading = false;
+    this.stopLoading();
   }
 
   /**
