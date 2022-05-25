@@ -36,6 +36,7 @@ export class AuthService {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         console.log("User is logged in.")
+        this.userService.setUser(user.uid);
         this.emitLoggedIn();
       } else {
         console.log("User is not logged in.")
@@ -50,12 +51,6 @@ export class AuthService {
 
     // Don't use this??
     const result = signInWithEmailAndPassword(auth, email, password);
-
-    // // Set firebase to remember auth until browser close
-    // setPersistence(auth, browserLocalPersistence)
-    //   .then(() => {
-    //     return result;
-    //   })
 
     result.then((value: UserCredential) => {
       this.emitLoggedIn();

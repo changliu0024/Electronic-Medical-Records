@@ -1,3 +1,5 @@
+import { adminRole, calvinEmail, calvinStudentEmail, studentRole } from "../global";
+
 /**
  * Represents a user for the application.
  */
@@ -41,7 +43,7 @@ export class User {
     this.email = email ? email : "";
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
-    this.role = role ? role : "student";      // user objects default to "student" role
+    this.role = role ? role : studentRole;      // user objects default to "student" role
     this.patientIds = [];
   }
 
@@ -75,6 +77,13 @@ export class User {
    * @returns Whether the user's email is a Calvin University email or not.
    */
   get hasValidEmail() {
-    return this.email.match("@calvin.edu") || this.email.match("@students.calvin.edu");
+    return this.email.match(calvinEmail) || this.email.match(calvinStudentEmail);
+  }
+
+  /**
+   * Returns whether user is an admin or not.
+   */
+  get isAdmin() {
+    return this.role.toLocaleLowerCase() == adminRole;
   }
 }

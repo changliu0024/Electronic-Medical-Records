@@ -8,6 +8,7 @@ import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 
 @Injectable({
@@ -17,13 +18,19 @@ export class UserService {
 
   currentUser: User = new User();
 
-  constructor(private db: AngularFirestore) { }
+  private _currentUser = new BehaviorSubject<User>(this.currentUser);
+  currentUser$ = this._currentUser.asObservable();
+
+  constructor(private db: AngularFirestore) { 
+
+  }
 
   setUser(id: string) {
     this.db.collection(usersCollectionName).doc(id).snapshotChanges().subscribe(
       (action) => {
         let obj = { id: action.payload.id, ...action.payload.data() as object };
         Object.assign(this.currentUser, obj)
+        this.emitUser();
       },
       (err) => {
         console.error("Error loading user", id, ":", err);
@@ -96,5 +103,9 @@ export class UserService {
     createUser({
       user: user,
     })
+  }
+
+  emitUser() {
+    this._currentUser.next(this.currentUser);
   }
 }
