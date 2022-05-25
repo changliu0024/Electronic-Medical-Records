@@ -71,36 +71,4 @@
         </mat-card>
 
   </div>
-  <!-- <mat-grid-list cols="3" rowHeight="500px">
-    <ng-container *ngFor="let dev of developers">
-      <mat-grid-tile>
-        <mat-card>
-          <img class="profile-picture" [src]="dev.imageURL">
-          <mat-card-header>
-            <mat-card-title>
-              {{dev.firstName}} {{dev.lastName}}
-            </mat-card-title>
-            <mat-card-subtitle>
-              {{dev.degreeFirst}} in {{dev.majorFirst}}
-              <div *ngIf="dev.degreeSecond!=''">{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
-              <div *ngIf="dev.minors != ''">
-                <div *ngIf="dev.minors.split(' ').length == 1">
-                  with a minor in {{dev.minors}}
-                </div>
-                <div *ngIf="dev.minors.split(' ').length > 2">
-                  with minors in {{dev.minors}}
-                </div>
-              </div>
-            </mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            <b>Hobbies:</b> {{dev.hobby}}
-          </mat-card-content>
-          <div class="li-button" >
-            <a [href]="dev.linkedIn" mat-flat-button color="primary">Add Me on LinkedIn</a>
-          </div>
-        </mat-card>
-      </mat-grid-tile>
-    </ng-container>
-  </mat-grid-list> -->
 </html>

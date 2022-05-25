@@ -3,6 +3,7 @@ import { AboutService } from 'src/app/services/about.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { DeveloperProfile } from 'src/app/type/dev-profile.type';
 import { getStorage, ref, getDownloadURL } from "firebase/storage";
+import { aboutUsPicturesPath } from 'src/app/global';
 
 @Component({
   selector: 'app-about-us',
@@ -22,9 +23,8 @@ export class AboutUsComponent implements OnInit {
   }
 
   /**
-   * getDevelopers
    *
-   *  Gets all objects from the "developers" collection in Firestore and converts
+   * Gets all objects from the "developers" collection in Firestore and converts
    * them into DeveloperProfile objects.
    */
   getDevelopers(): void {
@@ -36,7 +36,7 @@ export class AboutUsComponent implements OnInit {
         // Get profile picture
         const storage = getStorage();
         // Retrieve url from the specified path
-        getDownloadURL(ref(storage, `about-us-pictures/${dev.imageName}`))
+        getDownloadURL(ref(storage, `${aboutUsPicturesPath}/${dev.imageName}`))
           // If file exists set imageURL to returned url
           .then((url) => {
             dev.imageURL = url;

@@ -31,3 +31,8 @@
  export const usersCollectionName: string = 'users';
  export const medicationsCollectionName: string = 'medications';
  export const developersCollectionName: string = 'developers';
+
+ /**
+  * Firebase Storage constants
+  */
+ export const aboutUsPicturesPath: string = 'about-us-pictures'
