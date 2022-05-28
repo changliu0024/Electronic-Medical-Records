@@ -1,0 +1,14 @@
+<h1 mat-dialog-title>Verify Identity</h1>
+<div mat-dialog-content>
+  <p class="content-text">Please enter your current password to verify that it is truly you:</p>
+  <app-password-input [label]="label" [control]="password" (keyup)="handleKeyUp($event)">
+  </app-password-input>
+
+  <div>
+    <span *ngIf="hasError" class="error-msg">{{error}}</span>
+  </div>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button (click)="onVerify()">Verify</button>
+</div>

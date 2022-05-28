@@ -10,15 +10,8 @@
 
     <!-- ask for password -->
     <p class="title-text"><strong>Password</strong></p>
-    <mat-form-field appearance="fill">
-      <mat-label>Enter your password</mat-label>
-      <input matInput [type]="hide ? 'password' : 'text'" [formControl]="password"
-        (keyup)="handleKeyUp($event)">
-      <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
-        [attr.aria-pressed]="hide">
-        <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
-      </button>
-    </mat-form-field>
+    <app-password-input [label]="passwordLabel" [control]="password" (keyup)="handleKeyUp($event)">
+    </app-password-input>
 
     <p *ngIf="invalidLogin" class="error-msg">Invalid email or password!</p>
 

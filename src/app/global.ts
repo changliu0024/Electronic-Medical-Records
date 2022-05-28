@@ -41,3 +41,28 @@ export const aboutUsPicturesPath: string = 'about-us-pictures'
  */
 export const calvinEmail: string = '@calvin.edu';
 export const calvinStudentEmail: string = '@students.calvin.edu';
+
+/**
+ * Email error message constants
+ */
+export const noEmailError: string = 'You must enter an email.';
+export const invalidEmailError: string = 'Not a valid email.';
+
+/**
+ * Password hint text constants
+ */
+export const passwordLengthHint: string = 'Password must be between 6 and 32 characters in length.';
+
+/**
+ * Password error message constants
+ */
+export const invalidPasswordError: string = 'Password is incorrect.';
+export const noPasswordError: string = 'You must enter a password';
+export const passwordInvalidLengthError: string = 'Password must be between 6 and 32 characters in length!';
+export const passwordMatchError: string = 'Passwords do not match!';
+export const passwordMiscError: string = 'Something went wrong - try again.';
+
+/**
+ * Keyboard key constants
+ */
+export const returnKeyCode = 13;  // 13 stands for the return key

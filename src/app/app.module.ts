@@ -110,6 +110,8 @@ import { SettingsComponent } from './pages/settings/settings.component';
 import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
 import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
 import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
+import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
+import { PasswordInputComponent } from './shared/password-input/password-input.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -228,6 +230,8 @@ initializeApp(firebaseConfig);
     SettingsProfileComponent,
     SettingsGeneralComponent,
     SettingsHelpComponent,
+    LoginDialogComponent,
+    PasswordInputComponent,
   ],
   providers: [
     AuthService,

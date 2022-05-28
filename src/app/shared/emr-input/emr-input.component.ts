@@ -114,7 +114,6 @@ export class EmrInputComponent implements OnInit {
     }
   }
 
-
   /**
    * Toggles the wnl property. Enables/disables input and autofills/clears
    * the default value depending on the value of WNL checkbox.

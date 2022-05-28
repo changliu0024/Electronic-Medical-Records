@@ -47,12 +47,12 @@ export class AuthService {
         // Otherwise, route to their patient list.
         // TODO: this currently doesn't work because the user's lastSignInTime is
         //  filled out once the user signs in
-        if(auth.currentUser?.metadata.lastSignInTime) {
-          this.router.navigateByUrl(patientsPath);
-        }
-        else {
-          this.router.navigateByUrl(changePasswordPath)
-        }
+        // if(auth.currentUser?.metadata.lastSignInTime) {
+        //   this.router.navigateByUrl(patientsPath);
+        // }
+        // else {
+        //   this.router.navigateByUrl(changePasswordPath)
+        // }
       } else {
         console.log("User is not logged in.")
         this.userService.unsetUser();
