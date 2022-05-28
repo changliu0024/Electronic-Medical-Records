@@ -40,12 +40,13 @@ export class AuthService {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         console.log("User is logged in.")
-
         this.userService.setUser(user.uid);
         this.emitLoggedIn();
 
         // If this is user's first sign-in, route to change-password component.
         // Otherwise, route to their patient list.
+        // TODO: this currently doesn't work because the user's lastSignInTime is
+        //  filled out once the user signs in
         if(auth.currentUser?.metadata.lastSignInTime) {
           this.router.navigateByUrl(patientsPath);
         }
@@ -70,10 +71,7 @@ export class AuthService {
   async login(email: string, password: string): Promise<void | UserCredential> {
     const auth = getAuth();
 
-    return signInWithEmailAndPassword(auth, email, password)
-      .catch(err => {
-        console.log('Error when trying to log in:', err.message);
-      });
+    return signInWithEmailAndPassword(auth, email, password);
   }
 
   /**

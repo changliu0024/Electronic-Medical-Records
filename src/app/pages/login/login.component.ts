@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { forgotPasswordPath } from 'src/app/global';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
@@ -9,15 +11,54 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class LoginComponent implements OnInit {
 
+  /**
+   * Local constant to specify the path to the ForgotPassword page.
+   */
+  forgotPasswordPath = '/' + forgotPasswordPath;
+
+  /**
+   * FormControl for email input.
+   */
   email = new FormControl('', [Validators.required, Validators.email]);
+
+  /**
+   * FormControl for password input.
+   */
   password = new FormControl('', [Validators.required]);
+
+  emailSub: Subscription;
+  passwordSub: Subscription;
+
+  /**
+   * Flag to indicate whether to hide password text.
+   */
   hide = true;
 
+  /**
+   * Flag to indicate whether to display error message on screen.
+   */
   invalidLogin = false;
   
-  constructor(private auth: AuthService) { }
+  /**
+   * Subscribe to changes on each FormControl to clear error messages
+   * when typing after a failed login attempt.
+   */
+  constructor(private auth: AuthService) { 
+    this.emailSub = this.email.valueChanges.subscribe(() => {
+      this.invalidLogin = false;
+    })
+    this.passwordSub = this.password.valueChanges.subscribe(() => {
+      this.invalidLogin = false;
+    })
+  }
 
-  ngOnInit(): void { }
+  ngOnInit(): void { 
+  }
+
+  ngOnDestroy(): void {
+    this.emailSub.unsubscribe();
+    this.passwordSub.unsubscribe();
+  }
 
   /**
    *  returns appropriate error message for the e-mail form
@@ -55,12 +96,13 @@ export class LoginComponent implements OnInit {
   }
 
   /**
-   *  login using email and password value
+   * Attempt to log in using the provided email and password.
+   * If the attempt fails, set the invalidLogin flag to true to show
+   * an error message.
    */
   login() {
     this.auth.login(this.email.value, this.password.value)
     .catch((error: any) => {
-      console.error(error)
       this.invalidLogin = true;
     })
   }

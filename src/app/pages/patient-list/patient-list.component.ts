@@ -79,6 +79,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
    */
   getPatients() {
     this.patients = [];
+    this.runLoadingCheck();
     this.currentUser.patientIds.forEach((id) => {
       this.patientService.getStaticPatient(id, patientsCollectionName).then((res: Patient | null) => {
         if(res != null) {
@@ -90,9 +91,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
         this.stopLoading();
       })
       .finally(() => {
-        if(this.patients.length == this.numPatients) {
-          this.stopLoading(); 
-        }
+        this.runLoadingCheck();
       })
     })
   }
@@ -111,6 +110,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
     else {
       console.error("Error in navigating to patient: event is not category 'Navigate'")
+    }
+  }
+
+  runLoadingCheck() {
+    if(this.patients.length >= this.numPatients) {
+      this.stopLoading(); 
     }
   }
 

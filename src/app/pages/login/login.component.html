@@ -24,6 +24,6 @@
 
     <!-- various buttons for logging in -->
     <button mat-raised-button color="primary" (click)="login()">Login</button>
-    <a routerLink="/forgot-password" routerLinkActive="active" class="forgot-password-text"><strong>Forgot Password</strong></a>
+    <a [routerLink]="forgotPasswordPath" routerLinkActive="active" class="forgot-password-text"><strong>Forgot Password</strong></a>
   </mat-card>
 </div>
