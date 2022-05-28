@@ -12,13 +12,13 @@ import { CreatePatientComponent } from './pages/create-patient/create-patient.co
 import { LoginComponent } from './pages/login/login.component';
 
 // Import canActivate guards
-import { LoginGuard } from './guard/login.guard';
-import { AuthGuard } from './guard/auth.guard';
+import { LoginGuard } from './guards/login.guard';
+import { AuthGuard } from './guards/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
-import { AdminGuard } from './guard/admin.guard';
-import { loginPath, forgotPasswordPath, changePasswordPath, patientsPath, usersPath, createPatientPath, medicationsPath, settingsPath, settingsGeneralPath, settingsHelpPath, aboutUsPath, pageNotFoundPath } from './global';
+import { AdminGuard } from './guards/admin.guard';
+import { loginPath, forgotPasswordPath, changePasswordPath, patientsPath, createPatientPath, medicationsPath, settingsPath, settingsGeneralPath, settingsHelpPath, aboutUsPath, pageNotFoundPath, studentsPath } from './global';
 import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
 import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
 import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
@@ -30,7 +30,7 @@ const appRoutes: Routes = [
 { path: forgotPasswordPath, component: ForgotPasswordComponent },
 { path: changePasswordPath, component: ChangePasswordComponent, canActivate: [AuthGuard] },
 { path: patientsPath, component: PatientListComponent, canActivate: [AuthGuard] },
-{ path: usersPath, component: StudentListComponent, canActivate: [AuthGuard]},
+{ path: studentsPath, component: StudentListComponent, canActivate: [AuthGuard]},
 { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
 { path: createPatientPath, component: CreatePatientComponent, canActivate: [AdminGuard] },
 { path: medicationsPath, component: MedicationListComponent, canActivate: [AdminGuard]},

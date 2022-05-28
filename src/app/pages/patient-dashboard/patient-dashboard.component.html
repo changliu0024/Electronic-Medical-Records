@@ -1,5 +1,5 @@
+<!-- Loading indicator -->
 <div *ngIf="isLoading" class="loading-wrapper">
-  <!-- Loading indicator -->
   <mat-progress-spinner [mode]="mode" [value]="value">
   </mat-progress-spinner>
 </div>
@@ -37,8 +37,6 @@
 
       <!-- Patient snapshot panel header -->
       <mat-card-header class="snapshot-header">
-        <!-- <div class="patient-headshot">
-        </div> -->
         <img class="patient-headshot" [src]="profilePicSrc" id="profile"/>
         <mat-card-title>{{ currentPatient.getLastFirstMiddleName() }}
         </mat-card-title>

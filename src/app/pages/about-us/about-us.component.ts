@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AboutService } from 'src/app/services/about.service';
 import { PageComponent } from 'src/app/shared/page.component';
-import { DeveloperProfile } from 'src/app/type/dev-profile.type';
+import { DeveloperProfile } from 'src/app/types/dev-profile.type';
 import { getStorage, ref, getDownloadURL } from "firebase/storage";
 import { aboutUsPicturesPath } from 'src/app/global';
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Gastrointestinal } from 'src/app/type/assessment.type';
+import { Gastrointestinal } from 'src/app/types/assessment.type';
 import { AssessmentInfoComponent } from '../assessment-info/assessment-info.component';
 
 @Component({

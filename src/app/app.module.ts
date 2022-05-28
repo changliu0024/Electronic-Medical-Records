@@ -45,9 +45,9 @@ import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { AuthService } from './services/auth.service';
 
 // Import canActivate guards
-import { AuthGuard } from './guard/auth.guard';
-import { LoginGuard } from './guard/login.guard';
-import { AdminGuard } from './guard/admin.guard';
+import { AuthGuard } from './guards/auth.guard';
+import { LoginGuard } from './guards/login.guard';
+import { AdminGuard } from './guards/admin.guard';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
@@ -73,7 +73,7 @@ import { RespiratoryFormComponent } from './component/assessments-tab/respirator
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
-import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
+import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
 // Drag and Drop
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';

@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { patientsPath } from '../global';
 import { UserService } from '../services/user.service';
-import { User } from '../type/user.type';
+import { User } from '../types/user.type';
 
 @Injectable({
   providedIn: 'root'

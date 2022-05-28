@@ -5,8 +5,8 @@ import { DxSchedulerModule, DxSchedulerComponent,
 import { Timestamp } from 'firebase/firestore';
 import { AdministerMedDialogComponent } from 'src/app/shared/administer-med-dialog/administer-med-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Order } from 'src/app/type/order.type';
-import { Update } from 'src/app/type/update.type';
+import { Order } from 'src/app/types/order.type';
+import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
 
@@ -42,7 +42,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   ngOnInit(): void {
     this.copyApts();
-
     this.stopLoading();
   }
 

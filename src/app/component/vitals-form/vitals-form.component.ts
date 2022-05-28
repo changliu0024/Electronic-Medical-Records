@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Timestamp } from 'firebase/firestore';
-import { Vital } from 'src/app/type/vitals.type';
+import { Vital } from 'src/app/types/vitals.type';
 
 @Component({
   selector: 'app-vitals-form',

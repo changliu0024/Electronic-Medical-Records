@@ -3,9 +3,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/shared/page.component';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { MedDialogComponent } from 'src/app/shared/med-dialog/med-dialog.component';
-import { Medication } from 'src/app/type/medication.type';
-import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
-import { TableColumn } from 'src/app/type/table-column.type';
+import { Medication } from 'src/app/types/medication.type';
+import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { TableColumn } from 'src/app/types/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 

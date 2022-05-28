@@ -18,6 +18,16 @@
             <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
             <button mat-stroked-button class="mrn-btn" type="button" color="primary" (click)="generateMRN()">Generate MRN</button>
           </div>
+
+          <!-- Errors for MRN -->
+          <span *ngIf="newPatientForm.controls['id'].invalid && (newPatientForm.controls['id'].dirty || newPatientForm.controls['id'].touched)">
+            <span *ngIf="newPatientForm.controls['id'].errors?.['required']" class="error-msg">
+              MRN is required.
+            </span>
+            <span *ngIf="newPatientForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
+              This MRN is already in use by another patient.
+            </span>
+          </span>
         </mat-card-content>
       </mat-card>
     </div>
@@ -26,9 +36,12 @@
         <mat-card-title>General Information</mat-card-title>
         <mat-card-content>
           <div class="form-container">
+            <emr-input type="date" label="Date of Birth" [control]="dobFormControl"></emr-input>
             <emr-input type="number" label="Age *" hint="Number from 0-130"
               [control]="ageFormControl" [min]="minMeasurement" [max]="maxAge"></emr-input>
             <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+          </div>
+          <div class="form-container">
             <emr-input type="number" label="Weight (kilograms) *" hint="Number from 0-300"
               [control]="weightFormControl" [min]="minMeasurement" [max]="maxWeight"></emr-input>
             <emr-input type="number" label="Height (feet) *" hint="Number from 0-10"

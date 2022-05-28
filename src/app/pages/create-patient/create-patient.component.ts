@@ -1,10 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { Form, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Patient } from 'src/app/type/patient.type';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Patient } from 'src/app/types/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
-import { FormOption } from 'src/app/type/form-option.type';
+import { FormOption } from 'src/app/types/form-option.type';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
+import { Timestamp } from 'firebase/firestore';
+import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
+import { Subscription } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 export interface MedicalConditionForm {
   name: string;
@@ -24,21 +28,46 @@ export interface InterdisciplinaryTeamForm {
 })
 export class CreatePatientComponent implements OnInit {
 
+  // Limits for certain inputs
+
+  /**
+   * The minimum number that can be input into any numerical FormControl.
+   */
   minMeasurement: number = 0;
+
+  /**
+   * The maximum age that can be input in the age FormControl.
+   */
   maxAge: number = 130;
+
+  /**
+   * The maximum number of kilograms that can be input in the weight FormControl.
+   */
   maxWeight: number = 300;
+
+  /**
+   * The maximum number of feet that can be input in the heightFeet FormControl.
+   */
   maxFeet: number = 10;
+
+  /**
+   * The maximum number of inches that can be input in the heightInches FormControl.
+   */
   maxInches: number = 11;
 
+  /**
+   * The form containing all controls.
+   */
   newPatientForm = this.fb.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     middleName: [''],
-    id: ['', Validators.required],
+    id: ['', Validators.required],  // also used for MRN
 
     // General info
     generalInfo: this.fb.group({
       codeStatus: ['', Validators.required],
+      dob: ['', [Validators.required]],
       age: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)]],
       sex: ['', Validators.required],
       weight: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
@@ -56,8 +85,25 @@ export class CreatePatientComponent implements OnInit {
     profilePicName: ['']
   });
 
+  /**
+   * The patient's profile picture.
+   */
   profilePic?: File;
 
+  /**
+   * All MRNs that are already in use in the "patients" collection in Firestore.
+   */
+  mrns: string[] = [];
+
+  /**
+   * Stores the subscription to the Observable that retrieves all patients in 
+   * the "patients" collection.
+   */
+  mrnsSub?: Subscription;
+
+  /**
+   * The options for the "Code Status" input.
+   */
   codeStatusOptions = [
     new FormOption("Full"),
     new FormOption("Limited"),
@@ -65,6 +111,9 @@ export class CreatePatientComponent implements OnInit {
     new FormOption("Comfort Care")
   ]
 
+  /**
+   * The options for the "Sex" input.
+   */
   sexOptions = [
     new FormOption("Female"),
     new FormOption("Male")
@@ -75,15 +124,30 @@ export class CreatePatientComponent implements OnInit {
               private patientService: PatientService,
               private userService: UserService) { }
 
+  /**
+   * Get all MRNs that are already in use by existing patients.
+   */
   ngOnInit(): void {
-    this.addFormGroup('team')
-    this.addFormGroup('problem')
-    this.addFormGroup('allergy');
+    // Push each existing patient MRN into the mrns list
+    this.mrnsSub = this.patientService.getAllMRNs().pipe(
+      map((actionArray) => {
+        actionArray.forEach((val) => {
+          this.mrns.push(val.payload.doc.id)
+        })
+      })
+    ).subscribe(() => {
+      // Add validator to MRN FormControl to ensure it is unique
+      this.newPatientForm.controls['id'].addValidators([uniqueEntryValidator(this.mrns)]);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.mrnsSub?.unsubscribe();
   }
 
   /**
-   *  Generate a random 6-digit number, where the first digit
-   * is never 0. Set the ID form control to this value.
+   * Generate a random 6-digit number, where the first digit
+   * is never 0. Set the ID FormControl to this value.
    */
   generateMRN() {
     let mrn = "" + Math.floor(1000000000 + Math.random() * 9000000000);
@@ -131,7 +195,7 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * @param index the index of the FormGroup to delete in the FormArray
+   * @param index The index of the FormGroup to delete in the FormArray.
    * 
    * Deletes the FormGroup at the specified index in the specified FormArray.
    */
@@ -156,7 +220,7 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * Show uploaded file as a small image
+   * Show uploaded file as a small image.
    * 
    * @param event 
    */
@@ -181,7 +245,7 @@ export class CreatePatientComponent implements OnInit {
   }
 
   /**
-   * Create patient using the patient form and stores height information as inch unit
+   * Create patient using the patient form and stores height information as inch unit.
    */
   createPatient(): void {
     // Format form as Patient object
@@ -196,7 +260,11 @@ export class CreatePatientComponent implements OnInit {
 
     // Assign form value to Patient object
     Object.assign(newPatient, formValue);
+
+    // Set specific fields
     newPatient.setHeight(heightInches);
+    newPatient.setDOB(this.getDOBTimestamp());
+    newPatient.setMRN(newPatient.id);
 
     // Add patient to user's patient list
     this.userService.addPatientId(newPatient.getId());
@@ -209,6 +277,15 @@ export class CreatePatientComponent implements OnInit {
       // Reset form
       this.newPatientForm.reset();
     })
+  }
+
+  /**
+   * 
+   * @returns The date of birth as a Timestamp object.
+   */
+  getDOBTimestamp() {
+    let date = new Date(this.dobFormControl.value);
+    return Timestamp.fromDate(date);
   }
 
   get firstNameFormControl(): FormControl {
@@ -233,6 +310,10 @@ export class CreatePatientComponent implements OnInit {
 
   get codeStatusFormControl(): FormControl {
     return this.newPatientForm.get('generalInfo.codeStatus') as FormControl;
+  }
+
+  get dobFormControl(): FormControl {
+    return this.newPatientForm.get('generalInfo.dob') as FormControl;
   }
 
   get ageFormControl(): FormControl {

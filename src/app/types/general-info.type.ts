@@ -3,12 +3,19 @@
  * This information is displayed in the patient snapshot on the "Patient Dashboard" page.
  */
 
+import { Timestamp } from "firebase/firestore";
+
 export class GeneralInfo {
   /**
    * The type of emergent treatment the patient would or would not receive if their heart or breathing were to stop.
    * Options: Full, Limited, DNR, Comfort Care.
    */
   codeStatus: string;
+
+  /**
+   * The patient's date of birth.
+   */
+  dob: Timestamp;
 
   /**
    * The patient's age.
@@ -37,6 +44,7 @@ export class GeneralInfo {
 
   constructor() {
     this.codeStatus = "";
+    this.dob = Timestamp.now();
     this.age = 0;
     this.sex = "";
     this.weight = 0;

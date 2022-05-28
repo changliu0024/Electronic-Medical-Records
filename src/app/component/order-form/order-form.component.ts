@@ -1,9 +1,9 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Order } from 'src/app/type/order.type';
+import { Order } from 'src/app/types/order.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
-import { Medication } from 'src/app/type/medication.type';
+import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';

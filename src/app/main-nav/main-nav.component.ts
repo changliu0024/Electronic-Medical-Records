@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
-import { homePath, loginPath, usersPath, patientsPath, aboutUsPath, settingsPath } from '../global';
+import { homePath, loginPath, patientsPath, aboutUsPath, settingsPath, studentsPath } from '../global';
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
 
@@ -14,7 +14,7 @@ export class MainNavComponent implements OnInit {
   // Local constants
   homePath = homePath;
   loginPath = loginPath;
-  usersPath = usersPath;
+  studentsPath = studentsPath;
   patientsPath = patientsPath;
   aboutUsPath = aboutUsPath;
   profilePath = settingsPath;

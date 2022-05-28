@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Psychosocial } from 'src/app/type/assessment.type';
+import { Psychosocial } from 'src/app/types/assessment.type';
 import { AssessmentInfoComponent } from '../assessment-info/assessment-info.component';
 
 @Component({

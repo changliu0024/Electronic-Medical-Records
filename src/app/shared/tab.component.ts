@@ -10,8 +10,8 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Timestamp } from 'firebase/firestore';
-import { TableAction } from '../type/table-action.enum';
-import { Update } from '../type/update.type';
+import { TableAction } from '../types/table-action.enum';
+import { Update } from '../types/update.type';
 
 @Component({
   selector: 'app-base',
@@ -38,8 +38,12 @@ export class TabComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  startLoading(): void {
+    this.isLoading = true;
+  }
+
   stopLoading(): void {
-    this.stopLoading();
+    this.isLoading = false;
   }
 
   /**

@@ -12,7 +12,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Assessment } from 'src/app/type/assessment.type';
+import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
 
 export interface FormControlData {

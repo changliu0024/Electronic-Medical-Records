@@ -4,7 +4,7 @@
     <mat-toolbar>Menu</mat-toolbar>
     <mat-nav-list>
       <a mat-list-item [routerLink]="loginPath" (click)="logout(); drawer.toggle()">Logout</a>
-      <a mat-list-item [routerLink]="usersPath" *ngIf="(loggedIn | async) && isAdmin" (click)="drawer.toggle()">Users</a>
+      <a mat-list-item [routerLink]="studentsPath" *ngIf="(loggedIn | async) && isAdmin" (click)="drawer.toggle()">Students</a>
       <a mat-list-item [routerLink]="patientsPath" *ngIf="loggedIn | async" (click)="drawer.toggle()">Patients</a>
       <a mat-list-item [routerLink]="aboutUsPath" (click)="drawer.toggle()">About</a>
     </mat-nav-list>
@@ -19,7 +19,7 @@
         class="logo"></a>
       <div id="nav-button-container" class="myNav">
         <a mat-button [routerLink]="patientsPath" *ngIf="loggedIn | async">Patients</a>
-        <a mat-button [routerLink]="usersPath" *ngIf="(loggedIn | async) && isAdmin">Users</a>
+        <a mat-button [routerLink]="studentsPath" *ngIf="(loggedIn | async) && isAdmin">Students</a>
         <a mat-button [routerLink]="aboutUsPath">About</a>
 
         <button mat-button *ngIf="loggedIn | async" [matMenuTriggerFor]="profileMenu"><mat-icon>person</mat-icon></button>

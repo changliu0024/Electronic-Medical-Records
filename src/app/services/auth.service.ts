@@ -1,4 +1,4 @@
-import { Injectable, NgZone } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
 // New angular and firebase require compat layer to follow old tutorials
@@ -6,33 +6,37 @@ import { AngularFirestore } from '@angular/fire/compat/firestore'
 import {
   getAuth,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  setPersistence,
-  browserSessionPersistence,
-  getAdditionalUserInfo,
   UserCredential,
-  browserLocalPersistence
 } from 'firebase/auth'
 import { UserService } from './user.service';
-import { changePasswordPath, loginPath, patientsPath, usersCollectionName } from '../global';
+import { changePasswordPath, loginPath, patientsPath } from '../global';
 import { ReplaySubject } from 'rxjs';
 
 
 @Injectable({
   providedIn: 'root'
 })
-
-// code ref: https://www.positronx.io/protect-angular-2-routes-with-canactivate-guard-for-firebase-users/
-
 export class AuthService {
 
+  /**
+   * ReplaySubject that emits a boolean value depending on whether
+   * the user is logged in or out.
+   */
   private _loggedIn = new ReplaySubject<boolean>(1);
+
+  /**
+   * The Observable that other components can subscribe to in order to
+   * receive updates on the user's logged in/out status.
+   */
   loggedIn$ = this._loggedIn.asObservable();
 
   constructor(private router: Router, private db: AngularFirestore, private userService: UserService) { 
     const auth = getAuth();
+
+    // Code to run whenever the user logs in/out. This is automatically run if the browser remembers
+    // that the user is logged in.
     onAuthStateChanged(auth, (user) => {
       if (user) {
         console.log("User is logged in.")
@@ -53,7 +57,6 @@ export class AuthService {
         this.userService.unsetUser();
         this.emitLoggedOut();
         this.router.navigateByUrl(loginPath);
-        console.log("navigate to login")
       }
     });
   }
@@ -73,15 +76,25 @@ export class AuthService {
       });
   }
 
+  /**
+   * 
+   * @returns Promise for the user's sign out.
+   */
   logout(): Promise<void> {
     const auth = getAuth();
     return signOut(auth);
   }
 
+  /**
+   * Emits to all subscribers that the user is logged in.
+   */
   emitLoggedIn() {
     this._loggedIn.next(true);
   }
 
+  /**
+   * Emits to all subscribers that the user is logged out.
+   */
   emitLoggedOut() {
     this._loggedIn.next(false);
   }

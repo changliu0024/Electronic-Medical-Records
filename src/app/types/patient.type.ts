@@ -196,6 +196,14 @@ export class Patient {
     this.studentId = sid;
   }
 
+  setMRN(mrn: string): void {
+    this.mrn = mrn;
+  }
+
+  setDOB(date: Timestamp): void {
+    this.generalInfo.dob = date;
+  }
+
   setHeight(heightInches: number): void {
     this.generalInfo.heightInches = heightInches;
   }

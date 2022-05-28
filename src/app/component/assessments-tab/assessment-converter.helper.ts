@@ -4,7 +4,7 @@
  */
 
 import { FormGroup } from "@angular/forms";
-import { Assessment, Cardiovascular, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Neurological, Psychosocial, Respiratory } from "src/app/type/assessment.type";
+import { Assessment, Cardiovascular, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Neurological, Psychosocial, Respiratory } from "src/app/types/assessment.type";
 
 export function formToAssessment(fg: FormGroup): Assessment {
   return new Assessment(

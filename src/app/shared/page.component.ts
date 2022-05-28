@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Observable, Subscription } from 'rxjs';
 import { UserService } from '../services/user.service';
-import { User } from '../type/user.type';
+import { User } from '../types/user.type';
  
 /**
  * Component that provides the basic properties needed for pages.

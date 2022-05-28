@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { medicationsCollectionName } from '../global';
-import { Medication } from '../type/medication.type';
+import { Medication } from '../types/medication.type';
 
 @Injectable({
   providedIn: 'root'

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore'
-import { Patient } from '../type/patient.type';
+import { Patient } from '../types/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
 import { patientsCollectionName, studentPatientsCollectionName } from '../global';
@@ -45,15 +45,18 @@ export class PatientService {
    * Get patient data that matches document id and collection name from firebase.
    * 
    * @param id  Patient unique document id value
-   * @param col Collection name
+   * @param col Collection name ("patients" || "studentPatients")
    * @returns   Observable<Action<DocumentSnapshot<unknown>>>
    */
   getPatient(id: string, col: string) {
-    // col for specific collections (patients || studentPatients)
     return this.db
       .collection(col)
       .doc(id)
       .snapshotChanges();
+  }
+
+  getAllMRNs() {
+    return this.db.collection(patientsCollectionName).snapshotChanges();
   }
 
   /**

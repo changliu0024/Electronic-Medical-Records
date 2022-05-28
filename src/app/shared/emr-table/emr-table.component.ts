@@ -11,8 +11,8 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
-import { TableAction, TableEvent } from 'src/app/type/table-action.enum';
-import { TableColumn } from 'src/app/type/table-column.type';
+import { TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { TableColumn } from 'src/app/types/table-column.type';
 
 @Component({
   selector: 'app-emr-table',
