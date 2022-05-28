@@ -15,7 +15,6 @@ export const patientsPath: string = 'patients';
 export const usersPath: string = 'users';
 export const createPatientPath: string = 'create-patient';
 export const medicationsPath: string = 'medications';
-export const registrationPath: string = 'registration';
 export const settingsPath: string = 'settings';
 export const settingsProfilePath: string = '/settings';
 export const settingsGeneralPath: string = 'general';

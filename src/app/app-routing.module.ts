@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
-import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
 import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { StudentListComponent } from './pages/student-list/student-list.component';
@@ -19,7 +18,7 @@ import { MedicationListComponent } from './pages/medication-list/medication-list
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { AdminGuard } from './guard/admin.guard';
-import { loginPath, forgotPasswordPath, changePasswordPath, patientsPath, usersPath, createPatientPath, medicationsPath, registrationPath, settingsPath, settingsGeneralPath, settingsHelpPath, aboutUsPath, pageNotFoundPath } from './global';
+import { loginPath, forgotPasswordPath, changePasswordPath, patientsPath, usersPath, createPatientPath, medicationsPath, settingsPath, settingsGeneralPath, settingsHelpPath, aboutUsPath, pageNotFoundPath } from './global';
 import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
 import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
 import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
@@ -35,7 +34,6 @@ const appRoutes: Routes = [
 { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
 { path: createPatientPath, component: CreatePatientComponent, canActivate: [AdminGuard] },
 { path: medicationsPath, component: MedicationListComponent, canActivate: [AdminGuard]},
-{ path: registrationPath, component: UserRegistrationComponent},
 { path: settingsPath, component: SettingsComponent, canActivateChild: [AuthGuard], children: [
   { path: '', component: SettingsProfileComponent, pathMatch: 'full' },
   { path: settingsGeneralPath, component: SettingsGeneralComponent },

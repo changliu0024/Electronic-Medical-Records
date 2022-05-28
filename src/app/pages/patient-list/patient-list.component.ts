@@ -13,6 +13,9 @@ import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
+import { patientsCollectionName } from 'src/app/global';
+import { Subscription } from 'rxjs';
+import { map, take, takeLast } from 'rxjs/operators';
 
 @Component({
   selector: 'app-patient-list',
@@ -21,7 +24,6 @@ import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/
 })
 export class PatientListComponent extends PageComponent implements OnInit {
 
-  currentUser = new User();
   patients: Patient[] = [];
   students: User[] = [];
   histAndPhysForm = new HistoryAndPhysical();
@@ -32,7 +34,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   // Patient table configurations
   public patientColumns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
-      (element: Patient) => element.getId()),
+      (element: Patient) => element.getMRN()),
     new TableColumn("Patient Name", "patientName",
       (element: Patient) => element.getLastFirstMiddleName())
   ];
@@ -49,17 +51,47 @@ export class PatientListComponent extends PageComponent implements OnInit {
               private patientService: PatientService,
               private dialog: MatDialog) { 
     super(userService);
+
+    // Get the user's patients each time the user's data changes.
+    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+      this.startLoading();
+      this.getPatients();
+    })
   }
 
   ngOnInit(): void {
     super.ngOnInit();
+  }
 
-    // Get the new user each time a user logs in
-    onAuthStateChanged(getAuth(), (user) => {
-      // User login
-      if (user) {
-        this.getCurrentUser(user.uid)
-      }
+  /**
+   * Unsubscribes from the currentUser$ observable.
+   */
+  ngOnDestroy(): void {
+    this.currentUserSub?.unsubscribe();
+  }
+
+
+  /**
+   * Get each patient in the user's patient list and add 
+   * resulting data to the "patients" array.
+   */
+  getPatients() {
+    this.patients = [];
+    this.currentUser.patientIds.forEach((id) => {
+      this.patientService.getStaticPatient(id, patientsCollectionName).then((res: Patient | null) => {
+        if(res != null) {
+          this.patients.push(res);
+        }
+      })
+      .catch(err => {
+        console.error("Error in getting patient:", id , err);
+        this.stopLoading();
+      })
+      .finally(() => {
+        if(this.patients.length == this.numPatients) {
+          this.stopLoading(); 
+        }
+      })
     })
   }
 
@@ -81,64 +113,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Retrieve a user information from the firebase with the specified uid
-   * 
-   * @param {string} uid 
+   * @returns The number of patients assigned to the current user.
    */
-  getCurrentUser(uid: string) {
-    this.userService.getUser(uid)
-      .subscribe(
-        (action) => {
-          this.setCurrentUser(action)
-        },
-        (err) => console.error("Error loading patient data!"),
-      )
-  }
-
-  /**
-   * Set currentUser from the retrieved information. 
-   * currentUser data is used to get the linked patient documents.
-   * 
-   * @param action user documents from the firebase
-   */
-  setCurrentUser(action: any) {
-    // Put JSON data into JavaScript object
-    let obj = { id: action.payload.id, ...action.payload.data() as object };
-    Object.assign(this.currentUser, obj)
-
-    // Get each patient that the user has
-    if (this.currentUser.patientIds.length > 0) {
-      this.startLoading();
-      this.patients = [];
-      this.getPatients();
-    }
-    else {
-      this.stopLoading();
-    }
-  }
-
-  /**
-   * Subscribe to the firebase observable that contains patient information 
-   * and add resulting data to the "patients" array 
-   */
-  getPatients() {
-    this.currentUser.patientIds.forEach((id) => {
-      this.patientService.getPatient(id, "patients")
-        .subscribe(
-          (action) => {
-            let patient = new Patient();
-            let obj = { id: action.payload.id, ...action.payload.data() as object };
-            Object.assign(patient, obj)
-            this.patients.push(patient);
-            // console.log("patient: ", patient);
-
-            if(this.patients.length == this.currentUser.patientIds.length) {
-              this.stopLoading();
-            }
-          },
-          (err) => console.error("Error loading patient data!"),
-        )
-    })
+  get numPatients() {
+    return this.currentUser.patientIds.length;
   }
 
   // ----  operations for uploading History and Physical Form ----

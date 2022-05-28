@@ -8,7 +8,7 @@ import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, Subscription } from 'rxjs';
 
 
 @Injectable({
@@ -18,15 +18,27 @@ export class UserService {
 
   currentUser: User = new User();
 
-  private _currentUser = new BehaviorSubject<User>(this.currentUser);
-  currentUser$ = this._currentUser.asObservable();
+  private _currentUser: BehaviorSubject<User>;
+  currentUser$: Observable<User>;
+  currentUserSub?: Subscription;
 
   constructor(private db: AngularFirestore) { 
-
+    this._currentUser = new BehaviorSubject<User>(this.currentUser);
+    this.currentUser$ = this._currentUser.asObservable();
   }
 
+  /**
+   * Called by AuthService when the user logs in (or if the user is already logged in).
+   * Emits the user to all subscribers (e.g. guards, main-nav component) for the subscribers
+   * to use.
+   * 
+   * TODO: The subscription in this function will persist for the lifetime of the application.
+   * How can we unsubscribe from it? 
+   * 
+   * @param id The ID of the user to get from the "users" Firestore collection.
+   */
   setUser(id: string) {
-    this.db.collection(usersCollectionName).doc(id).snapshotChanges().subscribe(
+    this.currentUserSub = this.db.collection(usersCollectionName).doc(id).snapshotChanges().subscribe(
       (action) => {
         let obj = { id: action.payload.id, ...action.payload.data() as object };
         Object.assign(this.currentUser, obj)
@@ -36,6 +48,10 @@ export class UserService {
         console.error("Error loading user", id, ":", err);
       }
     )
+  }
+  
+  unsetUser() {
+    this.currentUserSub?.unsubscribe();
   }
 
   // Temporary function until Won-Seok understands how addPatientId() works
@@ -106,6 +122,11 @@ export class UserService {
   }
 
   emitUser() {
+    console.log("emitted", this.currentUser)
     this._currentUser.next(this.currentUser);
+  }
+
+  get hasUser() {
+    return this.currentUser != null;
   }
 }

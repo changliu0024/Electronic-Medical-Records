@@ -36,66 +36,46 @@ export class AuthService {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         console.log("User is logged in.")
+
         this.userService.setUser(user.uid);
         this.emitLoggedIn();
+
+        // If this is user's first sign-in, route to change-password component.
+        // Otherwise, route to their patient list.
+        if(auth.currentUser?.metadata.lastSignInTime) {
+          this.router.navigateByUrl(patientsPath);
+        }
+        else {
+          this.router.navigateByUrl(changePasswordPath)
+        }
       } else {
         console.log("User is not logged in.")
+        this.userService.unsetUser();
         this.emitLoggedOut();
-
+        this.router.navigateByUrl(loginPath);
+        console.log("navigate to login")
       }
     });
   }
 
-  login(email: string, password: string) {
+  /**
+   * 
+   * @param email The email used to verify the user in Firebase Authentication.
+   * @param password The password used to verify the user in Firebase Authentication.
+   * @returns A UserCredential Promise.
+   */
+  async login(email: string, password: string): Promise<void | UserCredential> {
     const auth = getAuth();
 
-    // Don't use this??
-    const result = signInWithEmailAndPassword(auth, email, password);
-
-    result.then((value: UserCredential) => {
-      this.emitLoggedIn();
-      this.userService.setUser(value.user.uid);
-
-      // If this is user's first sign-in, route to change-password component.
-      // Otherwise, route to their patient list.
-      if(auth.currentUser?.metadata.lastSignInTime) {
-        this.router.navigateByUrl(patientsPath);
-      }
-      else {
-        this.router.navigateByUrl(changePasswordPath)
-      }
-    })
-    .catch(err => {
-      console.log('Something went wrong: ', err.message);
-    });
-
-    return result;
-  }
-
-  logout(): void {
-    const auth = getAuth();
-    const result = signOut(auth);
-
-    result.then(() => {
-      this.emitLoggedOut();
-      this.router.navigateByUrl(loginPath);
-      console.log("navigate to login")
-    });
-  }
-
-  emailSignup(email: string, password: string) {
-    const auth = getAuth();
-    const result = createUserWithEmailAndPassword(auth, email, password);
-
-    result.then(value => {
-      alert('Registration Successful');
-      // See if two codes below could be separated
-      this.login(email,password);
-      this.router.navigateByUrl('/profile');
-    })
-      .catch(error => {
-        alert('Something went wrong: ' + error);
+    return signInWithEmailAndPassword(auth, email, password)
+      .catch(err => {
+        console.log('Error when trying to log in:', err.message);
       });
+  }
+
+  logout(): Promise<void> {
+    const auth = getAuth();
+    return signOut(auth);
   }
 
   emitLoggedIn() {

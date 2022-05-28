@@ -27,7 +27,6 @@ export class AdminGuard implements CanActivate {
     return this.currentUser$.pipe(
       take(1),
       map((user: User) => {
-        console.log(user)
         if(user.isAdmin) {
           return true;
         }
@@ -37,14 +36,5 @@ export class AdminGuard implements CanActivate {
         }
       }),
     )
-  }
-
-  checkIsAdmin() {
-    if (this.userService.getCurrentUserRole().toLocaleLowerCase() == "admin") {
-      return true;
-    }
-
-    // Redirect to the Patient Dashboard page
-    return this.router.parseUrl(patientsPath);
   }
 }

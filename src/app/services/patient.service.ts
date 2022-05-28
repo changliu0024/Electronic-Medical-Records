@@ -3,7 +3,7 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore'
 import { Patient } from '../type/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
-import { arrayUnion, deleteDoc } from 'firebase/firestore';
+import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
 import { patientsCollectionName, studentPatientsCollectionName } from '../global';
 
 @Injectable({
@@ -12,6 +12,34 @@ import { patientsCollectionName, studentPatientsCollectionName } from '../global
 export class PatientService {
 
   constructor(private db: AngularFirestore) { }
+
+  /**
+   * Retrieves a patient's data one time. This function allows us to get data without
+   * subscribing to a data source, allowing for less need to clean up subscriptions.
+   * 
+   * @param id The ID of the patient document to retrieve.
+   * @param col The name of the Firestore collection to retrieve the document from.
+   * @returns Promise to load Patient data.
+   */
+  async getStaticPatient(id: string, col: string): Promise<Patient | null> {
+    const db = getFirestore();
+
+    const docRef = doc(db, patientsCollectionName, id);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      let patient = new Patient();
+      Object.assign(patient, docSnap.data());
+
+      // Format patient data
+      patient.id = docSnap.id;
+      patient.toJSObject();
+
+      return patient;
+    } else {
+      return null;
+    }
+  }
 
   /**
    * Get patient data that matches document id and collection name from firebase.

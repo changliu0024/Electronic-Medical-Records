@@ -54,7 +54,6 @@ import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
-import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
@@ -173,7 +172,6 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     PatientDashboardComponent,
-    UserRegistrationComponent,
     ProviderChartsTabComponent,
     MarTabComponent,
     OrderFormComponent,

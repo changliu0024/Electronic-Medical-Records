@@ -18,7 +18,7 @@ import { Order } from "./order.type";
 
 export class Patient {
   id: string;           // ID is the unique identifier for patient
-  // mrn: string;          // MRN is the ID of the parent patient; used to reference changes in parent patient
+  mrn: string;          // MRN is the ID of the parent patient; used to reference changes in parent patient
   firstName: string;
   lastName: string;
   middleName: string | null;
@@ -50,8 +50,9 @@ export class Patient {
   // Profile picture URL
   profilePicName?: string;
 
-  constructor(id?: string, firstName?: string, lastName?: string, studentId?: string) {
+  constructor(id?: string, mrn?: string, firstName?: string, lastName?: string, studentId?: string) {
     this.id = id ? id : "";
+    this.mrn = mrn ? mrn : "";
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
@@ -71,6 +72,10 @@ export class Patient {
 
   getId() {
     return this.id;
+  }
+
+  getMRN() {
+    return this.mrn;
   }
 
   getStudentId() {
