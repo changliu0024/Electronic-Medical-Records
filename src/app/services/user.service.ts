@@ -9,6 +9,7 @@ import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
 import { BehaviorSubject, Observable, Subject, Subscription } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 
 @Injectable({
@@ -24,7 +25,10 @@ export class UserService {
 
   constructor(private db: AngularFirestore) { 
     this._currentUser = new BehaviorSubject<User>(this.currentUser);
-    this.currentUser$ = this._currentUser.asObservable();
+    // this.currentUser$ = this._currentUser.asObservable();
+    this.currentUser$ = this._currentUser.asObservable().pipe(
+      distinctUntilChanged(this.userCompare)
+    );
   }
 
   /**
@@ -128,5 +132,16 @@ export class UserService {
 
   get hasUser() {
     return this.currentUser != null;
+  }
+
+  private userCompare(a: User, b: User) {
+    const idCheck = a.id == b.id;
+    const emailCheck = a.email == b.email;
+    const firstNameCheck = a.firstName == b.firstName;
+    const lastNameCheck = a.lastName == b.lastName;
+    const roleCheck = a.role == b.role;
+
+    console.log(a.email, b.email)
+    return idCheck && emailCheck && firstNameCheck && lastNameCheck && roleCheck;
   }
 }

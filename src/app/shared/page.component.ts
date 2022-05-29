@@ -45,7 +45,6 @@ export class PageComponent implements OnInit {
    */
   constructor(public userService: UserService) {
     this.startLoading();
-    // this.userService.emitUser();
     this.currentUserSub = userService.currentUser$.subscribe((user: User) => {
       this.currentUser = user;
     })

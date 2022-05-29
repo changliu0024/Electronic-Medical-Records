@@ -54,8 +54,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
               private dialog: MatDialog) { 
     super(userService);
 
-    // Get the user's patients each time the user's data changes.
-    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+    // Get the user's patients each time the user's data changes; perform a null check in case
+    //  the value that has been emitted is the first value.
+    this.currentUserSub = this.userService.currentUser$.subscribe((user: User) => {
+      console.log([...user.patientIds])
       this.startLoading();
       this.getPatients();
     })
