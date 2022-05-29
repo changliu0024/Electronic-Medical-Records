@@ -9,10 +9,10 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { FormOption } from 'src/app/type/form-option.type';
-import { Medication } from 'src/app/type/medication.type';
-import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
-import { uniqueEntryValidator } from 'src/app/shared/unique-entry.directive';
+import { FormOption } from 'src/app/types/form-option.type';
+import { Medication } from 'src/app/types/medication.type';
+import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
+import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 
 export interface RouteForm {
   routeName: string;

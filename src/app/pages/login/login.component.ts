@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { forgotPasswordPath, invalidEmailError, noEmailError, noPasswordError, invalidPasswordError, returnKeyCode, patientsPath } from 'src/app/global';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
@@ -9,60 +12,111 @@ import { AuthService } from 'src/app/services/auth.service';
 })
 export class LoginComponent implements OnInit {
 
-  email = new FormControl('', [Validators.required, Validators.email]);
-  password = new FormControl('', [Validators.required]);
-  hide = true;
+  /**
+   * Local constant to specify the path to the ForgotPassword page.
+   */
+  forgotPasswordPath = '/' + forgotPasswordPath;
 
+  /**
+   * Local constant to sp
+   */
+  passwordLabel: string = 'Enter your password';
+
+  /**
+   * FormControl for email input.
+   */
+  email = new FormControl('', [Validators.required, Validators.email]);
+
+  /**
+   * FormControl for password input.
+   */
+  password = new FormControl('', [Validators.required]);
+
+  /**
+   * Keeps track of the subscription to email FormControl valueChanges property.
+   */
+  emailSub: Subscription;
+
+  /**
+   * Keeps track of the subscription to password FormControl valueChanges property.
+   */
+  passwordSub: Subscription;
+
+  /**
+   * Flag to indicate whether to display error message on screen.
+   */
   invalidLogin = false;
   
-  constructor(private auth: AuthService) { }
+  /**
+   * Subscribe to changes on each FormControl to clear error messages
+   * when typing after a failed login attempt.
+   */
+  constructor(private auth: AuthService, private router: Router) { 
+    this.emailSub = this.email.valueChanges.subscribe(() => {
+      this.invalidLogin = false;
+    })
+    this.passwordSub = this.password.valueChanges.subscribe(() => {
+      this.invalidLogin = false;
+    })
+  }
 
-  ngOnInit(): void { 
-    this.auth.getUser()
+  ngOnInit(): void { }
+
+  /**
+   * Unsubscribes from both FormControl valueChanges.
+   */
+  ngOnDestroy(): void {
+    this.emailSub.unsubscribe();
+    this.passwordSub.unsubscribe();
   }
 
   /**
-   *  returns appropriate error message for the e-mail form
-   * @returns {string} error message for the wrong e-mail credential
+   * Returns appropriate error message for the email form.
+   * 
+   * @returns Error message for the wrong email credential.
    */
-  getEmailErrorMessage() {
+  getEmailErrorMessage(): string {
     if(this.email.hasError('required')) {
-      return 'You must enter an email.';
+      return noEmailError;
     }
-    return this.email.hasError('email') ? 'Not a valid email.' : '';
+    return this.email.hasError('email') ? invalidEmailError : '';
   }
 
   /**
-   *  returns appropriate error message related to the password form
-   * @returns {string} error message for the wrong password credential
+   * Returns appropriate error message related to the password form.
+   * 
+   * @returns Error message for the wrong password credential.
    */
-  getPasswordErrorMessage() {
+  getPasswordErrorMessage(): string {
     if (this.password.hasError('required')) {
-      return 'You must enter a password';
+      return noPasswordError;
     }
-    return "Invalid password."
+    return invalidPasswordError;
   }
 
   /**
-   * 
-   * @param event Object passed by (keyup) property of input tag
-   * 
    * Calls the login function when the "Enter/Return" key is pressed.
+   * 
+   * @param event Object passed by (keyup) property of input tag.
    */
   handleKeyUp(event: any) {
-    // keyCode == 13 stands for the return key
-    if(event.keyCode == 13) {
+    if(event.keyCode == returnKeyCode) {
       this.login();
     }
   }
 
   /**
-   *  login using email and password value
+   * Attempt to log in using the provided email and password.
+   * If the attempt succeeds, navigate to the patient-list page.
+   * If the attempt fails, set the invalidLogin flag to true to show
+   * an error message.
    */
   login() {
     this.auth.login(this.email.value, this.password.value)
-    .catch((error: any) => {
-      console.error(error)
+    .then(() => {
+      this.router.navigateByUrl(patientsPath);
+    })
+    .catch(() => {
       this.invalidLogin = true;
     })
   }

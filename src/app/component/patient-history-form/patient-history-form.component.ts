@@ -1,12 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 
 // code below from patient-dashboard.component.ts
-import { Patient } from '../../type/patient.type';
+import { Patient } from '../../types/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 
 import { TabComponent } from 'src/app/shared/tab.component';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { HistoryAndPhysical } from 'src/app/type/hist-and-phys.type';
+import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
@@ -74,7 +74,7 @@ export class PatientHistoryFormComponent extends TabComponent implements OnInit 
       console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
       alert("Your history and physical form has been uploaded!");
       // Try to add data; if data is not valid, add to errors array
-      this.isLoading = false;
+      this.stopLoading();
     } else {
       alert("MRN in the uploaded file does not match the current patient!")
     }

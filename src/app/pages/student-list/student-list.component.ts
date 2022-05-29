@@ -5,21 +5,20 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { User } from '../../type/user.type';
-import { Patient } from 'src/app/type/patient.type';
+import { User } from '../../types/user.type';
+import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
-import { TableColumn } from 'src/app/type/table-column.type';
+import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableEvent } from 'src/app/type/table-action.enum';
+import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
-import { inspect } from 'util'
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 
 @Component({
@@ -28,7 +27,7 @@ import { isEqual, transform, isArray, isObject, merge } from 'lodash';
   styleUrls: ['./student-list.component.scss']
 })
 export class StudentListComponent extends PageComponent implements OnInit {
-  currentUser = new User();
+
   patients: Patient[] = [];
   students: any[] = [];
   
@@ -52,43 +51,20 @@ export class StudentListComponent extends PageComponent implements OnInit {
               private patientService: PatientService,
               private dialog: MatDialog) { 
     super(userService);
+
+    // Get the user's patients each time the user's data changes.
+    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+      this.startLoading();
+      this.getAllStudents();
+    })
   }
 
   ngOnInit(): void {
     super.ngOnInit();
-    // Checks for login status
-    onAuthStateChanged(getAuth(), (user) => {
-      // User is logged in
-      if (user) {
-        this.getCurrentUser(user.uid)
-        this.getAllStudents();
-      }
-      // User is not logged in (Currently used for guest login)
-      else {
-        this.getCurrentUser("MR2H0y5piRSpCF7Ty8KtiS9ai0X2")   // TODO: remove id
-      }
-    })
-    console.log("current user: ", this.students)
   }
 
-  /**
-   * Get logged in user data from the firebase based on user's id.
-   * 
-   * @param uid
-   */
-  getCurrentUser(uid: string) {
-    // Get logged in user data from the firebase
-    this.userService.getUser(uid)
-      .subscribe(
-        // Success
-        (action) => {
-          this.setCurrentUser(action);
-        },
-        // Error
-        (err) => console.error("Error loading user data!"),
-        // Completion Handler
-        () => console.log("User loaded successfully!")
-      );
+  ngOnDestroy() {
+    this.currentUserSub.unsubscribe();
   }
 
   /**
@@ -158,24 +134,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
         )
     })
   }
-  
-  /**
-   * Set student-list page's current user using DocumentSnapshot data from the firebase 
-   * @param {DocumentSnapshot} res 
-   */
-  setCurrentUser(res: any) {
-    // Put JSON data into JavaScript object
-    Object.assign(this.currentUser, res.payload.data());
-    this.currentUser.setId(res.payload.id);
-
-    // Get each patient that the user has
-    if(this.currentUser.patientIds.length > 0) {
-      this.getPatients();
-    }
-    else {
-      this.isLoading = false;
-    }
-  }
 
   /**
    * Retrieve QuerySnapshot from the firebase backend
@@ -195,6 +153,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
         console.log(err);
       }
     )
+    .finally(() => {
+      this.stopLoading();
+    })
   }
 
   /**
@@ -242,7 +203,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       }
     })
 
-    this.isLoading = false;
+    this.stopLoading();
 
     // Display errors, if any
     if(this.importErrors.length > 0) {

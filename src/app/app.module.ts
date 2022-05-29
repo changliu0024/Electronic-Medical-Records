@@ -29,7 +29,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainNavComponent } from './main-nav/main-nav.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { LoginComponent } from './pages/login/login.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
@@ -46,16 +45,15 @@ import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { AuthService } from './services/auth.service';
 
 // Import canActivate guards
-import { AuthGuard } from './guard/auth.guard';
-import { LoginGuard } from './guard/login.guard';
-import { AdminGuard } from './guard/admin.guard';
+import { AuthGuard } from './guards/auth.guard';
+import { LoginGuard } from './guards/login.guard';
+import { AdminGuard } from './guards/admin.guard';
 
 // Firebase
 import { AngularFireModule, FirebaseApp } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from "firebase/app";
-import { UserRegistrationComponent } from './pages/user-registration/user-registration.component';
 import { PatientService } from './services/patient.service';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
@@ -75,7 +73,7 @@ import { RespiratoryFormComponent } from './component/assessments-tab/respirator
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
-import { UniqueEntryValidatorDirective } from './shared/unique-entry.directive';
+import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
 // Drag and Drop
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
@@ -108,6 +106,12 @@ import { AssessmentInfoComponent } from './component/assessments-history-tab/ass
 import { NeurologicalFormComponent } from './component/assessments-tab/neurological-form/neurological-form.component';
 import { CardiovascularInfoComponent } from './component/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
 import { NeurologicalInfoComponent } from './component/assessments-history-tab/neurological-info/neurological-info.component';
+import { SettingsComponent } from './pages/settings/settings.component';
+import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
+import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
+import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
+import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
+import { PasswordInputComponent } from './shared/password-input/password-input.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -170,11 +174,9 @@ initializeApp(firebaseConfig);
     AboutUsComponent,
     PageNotFoundComponent,
     PatientDashboardComponent,
-    UserRegistrationComponent,
     ProviderChartsTabComponent,
     MarTabComponent,
     OrderFormComponent,
-    UserProfileComponent,
     EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
@@ -224,6 +226,12 @@ initializeApp(firebaseConfig);
     NeurologicalFormComponent,
     CardiovascularInfoComponent,
     NeurologicalInfoComponent,
+    SettingsComponent,
+    SettingsProfileComponent,
+    SettingsGeneralComponent,
+    SettingsHelpComponent,
+    LoginDialogComponent,
+    PasswordInputComponent,
   ],
   providers: [
     AuthService,
@@ -232,7 +240,6 @@ initializeApp(firebaseConfig);
     AdminGuard,
     PatientService,
     MedicationService,
-    UserProfileComponent,
   ],
   bootstrap: [AppComponent]
 })

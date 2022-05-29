@@ -1,0 +1,10 @@
+<div>
+  <h2>First Name: <span class="data-text">{{currentUser?.firstName}}</span></h2>
+  <h2>Last Name: <span class="data-text">{{currentUser?.lastName}}</span></h2>
+  <h2>ID: <span class="data-text">{{currentUser?.id}}</span></h2>
+  <h2>Email: <span class="data-text">{{currentUser?.email}}</span></h2>
+  <h2>Role: <span class="data-text">{{currentUser?.role}}</span></h2>
+</div> 
+<div>
+  <button mat-stroked-button color="primary" [routerLink]="changePasswordPath">Change Password</button>
+</div>

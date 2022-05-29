@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Order } from 'src/app/type/order.type';
+import { Order } from 'src/app/types/order.type';
 
 export interface AdministerMedDialogData {
   patientName: string;

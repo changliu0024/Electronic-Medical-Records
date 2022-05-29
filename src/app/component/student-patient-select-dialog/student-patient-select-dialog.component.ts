@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Patient } from 'src/app/type/patient.type';
+import { Patient } from 'src/app/types/patient.type';
 import { Router } from '@angular/router';
 
 @Component({

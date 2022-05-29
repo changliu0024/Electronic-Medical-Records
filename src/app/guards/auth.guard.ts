@@ -1,0 +1,81 @@
+import { Injectable } from '@angular/core';
+import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { map, take } from 'rxjs/operators';
+import { AuthService } from 'src/app/services/auth.service';
+import { loginPath } from '../global';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthGuard implements CanActivate {
+  
+  loggedIn$: Observable<boolean>;
+
+  constructor(
+    public authService: AuthService,
+    public router: Router
+  ) { 
+    this.loggedIn$ = authService.loggedIn$;
+  }
+
+  /**
+   * Returns the loggedIn$ Observable from AuthService in order to wait for the AuthService
+   * to emit the current logged in/out state. If the user is logged in, the '/patients'
+   * route can be accessed. If the user is logged in, they are redirected to the '/login'
+   * route. They are also unable to access any routes guarded by AuthGuard, and they
+   * will continue to be redirected to '/login' so long as they are logged out.
+   * 
+   * @param next
+   * @param state 
+   * @returns The loggedIn$ Observable from AuthService.
+   */
+  canActivate(
+    next: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+
+    return this.loggedIn$.pipe(
+      take(1),
+      map(auth => {
+        const authenticated = !!auth
+        if(!authenticated) {
+          this.router.navigateByUrl(loginPath);
+          return false;
+        }
+        else {
+          return true;
+        }
+      }),
+    )
+  }
+
+  /**
+   * Returns the loggedIn Observable from AuthService in order to wait for the AuthService
+   * to emit the current logged in/out state. If the user is logged in, the '/patients'
+   * route can be accessed. If the user is logged in, they are redirected to the '/login'
+   * route. They are also unable to access any routes guarded by AuthGuard, and they
+   * will continue to be redirected to '/login' so long as they are logged out.
+   * 
+   * @param next
+   * @param state 
+   * @returns The loggedIn Observable from AuthService.
+   */
+   canActivateChild(
+    next: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+
+    return this.loggedIn$.pipe(
+      take(1),
+      map(auth => {
+        const authenticated = !!auth
+        if(!authenticated) {
+          this.router.navigateByUrl(loginPath);
+          return false;
+        }
+        else {
+          return true;
+        }
+      }),
+    )
+  }
+}

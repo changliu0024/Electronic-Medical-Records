@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Patient } from '../../type/patient.type';
+import { Patient } from '../../types/patient.type';
 import { PatientService } from '../../services/patient.service';
-import { Update } from 'src/app/type/update.type';
+import { Update } from 'src/app/types/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from "firebase/storage";
@@ -23,7 +23,9 @@ import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { getAuth } from 'firebase/auth';
-import { User } from 'src/app/type/user.type';
+import { User } from 'src/app/types/user.type';
+import { patientsCollectionName } from 'src/app/global';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -62,6 +64,8 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Styles for the snapshot (general info) container
   isSnapshotOpen = true;
 
+  patientSub?: Subscription;
+
   // Needed to realign tab ink bar when patient snapshot opens and closes
   @ViewChild('tabs', {static: false}) tabs!: MatTabGroup;
 
@@ -81,16 +85,24 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');
-    let col = this.route.snapshot.paramMap.get('collection')
+    let col = this.route.snapshot.paramMap.get('collection');
+
     // TODO: change default patient or make "patient not loaded" page
-    // if(!pId && !col) {
-      // this.router.navigate(['/page-not-found']);
-    // }
-    // else {
-      this.patientId = pId ? pId : "mqJfmaNgmmHaylUmhRAI"
-      this.collection = col ? col : "patients"
+    if(!pId || !col) {
+      this.router.navigate(['/page-not-found']);
+    }
+    else {
+      this.patientId = pId;
+      this.collection = col;
       this.getCurrentPatient(this.patientId, this.collection);
-    // }
+    }
+  }
+
+  /**
+   * Unsubscribes from the patientSub subscription.
+   */
+  ngOnDestroy(): void {
+    this.patientSub?.unsubscribe();
   }
 
   /**
@@ -102,7 +114,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * picture from Firebase Storage.
    */
   getCurrentPatient(patientId: string, collection: string) {
-    this.patientService.getPatient(patientId, collection)
+    this.patientSub = this.patientService.getPatient(patientId, collection)
       .subscribe(
         (action) => {
           let patient = new Patient();

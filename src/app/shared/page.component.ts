@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { Observable, Subscription } from 'rxjs';
 import { UserService } from '../services/user.service';
+import { User } from '../types/user.type';
  
 /**
  * Component that provides the basic properties needed for pages.
@@ -30,18 +32,30 @@ export class PageComponent implements OnInit {
    */
   value = 50;
  
-  constructor(public userService: UserService) { }
- 
+  currentUser: User = new User();
+  currentUserSub: Subscription;
+
   /**
-   * ngOnInit
-   * 
    * Sets isLoading to true, indicating that the progress spinner 
    * should appear. Subclasses should ensure that they are not
    * rendered until isLoading is set to false (in the subclass), 
    * which tells the progress spinner to disappear.
+   * 
+   * @param userService The service used to retrieve user data.
    */
-  ngOnInit(): void {
+  constructor(public userService: UserService) {
     this.startLoading();
+    this.currentUserSub = userService.currentUser$.subscribe((user: User) => {
+      this.currentUser = user;
+    })
+  }
+ 
+  ngOnInit(): void {
+    
+  }
+
+  ngOnDestroy() {
+    this.currentUserSub.unsubscribe();
   }
 
   /**
@@ -62,7 +76,7 @@ export class PageComponent implements OnInit {
    * @returns whether the user has the admin role or not.
    */
   get isAdmin(): boolean {
-    return this.userService.getCurrentUserRole() == "admin";
+    return this.userService.isCurrentUserAdmin();
   }
 
 }

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Assessment } from 'src/app/type/assessment.type';
+import { Assessment } from 'src/app/types/assessment.type';
 
 @Component({
   selector: 'app-assessments-history-tab',

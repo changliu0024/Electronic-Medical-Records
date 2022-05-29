@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore'
-import { Patient } from '../type/patient.type';
+import { Patient } from '../types/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
-import { arrayUnion, deleteDoc } from 'firebase/firestore';
+import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
+import { patientsCollectionName, studentPatientsCollectionName } from '../global';
 
 @Injectable({
   providedIn: 'root'
@@ -13,18 +14,49 @@ export class PatientService {
   constructor(private db: AngularFirestore) { }
 
   /**
+   * Retrieves a patient's data one time. This function allows us to get data without
+   * subscribing to a data source, allowing for less need to clean up subscriptions.
+   * 
+   * @param id The ID of the patient document to retrieve.
+   * @param col The name of the Firestore collection to retrieve the document from.
+   * @returns Promise to load Patient data.
+   */
+  async getStaticPatient(id: string, col: string): Promise<Patient | null> {
+    const db = getFirestore();
+
+    const docRef = doc(db, patientsCollectionName, id);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      let patient = new Patient();
+      Object.assign(patient, docSnap.data());
+
+      // Format patient data
+      patient.id = docSnap.id;
+      patient.toJSObject();
+
+      return patient;
+    } else {
+      return null;
+    }
+  }
+
+  /**
    * Get patient data that matches document id and collection name from firebase.
    * 
    * @param id  Patient unique document id value
-   * @param col Collection name
+   * @param col Collection name ("patients" || "studentPatients")
    * @returns   Observable<Action<DocumentSnapshot<unknown>>>
    */
   getPatient(id: string, col: string) {
-    // col for specific collections (patients || studentPatients)
     return this.db
       .collection(col)
       .doc(id)
       .snapshotChanges();
+  }
+
+  getAllMRNs() {
+    return this.db.collection(patientsCollectionName).snapshotChanges();
   }
 
   /**
@@ -54,7 +86,7 @@ export class PatientService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection('patients')
+    this.db.collection(patientsCollectionName)
       .doc(patient.getId())
       .set(obj)
       .then(fn)
@@ -69,7 +101,7 @@ export class PatientService {
    * @param id  Patient unique document id value 
    */
   async deletePatient(id: string) {
-    this.db.collection('patients')
+    this.db.collection(patientsCollectionName)
       .doc(id)
       .delete()
       .catch((err) => {
@@ -88,7 +120,7 @@ export class PatientService {
 
     // Use "add" method to create unique ID as 
     // patient ID cannot be used for the document ID
-    this.db.collection('studentPatients').add(obj)
+    this.db.collection(studentPatientsCollectionName).add(obj)
     .then(res => {
         console.log(res);
     })
@@ -163,7 +195,7 @@ export class PatientService {
 
     // query(collectionReference, condition)
     // Goes through studentpatients collection and find a patient assigned to a specific user
-    const q = query(collection(db, "studentPatients"), where("studentId", "==", id));
+    const q = query(collection(db, studentPatientsCollectionName), where("studentId", "==", id));
 
     const querySnapshot = await getDocs(q);
 

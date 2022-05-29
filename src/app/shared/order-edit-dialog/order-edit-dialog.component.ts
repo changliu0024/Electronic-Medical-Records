@@ -2,7 +2,7 @@ import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { OrderFormComponent } from 'src/app/component/order-form/order-form.component';
-import { Order } from 'src/app/type/order.type';
+import { Order } from 'src/app/types/order.type';
 
 @Component({
   selector: 'app-order-edit-dialog',

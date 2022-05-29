@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { FormOption } from 'src/app/type/form-option.type';
+import { FormOption } from 'src/app/types/form-option.type';
 
 /**
  * Component to help manage multi-select form inputs. It generates a list

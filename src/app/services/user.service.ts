@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc, updateDoc, arrayUnion } from '@angular/fire/firestore'
-import { User } from '../type/user.type';
+import { User } from '../types/user.type';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
+import { adminRole, studentRole, usersCollectionName } from '../global';
+import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 
 @Injectable({
@@ -14,40 +17,70 @@ import { arrayRemove } from 'firebase/firestore';
 })
 export class UserService {
 
-  userCollection: string = "users"
   currentUser: User = new User();
 
-  constructor(private db: AngularFirestore) { }
+  private _currentUser: BehaviorSubject<User>;
+  currentUser$: Observable<User>;
+  currentUserSub?: Subscription;
 
+  /**
+   * Since _currentUser is a BehaviorSubject, emit a new User object initially.
+   * Set the currentUser$ Observable to only emit a new User if the current user's
+   * information (e.g. first name, last name, email) has changed.
+   * 
+   * @param db The Firestore instance used to call REST operations.
+   */
+  constructor(private db: AngularFirestore) { 
+    this._currentUser = new BehaviorSubject<User>(new User());
+    this.currentUser$ = this._currentUser.asObservable().pipe(
+      distinctUntilChanged(this.userCompare)
+    );
+  }
+
+  /**
+   * Called by AuthService when the user logs in (or if the user is already logged in).
+   * Emits the user to all subscribers (e.g. guards, main-nav component) for the subscribers
+   * to use.
+   * 
+   * TODO: The subscription in this function will persist for the lifetime of the application.
+   * How can we unsubscribe from it? 
+   * 
+   * @param id The ID of the user to get from the "users" Firestore collection.
+   */
   setUser(id: string) {
-    this.db.collection(this.userCollection).doc(id).snapshotChanges().subscribe(
+    this.currentUserSub = this.db.collection(usersCollectionName).doc(id).snapshotChanges().subscribe(
       (action) => {
         let obj = { id: action.payload.id, ...action.payload.data() as object };
         Object.assign(this.currentUser, obj)
+        this.emitUser();
       },
       (err) => {
         console.error("Error loading user", id, ":", err);
       }
     )
   }
+  
+  unsetUser() {
+    this.currentUserSub?.unsubscribe();
+  }
 
   // Temporary function until Won-Seok understands how addPatientId() works
   tempAddPatientId(id: string, userId: string){
-    const updateRef = this.db.collection(this.userCollection).doc(userId);
+    const updateRef = this.db.collection(usersCollectionName).doc(userId);
     updateRef.update({
       patientIds: arrayUnion(id)
     });
   }
 
   addPatientId(id: string) {
-    const updateRef = this.db.collection(this.userCollection).doc(this.currentUser?.getId());
+    const updateRef = this.db.collection(usersCollectionName).doc(this.currentUser?.getId());
     updateRef.update({
       patientIds: arrayUnion(id)
     });
   }
 
   deletePatientId(id: string) {
-    const updateRef = this.db.collection(this.userCollection).doc(this.currentUser?.getId());
+    const updateRef = this.db.collection(usersCollectionName).doc(this.currentUser?.getId());
     updateRef.update({
       patientIds: arrayRemove(id)
     })
@@ -56,17 +89,13 @@ export class UserService {
   // Read
   getUser(id: string) {
     return this.db
-      .collection(this.userCollection)
+      .collection(usersCollectionName)
       .doc(id)
       .snapshotChanges();
   }
-
-  getCurrentUserRole() {
-    return this.currentUser.role;
-  }
-
+  
   isCurrentUserAdmin() {
-    return this.currentUser.role.toLocaleLowerCase() == "admin";
+    return this.currentUser.role.toLocaleLowerCase() == adminRole;
   }
 
   // Returns query snapshot of all "student" role user in the database
@@ -74,7 +103,7 @@ export class UserService {
     const db = getFirestore();
 
     // query(collectionReference, condition)
-    const q = query(collection(db, "users"), where("role", "==", "student"));
+    const q = query(collection(db, usersCollectionName), where("role", "==", studentRole));
 
     const querySnapshot = await getDocs(q);
 
@@ -84,7 +113,7 @@ export class UserService {
   async setPatient(id: string, data: any){
     const db = getFirestore();
     
-    const ref = doc(db, "users", id);
+    const ref = doc(db, usersCollectionName, id);
 
     await updateDoc(ref, data);
   }
@@ -96,5 +125,38 @@ export class UserService {
     createUser({
       user: user,
     })
+  }
+
+  /**
+   * Emit the current User object to all subscribers.
+   */
+  emitUser() {
+    this._currentUser.next(this.currentUser);
+  }
+
+  /**
+   * @returns Whether or not a user is signed in to the app.
+   */
+  get hasUser() {
+    return this.currentUser != null;
+  }
+
+  /**
+   * Compares two User objects and determines if they are the same regarding certain
+   * properties.
+   * 
+   * @param a First User to compare properties of.
+   * @param b Second User to compare properties of.
+   * @returns If the two User objects are the same in ID, email, first name,
+   * last name, and role.
+   */
+  private userCompare(a: User, b: User) {
+    const idCheck = a.id == b.id;
+    const emailCheck = a.email == b.email;
+    const firstNameCheck = a.firstName == b.firstName;
+    const lastNameCheck = a.lastName == b.lastName;
+    const roleCheck = a.role == b.role;
+
+    return idCheck && emailCheck && firstNameCheck && lastNameCheck && roleCheck;
   }
 }

@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { ActionName, TableAction, TableEvent } from 'src/app/type/table-action.enum';
-import { TableColumn } from 'src/app/type/table-column.type';
-import { Vital } from 'src/app/type/vitals.type';
+import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { TableColumn } from 'src/app/types/table-column.type';
+import { Vital } from 'src/app/types/vitals.type';
 
 @Component({
   selector: 'app-vitals-tab',
@@ -92,6 +92,6 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
    get isAdmin(): boolean {
-    return this.userService.getCurrentUserRole() == "admin";
+    return this.userService.isCurrentUserAdmin();
   }
 }
