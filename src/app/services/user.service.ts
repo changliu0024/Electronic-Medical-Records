@@ -24,8 +24,7 @@ export class UserService {
   currentUserSub?: Subscription;
 
   constructor(private db: AngularFirestore) { 
-    this._currentUser = new BehaviorSubject<User>(this.currentUser);
-    // this.currentUser$ = this._currentUser.asObservable();
+    this._currentUser = new BehaviorSubject<User>(new User());
     this.currentUser$ = this._currentUser.asObservable().pipe(
       distinctUntilChanged(this.userCompare)
     );
@@ -126,7 +125,6 @@ export class UserService {
   }
 
   emitUser() {
-    console.log("emitted", this.currentUser)
     this._currentUser.next(this.currentUser);
   }
 
@@ -141,7 +139,6 @@ export class UserService {
     const lastNameCheck = a.lastName == b.lastName;
     const roleCheck = a.role == b.role;
 
-    console.log(a.email, b.email)
     return idCheck && emailCheck && firstNameCheck && lastNameCheck && roleCheck;
   }
 }

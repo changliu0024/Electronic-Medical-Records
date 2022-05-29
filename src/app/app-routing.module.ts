@@ -32,8 +32,8 @@ const appRoutes: Routes = [
 { path: patientsPath, component: PatientListComponent, canActivate: [AuthGuard] },
 { path: studentsPath, component: StudentListComponent, canActivate: [AuthGuard]},
 { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
-{ path: createPatientPath, component: CreatePatientComponent, canActivate: [AdminGuard] },
-{ path: medicationsPath, component: MedicationListComponent, canActivate: [AdminGuard]},
+{ path: createPatientPath, component: CreatePatientComponent, canActivate: [AuthGuard, AdminGuard] },
+{ path: medicationsPath, component: MedicationListComponent, canActivate: [AuthGuard, AdminGuard]},
 { path: settingsPath, component: SettingsComponent, canActivateChild: [AuthGuard], children: [
   { path: '', component: SettingsProfileComponent, pathMatch: 'full' },
   { path: settingsGeneralPath, component: SettingsGeneralComponent },

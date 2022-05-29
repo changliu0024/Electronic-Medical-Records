@@ -6,16 +6,13 @@ import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
-import { onAuthStateChanged, getAuth } from 'firebase/auth';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { patientsCollectionName } from 'src/app/global';
-import { Subscription } from 'rxjs';
-import { map, take, takeLast } from 'rxjs/operators';
 
 @Component({
   selector: 'app-patient-list',
@@ -56,8 +53,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
     // Get the user's patients each time the user's data changes; perform a null check in case
     //  the value that has been emitted is the first value.
-    this.currentUserSub = this.userService.currentUser$.subscribe((user: User) => {
-      console.log([...user.patientIds])
+    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
       this.startLoading();
       this.getPatients();
     })
