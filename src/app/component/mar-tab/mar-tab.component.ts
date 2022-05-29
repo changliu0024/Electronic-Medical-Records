@@ -37,7 +37,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   constructor(public dialog: MatDialog,
     private userSerivce: UserService){
     super();
-    this.isVerified = this.userSerivce.getCurrentUserRole() == "admin";
+    this.isVerified = this.userSerivce.isCurrentUserAdmin();
   }
 
   ngOnInit(): void {
@@ -223,7 +223,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userSerivce.getCurrentUserRole() == "admin";
+    return this.userSerivce.isCurrentUserAdmin();
   }
 
 }

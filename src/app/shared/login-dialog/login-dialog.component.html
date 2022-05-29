@@ -1,6 +1,6 @@
-<h1 mat-dialog-title>Verify Identity</h1>
+<h1 mat-dialog-title>{{title}}</h1>
 <div mat-dialog-content>
-  <p class="content-text">Please enter your current password to verify that it is truly you:</p>
+  <p class="content-text">{{prompt}}</p>
   <app-password-input [label]="label" [control]="password" (keyup)="handleKeyUp($event)">
   </app-password-input>
 
@@ -9,6 +9,6 @@
   </div>
 </div>
 <div mat-dialog-actions align="end">
-  <button mat-button (click)="onCancel()">Cancel</button>
-  <button mat-button (click)="onVerify()">Verify</button>
+  <button mat-button (click)="onCancel()">{{cancelButtonLabel}}</button>
+  <button mat-button (click)="onVerify()">{{verifyButtonLabel}}</button>
 </div>

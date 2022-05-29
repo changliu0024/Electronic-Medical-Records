@@ -14,6 +14,8 @@ import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
+import { Subscription } from 'rxjs';
+import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 
 
 /**
@@ -38,6 +40,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   ids: string[] = [];
 
+  /**
+   * Subscription to the MedicationsService.
+   */
+  medicationsSub?: Subscription;
 
   /**
    * String that stores the Medication information of a parsed CSV file.
@@ -93,12 +99,19 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Unsubscribe from all active subscriptions.
+   */
+  ngOnDestroy(): void {
+    this.medicationsSub?.unsubscribe();
+  }
+
+  /**
    * Gets all objects from the "medications" collection in Firestore and converts
    * them into Medication objects. Sorts the medications by name and assigns the
    * 'ids' property an array of medication ids (for use in the dialog form validation).
    */
   getMedications(): void {
-    this.medService.getMedications().subscribe(actionArray => {
+    this.medicationsSub = this.medService.getMedications().subscribe(actionArray => {
       this.medications = actionArray.map(item => {
         let med = new Medication();
         let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
@@ -310,15 +323,19 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Deletes all medications within the medication list from the backend.
    */
   deleteAllMeds() {
-    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
-      width: "40%",
-      data: { title: "Delete All Medications", body: "Are you sure you want to delete all medications?" }
+    const dialogRef = this.dialog.open(LoginDialogComponent, {
+      data: { 
+        title: "Delete All Medications", 
+        prompt: "Are you sure you want to delete all medications? Enter your password to verify you would like to do so.",
+        verifyButtonLabel: "Delete All Medications", 
+      }
     })
 
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
       if (deleteMeds && this.medications.length > 0) {
-        this.isLoading = true;
+        console.log("Deleting meds!")
+        this.startLoading();
         this.medications.forEach((med) => {
           this.medService.deleteMedication(med.id);
         })

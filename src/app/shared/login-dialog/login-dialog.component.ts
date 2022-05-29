@@ -1,9 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EmailAuthProvider, getAuth, reauthenticateWithCredential } from 'firebase/auth';
 import { Subscription } from 'rxjs';
-import { returnKeyCode } from 'src/app/global';
+import { cancelButtonLabel, invalidPasswordError, notLoggedInError, returnKeyCode, verifyButtonLabel, verifyPrompt, verifyTitle } from 'src/app/global';
+
+export interface LoginDialogData {
+  title: string;
+  prompt: string;
+  cancelButtonLabel: string;
+  verifyButtonLabel: string;
+}
 
 @Component({
   selector: 'app-login-dialog',
@@ -12,19 +19,38 @@ import { returnKeyCode } from 'src/app/global';
 })
 export class LoginDialogComponent implements OnInit {
 
+  title: string = verifyTitle;
+  prompt: string = verifyPrompt;
+  cancelButtonLabel: string = cancelButtonLabel;
+  verifyButtonLabel: string = verifyButtonLabel;
+
   label: string = 'Enter your current password';
   password: FormControl = new FormControl('', [Validators.required]);
   passwordSub: Subscription;
   error: string = '';
 
-  constructor(public dialogRef: MatDialogRef<LoginDialogComponent>) { 
-    this.passwordSub = this.password.valueChanges.subscribe(() => {
-      this.error = '';
-    })
+  /**
+   * Change the dialog's labels based on data passed in from the caller, if any.
+   * Subscribe to the password valueChanges to clear any errors when the user
+   * begins typing in the password form field.
+   * 
+   * @param dialogRef The reference to this dialog.
+   * @param data The data injected into this dialog.
+   */
+  constructor(public dialogRef: MatDialogRef<LoginDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: LoginDialogData) {
+      if(data) {
+        if(data.title) this.title = data.title;
+        if(data.prompt) this.prompt = data.prompt;
+        if(data.cancelButtonLabel) this.cancelButtonLabel = data.cancelButtonLabel;
+        if(data.verifyButtonLabel) this.verifyButtonLabel = data.verifyButtonLabel;
+      }
+      this.passwordSub = this.password.valueChanges.subscribe(() => {
+        this.error = '';
+      })
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void { }
 
   /**
    * Calls the onVerify function when the "Enter/Return" key is pressed.
@@ -50,11 +76,11 @@ export class LoginDialogComponent implements OnInit {
       reauthenticateWithCredential(user, credential).then(() => {
         this.dialogRef.close(true)
       }).catch(() => {
-        this.error = 'This password is incorrect.';
+        this.error = invalidPasswordError;
       })
     }
     else {
-      this.error = 'You are not currently signed in. Please log out and log back in to try again.';
+      this.error = notLoggedInError;
     }
   }
 

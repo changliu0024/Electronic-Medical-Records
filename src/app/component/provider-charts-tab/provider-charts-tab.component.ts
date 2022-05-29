@@ -69,7 +69,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   constructor(private userService: UserService,
     public dialog: MatDialog) {
     super();
-    if(this.userService.getCurrentUserRole() == "admin") {
+    if(this.userService.isCurrentUserAdmin()) {
       this.columns.push(
         new TableColumn("Day/Time", "date",
         (element: Order) => {
@@ -167,6 +167,6 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userService.getCurrentUserRole() == "admin";
+    return this.userService.isCurrentUserAdmin();
   }
 }

@@ -61,8 +61,21 @@ export const noPasswordError: string = 'You must enter a password';
 export const passwordInvalidLengthError: string = 'Password must be between 6 and 32 characters in length!';
 export const passwordMatchError: string = 'Passwords do not match!';
 export const passwordMiscError: string = 'Something went wrong - try again.';
+export const notLoggedInError: string = 'You are not currently signed in. Please log out and log back in to try again.';
 
 /**
  * Keyboard key constants
  */
 export const returnKeyCode = 13;  // 13 stands for the return key
+
+/**
+ * Button label constants
+ */
+export const cancelButtonLabel: string = 'Cancel';
+export const verifyButtonLabel: string = 'Verify';
+
+/**
+ * LoginDialog constants
+ */
+export const verifyTitle: string = 'Verify Identity';
+export const verifyPrompt: string = 'Please enter your current password to verify that it is truly you:';

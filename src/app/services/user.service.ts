@@ -8,7 +8,7 @@ import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
-import { BehaviorSubject, Observable, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 
 
@@ -23,6 +23,13 @@ export class UserService {
   currentUser$: Observable<User>;
   currentUserSub?: Subscription;
 
+  /**
+   * Since _currentUser is a BehaviorSubject, emit a new User object initially.
+   * Set the currentUser$ Observable to only emit a new User if the current user's
+   * information (e.g. first name, last name, email) has changed.
+   * 
+   * @param db The Firestore instance used to call REST operations.
+   */
   constructor(private db: AngularFirestore) { 
     this._currentUser = new BehaviorSubject<User>(new User());
     this.currentUser$ = this._currentUser.asObservable().pipe(
@@ -86,11 +93,7 @@ export class UserService {
       .doc(id)
       .snapshotChanges();
   }
-
-  getCurrentUserRole() {
-    return this.currentUser.role;
-  }
-
+  
   isCurrentUserAdmin() {
     return this.currentUser.role.toLocaleLowerCase() == adminRole;
   }
@@ -124,14 +127,29 @@ export class UserService {
     })
   }
 
+  /**
+   * Emit the current User object to all subscribers.
+   */
   emitUser() {
     this._currentUser.next(this.currentUser);
   }
 
+  /**
+   * @returns Whether or not a user is signed in to the app.
+   */
   get hasUser() {
     return this.currentUser != null;
   }
 
+  /**
+   * Compares two User objects and determines if they are the same regarding certain
+   * properties.
+   * 
+   * @param a First User to compare properties of.
+   * @param b Second User to compare properties of.
+   * @returns If the two User objects are the same in ID, email, first name,
+   * last name, and role.
+   */
   private userCompare(a: User, b: User) {
     const idCheck = a.id == b.id;
     const emailCheck = a.email == b.email;

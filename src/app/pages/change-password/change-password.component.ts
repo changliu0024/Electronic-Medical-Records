@@ -48,11 +48,6 @@ export class ChangePasswordComponent implements OnInit {
   passwordSub: Subscription;
 
   /**
-   * Subscription to the dialog afterClosed Observable.
-   */
-  dialogSub?: Subscription;
-
-  /**
    * Error message to display on the page.
    */
   error: string = '';
@@ -75,12 +70,12 @@ export class ChangePasswordComponent implements OnInit {
    * the router navigates back to the 'settings' page.
    */
   ngOnInit(): void { 
-    this.dialogSub = this.dialog.open(LoginDialogComponent).afterClosed()
-      .subscribe((authenticated: boolean) => {
-        if(!authenticated) {
-          this.router.navigateByUrl(settingsProfilePath);
-        }
-      })
+    const dialogRef = this.dialog.open(LoginDialogComponent);
+    dialogRef.afterClosed().subscribe((authenticated: boolean) => {
+      if(!authenticated) {
+        this.router.navigateByUrl(settingsProfilePath);
+      }
+    })
   }
 
   /**
@@ -88,7 +83,6 @@ export class ChangePasswordComponent implements OnInit {
    */
   ngOnDestroy(): void {
     this.passwordSub.unsubscribe();
-    this.dialogSub?.unsubscribe();
   }
 
   /**

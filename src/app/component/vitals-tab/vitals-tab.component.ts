@@ -92,6 +92,6 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
    get isAdmin(): boolean {
-    return this.userService.getCurrentUserRole() == "admin";
+    return this.userService.isCurrentUserAdmin();
   }
 }
