@@ -37,6 +37,11 @@ export const developersCollectionName: string = 'developers';
 export const aboutUsPicturesPath: string = 'about-us-pictures'
 
 /**
+ * Loading error constants
+ */
+export const profilePicLoadingError: string = 'Error in loading profile picture:';
+
+/**
  * Valid email constants
  */
 export const calvinEmail: string = '@calvin.edu';
@@ -90,6 +95,11 @@ export const undoDeleteActionName: string = 'Undo Delete';
 export const downloadBarcodeActionName: string = 'Download Barcode';
 export const managePatientsActionName: string = 'Manage Patients';
 export const updateStudentInfoActionName: string = 'Update Student Info';
+
+/**
+ * QR code constants
+ */
+export const qrCodeSuffix: string = '.png';
 
 /**
  * Barcode constants

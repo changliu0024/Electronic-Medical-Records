@@ -112,6 +112,7 @@ import { SettingsGeneralComponent } from './pages/settings-general/settings-gene
 import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
+import { StudentDialogComponent } from './shared/student-dialog/student-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -232,6 +233,7 @@ initializeApp(firebaseConfig);
     SettingsHelpComponent,
     LoginDialogComponent,
     PasswordInputComponent,
+    StudentDialogComponent,
   ],
   providers: [
     AuthService,

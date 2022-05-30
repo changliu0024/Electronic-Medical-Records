@@ -8,7 +8,7 @@ import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove, getDoc } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 
 
@@ -19,19 +19,20 @@ export class UserService {
 
   currentUser: User = new User();
 
-  private _currentUser: BehaviorSubject<User>;
+  private _currentUser: ReplaySubject<User>;
   currentUser$: Observable<User>;
   currentUserSub?: Subscription;
 
   /**
-   * Since _currentUser is a BehaviorSubject, emit a new User object initially.
+   * Since _currentUser is a ReplaySubject, allow subscribers to cache the last
+   * value emitted.
    * Set the currentUser$ Observable to only emit a new User if the current user's
    * information (e.g. first name, last name, email) has changed.
    * 
    * @param db The Firestore instance used to call REST operations.
    */
   constructor(private db: AngularFirestore) { 
-    this._currentUser = new BehaviorSubject<User>(new User());
+    this._currentUser = new ReplaySubject<User>(1);
     this.currentUser$ = this._currentUser.asObservable().pipe(
       distinctUntilChanged(this.userCompare)
     );

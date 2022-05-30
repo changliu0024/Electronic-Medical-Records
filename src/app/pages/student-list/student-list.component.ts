@@ -18,7 +18,8 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { managePatientsActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { editActionName, managePatientsActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
 
 @Component({
   selector: 'app-student-list',
@@ -91,12 +92,21 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * @param event Specifies the action to carry out and the Medication object to act upon.
    */
    handleAction(event?: TableEvent) {
-    if(event?.action.name == "Download Barcode") {
-      
+    switch(event?.action.name) {
+      case(updateStudentInfoActionName): {
+        this.openStudentDialog(event);
+        break;
+      }
+      default: {
+        console.error(event?.action.name, 'is not a valid action!')
+      };
     }
-    else {
-      
-    }
+  }
+
+  openStudentDialog(event: TableEvent) {
+    const dialogRef = this.dialog.open(StudentDialogComponent, {
+      data: event
+    })
   }
 
   /**
@@ -189,25 +199,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
         this.runLoadingCheck();
       })
     })
-
-
-
-
-    this.userService.getAllUsers().then(
-      (res) => {
-        res.forEach((doc: any) => 
-          {
-            this.addStudent(doc)
-          })
-      },
-      // When no data is received
-      (err) => {
-        console.log(err);
-      }
-    )
-    .finally(() => {
-      this.stopLoading();
-    })
   }
 
   /**
@@ -222,45 +213,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     this.students.push(
       new User(res.id, student.email, student.firstName, student.lastName, student.role)
     )
-  }
-
-  /**
-   * Create student credentials using uploaded student credential data
-   * from student upload dialog
-   * 
-   * @param {string} studentListString 
-   */
-  createStudents(studentListString: string) {
-    // Ignore first row, since first row is column headers
-    let newStudents = studentListString.split('\r').slice(1);
-    this.isLoading = true;
-    newStudents.forEach((studentString) => {
-      // Try to add data; if data is not valid, add to errors array
-      try {
-        let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
-        // Parameter order: id, email, first name, last name, role
-        let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-                                studentRole);
-        if(!student.hasValidEmail) {
-          throw new Error();
-        }
-
-        this.userService.createUser(student);
-      }
-      catch(e) {
-        this.importErrors.push(studentString)
-      }
-    })
-
-    this.stopLoading();
-
-    // Display errors, if any
-    if(this.importErrors.length > 0) {
-      let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString, 
-                    "\nVerify that your file is correctly formatted and that no data is missing.")
-      // TODO: make this a dialog box
-    }
   }
 
   // Open modal dialog
@@ -455,7 +407,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((result: User[] | null) => {
       if(result) {
-        console.log(this.students)
+        // TODO: upload students to Firebase
         this.students = this.students.concat(result)
       }
     })
