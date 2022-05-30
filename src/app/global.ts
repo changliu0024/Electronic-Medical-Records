@@ -79,3 +79,21 @@ export const verifyButtonLabel: string = 'Verify';
  */
 export const verifyTitle: string = 'Verify Identity';
 export const verifyPrompt: string = 'Please enter your current password to verify that it is truly you:';
+
+/**
+ * Action constants
+ */
+export const addActionName: string = 'Add';
+export const editActionName: string = 'Edit';
+export const deleteActionName: string = 'Delete';
+export const undoDeleteActionName: string = 'Undo Delete';
+export const downloadBarcodeActionName: string = 'Download Barcode';
+export const managePatientsActionName: string = 'Manage Patients';
+export const updateStudentInfoActionName: string = 'Update Student Info';
+
+/**
+ * Barcode constants
+ */
+export const barcodeSuffix: string = '_barcode.png';
+export const barcodePDFName: string = 'barcodes.pdf';
+export const barcodeDownloadError: string = 'Error: unable to download barcode!';

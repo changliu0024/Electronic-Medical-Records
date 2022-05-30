@@ -1,22 +1,28 @@
-<h1 mat-dialog-title>{{data.title}}</h1>
-<div mat-dialog-content>
-  <div class="center">
-    <label for="file-upload" class="custom-file-upload">Browse Files
-      <mat-icon>upload</mat-icon>
-      <input id="file-upload" type="file" accept=".csv" (change)="onFileChange($event)" />
-    </label>
+<div *ngIf="!isLoading">
+  <h1 mat-dialog-title>{{data.title}}</h1>
+  <div mat-dialog-content>
+    <div class="center">
+      <label for="file-upload" class="custom-file-upload">
+        <span>Browse Files</span>
+        <mat-icon>upload</mat-icon>
+        <input id="file-upload" type="file" accept=".csv" (change)="onFileChange($event)" />
+      </label>
+    </div>
+    <div>
+      <p><b>File Name:</b> {{fileName}}</p>
+      <p><b>Last Modified Date:</b> {{lastModifiedDate}} {{lastModifiedTime}}</p>
+      <p><b>File Size:</b> {{fileSize}} KB</p>
+    </div>
   </div>
-  <div>
-    <p><b>File Name:</b> {{fileName}}</p>
-    <p><b>Last Modified Date:</b> {{lastModifiedDate}} {{lastModifiedTime}}</p>
-    <p><b>File Size:</b> {{fileSize}} KB</p>
+  <div mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-button (click)="onUpload()" [disabled]="!fileSelected">Upload</button>
   </div>
 </div>
-<div mat-dialog-actions>
-  <button mat-button mat-dialog-close>Cancel</button>
-  <button mat-button [mat-dialog-close]="data.fileResult" [disabled]="!fileSelected">
-    Upload
-  </button>
+
+<div *ngIf="isLoading">
+  <mat-progress-spinner class="loading-indicator" [mode]="mode" [value]="value">
+  </mat-progress-spinner>
 </div>
 
 <!-- <div class="widget-container">

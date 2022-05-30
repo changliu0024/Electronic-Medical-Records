@@ -10,6 +10,7 @@ import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { MatDialog } from '@angular/material/dialog';
 import { OrderEditDialog } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
+import { deleteActionName, editActionName, undoDeleteActionName } from 'src/app/global';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -83,8 +84,8 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     // EMR table only has actions if user is admin
     if (this.isAdmin) {
       this.actions = [
-        new TableAction("Edit", "edit"),
-        new TableAction("Delete", "delete", "Undo Delete", "undo"),
+        new TableAction(editActionName, "edit"),
+        new TableAction(deleteActionName, "delete", undoDeleteActionName, "undo"),
       ]
     }
     else {

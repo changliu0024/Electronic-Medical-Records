@@ -3,7 +3,6 @@
  * including assgining or deleting patient(s) from the user or uploading more students
  */
 
-
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../types/user.type';
 import { Patient } from 'src/app/types/patient.type';
@@ -12,14 +11,14 @@ import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
-import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
+import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
+import { managePatientsActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
 
 @Component({
   selector: 'app-student-list',
@@ -29,18 +28,32 @@ import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 export class StudentListComponent extends PageComponent implements OnInit {
 
   patients: Patient[] = [];
-  students: any[] = [];
+  students: User[] = [];
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
-  // Student table configuration
-  public studentColumns: TableColumn[] = [
-    new TableColumn("UID", "uid",
-      (element: any) => element.user.getId()),
-    new TableColumn("Student Name", "studentName",
-      (element: any) => element.user.lastNameFirstName),
+  /**
+   * Columns to display in the student table.
+   */
+  columns: TableColumn[] = [
+    new TableColumn("ID", "id",
+      (element: User) => element.getId()),
+    new TableColumn("First Name", "firstName",
+      (element: User) => element.firstName),
+      new TableColumn("Last Name", "lastName",
+      (element: User) => element.lastName),
+    new TableColumn("Email", "email",
+      (element: User) => element.email),
   ];
+
+  /**
+   * Actions to show up in the Medication table's row buttons.
+   */
+   actions: TableAction[] = [
+    new TableAction(managePatientsActionName, "assignment_ind"),
+    new TableAction(updateStudentInfoActionName, "person"),
+  ]
 
   // Used for importing users
   importedStudents: string[] = [];
@@ -52,10 +65,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
               private dialog: MatDialog) { 
     super(userService);
 
-    // Get the user's patients each time the user's data changes.
+    // Get the user's students each time the user's data changes.
     this.currentUserSub = this.userService.currentUser$.subscribe(() => {
       this.startLoading();
-      this.getAllStudents();
+      this.getStudents();
     })
   }
 
@@ -63,8 +76,27 @@ export class StudentListComponent extends PageComponent implements OnInit {
     super.ngOnInit();
   }
 
+  /**
+   * Unsubscribes from the currentUser$ Observable.
+   */
   ngOnDestroy() {
+    super.ngOnDestroy();
     this.currentUserSub.unsubscribe();
+  }
+
+  /**
+   * Interprets the event passed by the user clicking a button in the table.
+   * Essentially, it calls a specific function based on the button pressed.
+   * 
+   * @param event Specifies the action to carry out and the Medication object to act upon.
+   */
+   handleAction(event?: TableEvent) {
+    if(event?.action.name == "Download Barcode") {
+      
+    }
+    else {
+      
+    }
   }
 
   /**
@@ -74,9 +106,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
    */
   studentCheckToggle(event: any) {
     // Get the index value of checked student row
-    let index = this.students.findIndex(obj => obj.user.getId() == event);
+    // let index = this.students.findIndex(obj => obj.student.getId() == event);
     // flip checked boolean value of a index row
-    this.students[index].checked = this.students[index].checked? false : true;
+    // this.students[index].checked = this.students[index].checked? false : true;
   }
 
   /**
@@ -140,7 +172,27 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * that meets the condition of role being a "student"
    * from the "users" document
    */
-  getAllStudents(){
+  getStudents(){
+    this.students = [];
+    this.runLoadingCheck();
+    this.currentUser.studentIds?.forEach((id) => {
+      this.userService.getStaticUser(id).then((res: User | null) => {
+        if(res != null) {
+          this.students.push(res);
+        }
+      })
+      .catch(err => {
+        console.error("Error in getting student:", id , err);
+        this.stopLoading();
+      })
+      .finally(() => {
+        this.runLoadingCheck();
+      })
+    })
+
+
+
+
     this.userService.getAllUsers().then(
       (res) => {
         res.forEach((doc: any) => 
@@ -168,10 +220,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     Object.assign(student, res.data())
 
     this.students.push(
-      {
-        user: new User(res.id, student.email, student.firstName, student.lastName, student.role),
-        checked:false
-      }
+      new User(res.id, student.email, student.firstName, student.lastName, student.role)
     )
   }
 
@@ -191,7 +240,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
         let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
         // Parameter order: id, email, first name, last name, role
         let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-                                "student");
+                                studentRole);
         if(!student.hasValidEmail) {
           throw new Error();
         }
@@ -229,9 +278,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
     // Temporary studentList to perform action to selected users
     let tempStudentList: string[] = []
-    this.students.filter(this.studentChecked).forEach(
-      obj => tempStudentList.push(obj.user.getId())
-    )
+    // this.students.filter(this.studentChecked).forEach(
+      // obj => tempStudentList.push(obj.student.getId())
+    // )
 
     // Ater dialog is closed, perform an appropriate action based on the operation
     dialogRef.afterClosed().subscribe(results => {
@@ -336,9 +385,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
-  arrayUnionTest(data: any, data2: any){
-    console.log("arrayUnion: ", arrayUnion(data, data2))
-  }
   /**
    * Update studentPatient document in the firebase
    * Currently work in progress (Need a way to only update the difference between
@@ -393,18 +439,25 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Open dialog box for the importing student
+   * Open dialog box for the importing students.
    */
   openUploadStudentDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import Students", fileResult: this.importedStudents}
+      data: {
+        title: "Import Students", 
+        type: User,
+        valid: (user: User) => {return user.hasValidEmail},
+      }
     })
 
     // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: string) => {
-      this.createStudents(result);
+    dialogRef.afterClosed().subscribe((result: User[] | null) => {
+      if(result) {
+        console.log(this.students)
+        this.students = this.students.concat(result)
+      }
     })
   }
 
@@ -442,5 +495,16 @@ export class StudentListComponent extends PageComponent implements OnInit {
       })
     }
     return changes(newObj, origObj)
+  }
+
+  runLoadingCheck() {
+    if(this.students.length >= this.numStudents) {
+      this.stopLoading(); 
+    }
+  }
+
+  get numStudents() {
+    let students = this.currentUser.studentIds;
+    return students ? students.length : 0;
   }
 }

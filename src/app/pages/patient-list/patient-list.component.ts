@@ -29,7 +29,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   selectedPatient: string = "";
 
   // Patient table configurations
-  public patientColumns: TableColumn[] = [
+  public columns: TableColumn[] = [
     new TableColumn("MRN", "mrn",
       (element: Patient) => element.getMRN()),
     new TableColumn("ID", "id",
@@ -51,8 +51,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
               private dialog: MatDialog) { 
     super(userService);
 
-    // Get the user's patients each time the user's data changes; perform a null check in case
-    //  the value that has been emitted is the first value.
+    // Get the user's patients each time the user's data changes.
     this.currentUserSub = this.userService.currentUser$.subscribe(() => {
       this.startLoading();
       this.getPatients();
@@ -64,10 +63,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Unsubscribes from the currentUser$ observable.
+   * Unsubscribes from the currentUser$ Observable.
    */
   ngOnDestroy(): void {
-    this.currentUserSub?.unsubscribe();
+    super.ngOnDestroy();
+    this.currentUserSub.unsubscribe();
   }
 
 

@@ -7,7 +7,6 @@ import { Medication } from 'src/app/types/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 // To download barcodes
 import * as JsBarcode from 'jsbarcode';
@@ -16,6 +15,7 @@ import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
+import { barcodeDownloadError, barcodePDFName, barcodeSuffix, deleteActionName, downloadBarcodeActionName, editActionName } from 'src/app/global';
 
 
 /**
@@ -79,9 +79,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Actions to show up in the Medication table's row buttons.
    */
   actions: TableAction[] = [
-    new TableAction("Download Barcode", "get_app"),
-    new TableAction("Edit", "edit"),
-    new TableAction("Delete", "delete"),
+    new TableAction(downloadBarcodeActionName, "get_app"),
+    new TableAction(editActionName, "edit"),
+    new TableAction(deleteActionName, "delete"),
   ]
 
   constructor(private medService: MedicationService,
@@ -134,7 +134,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * @param event Specifies the action to carry out and the Medication object to act upon.
    */
   handleAction(event?: TableEvent) {
-    if(event?.action.name == "Download Barcode") {
+    if(event?.action.name == downloadBarcodeActionName) {
       this.downloadBarcode(event.data as Medication);
     }
     else {
@@ -168,10 +168,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     let barcode = this.generateHTMLCanvasElement(med);
     barcode.toBlob((blob) => {
       if(blob) {
-        saveAs(blob, med.getId() + '_barcode.png');
+        saveAs(blob, med.getId() + barcodeSuffix);
       }
       else {
-        console.log("Error: unable to download barcode!")
+        console.log(barcodeDownloadError)
       }
     });
   }
@@ -201,7 +201,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
 
     // Save the PDF to the user's downloads folder.
-    pdf.save("barcodes.pdf");
+    pdf.save(barcodePDFName);
   }
 
   /**

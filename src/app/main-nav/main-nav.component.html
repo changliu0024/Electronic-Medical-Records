@@ -22,7 +22,7 @@
         <a mat-button [routerLink]="studentsPath" *ngIf="(loggedIn | async) && isAdmin">Students</a>
         <a mat-button [routerLink]="aboutUsPath">About</a>
 
-        <button mat-button *ngIf="loggedIn | async" [matMenuTriggerFor]="profileMenu"><mat-icon>person</mat-icon></button>
+        <button mat-button *ngIf="loggedIn | async" [matMenuTriggerFor]="profileMenu"><mat-icon>account_circle</mat-icon></button>
         <mat-menu #profileMenu="matMenu">
           <a mat-menu-item [routerLink]="profilePath">My Profile</a>
           <button mat-menu-item (click)="logout()">Log Out</button>

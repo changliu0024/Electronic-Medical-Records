@@ -6,7 +6,7 @@ import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
-import { arrayRemove } from 'firebase/firestore';
+import { arrayRemove, getDoc } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
 import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
@@ -86,12 +86,29 @@ export class UserService {
     })
   }
 
-  // Read
-  getUser(id: string) {
-    return this.db
-      .collection(usersCollectionName)
-      .doc(id)
-      .snapshotChanges();
+  /**
+   * Retrieves a user's data one time. This function allows us to get data without
+   * subscribing to a data source, allowing for less need to clean up subscriptions.
+   * 
+   * @param id The ID of the user document to retrieve.
+   * @returns Promise to load Patient data.
+   */
+   async getStaticUser(id: string): Promise<User | null> {
+    const db = getFirestore();
+    const docRef = doc(db, usersCollectionName, id);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      let user = new User();
+      Object.assign(user, docSnap.data());
+
+      // Format user data
+      user.id = docSnap.id;
+
+      return user;
+    } else {
+      return null;
+    }
   }
   
   isCurrentUserAdmin() {

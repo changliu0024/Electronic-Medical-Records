@@ -35,7 +35,13 @@ export class User {
    * A list of IDs representing the user's assigned patients. The IDs are used to get the 
    * full patient document from Firestore.
    */
-  patientIds: string[]
+  patientIds: string[];
+
+  /**
+   * A list of IDs representing the user's students. The IDs are used to get the full student
+   * documents from Firestore.
+   */
+  studentIds?: string[];
 
   constructor(id?: string, email?: string, firstName?: string, lastName?: string,
               role?: string) {
@@ -77,7 +83,7 @@ export class User {
    * @returns Whether the user's email is a Calvin University email or not.
    */
   get hasValidEmail() {
-    return this.email.match(calvinEmail) || this.email.match(calvinStudentEmail);
+    return this.email.toLocaleLowerCase().match(calvinEmail) || this.email.toLocaleLowerCase().match(calvinStudentEmail);
   }
 
   /**
