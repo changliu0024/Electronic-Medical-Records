@@ -3,11 +3,13 @@
  * Nursing Assessment form.
  */
 
-import { FormGroup } from "@angular/forms";
+import { FormControl, FormGroup } from "@angular/forms";
+import { Timestamp } from "firebase/firestore";
 import { Assessment, Cardiovascular, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Neurological, Psychosocial, Respiratory } from "src/app/types/assessment.type";
 
 export function formToAssessment(fg: FormGroup): Assessment {
   return new Assessment(
+    getFormDate(fg.controls.date as FormControl),
     formToCardiovascular(fg.controls.cardiovascular as FormGroup),
     formToRespiratory(fg.controls.respiratory as FormGroup),
     formToNeurological(fg.controls.neurological as FormGroup),
@@ -17,6 +19,18 @@ export function formToAssessment(fg: FormGroup): Assessment {
     formToPsychosocial(fg.controls.psychosocial as FormGroup),
     formToIntegumentary(fg.controls.integumentary as FormGroup)
   )
+}
+
+export function getFormDate(fc: FormControl) {
+  // Assume fc.value is of the form YYYY-MM-DDTHH:MM; this allows us to convert it
+  //  to a date
+  let val = fc.value;
+  if(val) {
+    return Timestamp.fromDate(new Date(val));
+  }
+  else {
+    return Timestamp.now();
+  }
 }
 
 export function formToCardiovascular(fg: FormGroup) {

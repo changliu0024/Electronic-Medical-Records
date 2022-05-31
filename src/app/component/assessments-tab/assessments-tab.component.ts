@@ -11,6 +11,7 @@
 
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
@@ -38,6 +39,9 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
    *    implemented on its own in the component.
    */
   form = this.fb.group({
+    // Date
+    date: [''],
+
     // Cardiovascular
     cardiovascular: this.fb.group({
       heartTones: this.fb.group({
@@ -246,7 +250,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     }),
   })
 
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder, private userService: UserService) { 
     super();
   }
 
@@ -264,6 +268,17 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
 
     this.form.reset();
     alert("Assessment submitted!")
+  }
+
+  /**
+   * @returns Whether or not current user has admin role.
+   */
+  get isAdmin(): boolean {
+    return this.userService.isCurrentUserAdmin;
+  }
+
+  get dateFormControl(): FormControl {
+    return this.form.controls.date as FormControl;
   }
 
   get cardiovascularFormGroup(): FormGroup {

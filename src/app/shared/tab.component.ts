@@ -10,6 +10,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Timestamp } from 'firebase/firestore';
+import { hour24DateOptions, hour24TimeOptions } from '../global';
 import { TableAction } from '../types/table-action.enum';
 import { Update } from '../types/update.type';
 
@@ -44,6 +45,24 @@ export class TabComponent implements OnInit {
 
   stopLoading(): void {
     this.isLoading = false;
+  }
+
+  /**
+   * 
+   * @param date The date to get the modified locale string for.
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  getDateString(date: Date): string {
+    return date.toLocaleString([], hour24DateOptions).replace(',', ' @');
+  }
+
+  /**
+   * 
+   * @param date The date to get the modified locale string for.
+   * @returns A time as string, formatted as 'HH:MM' (24-hour time).
+   */
+  getTimeString(date: Date): string {
+    return date.toLocaleString([], hour24TimeOptions);
   }
 
   /**

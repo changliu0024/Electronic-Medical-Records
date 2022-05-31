@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 import { updateStudentInfoActionName } from 'src/app/global';
 import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { User } from 'src/app/types/user.type';
@@ -16,6 +17,7 @@ export class StudentDialogComponent implements OnInit {
    * Form group for the dialog's form for student info.
    */
   form = this.fb.group({
+    id: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
@@ -40,55 +42,110 @@ export class StudentDialogComponent implements OnInit {
   /**
    * The student object being examined in the dialog.
    */
-  student?: User;
+  student: User = new User();
 
+  /**
+   * List of existing student IDs passed from parent (student-list) to validate ID input.
+   */
+  ids: string[] = [];
+
+  /**
+   * Assigns the dialog's properties values based on the action passed to it.
+   */
   constructor(
     public dialogRef: MatDialogRef<StudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: FormBuilder) { 
+    private fb: FormBuilder) {
 
       // Get the User object passed into the dialog
-      let obj = data.data as User;
-      Object.assign(this.student, obj);
+      let obj = data.data as {student: User, ids: string[]}
+      Object.assign(this.student, obj.student);
 
       switch(data.action.name) {
         // Create
-        case updateStudentInfoActionName: {
+        case ActionName.Add: {
           this.type = ActionName.Add;
-          this.title = "New Medication";
+          this.title = "New Student";
           this.btnLabel = "Add";
           this.ids = obj.ids;
-          this.addRoute();    // Add a route to routes FormArray
+
+          // Add validator to student ID to ensure it is unique
+          this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
           break;
         }
         // Edit
-        case updateStudentInfoActionName: {
+        case ActionName.Edit: {
           this.type = ActionName.Edit;
           this.title = "Edit Student Information";
           this.btnLabel = "Update";
-          this.form.get("id")?.setValue(this.med.id);
-          this.form.get("name")?.setValue(this.med.name);
-  
-          // Set route controls
-          this.med.getRoutes().forEach((route) => {
-            this.addRoute(route);
-          })
+
+          // Fill the form fields
+          this.idFormControl.setValue(this.student.id);
+          this.firstNameFormControl.setValue(this.student.firstName);
+          this.lastNameFormControl.setValue(this.student.lastName);
+          this.emailFormControl.setValue(this.student.email);
   
           break;
         }
         // Delete
         case ActionName.Delete: {
           this.type = ActionName.Delete;
-          this.title = "Delete Medication";
-          this.btnLabel = "Delete";
+          this.title = "Remove Student from Class";
+          this.btnLabel = "Remove";
           break;
         }
         default: {
           this.title = "Error";
         }
     }
+  }
 
   ngOnInit(): void {
+  }
+
+  onSubmit() {
+
+  }
+
+  get isAddType(): boolean {
+    return this.type == ActionName.Add;
+  }
+
+  get isEditType(): boolean {
+    return this.type == ActionName.Edit;
+  }
+
+  get hasIdError(): boolean {
+    return this.idFormControl.invalid && 
+          (this.idFormControl.dirty || this.idFormControl.touched);
+  }
+
+  get hasIdRequiredError(): boolean {
+    return this.idFormControl.errors?.required;
+  }
+
+  get hasIdUniqueEntryError(): boolean {
+    return this.idFormControl.errors?.uniqueEntry;
+  }
+
+  get isSubmitDisabled(): boolean {
+    return !this.form.valid && this.type != ActionName.Delete;
+  }
+
+  get idFormControl(): FormControl {
+    return this.form.controls.id as FormControl;
+  }
+
+  get emailFormControl(): FormControl {
+    return this.form.controls.email as FormControl;
+  }
+
+  get firstNameFormControl(): FormControl {
+    return this.form.controls.firstName as FormControl;
+  }
+
+  get lastNameFormControl(): FormControl {
+    return this.form.controls.lastName as FormControl;
   }
 
 }

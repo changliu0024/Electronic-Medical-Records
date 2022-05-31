@@ -9,6 +9,7 @@ import { Order } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
+import { hour24TimeOptions } from 'src/app/global';
 
 @Component({
   selector: 'app-mar-tab',
@@ -16,14 +17,94 @@ import { UserService } from 'src/app/services/user.service';
   styleUrls: ['./mar-tab.component.scss'],
 })
 export class MarTabComponent extends TabComponent implements OnInit {
+  
+  /**
+   * Flag indicating if the user has scanned the barcode of the patient.
+   * This is set to true if the user is an admin.
+   */
   isVerified: boolean;
+
+  /**
+   * The current patient's MRN.
+   */
   wristbandId: string = "";
+
+  /**
+   * Error message to display if the user scans the incorrect patient's wristband.
+   */
   error: string = "";
 
-  showCurrentTimeIndicator : boolean = true;
-  shadeUntilCurrentTime : boolean = true;
+  // dx-scheduler Configurations
 
-  aptsCopy: any[] = []; // array for passing appointment data into dx-scheduler
+  /**
+   * The Medication object property to use in each appointment's subject line.
+   * This line appears at the top of each appointment box.
+   */
+  textExpr: string = 'medName';
+
+  /**
+   * The text to display above the first hour of the scheduler to indicate an
+   * order is PRN ('as needed').
+   */
+  allDayExpr: string = 'PRN';
+
+  /**
+   * The Medication object property to use to define the start of an appointment.
+   */
+  startDateExpr: string = 'startDate';
+
+  /**
+   * The Medication object property to use to define the end of an appointment.
+   */
+  endDateExpr: string = 'endDate';
+
+  /**
+   * The hour (out of 24) to start each day on.
+   */
+  startDayHour: number = 7;
+
+  /**
+   * The hour (out of 24) to end each day on.
+   */
+  endDayHour: number = 20;
+
+  /**
+   * The different views that can be displayed on the scheduler.
+   */
+  views: string[] = ['day', 'week', 'month']
+
+  /**
+   * The default view of the scheduler. Either 'day' or 'week'.
+   */
+  currentView: string = 'week';
+
+  /**
+   * The format of the time labels on the scheduler.
+   */
+  timeCellTemplate = function(e: any){
+    return new Date(e.date).toLocaleString([], hour24TimeOptions);  
+  }
+
+  /**
+   * Specifies that the current day/time will be marked on the scheduler.
+   */
+  showCurrentTimeIndicator: boolean = true;
+
+  /**
+   * Specifies that the scheduler will be shaded a darker gray at all times
+   * before the current day/time.
+   */
+  shadeUntilCurrentTime: boolean = true;
+
+  /**
+   * Array for passing appointment data into the dx-scheduler. We need a copy that contains
+   * Date objects instead of Timestamp objects, since the dx-scheduler doesn't work with
+   * Timestamps. We copy the appointments each time the user enters the MAR tab.
+   * 
+   * This array is not used in the backend. It is merely used to display all Orders
+   * in the scheduler.
+   */
+  aptsCopy: any[] = [];
 
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
@@ -37,7 +118,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   constructor(public dialog: MatDialog,
     private userSerivce: UserService){
     super();
-    this.isVerified = this.userSerivce.isCurrentUserAdmin();
+    this.isVerified = this.userSerivce.isCurrentUserAdmin;
   }
 
   ngOnInit(): void {
@@ -73,7 +154,11 @@ export class MarTabComponent extends TabComponent implements OnInit {
   copyApts() {
     // Format the Timestamp objects in each Appointment to Date objects
     this.aptsCopy = [];
+
     this.apts.forEach((apt) => {
+      const start = new Date(apt.startDate.seconds * 1000);
+      const end = new Date(apt.endDate.seconds * 1000);
+
       this.aptsCopy.push({
         id: apt.id,
         medId: apt.medId,
@@ -84,8 +169,10 @@ export class MarTabComponent extends TabComponent implements OnInit {
         quantityGiven: apt.quantityGiven,
         order: apt.order,
         signature: apt.signature,
-        startDate: new Date(apt.startDate.seconds * 1000),
-        endDate: new Date(apt.endDate.seconds * 1000),
+        startDate: start,
+        endDate: end,
+        startDateString: this.getDateString(start),    // used for displaying start date on appointment box
+        endDateString: this.getDateString(end),        // used for displaying end date on appointment box      
         administered: apt.administered,
         dateCreated: new Date(apt.dateCreated.seconds * 1000),
       })
@@ -115,24 +202,25 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * if the appointment has not yet been administered.
    */
   overrideDefaultPopup(aptEvent: any) {
-    let apt = aptEvent.appointmentData as Order;
+    console.log(aptEvent)
+    // let apt = aptEvent.appointmentData as Order;
 
-    if(apt) {  
-      // Cancel the default popup that dx-scheduler creates
-      aptEvent.cancel = true;
+    // if(apt) {  
+    //   // Cancel the default popup that dx-scheduler creates
+    //   aptEvent.cancel = true;
       
-      // TODO: check with nursing profs if clickable after max qty administered
-      // if(!apt.administered) {
-      // let med = new Order();
-      // Object.assign(med, apt)
-      // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
-      // }
+    //   // TODO: check with nursing profs if clickable after max qty administered
+    //   // if(!apt.administered) {
+    //   // let med = new Order();
+    //   // Object.assign(med, apt)
+    //   // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
+    //   // }
 
-      // Open custom dialog regardless of whether med has/hasn't been administered
-      let med = new Order();
-      Object.assign(med, apt)
-      this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
-    }
+    //   // Open custom dialog regardless of whether med has/hasn't been administered
+    //   let med = new Order();
+    //   Object.assign(med, apt)
+    //   this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
+    // }
   }
 
   /**
@@ -198,19 +286,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
     this.updatePatientEvent.emit(update);
   }
 
-  getTimeRange(start: Date, end: Date): string {
-    let extraZeroStart = start.getMinutes() < 10 ? "0" : "";
-    let extraZeroEnd = end.getMinutes() < 10 ? "0" : "";
-    return start.getHours() + ":" + extraZeroStart + start.getMinutes() + " - " +
-                      end.getHours() + ":" + extraZeroEnd + end.getMinutes()
-  }
-
   /**
-   * 
    * @param apt Order object
    * @returns hex code of "administered"/"not administered" color
-   * 
-   * Hello
    */
   getBackgroundColor(apt: any) {
     if(apt.administered) {
@@ -223,7 +301,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userSerivce.isCurrentUserAdmin();
+    return this.userSerivce.isCurrentUserAdmin;
   }
 
 }

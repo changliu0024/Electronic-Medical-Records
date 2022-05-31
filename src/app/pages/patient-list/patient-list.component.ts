@@ -70,7 +70,6 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.currentUserSub.unsubscribe();
   }
 
-
   /**
    * Get each patient in the user's patient list and add 
    * resulting data to the "patients" array.
@@ -111,6 +110,10 @@ export class PatientListComponent extends PageComponent implements OnInit {
     }
   }
 
+  /**
+   * Checks if the loading is done and subsequently stops the loading
+   * if it is done.
+   */
   runLoadingCheck() {
     if(this.patients.length >= this.numPatients) {
       this.stopLoading(); 
@@ -193,7 +196,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Open up the dialog for deleting patient template
+   * Open up the dialog for deleting patients.
    */
   openDeletePatientsDialog() {
     // Open the dialog to select patients to delete

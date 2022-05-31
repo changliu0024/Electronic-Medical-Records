@@ -18,7 +18,7 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { editActionName, managePatientsActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { addStudentActionName, editActionName, managePatientsActionName, removeStudentActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
 
 @Component({
@@ -30,6 +30,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   patients: Patient[] = [];
   students: User[] = [];
+
+  /**
+   * List containing only the IDs for all existing students.
+   */
+   ids: string[] = [];
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
@@ -54,6 +59,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
    actions: TableAction[] = [
     new TableAction(managePatientsActionName, "assignment_ind"),
     new TableAction(updateStudentInfoActionName, "person"),
+    new TableAction(removeStudentActionName, "delete"),
   ]
 
   // Used for importing users
@@ -92,20 +98,69 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * @param event Specifies the action to carry out and the Medication object to act upon.
    */
    handleAction(event?: TableEvent) {
-    switch(event?.action.name) {
-      case(updateStudentInfoActionName): {
-        this.openStudentDialog(event);
-        break;
-      }
-      default: {
-        console.error(event?.action.name, 'is not a valid action!')
-      };
+    // If event was not specified, assume action is an "Add Student"
+    if (!event) {
+      // Create new TableEvent for "Add Student" operation
+      // Pass a new student and the list of student IDs for validation
+      event = new TableEvent(
+        new TableAction(ActionName.Add, "add"),
+        { student: new User(), ids: this.ids }
+      )
     }
+    // If the event is specified (edit or delete), don't pass any IDs since
+    // they are not needed
+    else {
+      // Translate button labels into ActionName enumeration and update the action name 
+      //  in the TableEvent to pass to the dialog
+      const action = this.getActionName(event.action.name);
+      event = new TableEvent(
+        new TableAction(action, ""),
+        { student: event.data, ids: []}
+      )
+    }
+
+    this.openStudentDialog(event);
   }
 
+  /**
+   * Opens a StudentDialogComponent. Passes a TableEvent object as data to the dialog.
+   * The TableEvent object contains:
+   *    (1) a TableAction object, and
+   *    (2) an object containing a User object and an array of all existing student IDs.
+   * The array of IDs is used in the "Add" action to check an inputted user's ID
+   * against currently existing user IDs. This is to ensure the admin does not
+   * enter an aleady-existing user ID.
+   * After the dialog is closed, executes a REST operation on the current user
+   * based on what action was selected.
+   * 
+   * @param event Specifies the action to carry out and the User object to act upon.
+   */
   openStudentDialog(event: TableEvent) {
     const dialogRef = this.dialog.open(StudentDialogComponent, {
       data: event
+    })
+
+    // Execute REST operations based on action
+    dialogRef.afterClosed().subscribe((student: User) => {
+      if(student) {
+        switch(event.action.name) {
+          case ActionName.Add: {
+            this.userService.createUser(student);
+            break;
+          }
+          case ActionName.Edit: {
+            this.userService.updateUser(student);
+            break;
+          }
+          case ActionName.Delete: {
+            this.userService.deleteUser(student.id);
+            break;
+          }
+          default: {
+            console.log(event.action.name, "is not a valid action!")
+          }
+        }
+      }
     })
   }
 
@@ -447,6 +502,15 @@ export class StudentListComponent extends PageComponent implements OnInit {
       })
     }
     return changes(newObj, origObj)
+  }
+
+  getActionName(action: string) {
+    switch(action) {
+      case addStudentActionName: return ActionName.Add;
+      case updateStudentInfoActionName: return ActionName.Edit;
+      case removeStudentActionName: return ActionName.Delete;
+      default: return 'Error';
+    }
   }
 
   runLoadingCheck() {

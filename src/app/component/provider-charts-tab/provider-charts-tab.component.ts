@@ -35,11 +35,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: Order) => element.order),
     new TableColumn("When to Give", "startDate",
       (element: Order) => {
-        return new Date(element.startDate.seconds * 1000).toLocaleString()
+        return this.getDateString(element.startDate.toDate());
       }),
     new TableColumn("Latest to Give", "endDate",
     (element: Order) => {
-      return new Date(element.endDate.seconds * 1000).toLocaleString()
+      return this.getDateString(element.endDate.toDate());
     }),
     new TableColumn("Signature", "signature", 
       (element: Order) => element.signature),
@@ -51,8 +51,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   columnsPN: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: ProgressNotes) => {
-        // return element.date.toDate()
-        return new Date(element.date.seconds * 1000).toLocaleString()
+        return this.getDateString(element.date.toDate());
       }
     ),
     new TableColumn("Notes", "notes",
@@ -70,11 +69,11 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   constructor(private userService: UserService,
     public dialog: MatDialog) {
     super();
-    if(this.userService.isCurrentUserAdmin()) {
+    if(this.userService.isCurrentUserAdmin) {
       this.columns.push(
         new TableColumn("Day/Time", "date",
         (element: Order) => {
-          return new Date(element.dateCreated.seconds * 1000).toLocaleString()
+          return this.getDateString(element.dateCreated.toDate());
         })
       )
     }
@@ -168,6 +167,6 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userService.isCurrentUserAdmin();
+    return this.userService.isCurrentUserAdmin;
   }
 }

@@ -70,7 +70,14 @@ export class User {
   }
 
   /**
-   * @returns the user's last name followed by a comma, followed by their first name.
+   * @returns The user's first name followed by their last name.
+   */
+  get firstNameLastName() {
+    return this.firstName + ' ' + this.lastName;
+  }
+
+  /**
+   * @returns The user's last name followed by a comma, followed by their first name.
    */
   get lastNameFirstName() {
     return this.lastName + ", " + this.firstName;
@@ -87,7 +94,7 @@ export class User {
   }
 
   /**
-   * Returns whether user is an admin or not.
+   * @returns Whether user is an admin or not.
    */
   get isAdmin() {
     return this.role.toLocaleLowerCase() == adminRole;

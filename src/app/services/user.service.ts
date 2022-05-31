@@ -111,10 +111,7 @@ export class UserService {
       return null;
     }
   }
-  
-  isCurrentUserAdmin() {
-    return this.currentUser.role.toLocaleLowerCase() == adminRole;
-  }
+
 
   // Returns query snapshot of all "student" role user in the database
   async getAllUsers() {
@@ -136,12 +133,69 @@ export class UserService {
     await updateDoc(ref, data);
   }
 
-  // Admin create user
+
+  /**
+   * @param user The User object to remove the ID from.
+   * @returns A copy of the User object with the ID parameter removed.
+   */
+   extractUserData(user: User): object {
+    // Convert User object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, user)));
+    // Do this since the ID will be the document name
+    delete obj.id;
+
+    return obj;
+  }
+
+  /**
+   * Cleans the User object by ensuring no whitespaces are on either end
+   * of the properties, and that there are no spaces in the ID.
+   * 
+   * @param user The User object to clean the data for.
+   */
+  cleanUserData(user: User) {
+    user.id = user.id.replace(/\s/g, "");
+    user.firstName = user.firstName.trim();
+    user.lastName = user.lastName.trim();
+  }
+
+  /**
+   * @param user The user to create in Firestore.
+   */
   createUser(user: User) {
     console.log(user)
     const createUser = firebase.functions().httpsCallable('createUser');
     createUser({
       user: user,
+    })
+  }
+
+  /**
+   * Prepares the User object for Firestore before updating it
+   * in the backend.
+   * 
+   * @param user The User object to update in Firestore.
+   */
+  updateUser(user: User) {
+    this.cleanUserData(user);
+    let obj = this.extractUserData(user);
+
+    try {
+      this.db.collection(usersCollectionName)
+        .doc(user.id)
+        .set(obj);
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  /**
+   * @param id The ID of the user to delete from Firestore.
+   */
+  deleteUser(id: string) {
+    const deleteUser = firebase.functions().httpsCallable('deleteUser');
+    deleteUser({
+      id: id,
     })
   }
 
@@ -157,6 +211,10 @@ export class UserService {
    */
   get hasUser() {
     return this.currentUser != null;
+  }
+
+  get isCurrentUserAdmin() {
+    return this.currentUser.role.toLocaleLowerCase() == adminRole;
   }
 
   /**

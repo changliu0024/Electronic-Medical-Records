@@ -31,5 +31,12 @@
     <app-integumentary-form [formGroup]="integumentaryFormGroup"></app-integumentary-form>
   </app-expansion-panel>
 
+  <mat-card *ngIf="isAdmin" class="assessment-date">
+    <mat-card-content>
+      <h3>Date and Time of Assessment</h3>
+      <emr-input type="datetime-local" label="Assessment Date" [control]="dateFormControl"></emr-input>
+    </mat-card-content>
+  </mat-card>
+
   <button mat-raised-button class="add-assessment-btn" color="accent" (click)="onSubmit()">Add Assessment</button>
 </mat-accordion>

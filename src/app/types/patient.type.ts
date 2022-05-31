@@ -101,8 +101,39 @@ export class Patient {
     return this.generalInfo.codeStatus.toUpperCase();
   }
 
+  getDOBString(): string {
+    return this.generalInfo.dob.toDate().toLocaleDateString();
+  }
+
+  /**
+   * This calculates age based on UTC, so the age may be off by one depending on
+   * the location of the machine the app is being run on.
+   * 
+   * @returns The user's age calculated from their date of birth.
+   */
   getAge(): number {
-    return this.generalInfo.age;
+    const currentDate = new Date();
+    const birthDate = this.generalInfo.dob.toDate();
+
+    // Subtract current year from birth year to get the age
+    let age = currentDate.getUTCFullYear() - birthDate.getUTCFullYear();
+
+    const monthDiff = currentDate.getUTCMonth() - birthDate.getUTCMonth();
+
+    // Subtract one year if birth month is ahead of current month
+    if(monthDiff < 0) {
+      age -= 1;
+    }
+    // Or subtract one year if the birth months are the same, but the birth day is ahead
+    //  of the current day
+    else if(monthDiff == 0) {
+      const dayDiff = currentDate.getUTCDate() - birthDate.getUTCDate();
+      if(dayDiff < 0) {
+        age -= 1;
+      }
+    }
+
+    return age;
   }
 
   getSex() {
@@ -250,6 +281,7 @@ export class Patient {
         vital.date,
         vital.heartRate,
         vital.oxySat,
+        vital.oxygen,
         vital.respirations,
         vital.temp,
         vital.systolic,

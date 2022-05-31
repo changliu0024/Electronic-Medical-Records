@@ -1,4 +1,10 @@
 /**
+ * Because this is an extensive list of global variables, 
+ * use the search function to find the variable you are looking for.
+ * The variables are organized by categories based on how they are used.
+ */
+
+/**
  * Role name constants
  */
 export const studentRole: string = 'student';
@@ -94,7 +100,11 @@ export const deleteActionName: string = 'Delete';
 export const undoDeleteActionName: string = 'Undo Delete';
 export const downloadBarcodeActionName: string = 'Download Barcode';
 export const managePatientsActionName: string = 'Manage Patients';
+
+export const addStudentActionName: string = 'Add Student';
 export const updateStudentInfoActionName: string = 'Update Student Info';
+export const removeStudentActionName: string = 'Remove Student';
+
 
 /**
  * QR code constants
@@ -107,3 +117,24 @@ export const qrCodeSuffix: string = '.png';
 export const barcodeSuffix: string = '_barcode.png';
 export const barcodePDFName: string = 'barcodes.pdf';
 export const barcodeDownloadError: string = 'Error: unable to download barcode!';
+
+/**
+ * Time constants
+ */
+export const twoDigitConfig: string = '2-digit';
+
+export const hour24TimeOptions: object = {
+  hour12: false,
+  hour: twoDigitConfig,
+  minute: twoDigitConfig,
+}
+
+// Enables 24-hour time and removes seconds from toLocaleString()
+export const hour24DateOptions: object = {
+  hour12: false,
+  year: twoDigitConfig,
+  month: twoDigitConfig,
+  day: twoDigitConfig,
+  hour: twoDigitConfig, 
+  minute: twoDigitConfig,
+}
