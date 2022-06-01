@@ -171,8 +171,8 @@ export class MarTabComponent extends TabComponent implements OnInit {
         signature: apt.signature,
         startDate: start,
         endDate: end,
-        startDateString: this.getDateString(start),    // used for displaying start date on appointment box
-        endDateString: this.getDateString(end),        // used for displaying end date on appointment box      
+        startTimeString: this.getTimeString(start),    // used for displaying start date on appointment box
+        endTimeString: this.getTimeString(end),        // used for displaying end date on appointment box      
         administered: apt.administered,
         dateCreated: new Date(apt.dateCreated.seconds * 1000),
       })
@@ -191,6 +191,15 @@ export class MarTabComponent extends TabComponent implements OnInit {
   renderAppointment(event: any) {
     // Set background color of appointment
     event.appointmentElement.style.backgroundColor = this.getBackgroundColor(event.appointmentData);  
+
+    // Specify that scheduler should show tooltip when user hovers over appointment
+    var el = event.appointmentElement;  
+    el.onmouseenter = function(){  
+      event.component.showAppointmentTooltip(event.appointmentData, event.appointmentElement, event.targetedAppointmentData);  
+    };  
+    el.onmouseleave = function(){  
+      event.component.hideAppointmentTooltip();  
+    };  
   }
 
   /**
@@ -202,25 +211,24 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * if the appointment has not yet been administered.
    */
   overrideDefaultPopup(aptEvent: any) {
-    console.log(aptEvent)
-    // let apt = aptEvent.appointmentData as Order;
+    let apt = aptEvent.appointmentData as Order;
 
-    // if(apt) {  
-    //   // Cancel the default popup that dx-scheduler creates
-    //   aptEvent.cancel = true;
+    if(apt) {  
+      // Cancel the default popup that dx-scheduler creates
+      aptEvent.cancel = true;
       
-    //   // TODO: check with nursing profs if clickable after max qty administered
-    //   // if(!apt.administered) {
-    //   // let med = new Order();
-    //   // Object.assign(med, apt)
-    //   // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
-    //   // }
+      // TODO: check with nursing profs if clickable after max qty administered
+      // if(!apt.administered) {
+      // let med = new Order();
+      // Object.assign(med, apt)
+      // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
+      // }
 
-    //   // Open custom dialog regardless of whether med has/hasn't been administered
-    //   let med = new Order();
-    //   Object.assign(med, apt)
-    //   this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
-    // }
+      // Open custom dialog regardless of whether med has/hasn't been administered
+      let med = new Order();
+      Object.assign(med, apt)
+      this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
+    }
   }
 
   /**

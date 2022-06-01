@@ -27,7 +27,8 @@
     [views]="views"
     [currentView]="currentView"
     [timeCellTemplate]="timeCellTemplate"
-    appointmentTemplate="appointment-template"
+    appointmentTemplate="appointmentTemplate"
+    appointmentTooltipTemplate="tooltipTemplate"
     [showCurrentTimeIndicator]="showCurrentTimeIndicator"
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
     (onAppointmentClick)="overrideDefaultPopup($event)"
@@ -45,15 +46,31 @@
     ></dxo-editing>
 
     <!-- The template to use for the appointment boxes -->
-    <div *dxTemplate="let model of 'appointment-template'">
-      <div class="showtime-preview">
-        <div>hello</div>
-        <div
-          >Ticket Price:
-          <strong></strong>
+    <div *dxTemplate="let model of 'appointmentTemplate'">
+      <div class="order-preview">
+        <div class="medication-name">
+          <strong>{{model.appointmentData.medName}}</strong>
         </div>
-        <div class="dropdown-appointment-dates">
-          wassuppppp
+        <div class="time-range">
+          {{model.appointmentData.startTimeString}} - {{model.appointmentData.endTimeString}}
+        </div>
+      </div>
+    </div>
+
+    <!-- The template to use for the tooltip component -->
+    <div *dxTemplate="let model of 'tooltipTemplate'">
+      <div class="order-preview">
+        <div class="medication-name">
+          <strong>{{model.appointmentData.medName}}</strong>
+        </div>
+        <div>
+          {{model.appointmentData.route}}
+        </div>
+        <div class="quantity-given">
+          {{model.appointmentData.quantityGiven}} / {{model.appointmentData.quantity}} given
+        </div>
+        <div class="time-range">
+          {{model.appointmentData.startTimeString}} - {{model.appointmentData.endTimeString}}
         </div>
       </div>
     </div>
