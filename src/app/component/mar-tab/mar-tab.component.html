@@ -17,11 +17,9 @@
     </button>
     <p *ngIf="error && (error != '')" class="error-msg">{{error}}</p>
   </div>
-
   <dx-scheduler *ngIf="isVerified && !isLoading" id="scheduler"
     [dataSource]="aptsCopy" 
     [allDayExpr]="allDayExpr"
-    [textExpr]="textExpr"
     [startDateExpr]="startDateExpr"
     [endDateExpr]="endDateExpr"
     [startDayHour]="startDayHour"
@@ -29,6 +27,7 @@
     [views]="views"
     [currentView]="currentView"
     [timeCellTemplate]="timeCellTemplate"
+    appointmentTemplate="appointment-template"
     [showCurrentTimeIndicator]="showCurrentTimeIndicator"
     [shadeUntilCurrentTime]="shadeUntilCurrentTime"
     (onAppointmentClick)="overrideDefaultPopup($event)"
@@ -44,5 +43,19 @@
       [allowResizing]="false"
       [allowDragging]="false"
     ></dxo-editing>
+
+    <!-- The template to use for the appointment boxes -->
+    <div *dxTemplate="let model of 'appointment-template'">
+      <div class="showtime-preview">
+        <div>hello</div>
+        <div
+          >Ticket Price:
+          <strong></strong>
+        </div>
+        <div class="dropdown-appointment-dates">
+          wassuppppp
+        </div>
+      </div>
+    </div>
   </dx-scheduler>
 </div>
