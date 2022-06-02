@@ -25,10 +25,10 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
       (element: Order) => element.medName),
     new TableColumn("Dosage", "dosage",
       (element: Order) => element.dosage),
-    new TableColumn("Quantity", "quantity",
-      (element: Order) => element.quantity),
     new TableColumn("Quantity Given", "quantityGiven",
       (element: Order) => element.quantityGiven),
+    new TableColumn("Quantity", "quantity",
+      (element: Order) => element.quantity),
     new TableColumn("Route", "route",
       (element: Order) => element.route),
     new TableColumn("Order", "order",
@@ -44,12 +44,12 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     new TableColumn("Signature", "signature", 
       (element: Order) => element.signature),
     new TableColumn("Administered", "administered",
-      (element: Order) => element.administered),
+      (element: Order) => element.getAdministeredString()),
   ];
 
   // Progress Notes tab (PN = Progress Notes)
   columnsPN: TableColumn[] = [
-    new TableColumn("Day/Time", "date",
+    new TableColumn("Created", "date",
       (element: ProgressNotes) => {
         return this.getDateString(element.date.toDate());
       }
@@ -71,7 +71,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     super();
     if(this.userService.isCurrentUserAdmin) {
       this.columns.push(
-        new TableColumn("Day/Time", "date",
+        new TableColumn("Created", "createdDate",
         (element: Order) => {
           return this.getDateString(element.dateCreated.toDate());
         })

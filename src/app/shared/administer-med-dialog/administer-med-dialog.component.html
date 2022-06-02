@@ -4,7 +4,7 @@
     <p><b>Medication:</b> {{ med.medName }}</p>
     <p><b>Route:</b> {{ med.route }}</p>
     <p><b>Dosage:</b> {{ med.dosage }}</p>
-    <p><b>Date/Time to Administer:</b> {{ dateString }}</p>
+    <p><b>Date/Time to Administer:</b> {{ med.getDateString('@') }}</p>
     <p><b>Order:</b> {{ med.order }}</p>
   </div>
 

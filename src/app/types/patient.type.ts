@@ -264,7 +264,6 @@ export class Patient {
         providerOrder.signature,
         providerOrder.startDate,
         providerOrder.endDate,
-        providerOrder.administered,
         providerOrder.dateCreated);
     })
 

@@ -2,26 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { hour24DateOptions } from 'src/app/global';
-import { Medication } from 'src/app/types/medication.type';
-import { Order } from 'src/app/types/order.type';
-
-interface MAROrder {
-  id: string,
-  medId: string,
-  medName: string,
-  route: string,
-  dosage: string,
-  quantity: number,
-  quantityGiven: number,
-  order: string,
-  signature: string,
-  startDate: Date,
-  endDate: Date,
-  startTimeString: string,
-  endTimeString: string,
-  administered: boolean,
-  dateCreated: Date,
-}
+import { MAROrder } from 'src/app/types/order.type';
 
 export interface AdministerMedDialogData {
   patientName: string;
@@ -96,13 +77,6 @@ export class AdministerMedDialogComponent implements OnInit {
       return "This is the incorrect medication to administer!"
     }
     return "Something went wrong - try again."
-  }
-
-  /**
-   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
-   */
-  get dateString() {
-    return this.med.startDate.toLocaleString([], hour24DateOptions).replace(',', ' @');
   }
 
   get medIdFormControl(): FormControl {

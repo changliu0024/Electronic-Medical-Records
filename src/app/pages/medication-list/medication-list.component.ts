@@ -235,8 +235,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
     // Open dialog
     const dialogRef = this.dialog.open(MedDialogComponent, {
-      height: '80%',
-      width: '50%',
       data: event,
     });
 

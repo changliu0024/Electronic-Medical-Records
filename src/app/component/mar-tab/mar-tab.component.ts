@@ -5,7 +5,7 @@ import { DxSchedulerModule, DxSchedulerComponent,
 import { Timestamp } from 'firebase/firestore';
 import { AdministerMedDialogComponent } from 'src/app/shared/administer-med-dialog/administer-med-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { Order } from 'src/app/types/order.type';
+import { MAROrder, Order } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
@@ -224,6 +224,8 @@ export class MarTabComponent extends TabComponent implements OnInit {
       // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
       // }
 
+      // Delete the 
+
       // Open custom dialog regardless of whether med has/hasn't been administered
       let med = new Order();
       Object.assign(med, apt)
@@ -246,16 +248,10 @@ export class MarTabComponent extends TabComponent implements OnInit {
       disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((order: Order) => {
-      // Set 'administered' to true/false for the specific appointment; since we can access the
-      // appointment directly, we will just set administered to true.
-      aptData.administered = order.isAdministered()
+    dialogRef.afterClosed().subscribe((order: MAROrder) => {
       let actualApt = this.apts.find(apt => apt.id == aptData.id);
       // If appointment has been administered, set the actual appointment to be administered
       if(actualApt) {
-        if(order.isAdministered()) {
-          actualApt.administered = true;
-        }
         // Update local appointment data
         aptData.quantity = order.quantity;
         aptData.quantityGiven = order.quantityGiven;

@@ -105,18 +105,16 @@ export class OrderFormComponent implements OnInit {
 
 
     // Create variables to use to store pre-filled or default data
-    let id, quantityGiven, administered, dateCreated;
+    let id, quantityGiven, dateCreated;
     // Set variable values based on whether form is pre-filled or not
     if(this.isPrefilled && this.order) {
       id = this.order.id;
       quantityGiven = this.order.quantityGiven;
-      administered = this.order.administered;
       dateCreated = this.order.dateCreated;
     }
     else {
       id = "" + Date.now();
       quantityGiven = 0;
-      administered = false;
       dateCreated = Timestamp.now();
     }
 
@@ -132,7 +130,6 @@ export class OrderFormComponent implements OnInit {
       this.providerOrderForm.value.signature,
       Timestamp.fromDate(startDate),
       Timestamp.fromDate(endDate),
-      administered,
       dateCreated);
   }
 
