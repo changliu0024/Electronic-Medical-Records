@@ -13,7 +13,7 @@ import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.type";
 import { ProgressNotes } from './progress-notes.type';
 import { Assessment } from "./assessment.type";
-import { Order } from "./order.type";
+import { ProviderOrder } from "./order.type";
 
 
 export class Patient {
@@ -38,7 +38,7 @@ export class Patient {
   // History and Physical Information
   historyAndPhysical: HistoryAndPhysical;
   // Provider orders
-  providerOrders: Order[];
+  providerOrders: ProviderOrder[];
   progressNotes: ProgressNotes[];
 
   // Nursing Assessment
@@ -252,7 +252,7 @@ export class Patient {
 
   toJSObject(): void {
     this.providerOrders = this.providerOrders.map((providerOrder) => {
-      return new Order(
+      return new ProviderOrder(
         providerOrder.id,
         providerOrder.medId,
         providerOrder.medName,

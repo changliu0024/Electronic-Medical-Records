@@ -5,7 +5,7 @@ import { DxSchedulerModule, DxSchedulerComponent,
 import { Timestamp } from 'firebase/firestore';
 import { AdministerMedDialogComponent } from 'src/app/shared/administer-med-dialog/administer-med-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { MAROrder, Order } from 'src/app/types/order.type';
+import { MAROrder, ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
@@ -109,7 +109,12 @@ export class MarTabComponent extends TabComponent implements OnInit {
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
   @Input() currentDate : string|number|Date = new Date();
-  @Input() apts: Order[] = [];
+
+  /**
+   * ProviderOrder array from the parent component (patient-dashboard) that will be translated
+   * into an array of MAROrders for compatibility with the dx-scheduler.
+   */
+  @Input() apts: ProviderOrder[] = [];
   @Input() patientName: string = ""
   @Input() patientId: string = "";
 
@@ -146,10 +151,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
   }
 
   /**
-   * copyApts
-   * 
-   * Copies all medication orders from the array passed in to the MAR component
-   * to a new array. This new array is passed to the dx-scheduler component.
+   * Copies all ProviderOrder objects from the array passed in to the MAR component
+   * to a new array of MAROrder objects. 
+   * This new array is passed to the dx-scheduler component.
    */
   copyApts() {
     // Format the Timestamp objects in each Appointment to Date objects
@@ -158,6 +162,23 @@ export class MarTabComponent extends TabComponent implements OnInit {
     this.apts.forEach((apt) => {
       const start = new Date(apt.startDate.seconds * 1000);
       const end = new Date(apt.endDate.seconds * 1000);
+
+      this.aptsCopy.push(
+        new MAROrder(
+          apt.id, 
+          apt.medId, 
+          apt.medName, 
+          apt.route, 
+          apt.dosage, 
+          apt.quantity, 
+          apt.quantityGiven,
+          apt.order,
+          apt.signature,
+          start,
+          end,
+          apt.dateCreated
+        )
+      )
 
       this.aptsCopy.push({
         id: apt.id,
@@ -211,7 +232,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * if the appointment has not yet been administered.
    */
   overrideDefaultPopup(aptEvent: any) {
-    let apt = aptEvent.appointmentData as Order;
+    let apt = aptEvent.appointmentData as MAROrder;
 
     if(apt) {  
       // Cancel the default popup that dx-scheduler creates
@@ -227,7 +248,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
       // Delete the 
 
       // Open custom dialog regardless of whether med has/hasn't been administered
-      let med = new Order();
+      let med = new MAROrder();
       Object.assign(med, apt)
       this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
     }
@@ -240,7 +261,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @param patientId ID of the current patient
    * @param med order object that is to be administered
    */
-  openVerifyDialog(aptEvent: any, patientName: string, patientId: string, med: Order): void {
+  openVerifyDialog(aptEvent: any, patientName: string, patientId: string, med: MAROrder): void {
     let aptData = aptEvent.appointmentData;
     const dialogRef = this.dialog.open(AdministerMedDialogComponent, {
       width: '50%',
@@ -272,7 +293,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   updateMar(): void {
     // Reformat dates in data to Timestamp; create a copy to work separately
     // from the dx-scheduler
-    let updateApts = this.apts.map(x => Object.assign(new Order(), x));
+    let updateApts = this.apts.map(x => Object.assign(new ProviderOrder(), x));
 
     // Create new update object
     let update = new Update("providerOrders", updateApts);

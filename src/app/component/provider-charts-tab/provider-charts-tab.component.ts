@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { TableColumn } from 'src/app/types/table-column.type';
-import { Order } from 'src/app/types/order.type';
+import { ProviderOrder } from 'src/app/types/order.type';
 import { ProgressNotes } from 'src/app/types/progress-notes.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { Update } from 'src/app/types/update.type';
@@ -22,29 +22,29 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   // Provider order table configurations
   columns: TableColumn[] = [
     new TableColumn("Medication", "medName",
-      (element: Order) => element.medName),
+      (element: ProviderOrder) => element.medName),
     new TableColumn("Dosage", "dosage",
-      (element: Order) => element.dosage),
+      (element: ProviderOrder) => element.dosage),
     new TableColumn("Quantity Given", "quantityGiven",
-      (element: Order) => element.quantityGiven),
+      (element: ProviderOrder) => element.quantityGiven),
     new TableColumn("Quantity", "quantity",
-      (element: Order) => element.quantity),
+      (element: ProviderOrder) => element.quantity),
     new TableColumn("Route", "route",
-      (element: Order) => element.route),
+      (element: ProviderOrder) => element.route),
     new TableColumn("Order", "order",
-      (element: Order) => element.order),
+      (element: ProviderOrder) => element.order),
     new TableColumn("When to Give", "startDate",
-      (element: Order) => {
+      (element: ProviderOrder) => {
         return this.getDateString(element.startDate.toDate());
       }),
     new TableColumn("Latest to Give", "endDate",
-    (element: Order) => {
+    (element: ProviderOrder) => {
       return this.getDateString(element.endDate.toDate());
     }),
     new TableColumn("Signature", "signature", 
-      (element: Order) => element.signature),
+      (element: ProviderOrder) => element.signature),
     new TableColumn("Administered", "administered",
-      (element: Order) => element.getAdministeredString()),
+      (element: ProviderOrder) => element.getAdministeredString()),
   ];
 
   // Progress Notes tab (PN = Progress Notes)
@@ -62,7 +62,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   actions: TableAction[] = [];
 
-  @Input() providerOrders: Order[] = [];
+  @Input() providerOrders: ProviderOrder[] = [];
   @Input() progressNotes: ProgressNotes[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
@@ -72,7 +72,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     if(this.userService.isCurrentUserAdmin) {
       this.columns.push(
         new TableColumn("Created", "createdDate",
-        (element: Order) => {
+        (element: ProviderOrder) => {
           return this.getDateString(element.dateCreated.toDate());
         })
       )
@@ -96,30 +96,30 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   onActionClick(event: TableEvent) {
     if (event.action.name == ActionName.Edit) {
-      this.editOrder(event.data as Order);
+      this.editOrder(event.data as ProviderOrder);
     }
     else if (event.action.name == ActionName.Delete) {
       this.providerOrders = this.providerOrders.filter((order) => {
-        return order != event.data as Order;
+        return order != event.data as ProviderOrder;
       })
     }
 
     this.updateProviderOrders();
   }
 
-  addOrder(order: Order) {
+  addOrder(order: ProviderOrder) {
     this.providerOrders.push(order);
     this.updateProviderOrders()
   }
 
-  editOrder(order: Order) {
+  editOrder(order: ProviderOrder) {
     const dialogRef = this.dialog.open(OrderEditDialog, {
       width: '50%',
       data: order,
       disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((newOrder: Order) => {
+    dialogRef.afterClosed().subscribe((newOrder: ProviderOrder) => {
       if(newOrder) {
         let indexToRemove = this.providerOrders.findIndex(o => o.id == order.id)
         this.providerOrders.splice(indexToRemove, 1, newOrder)

@@ -1,7 +1,7 @@
 import { Timestamp } from "firebase/firestore";
 import { hour24DateOptions } from "../global";
 
-export class Order {
+class Order {
   /**
    * The order's unique identifier.
    */
