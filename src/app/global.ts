@@ -11,6 +11,15 @@ export const studentRole: string = 'student';
 export const adminRole: string = 'admin';
 
 /**
+ * Patient key constants
+ */
+export const nursingAssessmentsField: string = 'assessments';
+export const historyAndPhysicalField: string = 'historyAndPhysical';
+export const providerOrdersField: string = 'providerOrders';
+export const progressNotesField: string = 'progressNotes';
+export const vitalsField: string = 'vitals';
+
+/**
  * Route constants
  */
 export const homePath: string = '';

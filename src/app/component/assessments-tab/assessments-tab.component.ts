@@ -11,6 +11,7 @@
 
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { nursingAssessmentsField } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
@@ -264,7 +265,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     this.assessments.push(assessment);
   
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient("assessments", this.assessments)
+    this.updatePatient(nursingAssessmentsField, this.assessments)
 
     this.form.reset();
     alert("Assessment submitted!")

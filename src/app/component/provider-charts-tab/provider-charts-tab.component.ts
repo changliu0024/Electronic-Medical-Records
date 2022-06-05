@@ -10,7 +10,7 @@ import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { MatDialog } from '@angular/material/dialog';
 import { OrderEditDialog } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
-import { deleteActionName, editActionName, undoDeleteActionName } from 'src/app/global';
+import { deleteActionName, editActionName, progressNotesField, providerOrdersField, undoDeleteActionName } from 'src/app/global';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -114,7 +114,6 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
 
   editOrder(order: ProviderOrder) {
     const dialogRef = this.dialog.open(OrderEditDialog, {
-      width: '50%',
       data: order,
       disableClose: true,
     });
@@ -138,7 +137,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.providerOrders = ([] as any[]).concat(this.providerOrders);
-    this.updatePatient("providerOrders", this.providerOrders);
+    this.updatePatient(providerOrdersField, this.providerOrders);
   }
 
   updateProgressNotes(): void {
@@ -146,7 +145,7 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.progressNotes = ([] as any[]).concat(this.progressNotes);
-    super.updatePatient("progressNotes", this.progressNotes);
+    super.updatePatient(progressNotesField, this.progressNotes);
   }
 
   updatePatient(field: string, data: any[]): void {

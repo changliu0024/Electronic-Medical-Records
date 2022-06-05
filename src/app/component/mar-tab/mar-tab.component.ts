@@ -9,7 +9,7 @@ import { MAROrder, ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
-import { hour24TimeOptions } from 'src/app/global';
+import { hour24TimeOptions, providerOrdersField } from 'src/app/global';
 
 @Component({
   selector: 'app-mar-tab',
@@ -179,24 +179,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
           apt.dateCreated
         )
       )
-
-      this.aptsCopy.push({
-        id: apt.id,
-        medId: apt.medId,
-        medName: apt.medName,
-        route: apt.route,
-        dosage: apt.dosage,
-        quantity: apt.quantity,
-        quantityGiven: apt.quantityGiven,
-        order: apt.order,
-        signature: apt.signature,
-        startDate: start,
-        endDate: end,
-        startTimeString: this.getTimeString(start),    // used for displaying start date on appointment box
-        endTimeString: this.getTimeString(end),        // used for displaying end date on appointment box      
-        administered: apt.administered,
-        dateCreated: new Date(apt.dateCreated.seconds * 1000),
-      })
     })
   }
   
@@ -245,8 +227,6 @@ export class MarTabComponent extends TabComponent implements OnInit {
       // this.openVerifyDialog(aptEvent, this.patientName, this.patientId, med);
       // }
 
-      // Delete the 
-
       // Open custom dialog regardless of whether med has/hasn't been administered
       let med = new MAROrder();
       Object.assign(med, apt)
@@ -274,11 +254,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
       // If appointment has been administered, set the actual appointment to be administered
       if(actualApt) {
         // Update local appointment data
-        aptData.quantity = order.quantity;
         aptData.quantityGiven = order.quantityGiven;
 
         // Update appointment data to send to backend
-        actualApt.quantity = order.quantity;
         actualApt.quantityGiven = order.quantityGiven;
       }
 
@@ -296,7 +274,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
     let updateApts = this.apts.map(x => Object.assign(new ProviderOrder(), x));
 
     // Create new update object
-    let update = new Update("providerOrders", updateApts);
+    let update = new Update(providerOrdersField, updateApts);
 
     // Reformat update to JSON
     update = JSON.parse(JSON.stringify(update))

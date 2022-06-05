@@ -1,5 +1,5 @@
 import { Timestamp } from "firebase/firestore";
-import { hour24DateOptions } from "../global";
+import { hour24DateOptions, hour24TimeOptions } from "../global";
 
 class Order {
   /**
@@ -179,16 +179,16 @@ export class MAROrder extends Order {
   /**
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-   getDateString(separator: string) {
+  getDateString(separator: string) {
     return this.startDate.toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
   }
 
   get startTimeString(): string {
-    return 'start date'
+    return this.startDate.toLocaleString([], hour24TimeOptions);
   }
 
   get endTimeString(): string {
-    return 'end date'
+    return this.endDate.toLocaleString([], hour24TimeOptions);
   }
 
 
