@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ProgressNotes } from '../../types/progress-notes.type';
 import { Timestamp } from '@firebase/firestore';
 
@@ -27,14 +27,22 @@ export class NoteFormComponent implements OnInit {
     //  array length as provider order ID
     let newNote = new ProgressNotes(
       Timestamp.fromDate(new Date()), 
-      this.progressNoteForm.value.note, 
-      this.progressNoteForm.value.signature,  
+      this.noteFormControl.value,
+      this.signatureFormControl.value,
       false);
 
     this.progressNoteForm.reset();
 
     // Emit the new provider order to provider-charts-tab, which calls addOrder(newOrder)
     this.newNoteEvent.emit(newNote);
+  }
+
+  get noteFormControl(): FormControl {
+    return this.progressNoteForm.controls.note as FormControl;
+  }
+
+  get signatureFormControl(): FormControl {
+    return this.progressNoteForm.controls.signature as FormControl;
   }
 
 }

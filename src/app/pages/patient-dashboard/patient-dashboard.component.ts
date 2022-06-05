@@ -20,7 +20,7 @@ import {
   group,
 } from '@angular/animations';
 import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
-import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
+import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { getAuth } from 'firebase/auth';
 import { User } from 'src/app/types/user.type';

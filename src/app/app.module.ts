@@ -1,5 +1,10 @@
+// Angular Core
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+
+// Angular Material
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,15 +12,12 @@ import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
-import { FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
-import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { NgxEchartsModule } from 'ngx-echarts';
 import { MatSelectModule } from '@angular/material/select';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -34,7 +36,7 @@ import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
 import { EmrTableComponent } from './shared/emr-table/emr-table.component';
-import { ProviderChartsTabComponent } from './component/provider-charts-tab/provider-charts-tab.component';
+import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
 import { OrderFormComponent } from './component/order-form/order-form.component';
 import { saveAs } from 'file-saver';
 
@@ -57,19 +59,27 @@ import { initializeApp } from "firebase/app";
 import { PatientService } from './services/patient.service';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
-import { MarTabComponent } from './component/mar-tab/mar-tab.component';
-import { VitalsTabComponent } from './component/vitals-tab/vitals-tab.component';
+import { MarTabComponent } from './tabs/mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
 import { PageComponent } from './shared/page.component';
 import { TabComponent } from './shared/tab.component';
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './component/notes-form/note-form.component';
-import { AssessmentsTabComponent } from './component/assessments-tab/assessments-tab.component';
+
+// Assessments
+import { AssessmentsTabComponent } from './tabs/assessments-tab/assessments-tab.component';
 import { ExpansionPanelComponent } from './component/expansion-panel/expansion-panel.component';
-import { GenitourinaryFormComponent } from './component/assessments-tab/genitourinary-form/genitourinary-form.component';
-import { MusculoskeletalFormComponent } from './component/assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
-import { GastrointestinalFormComponent } from './component/assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
-import { RespiratoryFormComponent } from './component/assessments-tab/respiratory-form/respiratory-form.component';
+import { AssessmentRowComponent } from './tabs/assessments-tab/assessment-row/assessment-row.component';
+import { GenitourinaryFormComponent } from './tabs/assessments-tab/genitourinary-form/genitourinary-form.component';
+import { MusculoskeletalFormComponent } from './tabs/assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './tabs/assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
+import { RespiratoryFormComponent } from './tabs/assessments-tab/respiratory-form/respiratory-form.component';
+import { CardiovascularFormComponent } from './tabs/assessments-tab/cardiovascular-form/cardiovascular-form.component';
+import { PsychosocialFormComponent } from './tabs/assessments-tab/psychosocial-form/psychosocial-form.component';
+import { IntegumentaryFormComponent } from './tabs/assessments-tab/integumentary-form/integumentary-form.component';
+import { NeurologicalFormComponent } from './tabs/assessments-tab/neurological-form/neurological-form.component';
+
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { MedicationService } from './services/medication.service';
 import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
@@ -80,7 +90,6 @@ import { PatientListDialogComponent } from './component/patient-list-dialog/pati
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
-import { CardiovascularFormComponent } from './component/assessments-tab/cardiovascular-form/cardiovascular-form.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
@@ -89,23 +98,19 @@ import { PatientHistoryFormComponent } from './component/patient-history-form/pa
 import { AdministerMedDialogComponent } from './shared/administer-med-dialog/administer-med-dialog.component';
 import { OrderEditDialog } from './shared/order-edit-dialog/order-edit-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
-import { PsychosocialFormComponent } from './component/assessments-tab/psychosocial-form/psychosocial-form.component';
-import { IntegumentaryFormComponent } from './component/assessments-tab/integumentary-form/integumentary-form.component';
-import { AssessmentsHistoryTabComponent } from './component/assessments-history-tab/assessments-history-tab.component';
+import { AssessmentsHistoryTabComponent } from './tabs/assessments-history-tab/assessments-history-tab.component';
 import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
 import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
-import { AssessmentRowComponent } from './component/assessments-tab/assessment-row/assessment-row.component';
-import { IntegumentaryInfoComponent } from './component/assessments-history-tab/integumentary-info/integumentary-info.component';
-import { PsychosocialInfoComponent } from './component/assessments-history-tab/psychosocial-info/psychosocial-info.component';
-import { GenitourinaryInfoComponent } from './component/assessments-history-tab/genitourinary-info/genitourinary-info.component';
-import { GastrointestinalInfoComponent } from './component/assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
-import { MusculoskeletalInfoComponent } from './component/assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
-import { RespiratoryInfoComponent } from './component/assessments-history-tab/respiratory-info/respiratory-info.component';
+import { IntegumentaryInfoComponent } from './tabs/assessments-history-tab/integumentary-info/integumentary-info.component';
+import { PsychosocialInfoComponent } from './tabs/assessments-history-tab/psychosocial-info/psychosocial-info.component';
+import { GenitourinaryInfoComponent } from './tabs/assessments-history-tab/genitourinary-info/genitourinary-info.component';
+import { GastrointestinalInfoComponent } from './tabs/assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
+import { MusculoskeletalInfoComponent } from './tabs/assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
+import { RespiratoryInfoComponent } from './tabs/assessments-history-tab/respiratory-info/respiratory-info.component';
 import { EmrListComponent } from './shared/emr-list/emr-list.component';
-import { AssessmentInfoComponent } from './component/assessments-history-tab/assessment-info/assessment-info.component';
-import { NeurologicalFormComponent } from './component/assessments-tab/neurological-form/neurological-form.component';
-import { CardiovascularInfoComponent } from './component/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
-import { NeurologicalInfoComponent } from './component/assessments-history-tab/neurological-info/neurological-info.component';
+import { AssessmentInfoComponent } from './tabs/assessments-history-tab/assessment-info/assessment-info.component';
+import { CardiovascularInfoComponent } from './tabs/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
+import { NeurologicalInfoComponent } from './tabs/assessments-history-tab/neurological-info/neurological-info.component';
 import { SettingsComponent } from './pages/settings/settings.component';
 import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
 import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
@@ -113,6 +118,11 @@ import { SettingsHelpComponent } from './pages/settings-help/settings-help.compo
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
 import { StudentDialogComponent } from './shared/student-dialog/student-dialog.component';
+
+
+// Other libraries
+import { NgxEchartsModule } from 'ngx-echarts';
+
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
