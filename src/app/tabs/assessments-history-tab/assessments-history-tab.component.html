@@ -7,7 +7,7 @@
     <table mat-table [dataSource]="assessments" class="mat-elevation-z2">
       <ng-container matColumnDef="date/time">
         <mat-header-cell *matHeaderCellDef> Date/Time </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.date.toDate().toLocaleString()}} </mat-cell>
+        <mat-cell *matCellDef="let element"> {{getAssessmentDateString(element)}} </mat-cell>
       </ng-container>
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
       <mat-row
@@ -18,6 +18,11 @@
     </table>
   </div>
   <div class="assessment-info">
+    <mat-card class="assessment-header">
+      <mat-card-content>
+        <h3>Viewing Assessment from {{selectedAssessmentDateString}}</h3>
+      </mat-card-content>
+    </mat-card>
     <mat-accordion>
       <app-expansion-panel title="Cardiovascular">
         <app-cardiovascular-info [data]="cardiovascular"></app-cardiovascular-info>

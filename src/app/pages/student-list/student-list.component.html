@@ -1,54 +1,29 @@
 <div class="wrapper">
     <!-- Loading indicator -->
-    <mat-progress-spinner
-    *ngIf="isLoading"
-    class="loading-indicator"
-    [mode]="mode"
-    [value]="value">
+    <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
     </mat-progress-spinner>
 
-    <div class="patient-list-container" *ngIf="! isLoading">
-        <h1>{{currentUser.firstName}}'s Student List</h1>
-        <div class="patient-list-header">
-          <div *ngIf="currentUser.role == 'admin'">
-            <button mat-raised-button
-            *ngIf="currentUser.role == 'admin'"
-            [matMenuTriggerFor]="addPtMenu"
-            aria-label="Show actions">
-              <mat-icon>add</mat-icon>
-              <span>Patient Management</span>
-            </button>
-            <mat-menu #addPtMenu="matMenu">
-              <button mat-menu-item (click)="openDialog('assign')">
-                <span>Add patient to students</span>
-              </button>
-              <button mat-menu-item (click)="openDialog('delete')">
-                <span>Remove patient from students</span>
-              </button>
-              <button mat-menu-item (click)="openDialog('update')">
-                <span>Update patient information</span>
-              </button>
-            </mat-menu>
-            <button mat-raised-button (click)="openUploadStudentDialog()"
-            aria-label="Upload students">
-            Upload students
-            </button>
-          </div>
+    <div class="student-list-container" *ngIf="! isLoading">
+      <h1>{{currentUser.firstName}}'s Student List</h1>
+      <div class="student-list-header">
+        <div *ngIf="isAdmin">
+          <button mat-raised-button (click)="openUploadStudentDialog()"
+          aria-label="Upload students">
+          Upload students
+          </button>
         </div>
+      </div>
 
-        <p class="table-subtitle">Student List (temporary)</p>
-        <app-emr-table
-        [tableData]="students"
-        [tableColumns]="studentColumns"
-        [tableType]="'student-list'"
-        [checked]="true"
-        (rowAction)="goToStudentPatient($event)"
-        (checkboxAction)="studentCheckToggle($event)"
+      <div class="table-container">
+        <app-emr-table *ngIf="numStudents > 0; else noStudents" [tableData]="students"
+          [tableColumns]="columns" [tableActions]="actions"
+          (rowAction)="handleAction($event)"
+          [numbered]="true"
         >  
-
-        <ng-template #noStudents>
-            <h3>You currently have no Student.</h3>
-          </ng-template>
         </app-emr-table>
+        <ng-template #noStudents>
+          <h3>You currently have no students.</h3>
+        </ng-template>
+      </div>
     </div>
 </div>

@@ -9,7 +9,7 @@
       <div *ngIf="isAdmin">
         <button mat-raised-button [matMenuTriggerFor]="menu" aria-label="Show actions">
           <mat-icon>add</mat-icon>
-          <span>New Patient</span>
+          <span> New Patient</span>
         </button>
         <mat-menu #menu="matMenu">
           <button mat-menu-item disabled>
@@ -24,9 +24,6 @@
         <button mat-raised-button (click)="openDeletePatientsDialog()" aria-label="Edit list of patients" >
           Edit Patient List
         </button>
-        <button mat-raised-button routerLink="/medications" aria-label="View list of medications">
-          Medication List
-        </button>
         <button mat-raised-button (click)="openUploadPatientHistoryDialog()" aria-label="Upload History and Physical">
           Upload History and Physical<span class="material-icons">file_upload</span>
         </button>
@@ -34,8 +31,8 @@
     </div>
 
     <div class="table-container">
-      <app-emr-table *ngIf="currentUser.patientIds.length > 0; else noPatients" [tableData]="patients"
-        [tableColumns]="patientColumns" [tableType]="'patient-list'" (rowAction)="goToPatient($event)">
+      <app-emr-table *ngIf="numPatients > 0; else noPatients" [tableData]="patients"
+        [tableColumns]="columns" [tableType]="'patient-list'" (rowAction)="goToPatient($event)">
       </app-emr-table>
       <ng-template #noPatients>
         <h3>You currently have no patients.</h3>

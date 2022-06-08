@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { hour24DateOptions } from 'src/app/global';
 import { Assessment } from 'src/app/types/assessment.type';
 
 @Component({
@@ -22,8 +23,22 @@ export class AssessmentsHistoryTabComponent implements OnInit {
     this.selectedRow = index
   }
 
+  getAssessmentDateString(assessment: Assessment) {
+    return assessment.date
+      .toDate()
+      .toLocaleString([], hour24DateOptions)
+      .replace(',', ' @'); 
+  }
+
   get hasAssessments(): boolean {
     return this.assessments.length > 0;
+  }
+
+  get selectedAssessmentDateString(): string {
+    return this.assessments[this.selectedRow].date
+      .toDate()
+      .toLocaleString([], hour24DateOptions)
+      .replace(',', ' at');
   }
 
   get cardiovascular() {

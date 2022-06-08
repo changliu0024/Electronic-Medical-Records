@@ -165,4 +165,24 @@ export class EmrInputComponent implements OnInit {
       this.toDefaultValue();
     }
   }
+
+  get isTextType() {
+    return this.type == 'text';
+  }
+
+  get isNumberType() {
+    return this.type == 'number';
+  }
+
+  get isSelectType() {
+    return this.type == 'select';
+  }
+
+  get isDateType() {
+    return this.type == 'date';
+  }
+
+  get isDateTimeType() {
+    return this.type == 'datetime-local';
+  }
 }

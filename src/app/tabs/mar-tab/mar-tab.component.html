@@ -1,0 +1,78 @@
+<div class="mar-wrapper">
+
+  <mat-progress-spinner
+    *ngIf="isLoading"
+    class="loading-indicator"
+    [mode]="mode"
+    [value]="value">
+  </mat-progress-spinner>
+
+  <div *ngIf="!isVerified" class="verification-container">
+    <mat-form-field class="mrn-input" appearance="fill" autofocus>
+      <mat-label>Patient MRN</mat-label>
+      <input matInput type="text" [(ngModel)]="wristbandId" name="wristbandId" cdkFocusInitial>
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="verify()">
+      Verify Patient
+    </button>
+    <p *ngIf="error && (error != '')" class="error-msg">{{error}}</p>
+  </div>
+  <dx-scheduler *ngIf="isVerified && !isLoading" id="scheduler"
+    [dataSource]="aptsCopy" 
+    [allDayExpr]="allDayExpr"
+    [startDateExpr]="startDateExpr"
+    [endDateExpr]="endDateExpr"
+    [startDayHour]="startDayHour"
+    [endDayHour]="endDayHour"
+    [views]="views"
+    [currentView]="currentView"
+    [timeCellTemplate]="timeCellTemplate"
+    appointmentTemplate="appointmentTemplate"
+    appointmentTooltipTemplate="tooltipTemplate"
+    [showCurrentTimeIndicator]="showCurrentTimeIndicator"
+    [shadeUntilCurrentTime]="shadeUntilCurrentTime"
+    (onAppointmentClick)="overrideDefaultPopup($event)"
+    (onAppointmentDblClick)="overrideDefaultPopup($event)"
+    (onAppointmentRendered)="renderAppointment($event)"
+  >
+    <!-- Configuration goes here -->
+    <dxo-editing
+      #editingOptions
+      [allowAdding]="false"
+      [allowDeleting]="false"
+      [allowUpdating]="false"
+      [allowResizing]="false"
+      [allowDragging]="false"
+    ></dxo-editing>
+
+    <!-- The template to use for the appointment boxes -->
+    <div *dxTemplate="let model of 'appointmentTemplate'">
+      <div class="order-preview">
+        <div class="medication-name">
+          <strong>{{model.appointmentData.medName}}</strong>
+        </div>
+        <div class="time-range">
+          {{ model.appointmentData.startTimeString }} - {{ model.appointmentData.endTimeString }}
+        </div>
+      </div>
+    </div>
+
+    <!-- The template to use for the tooltip component -->
+    <div *dxTemplate="let model of 'tooltipTemplate'">
+      <div class="order-preview">
+        <div class="medication-name">
+          <strong>{{model.appointmentData.medName}}</strong>
+        </div>
+        <div>
+          {{model.appointmentData.route}}
+        </div>
+        <div class="quantity-given">
+          {{model.appointmentData.quantityGiven}} / {{model.appointmentData.quantity}} given
+        </div>
+        <div class="time-range">
+          {{ model.appointmentData.startTimeString }} - {{ model.appointmentData.endTimeString }}
+        </div>
+      </div>
+    </div>
+  </dx-scheduler>
+</div>

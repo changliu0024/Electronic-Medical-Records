@@ -20,11 +20,11 @@ import {
   group,
 } from '@angular/animations';
 import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
-import { MarTabComponent } from 'src/app/component/mar-tab/mar-tab.component';
+import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { getAuth } from 'firebase/auth';
 import { User } from 'src/app/types/user.type';
-import { patientsCollectionName } from 'src/app/global';
+import { patientsCollectionName, profilePicLoadingError, qrCodeSuffix } from 'src/app/global';
 import { Subscription } from 'rxjs';
 
 
@@ -131,7 +131,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
               this.stopLoading();
             })
             .catch((error) => {
-              console.error("Error in loading profile picture:", error);
+              console.error(profilePicLoadingError, error);
             });
         },
         (err) => console.error("Error loading patient data!"),
@@ -185,7 +185,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    */
   downloadQR() {
     QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {
-      saveAs(url, this.currentPatient.getId() + ".png");
+      saveAs(url, this.currentPatient.getId() + qrCodeSuffix);
     })
   }
 }

@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { OrderFormComponent } from 'src/app/component/order-form/order-form.component';
-import { Order } from 'src/app/types/order.type';
+import { OrderFormComponent } from 'src/app/shared/order-form/order-form.component';
+import { ProviderOrder } from 'src/app/types/order.type';
 
 @Component({
   selector: 'app-order-edit-dialog',
@@ -16,8 +16,7 @@ export class OrderEditDialog implements OnInit {
   @ViewChild('orderForm') providerOrderForm!: OrderFormComponent; 
 
   constructor(public dialogRef: MatDialogRef<OrderEditDialog>,
-    @Inject(MAT_DIALOG_DATA) public order: Order,
-    private fb: FormBuilder) {}
+    @Inject(MAT_DIALOG_DATA) public order: ProviderOrder) {}
 
   ngOnInit(): void {
   }

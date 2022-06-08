@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Order } from 'src/app/types/order.type';
+import { ProviderOrder } from 'src/app/types/order.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/types/medication.type';
@@ -15,7 +15,7 @@ import {map, startWith} from 'rxjs/operators';
 })
 export class OrderFormComponent implements OnInit {
 
-  @Input() order?: Order;
+  @Input() order?: ProviderOrder;
 
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
@@ -89,7 +89,7 @@ export class OrderFormComponent implements OnInit {
     return [];
   }
 
-  @Output() newOrderEvent = new EventEmitter<Order>();
+  @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
 
   public getOrderFromForm() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
@@ -105,22 +105,20 @@ export class OrderFormComponent implements OnInit {
 
 
     // Create variables to use to store pre-filled or default data
-    let id, quantityGiven, administered, dateCreated;
+    let id, quantityGiven, dateCreated;
     // Set variable values based on whether form is pre-filled or not
     if(this.isPrefilled && this.order) {
       id = this.order.id;
       quantityGiven = this.order.quantityGiven;
-      administered = this.order.administered;
       dateCreated = this.order.dateCreated;
     }
     else {
       id = "" + Date.now();
       quantityGiven = 0;
-      administered = false;
       dateCreated = Timestamp.now();
     }
 
-    return new Order(
+    return new ProviderOrder(
       id,
       medId,
       medName,
@@ -132,7 +130,6 @@ export class OrderFormComponent implements OnInit {
       this.providerOrderForm.value.signature,
       Timestamp.fromDate(startDate),
       Timestamp.fromDate(endDate),
-      administered,
       dateCreated);
   }
 

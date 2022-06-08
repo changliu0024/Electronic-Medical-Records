@@ -76,7 +76,7 @@ export class PageComponent implements OnInit {
    * @returns whether the user has the admin role or not.
    */
   get isAdmin(): boolean {
-    return this.userService.isCurrentUserAdmin();
+    return this.userService.isCurrentUserAdmin;
   }
 
 }

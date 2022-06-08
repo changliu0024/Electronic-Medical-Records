@@ -19,6 +19,8 @@ export class Vital {
    */
   oxySat: number;
 
+  oxygen: string;
+
   /**
    * The number of respirations per minute.
    */
@@ -44,10 +46,11 @@ export class Vital {
    */
   deleted: boolean;
 
-  constructor(date?: Timestamp, heartRate?: number, oxySat?: number, respirations?: number, temp?: number, systolic?: number, diastolic?: number, deleted?: boolean) {
+  constructor(date?: Timestamp, heartRate?: number, oxySat?: number, oxygen?: string, respirations?: number, temp?: number, systolic?: number, diastolic?: number, deleted?: boolean) {
     this.date = date ? date : Timestamp.fromDate(new Date());
     this.heartRate = heartRate ? heartRate : 0;
     this.oxySat = oxySat ? oxySat : 0;
+    this.oxygen = oxygen ? oxygen : '';
     this.respirations = respirations ? respirations : 0;
     this.temp = temp ? temp : 0;
     this.systolic = systolic ? systolic : 0;

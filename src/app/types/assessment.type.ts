@@ -712,10 +712,10 @@ export class Assessment {
    */
   integumentary: Integumentary;
 
-  constructor(cardiovascular?: Cardiovascular, respiratory?: Respiratory, neurological?: Neurological,
+  constructor(date?: Timestamp, cardiovascular?: Cardiovascular, respiratory?: Respiratory, neurological?: Neurological,
     musculoskeletal?: Musculoskeletal, gastrointestinal?: Gastrointestinal, genitourinary?: Genitourinary,
     psychosocial?: Psychosocial, integumentary?: Integumentary) {
-    this.date = Timestamp.now();
+    this.date = date ? date : Timestamp.now();
     this.cardiovascular = cardiovascular ? cardiovascular : new Cardiovascular();
     this.respiratory = respiratory ? respiratory : new Respiratory();
     this.neurological = neurological ? neurological : new Neurological();

@@ -13,6 +13,7 @@ export class VitalsFormComponent implements OnInit {
   vitalsForm = this.fb.group({
     heartRate: [''],
     oxySat: [''],
+    oxygen: [''],
     respirations: [''],
     temperature: [''],
     systolic: [''],
@@ -33,6 +34,7 @@ export class VitalsFormComponent implements OnInit {
       Timestamp.fromDate(new Date()), 
       this.vitalsForm.value.heartRate, 
       this.vitalsForm.value.oxySat,
+      this.vitalsForm.value.oxygen,
       this.vitalsForm.value.respirations,
       this.vitalsForm.value.temperature,
       this.vitalsForm.value.systolic,
@@ -52,6 +54,10 @@ export class VitalsFormComponent implements OnInit {
 
   get oxySatFormControl(): FormControl {
     return this.vitalsForm.controls.oxySat as FormControl;
+  }
+
+  get oxygenFormControl(): FormControl {
+    return this.vitalsForm.controls.oxygen as FormControl;
   }
 
   get respirationsFormControl(): FormControl {

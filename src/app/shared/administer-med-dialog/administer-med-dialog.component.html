@@ -1,19 +1,20 @@
 <h2 mat-dialog-title class="dialog-title">Administering Medication For: <p>{{patientName}}</p></h2>
 <div mat-dialog-content class="dialog-content">
   <div class="med-info">
-    <p><b>Medication:</b> {{med.medName}}</p>
-    <p><b>Route:</b> {{med.route}}</p>
-    <p><b>Dosage:</b> {{med.dosage}}</p>
-    <p><b>Date/Time to Administer:</b> {{med.startDate.toLocaleString()}}</p>
+    <p><b>Medication:</b> {{ med.medName }}</p>
+    <p><b>Route:</b> {{ med.route }}</p>
+    <p><b>Dosage:</b> {{ med.dosage }}</p>
+    <p><b>Date/Time to Administer:</b> {{ med.getDateString('@') }}</p>
+    <p><b>Order:</b> {{ med.order }}</p>
   </div>
 
   <div class="administer-container">
     <div class="administer-content">
-    <mat-form-field appearance="fill">
-      <mat-label>Medication ID</mat-label>
-      <input matInput [formControl]="medIdFormControl">
-    </mat-form-field>
-    <button mat-stroked-button color="primary" (click)="onSubmit()">Administer</button>
+      <mat-form-field class="id-input" appearance="fill">
+        <mat-label>Medication ID</mat-label>
+        <input matInput [formControl]="medIdFormControl">
+      </mat-form-field>
+      <button mat-stroked-button color="primary" (click)="onSubmit()">Administer</button>
     </div>
   </div>
 

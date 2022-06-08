@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { vitalsField } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
@@ -13,20 +14,25 @@ import { Vital } from 'src/app/types/vitals.type';
 export class VitalsTabComponent extends TabComponent implements OnInit {
 
   // Vitals table configurations
-  // The TableColumn configurations for Vitals is different - the "cell" function returns an object
-  // containing the vital value and a boolean indicating whether that vital is within a normal range
-  // or not. The emr-table component uses this information to decide whether to display the vital
-  // in red or not. 
+
+  /**
+   * The TableColumn configurations for Vitals is different from other components' TableColumn configurations.
+   * The "cell" function returns an object containing the vital value and a boolean indicating whether that 
+   * vital is within a normal range or not. The emr-table component uses this information to decide whether to 
+   * display the vital in red or not. 
+   */
   columns: TableColumn[] = [
     new TableColumn("Day/Time", "date",
       (element: Vital) => {
-        return {vital: new Date(element.date.seconds * 1000), normal: true}
+        return {vital: this.getDateString(element.date.toDate()), normal: true}
       }
     ),
     new TableColumn("Heart Rate (bpm)", "heartRate",
       (element: Vital) => { return {vital: element.heartRate, normal: element.isHeartRateWithinNormalRange()} }),
     new TableColumn("Oxygen saturation (%)", "oxySat", 
       (element: Vital) => { return {vital: element.oxySat, normal: element.isOxySatWithinNormalRange()} }),
+    new TableColumn("Oxygen", "oxygen",
+      (element: Vital) => { return {vital: element.oxygen, normal: true} }),
     new TableColumn("Respirations", "respirations",
       (element: Vital) => { return {vital: element.respirations, normal: element.isRespirationsWithinNormalRange()} }),
     new TableColumn("Temperature (°C)", "temperature",
@@ -37,11 +43,17 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
       (element: Vital) => { return {vital: element.diastolic, normal: element.isDiastolicWithinNormalRange()} }),
     ];
 
+  /**
+   * Actions to pass to the Vitals emr-table.
+   */
   actions: TableAction[] = [
     new TableAction("Edit", "edit"),
     new TableAction("Delete", "delete", "Undo Delete", "undo"),
   ];
   
+  /**
+   * Vitals that can be viewed in the Vitals chart.
+   */
   viewableVitals: string[] = ["Heart Rate", "Oxygen Saturation", "Respirations", "Temperature", "Systolic BP", "Diastolic BP"];
 
   @Input() vitals: Vital[] = [];
@@ -53,6 +65,10 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * 
+   * @param vital The Vital object to add to the patient's vitals array.
+   */
   addVital(vital: Vital) {
     this.vitals.push(vital);
     this.updateVitals();
@@ -62,36 +78,53 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
     console.log("Edit")
   }
 
-  onActionClick(event: TableEvent) {
+  /**
+   * Interprets the event passed by the user clicking a button in the table.
+   * Essentially, it calls a specific function based on the button pressed.
+   * 
+   * @param event Specifies the action to carry out and the Vital object to act upon.
+   */
+  handleAction(event: TableEvent) {
     if(event.action.name == ActionName.Edit) {
       // TODO: implement dialog to edit
     }
     else if(event.action.name == ActionName.Delete) {
-      if(this.isAdmin) {
-        this.vitals = this.vitals.filter(vital => vital != event.data);
-      }
-      else {
-        this.toggleDelete(event.data as Vital);
-      }
+      this.deleteVital(event.data as Vital)
     }
 
     this.updateVitals();
   }
 
-  updateVitals(): void {
-    // Merge vitals array with empty array - this triggers the
-    //  ngOnChanges() in the emr-table component, since pushing to an
-    //  array is not seen as a change by onChanges()
-    this.vitals = ([] as any[]).concat(this.vitals);
-    this.updatePatient("vitals", this.vitals);
+  /**
+   * Deletes a Vital from the local vitals array if the user has the admin role.
+   * If the user is not an admin, the function toggles the 'deleted' property of
+   * the Vital object.
+   * 
+   * @param vital The Vital to delete.
+   */
+  deleteVital(vital: Vital): void {
+    if(this.isAdmin) {
+      this.vitals = this.vitals.filter(v => v != vital);
+    }
+    else {
+      this.toggleDelete(vital);
+    }
   }
 
   /**
-   * isAdmin
-   * 
-   * @returns whether or not current user has admin role
+   * Merges the vitals array with an empty array - this triggers the
+   * ngOnChanges() in the emr-table component, since pushing to an
+   * array is not seen as a change by onChanges().
    */
-   get isAdmin(): boolean {
-    return this.userService.isCurrentUserAdmin();
+  updateVitals(): void {
+    this.vitals = ([] as any[]).concat(this.vitals);
+    this.updatePatient(vitalsField, this.vitals);
+  }
+
+  /**
+   * @returns Whether or not current user has admin role
+   */
+  get isAdmin(): boolean {
+    return this.userService.isCurrentUserAdmin;
   }
 }

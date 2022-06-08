@@ -7,7 +7,6 @@ import { Medication } from 'src/app/types/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 // To download barcodes
 import * as JsBarcode from 'jsbarcode';
@@ -16,6 +15,7 @@ import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
+import { barcodeDownloadError, barcodePDFName, barcodeSuffix, deleteActionName, downloadBarcodeActionName, editActionName } from 'src/app/global';
 
 
 /**
@@ -79,9 +79,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Actions to show up in the Medication table's row buttons.
    */
   actions: TableAction[] = [
-    new TableAction("Download Barcode", "get_app"),
-    new TableAction("Edit", "edit"),
-    new TableAction("Delete", "delete"),
+    new TableAction(downloadBarcodeActionName, "get_app"),
+    new TableAction(editActionName, "edit"),
+    new TableAction(deleteActionName, "delete"),
   ]
 
   constructor(private medService: MedicationService,
@@ -134,7 +134,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * @param event Specifies the action to carry out and the Medication object to act upon.
    */
   handleAction(event?: TableEvent) {
-    if(event?.action.name == "Download Barcode") {
+    if(event?.action.name == downloadBarcodeActionName) {
       this.downloadBarcode(event.data as Medication);
     }
     else {
@@ -168,10 +168,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     let barcode = this.generateHTMLCanvasElement(med);
     barcode.toBlob((blob) => {
       if(blob) {
-        saveAs(blob, med.getId() + '_barcode.png');
+        saveAs(blob, med.getId() + barcodeSuffix);
       }
       else {
-        console.log("Error: unable to download barcode!")
+        console.log(barcodeDownloadError)
       }
     });
   }
@@ -201,16 +201,16 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
 
     // Save the PDF to the user's downloads folder.
-    pdf.save("barcodes.pdf");
+    pdf.save(barcodePDFName);
   }
 
   /**
    * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
    * The TableEvent object contains:
    *    (1) a TableAction object, and
-   *    (2) an object containing a Medication object and an array of ids.
-   * The array of ids is used in the "Add" action to check an inputted medication ID
-   * against currently existing medication IDs. This is to ensure the user does not
+   *    (2) an object containing a Medication object and an array of all existing medication IDs.
+   * The array of IDs is used in the "Add" action to check an inputted medication ID
+   * against currently existing medication IDs. This is to ensure the admin does not
    * enter an aleady-existing medication ID.
    * After the dialog is closed, executes a REST operation on the current medication
    * based on what action was selected.
@@ -220,7 +220,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   public openMedDialog(event?: TableEvent) {
     // If event was not specified, assume action is an "Add medication"
     if (!event) {
-      // Create new Table Event for "Add medication" operation
+      // Create new TableEvent for "Add medication" operation
       // Pass a new medication and the list of IDs for validation
       event = new TableEvent(
         new TableAction("Add", "add"),
@@ -235,8 +235,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
     // Open dialog
     const dialogRef = this.dialog.open(MedDialogComponent, {
-      height: '80%',
-      width: '50%',
       data: event,
     });
 

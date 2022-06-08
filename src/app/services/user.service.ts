@@ -6,9 +6,9 @@ import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
-import { arrayRemove } from 'firebase/firestore';
+import { arrayRemove, getDoc } from 'firebase/firestore';
 import { adminRole, studentRole, usersCollectionName } from '../global';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 
 
@@ -19,19 +19,20 @@ export class UserService {
 
   currentUser: User = new User();
 
-  private _currentUser: BehaviorSubject<User>;
+  private _currentUser: ReplaySubject<User>;
   currentUser$: Observable<User>;
   currentUserSub?: Subscription;
 
   /**
-   * Since _currentUser is a BehaviorSubject, emit a new User object initially.
+   * Since _currentUser is a ReplaySubject, allow subscribers to cache the last
+   * value emitted.
    * Set the currentUser$ Observable to only emit a new User if the current user's
    * information (e.g. first name, last name, email) has changed.
    * 
    * @param db The Firestore instance used to call REST operations.
    */
   constructor(private db: AngularFirestore) { 
-    this._currentUser = new BehaviorSubject<User>(new User());
+    this._currentUser = new ReplaySubject<User>(1);
     this.currentUser$ = this._currentUser.asObservable().pipe(
       distinctUntilChanged(this.userCompare)
     );
@@ -86,17 +87,31 @@ export class UserService {
     })
   }
 
-  // Read
-  getUser(id: string) {
-    return this.db
-      .collection(usersCollectionName)
-      .doc(id)
-      .snapshotChanges();
+  /**
+   * Retrieves a user's data one time. This function allows us to get data without
+   * subscribing to a data source, allowing for less need to clean up subscriptions.
+   * 
+   * @param id The ID of the user document to retrieve.
+   * @returns Promise to load Patient data.
+   */
+   async getStaticUser(id: string): Promise<User | null> {
+    const db = getFirestore();
+    const docRef = doc(db, usersCollectionName, id);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      let user = new User();
+      Object.assign(user, docSnap.data());
+
+      // Format user data
+      user.id = docSnap.id;
+
+      return user;
+    } else {
+      return null;
+    }
   }
-  
-  isCurrentUserAdmin() {
-    return this.currentUser.role.toLocaleLowerCase() == adminRole;
-  }
+
 
   // Returns query snapshot of all "student" role user in the database
   async getAllUsers() {
@@ -118,12 +133,69 @@ export class UserService {
     await updateDoc(ref, data);
   }
 
-  // Admin create user
+
+  /**
+   * @param user The User object to remove the ID from.
+   * @returns A copy of the User object with the ID parameter removed.
+   */
+   extractUserData(user: User): object {
+    // Convert User object to a JSON object
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, user)));
+    // Do this since the ID will be the document name
+    delete obj.id;
+
+    return obj;
+  }
+
+  /**
+   * Cleans the User object by ensuring no whitespaces are on either end
+   * of the properties, and that there are no spaces in the ID.
+   * 
+   * @param user The User object to clean the data for.
+   */
+  cleanUserData(user: User) {
+    user.id = user.id.replace(/\s/g, "");
+    user.firstName = user.firstName.trim();
+    user.lastName = user.lastName.trim();
+  }
+
+  /**
+   * @param user The user to create in Firestore.
+   */
   createUser(user: User) {
     console.log(user)
     const createUser = firebase.functions().httpsCallable('createUser');
     createUser({
       user: user,
+    })
+  }
+
+  /**
+   * Prepares the User object for Firestore before updating it
+   * in the backend.
+   * 
+   * @param user The User object to update in Firestore.
+   */
+  updateUser(user: User) {
+    this.cleanUserData(user);
+    let obj = this.extractUserData(user);
+
+    try {
+      this.db.collection(usersCollectionName)
+        .doc(user.id)
+        .set(obj);
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  /**
+   * @param id The ID of the user to delete from Firestore.
+   */
+  deleteUser(id: string) {
+    const deleteUser = firebase.functions().httpsCallable('deleteUser');
+    deleteUser({
+      id: id,
     })
   }
 
@@ -139,6 +211,10 @@ export class UserService {
    */
   get hasUser() {
     return this.currentUser != null;
+  }
+
+  get isCurrentUserAdmin() {
+    return this.currentUser.role.toLocaleLowerCase() == adminRole;
   }
 
   /**

@@ -1,6 +1,7 @@
 import { Timestamp } from "firebase/firestore";
+import { hour24DateOptions, hour24TimeOptions } from "../global";
 
-export class Order {
+class Order {
   /**
    * The order's unique identifier.
    */
@@ -52,24 +53,7 @@ export class Order {
    */
   signature: string;
 
-  /**
-   * The scheduled date and time on when to administer the medication.
-   */
-  startDate: Timestamp;
-
-  /**
-   * The last date and time on when to administer the medication.
-   */
-  endDate: Timestamp;
-
-
   // givenDate?: Date;            // date/time when the med was given to the patient
-
-  /**
-   * Flag indicating whether the order has been fully administered or not.
-   */
-  administered: boolean;
-
   
   // recurrence?: string;
 
@@ -79,8 +63,7 @@ export class Order {
   dateCreated: Timestamp;
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, startDate?: Timestamp, endDate?: Timestamp,
-    administered?: boolean, dateCreated?: Timestamp) {
+    quantityGiven?: number, order?: string, signature?: string, dateCreated?: Timestamp) {
     this.id = id ? id : "";
     this.medId = medId ? medId : "";
     this.medName = medName ? medName : "";
@@ -90,9 +73,6 @@ export class Order {
     this.quantityGiven = quantityGiven ? quantityGiven : 0;
     this.order = order ? order : "";
     this.signature = signature ? signature : "";
-    this.startDate = startDate ? startDate : Timestamp.now();
-    this.endDate = endDate ? endDate : Timestamp.now();
-    this.administered = administered != null ? administered : false;
     this.dateCreated = dateCreated ? dateCreated : Timestamp.now();
     // this.givenDate = givenDate ? givenDate : new Date(); // might not need this
   }
@@ -107,8 +87,35 @@ export class Order {
   /**
    * @returns Whether the medication has been fully/excessively administered or not.
    */
-  isAdministered() {
+  get administered() {
     return this.quantityGiven >= this.quantity;
+  }
+
+  getAdministeredString() {
+    if(this.quantityGiven > this.quantity) { return 'Overdosed'; }
+    else if(this.quantityGiven == this.quantity) { return 'Yes'; }
+    else if(this.quantityGiven > 0 && this.quantityGiven < this.quantity) { return 'Partial'; }
+    else { return 'No'; }
+  }
+}
+
+export class ProviderOrder extends Order {
+  /**
+   * The scheduled date and time on when to administer the medication.
+   */
+  startDate: Timestamp;
+
+  /**
+   * The last date and time on when to administer the medication.
+   */
+  endDate: Timestamp;
+
+  constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
+    quantityGiven?: number, order?: string, signature?: string, startDate?: Timestamp, endDate?: Timestamp,
+    dateCreated?: Timestamp) {
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+    this.startDate = startDate ? startDate : Timestamp.now();
+    this.endDate = endDate ? endDate : Timestamp.now();
   }
 
   /**
@@ -119,10 +126,70 @@ export class Order {
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
-    obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
-    obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
-    obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
+    obj.startDate = this.startDate;
+    obj.endDate = this.endDate;
+    obj.dateCreated = this.dateCreated;
+    return obj;
+  }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  getDateString(separator: string) {
+    return this.startDate.toDate().toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+  }
+}
+
+
+export class MAROrder extends Order {
+  /**
+   * The scheduled date and time on when to administer the medication.
+   */
+  startDate: Date;
+
+  /**
+   * The last date and time on when to administer the medication.
+   */
+  endDate: Date;
+
+  constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
+    quantityGiven?: number, order?: string, signature?: string, startDate?: Date, endDate?: Date,
+    dateCreated?: Timestamp) {
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+    this.startDate = startDate ? startDate : new Date();
+    this.endDate = endDate ? endDate : new Date();
+  }
+
+  /**
+   * Prepares the Order's format for Firebase by converting the order to a JSON object, 
+   * with the JSON object's dates being Timestamps. Converts startDate and endDate from
+   * Date to Timestamp objects.
+   * 
+   * @returns an Order represented as JSON.
+   */
+  toFirebase() {
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    obj.startDate = Timestamp.fromDate(this.startDate);
+    obj.endDate = Timestamp.fromDate(this.endDate);
+    obj.dateCreated = this.dateCreated;
 
     return obj;
   }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  getDateString(separator: string) {
+    return this.startDate.toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+  }
+
+  get startTimeString(): string {
+    return this.startDate.toLocaleString([], hour24TimeOptions);
+  }
+
+  get endTimeString(): string {
+    return this.endDate.toLocaleString([], hour24TimeOptions);
+  }
+
+
 }

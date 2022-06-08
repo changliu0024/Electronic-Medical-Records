@@ -3,7 +3,6 @@
  * including assgining or deleting patient(s) from the user or uploading more students
  */
 
-
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../types/user.type';
 import { Patient } from 'src/app/types/patient.type';
@@ -12,14 +11,15 @@ import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
-import { onAuthStateChanged, getAuth } from 'firebase/auth';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
+import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
+import { addStudentActionName, editActionName, managePatientsActionName, removeStudentActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
 
 @Component({
   selector: 'app-student-list',
@@ -29,18 +29,38 @@ import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 export class StudentListComponent extends PageComponent implements OnInit {
 
   patients: Patient[] = [];
-  students: any[] = [];
+  students: User[] = [];
+
+  /**
+   * List containing only the IDs for all existing students.
+   */
+   ids: string[] = [];
   
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
 
-  // Student table configuration
-  public studentColumns: TableColumn[] = [
-    new TableColumn("UID", "uid",
-      (element: any) => element.user.getId()),
-    new TableColumn("Student Name", "studentName",
-      (element: any) => element.user.lastNameFirstName),
+  /**
+   * Columns to display in the student table.
+   */
+  columns: TableColumn[] = [
+    new TableColumn("ID", "id",
+      (element: User) => element.getId()),
+    new TableColumn("First Name", "firstName",
+      (element: User) => element.firstName),
+      new TableColumn("Last Name", "lastName",
+      (element: User) => element.lastName),
+    new TableColumn("Email", "email",
+      (element: User) => element.email),
   ];
+
+  /**
+   * Actions to show up in the Medication table's row buttons.
+   */
+   actions: TableAction[] = [
+    new TableAction(managePatientsActionName, "assignment_ind"),
+    new TableAction(updateStudentInfoActionName, "person"),
+    new TableAction(removeStudentActionName, "delete"),
+  ]
 
   // Used for importing users
   importedStudents: string[] = [];
@@ -52,10 +72,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
               private dialog: MatDialog) { 
     super(userService);
 
-    // Get the user's patients each time the user's data changes.
+    // Get the user's students each time the user's data changes.
     this.currentUserSub = this.userService.currentUser$.subscribe(() => {
       this.startLoading();
-      this.getAllStudents();
+      this.getStudents();
     })
   }
 
@@ -63,8 +83,85 @@ export class StudentListComponent extends PageComponent implements OnInit {
     super.ngOnInit();
   }
 
+  /**
+   * Unsubscribes from the currentUser$ Observable.
+   */
   ngOnDestroy() {
+    super.ngOnDestroy();
     this.currentUserSub.unsubscribe();
+  }
+
+  /**
+   * Interprets the event passed by the user clicking a button in the table.
+   * Essentially, it calls a specific function based on the button pressed.
+   * 
+   * @param event Specifies the action to carry out and the Medication object to act upon.
+   */
+   handleAction(event?: TableEvent) {
+    // If event was not specified, assume action is an "Add Student"
+    if (!event) {
+      // Create new TableEvent for "Add Student" operation
+      // Pass a new student and the list of student IDs for validation
+      event = new TableEvent(
+        new TableAction(ActionName.Add, "add"),
+        { student: new User(), ids: this.ids }
+      )
+    }
+    // If the event is specified (edit or delete), don't pass any IDs since
+    // they are not needed
+    else {
+      // Translate button labels into ActionName enumeration and update the action name 
+      //  in the TableEvent to pass to the dialog
+      const action = this.getActionName(event.action.name);
+      event = new TableEvent(
+        new TableAction(action, ""),
+        { student: event.data, ids: []}
+      )
+    }
+
+    this.openStudentDialog(event);
+  }
+
+  /**
+   * Opens a StudentDialogComponent. Passes a TableEvent object as data to the dialog.
+   * The TableEvent object contains:
+   *    (1) a TableAction object, and
+   *    (2) an object containing a User object and an array of all existing student IDs.
+   * The array of IDs is used in the "Add" action to check an inputted user's ID
+   * against currently existing user IDs. This is to ensure the admin does not
+   * enter an aleady-existing user ID.
+   * After the dialog is closed, executes a REST operation on the current user
+   * based on what action was selected.
+   * 
+   * @param event Specifies the action to carry out and the User object to act upon.
+   */
+  openStudentDialog(event: TableEvent) {
+    const dialogRef = this.dialog.open(StudentDialogComponent, {
+      data: event
+    })
+
+    // Execute REST operations based on action
+    dialogRef.afterClosed().subscribe((student: User) => {
+      if(student) {
+        switch(event.action.name) {
+          case ActionName.Add: {
+            this.userService.createUser(student);
+            break;
+          }
+          case ActionName.Edit: {
+            this.userService.updateUser(student);
+            break;
+          }
+          case ActionName.Delete: {
+            this.userService.deleteUser(student.id);
+            break;
+          }
+          default: {
+            console.log(event.action.name, "is not a valid action!")
+          }
+        }
+      }
+    })
   }
 
   /**
@@ -74,9 +171,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
    */
   studentCheckToggle(event: any) {
     // Get the index value of checked student row
-    let index = this.students.findIndex(obj => obj.user.getId() == event);
+    // let index = this.students.findIndex(obj => obj.student.getId() == event);
     // flip checked boolean value of a index row
-    this.students[index].checked = this.students[index].checked? false : true;
+    // this.students[index].checked = this.students[index].checked? false : true;
   }
 
   /**
@@ -140,21 +237,22 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * that meets the condition of role being a "student"
    * from the "users" document
    */
-  getAllStudents(){
-    this.userService.getAllUsers().then(
-      (res) => {
-        res.forEach((doc: any) => 
-          {
-            this.addStudent(doc)
-          })
-      },
-      // When no data is received
-      (err) => {
-        console.log(err);
-      }
-    )
-    .finally(() => {
-      this.stopLoading();
+  getStudents(){
+    this.students = [];
+    this.runLoadingCheck();
+    this.currentUser.studentIds?.forEach((id) => {
+      this.userService.getStaticUser(id).then((res: User | null) => {
+        if(res != null) {
+          this.students.push(res);
+        }
+      })
+      .catch(err => {
+        console.error("Error in getting student:", id , err);
+        this.stopLoading();
+      })
+      .finally(() => {
+        this.runLoadingCheck();
+      })
     })
   }
 
@@ -168,50 +266,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
     Object.assign(student, res.data())
 
     this.students.push(
-      {
-        user: new User(res.id, student.email, student.firstName, student.lastName, student.role),
-        checked:false
-      }
+      new User(res.id, student.email, student.firstName, student.lastName, student.role)
     )
-  }
-
-  /**
-   * Create student credentials using uploaded student credential data
-   * from student upload dialog
-   * 
-   * @param {string} studentListString 
-   */
-  createStudents(studentListString: string) {
-    // Ignore first row, since first row is column headers
-    let newStudents = studentListString.split('\r').slice(1);
-    this.isLoading = true;
-    newStudents.forEach((studentString) => {
-      // Try to add data; if data is not valid, add to errors array
-      try {
-        let userParams = studentString.split(',').filter(x => x != "").map(x => x.trim());
-        // Parameter order: id, email, first name, last name, role
-        let student = new User(userParams[0], userParams[1], userParams[2], userParams[3],
-                                "student");
-        if(!student.hasValidEmail) {
-          throw new Error();
-        }
-
-        this.userService.createUser(student);
-      }
-      catch(e) {
-        this.importErrors.push(studentString)
-      }
-    })
-
-    this.stopLoading();
-
-    // Display errors, if any
-    if(this.importErrors.length > 0) {
-      let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString, 
-                    "\nVerify that your file is correctly formatted and that no data is missing.")
-      // TODO: make this a dialog box
-    }
   }
 
   // Open modal dialog
@@ -229,9 +285,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
     // Temporary studentList to perform action to selected users
     let tempStudentList: string[] = []
-    this.students.filter(this.studentChecked).forEach(
-      obj => tempStudentList.push(obj.user.getId())
-    )
+    // this.students.filter(this.studentChecked).forEach(
+      // obj => tempStudentList.push(obj.student.getId())
+    // )
 
     // Ater dialog is closed, perform an appropriate action based on the operation
     dialogRef.afterClosed().subscribe(results => {
@@ -336,9 +392,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
-  arrayUnionTest(data: any, data2: any){
-    console.log("arrayUnion: ", arrayUnion(data, data2))
-  }
   /**
    * Update studentPatient document in the firebase
    * Currently work in progress (Need a way to only update the difference between
@@ -393,18 +446,25 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Open dialog box for the importing student
+   * Open dialog box for the importing students.
    */
   openUploadStudentDialog() {
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: {title: "Import Students", fileResult: this.importedStudents}
+      data: {
+        title: "Import Students", 
+        type: User,
+        valid: (user: User) => {return user.hasValidEmail},
+      }
     })
 
     // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: string) => {
-      this.createStudents(result);
+    dialogRef.afterClosed().subscribe((result: User[] | null) => {
+      if(result) {
+        // TODO: upload students to Firebase
+        this.students = this.students.concat(result)
+      }
     })
   }
 
@@ -442,5 +502,25 @@ export class StudentListComponent extends PageComponent implements OnInit {
       })
     }
     return changes(newObj, origObj)
+  }
+
+  getActionName(action: string) {
+    switch(action) {
+      case addStudentActionName: return ActionName.Add;
+      case updateStudentInfoActionName: return ActionName.Edit;
+      case removeStudentActionName: return ActionName.Delete;
+      default: return 'Error';
+    }
+  }
+
+  runLoadingCheck() {
+    if(this.students.length >= this.numStudents) {
+      this.stopLoading(); 
+    }
+  }
+
+  get numStudents() {
+    let students = this.currentUser.studentIds;
+    return students ? students.length : 0;
   }
 }

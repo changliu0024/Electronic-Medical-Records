@@ -1,6 +1,14 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Patient } from 'src/app/types/patient.type';
+
+export interface PatientListDialogData {
+  type: string;
+  title: string;
+  prompt: string;
+  buttonLabel: string;
+  patients: Patient[];
+}
 
 @Component({
   selector: 'app-patient-list-dialog',
@@ -33,7 +41,7 @@ export class PatientListDialogComponent implements OnInit {
     console.log("type: ", this.type)
   }
   /**
-   * Quits dialog without assigning patient to the student
+   * Quits dialog without assigning patient to the student.
    */
   onNoClick(): void {
     this.dialogRef.close();
@@ -79,18 +87,11 @@ export class PatientListDialogComponent implements OnInit {
    * Returns appropriate boolean value if the index value of the row 
    * is included in the selectedRows array
    * 
-   * @param {number} index  Row's index number    
-   * @returns {bool}        
+   * @param index Row's index number    
+   * @returns Whether or not the index passed to the function is in the
+   * selectedRows array.
    */
-  isSelected(index: number) {
+  isSelected(index: number): boolean {
     return this.selectedRows.includes(index);
   }
-}
-
-export interface PatientListDialogData {
-  type: string;
-  title: string;
-  prompt: string;
-  buttonLabel: string;
-  patients: Patient[];
 }

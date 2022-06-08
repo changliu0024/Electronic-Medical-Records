@@ -1,8 +1,23 @@
 /**
+ * Because this is an extensive list of global variables, 
+ * use the search function to find the variable you are looking for.
+ * The variables are organized by categories based on how they are used.
+ */
+
+/**
  * Role name constants
  */
 export const studentRole: string = 'student';
 export const adminRole: string = 'admin';
+
+/**
+ * Patient key constants
+ */
+export const nursingAssessmentsField: string = 'assessments';
+export const historyAndPhysicalField: string = 'historyAndPhysical';
+export const providerOrdersField: string = 'providerOrders';
+export const progressNotesField: string = 'progressNotes';
+export const vitalsField: string = 'vitals';
 
 /**
  * Route constants
@@ -35,6 +50,11 @@ export const developersCollectionName: string = 'developers';
  * Firebase Storage constants
  */
 export const aboutUsPicturesPath: string = 'about-us-pictures'
+
+/**
+ * Loading error constants
+ */
+export const profilePicLoadingError: string = 'Error in loading profile picture:';
 
 /**
  * Valid email constants
@@ -79,3 +99,51 @@ export const verifyButtonLabel: string = 'Verify';
  */
 export const verifyTitle: string = 'Verify Identity';
 export const verifyPrompt: string = 'Please enter your current password to verify that it is truly you:';
+
+/**
+ * Action constants
+ */
+export const addActionName: string = 'Add';
+export const editActionName: string = 'Edit';
+export const deleteActionName: string = 'Delete';
+export const undoDeleteActionName: string = 'Undo Delete';
+export const downloadBarcodeActionName: string = 'Download Barcode';
+export const managePatientsActionName: string = 'Manage Patients';
+
+export const addStudentActionName: string = 'Add Student';
+export const updateStudentInfoActionName: string = 'Update Student Info';
+export const removeStudentActionName: string = 'Remove Student';
+
+
+/**
+ * QR code constants
+ */
+export const qrCodeSuffix: string = '.png';
+
+/**
+ * Barcode constants
+ */
+export const barcodeSuffix: string = '_barcode.png';
+export const barcodePDFName: string = 'barcodes.pdf';
+export const barcodeDownloadError: string = 'Error: unable to download barcode!';
+
+/**
+ * Time constants
+ */
+export const twoDigitConfig: string = '2-digit';
+
+export const hour24TimeOptions: object = {
+  hour12: false,
+  hour: twoDigitConfig,
+  minute: twoDigitConfig,
+}
+
+// Enables 24-hour time and removes seconds from toLocaleString()
+export const hour24DateOptions: object = {
+  hour12: false,
+  year: twoDigitConfig,
+  month: twoDigitConfig,
+  day: twoDigitConfig,
+  hour: twoDigitConfig, 
+  minute: twoDigitConfig,
+}

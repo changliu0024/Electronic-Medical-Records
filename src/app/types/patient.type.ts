@@ -11,9 +11,9 @@ import { GeneralInfo } from "./general-info.type";
 import { HistoryAndPhysical } from './hist-and-phys.type';
 import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.type";
-import { ProgressNotes } from './progress-notes.type';
+import { ProgressNote } from './progress-note.type';
 import { Assessment } from "./assessment.type";
-import { Order } from "./order.type";
+import { ProviderOrder } from "./order.type";
 
 
 export class Patient {
@@ -38,8 +38,8 @@ export class Patient {
   // History and Physical Information
   historyAndPhysical: HistoryAndPhysical;
   // Provider orders
-  providerOrders: Order[];
-  progressNotes: ProgressNotes[];
+  providerOrders: ProviderOrder[];
+  progressNotes: ProgressNote[];
 
   // Nursing Assessment
   assessments: Assessment[];
@@ -101,8 +101,39 @@ export class Patient {
     return this.generalInfo.codeStatus.toUpperCase();
   }
 
+  getDOBString(): string {
+    return this.generalInfo.dob.toDate().toLocaleDateString();
+  }
+
+  /**
+   * This calculates age based on UTC, so the age may be off by one depending on
+   * the location of the machine the app is being run on.
+   * 
+   * @returns The user's age calculated from their date of birth.
+   */
   getAge(): number {
-    return this.generalInfo.age;
+    const currentDate = new Date();
+    const birthDate = this.generalInfo.dob.toDate();
+
+    // Subtract current year from birth year to get the age
+    let age = currentDate.getUTCFullYear() - birthDate.getUTCFullYear();
+
+    const monthDiff = currentDate.getUTCMonth() - birthDate.getUTCMonth();
+
+    // Subtract one year if birth month is ahead of current month
+    if(monthDiff < 0) {
+      age -= 1;
+    }
+    // Or subtract one year if the birth months are the same, but the birth day is ahead
+    //  of the current day
+    else if(monthDiff == 0) {
+      const dayDiff = currentDate.getUTCDate() - birthDate.getUTCDate();
+      if(dayDiff < 0) {
+        age -= 1;
+      }
+    }
+
+    return age;
   }
 
   getSex() {
@@ -221,7 +252,7 @@ export class Patient {
 
   toJSObject(): void {
     this.providerOrders = this.providerOrders.map((providerOrder) => {
-      return new Order(
+      return new ProviderOrder(
         providerOrder.id,
         providerOrder.medId,
         providerOrder.medName,
@@ -233,12 +264,11 @@ export class Patient {
         providerOrder.signature,
         providerOrder.startDate,
         providerOrder.endDate,
-        providerOrder.administered,
         providerOrder.dateCreated);
     })
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNotes(
+      return new ProgressNote(
         note.date,
         note.notes,
         note.signature,
@@ -250,6 +280,7 @@ export class Patient {
         vital.date,
         vital.heartRate,
         vital.oxySat,
+        vital.oxygen,
         vital.respirations,
         vital.temp,
         vital.systolic,
