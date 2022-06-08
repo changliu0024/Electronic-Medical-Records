@@ -1,0 +1,126 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Timestamp } from 'firebase/firestore';
+import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField } from 'src/app/global';
+import { UserService } from 'src/app/services/user.service';
+import { TabComponent } from 'src/app/shared/tab.component';
+import { ProviderOrder } from 'src/app/types/order.type';
+import { ProgressNote } from 'src/app/types/progress-note.type';
+import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { TableColumn } from 'src/app/types/table-column.type';
+import { Update } from 'src/app/types/update.type';
+
+@Component({
+  selector: 'app-progress-notes-tab',
+  templateUrl: './progress-notes-tab.component.html',
+  styleUrls: ['./progress-notes-tab.component.scss']
+})
+export class ProgressNotesTabComponent extends TabComponent implements OnInit {
+
+  /**
+  * Columns passed into the emr-table used to display progress notes.
+  */
+  columns: TableColumn[] = [
+    new TableColumn("Created", "date",
+      (element: ProgressNote) => {
+        return this.getDateString(element.date.toDate());
+      }
+    ),
+    new TableColumn("Notes", "notes",
+      (element: ProgressNote) => element.notes),
+    new TableColumn("Signature", "signature",
+      (element: ProgressNote) => element.signature)
+  ];
+  
+  /**
+   * List of actions to display in the emr-table.
+   */
+  actions: TableAction[] = [];
+
+  @Input() progressNotes: ProgressNote[] = [];
+
+  constructor(private userService: UserService, public dialog: MatDialog) { 
+    super();
+   }
+
+  ngOnInit(): void {
+  }
+
+  ngOnChanges(): void {
+    // EMR table only has actions if user is admin
+    if (this.userService.isCurrentUserAdmin) {
+      this.actions = [
+        new TableAction(editActionName, "edit"),
+        new TableAction(deleteActionName, "delete", undoDeleteActionName, "undo"),
+      ]
+    }
+    else {
+      this.actions = []
+    }
+    
+    this.stopLoading();
+  }
+
+  onActionClick(event: TableEvent) {
+    if (event.action.name == ActionName.Edit) {
+      this.editNote(event.data as ProgressNote);
+    }
+    else if (event.action.name == ActionName.Delete) {
+      this.progressNotes = this.progressNotes.filter((note) => {
+        return note != event.data as ProgressNote;
+      })
+    }
+
+    this.updateProgressNotes();
+  }
+
+  editNote(order: ProgressNote) {
+    // const dialogRef = this.dialog.open(OrderEditDialog, {
+    //   data: order,
+    //   disableClose: true,
+    // });
+
+    // dialogRef.afterClosed().subscribe((newOrder: ProviderOrder) => {
+    //   if(newOrder) {
+    //     let indexToRemove = this.providerOrders.findIndex(o => o.id == order.id)
+    //     this.providerOrders.splice(indexToRemove, 1, newOrder)
+    //     this.updateProviderOrders();
+    //   }
+    // })
+  }
+
+  addNote(note: ProgressNote) {
+    this.progressNotes.push(note);
+    this.updateProgressNotes();
+  }
+
+  updateProgressNotes(): void {
+    // Merge progressNotes array with empty array - this triggers the
+    //  ngOnChanges() in the emr-table component, since pushing to an
+    //  array is not seen as a change by onChanges()
+    this.progressNotes = ([] as any[]).concat(this.progressNotes);
+    super.updatePatient(progressNotesField, this.progressNotes);
+  }
+
+  updatePatient(field: string, data: any[]): void {
+    // Create new update object
+    let update = new Update(field, data);
+
+    // Reformat update to JSON
+    update = JSON.parse(JSON.stringify(update))
+
+    // Reformat datestrings in data to Timestamp
+    update.data.forEach((obj: any) => {
+      obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000)
+      obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
+      obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
+    });
+
+    this.updatePatientEvent.emit(update);
+  }
+
+  get isAdmin() {
+    return this.userService.isCurrentUserAdmin;
+  }
+
+}

@@ -1,0 +1,11 @@
+<app-order-form *ngIf="isAdmin"
+  (newOrderEvent)="addOrder($event)">
+</app-order-form>
+<app-emr-table
+  [tableData]="providerOrders"
+  [tableColumns]="columns"
+  [tableActions]="actions"
+  (rowAction)="onActionClick($event)"
+  [paginated]="true"
+>  
+</app-emr-table>

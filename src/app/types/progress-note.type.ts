@@ -3,7 +3,7 @@ import { Timestamp } from "@firebase/firestore"
 /**
  * Holds information about a progress note.
  */
-export class ProgressNotes {
+export class ProgressNote {
   /**
    * The date and time the note was created.
    */

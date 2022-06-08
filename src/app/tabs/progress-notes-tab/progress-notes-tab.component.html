@@ -1,0 +1,11 @@
+<app-note-form *ngIf="isAdmin"
+  (newNoteEvent)="addNote($event)">
+</app-note-form>
+<!-- TODO: fix rowAction for provider notes sub-tab -->
+<app-emr-table
+  [tableData]="progressNotes"
+  [tableColumns]="columns"
+  [tableActions]="actions"
+  [paginated]="true"
+>  
+</app-emr-table>

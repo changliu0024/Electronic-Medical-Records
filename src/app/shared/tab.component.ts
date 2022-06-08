@@ -11,7 +11,6 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Timestamp } from 'firebase/firestore';
 import { hour24DateOptions, hour24TimeOptions } from '../global';
-import { TableAction } from '../types/table-action.enum';
 import { Update } from '../types/update.type';
 
 @Component({

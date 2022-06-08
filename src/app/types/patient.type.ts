@@ -11,7 +11,7 @@ import { GeneralInfo } from "./general-info.type";
 import { HistoryAndPhysical } from './hist-and-phys.type';
 import { Timestamp } from "firebase/firestore";
 import { Vital } from "./vitals.type";
-import { ProgressNotes } from './progress-notes.type';
+import { ProgressNote } from './progress-note.type';
 import { Assessment } from "./assessment.type";
 import { ProviderOrder } from "./order.type";
 
@@ -39,7 +39,7 @@ export class Patient {
   historyAndPhysical: HistoryAndPhysical;
   // Provider orders
   providerOrders: ProviderOrder[];
-  progressNotes: ProgressNotes[];
+  progressNotes: ProgressNote[];
 
   // Nursing Assessment
   assessments: Assessment[];
@@ -268,7 +268,7 @@ export class Patient {
     })
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNotes(
+      return new ProgressNote(
         note.date,
         note.notes,
         note.signature,

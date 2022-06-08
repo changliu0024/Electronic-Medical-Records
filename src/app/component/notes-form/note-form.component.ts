@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input, Provider } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { ProgressNotes } from '../../types/progress-notes.type';
+import { ProgressNote } from '../../types/progress-note.type';
 import { Timestamp } from '@firebase/firestore';
 
 @Component({
@@ -20,12 +20,12 @@ export class NoteFormComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  @Output() newNoteEvent = new EventEmitter<ProgressNotes>();
+  @Output() newNoteEvent = new EventEmitter<ProgressNote>();
 
   addNewNote() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
-    let newNote = new ProgressNotes(
+    let newNote = new ProgressNote(
       Timestamp.fromDate(new Date()), 
       this.noteFormControl.value,
       this.signatureFormControl.value,
