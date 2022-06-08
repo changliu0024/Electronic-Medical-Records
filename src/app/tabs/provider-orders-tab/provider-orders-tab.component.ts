@@ -85,14 +85,12 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
     this.stopLoading();
   }
 
-  onActionClick(event: TableEvent) {
+  handleActionClick(event: TableEvent) {
     if (event.action.name == ActionName.Edit) {
       this.editOrder(event.data as ProviderOrder);
     }
     else if (event.action.name == ActionName.Delete) {
-      this.providerOrders = this.providerOrders.filter((order) => {
-        return order != event.data as ProviderOrder;
-      })
+      this.deleteOrder(event.data as ProviderOrder)
     }
 
     this.updateProviderOrders();
@@ -115,6 +113,12 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
         this.providerOrders.splice(indexToRemove, 1, newOrder)
         this.updateProviderOrders();
       }
+    })
+  }
+
+  deleteOrder(order: ProviderOrder) {
+    this.providerOrders = this.providerOrders.filter((o) => {
+      return o != order;
     })
   }
 

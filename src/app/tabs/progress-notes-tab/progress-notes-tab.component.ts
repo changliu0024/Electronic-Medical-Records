@@ -61,20 +61,24 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     this.stopLoading();
   }
 
-  onActionClick(event: TableEvent) {
-    if (event.action.name == ActionName.Edit) {
+  handleActionClick(event: TableEvent) {
+    if(event.action.name == ActionName.Edit) {
       this.editNote(event.data as ProgressNote);
     }
-    else if (event.action.name == ActionName.Delete) {
-      this.progressNotes = this.progressNotes.filter((note) => {
-        return note != event.data as ProgressNote;
-      })
+    else if(event.action.name == ActionName.Delete) {
+      this.deleteNote(event.data as ProgressNote)
     }
 
     this.updateProgressNotes();
   }
 
-  editNote(order: ProgressNote) {
+  addNote(note: ProgressNote) {
+    this.progressNotes.push(note);
+    this.updateProgressNotes();
+  }
+
+  editNote(note: ProgressNote) {
+    console.log("helo")
     // const dialogRef = this.dialog.open(OrderEditDialog, {
     //   data: order,
     //   disableClose: true,
@@ -89,9 +93,10 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     // })
   }
 
-  addNote(note: ProgressNote) {
-    this.progressNotes.push(note);
-    this.updateProgressNotes();
+  deleteNote(note: ProgressNote) {
+    this.progressNotes = this.progressNotes.filter((n) => {
+      return n != note
+    })
   }
 
   updateProgressNotes(): void {

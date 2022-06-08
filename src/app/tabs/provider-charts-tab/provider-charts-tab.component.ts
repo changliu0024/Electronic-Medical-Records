@@ -4,6 +4,7 @@ import { ProviderOrder } from 'src/app/types/order.type';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Patient } from 'src/app/types/patient.type';
 import { MatDialog } from '@angular/material/dialog';
+import { Update } from 'src/app/types/update.type';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -19,4 +20,8 @@ export class ProviderChartsTabComponent extends TabComponent implements OnInit {
   constructor(public dialog: MatDialog) {
     super();
   }
+
+  emitUpdateToParent(update: Update) {
+    this.updatePatientEvent.emit(update);
+  } 
 }
