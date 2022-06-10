@@ -31,7 +31,9 @@ Execute the script on Linux and MacOS:
 ./deploy-docs.sh
 ```
 
-This will start the build process. The script clones the documentation repository to your local machine, copies the documentation files there, and pushes the changes to the remote documentation repo. Once pushed, the site should take anywhere between 5-10 minutes to rebuild. The site is automatically deployed.
+This will start the build process. The script clones the documentation repository to your local machine, copies the documentation files there, and pushes the changes to the remote documentation repo. **You may need to provide your GitHub credentials in order to push to the documentation repo. Use your GitHub username and a temporary (Personal Access Token)[https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token] to authenticate yourself.** 
+
+Once pushed, the site should take anywhere between 5-10 minutes to rebuild. The site is automatically deployed.
 
 
 ## Previewing the Documentation
