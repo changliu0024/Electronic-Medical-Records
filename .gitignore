@@ -43,6 +43,7 @@ jspm_packages/
 
 # Excel forms
 forms/
+
 # TypeScript v1 declaration files
 typings/
 
@@ -51,6 +52,9 @@ typings/
 
 # Optional npm cache directory
 .npm
+
+# Optional angular cache
+.angular/cache
 
 # Optional eslint cache
 .eslintcache
