@@ -133,6 +133,8 @@ import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
+import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
+import { HttpClientModule } from '@angular/common/http';
 
 
 // Firebase DB configuration
@@ -188,6 +190,8 @@ initializeApp(firebaseConfig);
     DragDropModule,
     MatDividerModule,
     MatGridListModule,
+    AngularEditorModule,
+    HttpClientModule
   ],
   declarations: [
     AppComponent,

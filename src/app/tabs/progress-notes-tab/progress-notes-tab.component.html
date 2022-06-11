@@ -1,6 +1,7 @@
-<app-note-form *ngIf="isAdmin"
+<!-- <app-note-form *ngIf="isAdmin"
   (newNoteEvent)="addNote($event)">
-</app-note-form>
+</app-note-form> -->
+<angular-editor [formControl]="htmlContent" [config]="editorConfig"></angular-editor>
 <app-emr-table
   [tableData]="progressNotes"
   [tableColumns]="columns"

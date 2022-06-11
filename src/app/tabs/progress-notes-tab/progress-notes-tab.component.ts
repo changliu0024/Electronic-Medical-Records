@@ -1,14 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
 import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { ProviderOrder } from 'src/app/types/order.type';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Update } from 'src/app/types/update.type';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 @Component({
   selector: 'app-progress-notes-tab',
@@ -16,6 +17,55 @@ import { Update } from 'src/app/types/update.type';
   styleUrls: ['./progress-notes-tab.component.scss']
 })
 export class ProgressNotesTabComponent extends TabComponent implements OnInit {
+
+  htmlContent: FormControl = new FormControl('');
+
+  editorConfig: AngularEditorConfig = {
+    editable: true,
+      spellcheck: true,
+      height: 'auto',
+      minHeight: '0',
+      maxHeight: 'auto',
+      width: 'auto',
+      minWidth: '0',
+      translate: 'yes',
+      enableToolbar: true,
+      showToolbar: true,
+      placeholder: 'Enter text here...',
+      defaultParagraphSeparator: '',
+      defaultFontName: '',
+      defaultFontSize: '',
+      fonts: [
+        {class: 'arial', name: 'Arial'},
+        {class: 'times-new-roman', name: 'Times New Roman'},
+        {class: 'calibri', name: 'Calibri'},
+        {class: 'comic-sans-ms', name: 'Comic Sans MS'}
+      ],
+      customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    uploadUrl: 'v1/image',
+    // upload: (file: File) => { cons }
+    uploadWithCredentials: false,
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [
+      ['bold', 'italic'],
+      ['fontSize']
+    ]
+};
 
   /**
   * Columns passed into the emr-table used to display progress notes.
