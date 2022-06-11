@@ -1,4 +1,5 @@
 import { Timestamp } from "@firebase/firestore"
+import { hour24DateOptions } from "../global";
 
 /**
  * Holds information about a progress note.
@@ -10,26 +11,25 @@ export class ProgressNote {
   date: Timestamp;
 
   /**
+   * The title of the note.
+   */
+  title: string;
+
+  /**
    * The text of the note.
    */
-  notes: string;
+  content: string;
 
   /**
    * The signature of the individual that wrote the note.
    */
   signature: string;
 
-  /**
-   * Indicates whether the note was deleted by the user or not.
-   */
-  deleted: boolean;
-
-  constructor(date?: Timestamp, notes?: string, signature?: string, deleted?: boolean
-  ) { 
+  constructor(date?: Timestamp, title?: string, content?: string, signature?: string) { 
     this.date = date ? date : Timestamp.fromDate(new Date());
-    this.notes = notes ? notes : "";
-    this.signature = signature ? signature : ""
-    this.deleted = deleted != null ? deleted : false;
+    this.title = title ? title : '';
+    this.content = content ? content : '';
+    this.signature = signature ? signature : '';
   }
   
   /**
@@ -43,5 +43,12 @@ export class ProgressNote {
     obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
 
     return obj;
+  }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+   get dateString() {
+    return this.date.toDate().toLocaleString([], hour24DateOptions).replace(',', ' at');
   }
 }

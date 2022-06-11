@@ -18,7 +18,7 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { addStudentActionName, editActionName, managePatientsActionName, removeStudentActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { addStudentActionName, editActionName, invalidActionErrorSuffix, managePatientsActionName, removeStudentActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
 
 @Component({
@@ -157,7 +157,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
             break;
           }
           default: {
-            console.log(event.action.name, "is not a valid action!")
+            console.log(event.action.name, invalidActionErrorSuffix)
           }
         }
       }

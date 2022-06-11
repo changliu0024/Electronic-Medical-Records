@@ -1,15 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
-import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField } from 'src/app/global';
+import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField, viewNoteActionName } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
+import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Update } from 'src/app/types/update.type';
-import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 @Component({
   selector: 'app-progress-notes-tab',
@@ -17,55 +16,6 @@ import { AngularEditorConfig } from '@kolkov/angular-editor';
   styleUrls: ['./progress-notes-tab.component.scss']
 })
 export class ProgressNotesTabComponent extends TabComponent implements OnInit {
-
-  htmlContent: FormControl = new FormControl('');
-
-  editorConfig: AngularEditorConfig = {
-    editable: true,
-      spellcheck: true,
-      height: 'auto',
-      minHeight: '0',
-      maxHeight: 'auto',
-      width: 'auto',
-      minWidth: '0',
-      translate: 'yes',
-      enableToolbar: true,
-      showToolbar: true,
-      placeholder: 'Enter text here...',
-      defaultParagraphSeparator: '',
-      defaultFontName: '',
-      defaultFontSize: '',
-      fonts: [
-        {class: 'arial', name: 'Arial'},
-        {class: 'times-new-roman', name: 'Times New Roman'},
-        {class: 'calibri', name: 'Calibri'},
-        {class: 'comic-sans-ms', name: 'Comic Sans MS'}
-      ],
-      customClasses: [
-      {
-        name: 'quote',
-        class: 'quote',
-      },
-      {
-        name: 'redText',
-        class: 'redText'
-      },
-      {
-        name: 'titleText',
-        class: 'titleText',
-        tag: 'h1',
-      },
-    ],
-    uploadUrl: 'v1/image',
-    // upload: (file: File) => { cons }
-    uploadWithCredentials: false,
-    sanitize: true,
-    toolbarPosition: 'top',
-    toolbarHiddenButtons: [
-      ['bold', 'italic'],
-      ['fontSize']
-    ]
-};
 
   /**
   * Columns passed into the emr-table used to display progress notes.
@@ -76,8 +26,8 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
         return this.getDateString(element.date.toDate());
       }
     ),
-    new TableColumn("Notes", "notes",
-      (element: ProgressNote) => element.notes),
+    new TableColumn("Title", "title",
+      (element: ProgressNote) => element.title),
     new TableColumn("Signature", "signature",
       (element: ProgressNote) => element.signature)
   ];
@@ -100,26 +50,41 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     // EMR table only has actions if user is admin
     if (this.userService.isCurrentUserAdmin) {
       this.actions = [
+        new TableAction(viewNoteActionName, "arrow_right_alt"),
         new TableAction(editActionName, "edit"),
         new TableAction(deleteActionName, "delete", undoDeleteActionName, "undo"),
-      ]
+      ];
     }
     else {
-      this.actions = []
+      this.actions = [
+        new TableAction(viewNoteActionName, "arrow_right_alt")
+      ];
     }
     
     this.stopLoading();
   }
 
   handleActionClick(event: TableEvent) {
-    if(event.action.name == ActionName.Edit) {
-      this.editNote(event.data as ProgressNote);
+    const action = event.action.name;
+    const note = event.data as ProgressNote
+
+    if(action == viewNoteActionName) {
+      this.viewNote(note)
     }
-    else if(event.action.name == ActionName.Delete) {
-      this.deleteNote(event.data as ProgressNote)
+    else if(action == ActionName.Edit) {
+      this.editNote(note);
+    }
+    else if(action == ActionName.Delete) {
+      this.deleteNote(note)
     }
 
     this.updateProgressNotes();
+  }
+
+  viewNote(note: ProgressNote) {
+    const dialogRef = this.dialog.open(HtmlDialogComponent, {
+      data: note,
+    });
   }
 
   addNote(note: ProgressNote) {

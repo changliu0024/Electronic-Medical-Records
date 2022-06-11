@@ -1,18 +1,28 @@
-<form [formGroup]="progressNoteForm" (ngSubmit)="addNewNote()" autocomplete="off">
-    <div class="note-container">
-      <mat-form-field appearance="fill">
+<form [formGroup]="noteForm" (ngSubmit)="onSubmit()" autocomplete="off">
+  <div class="title-container">
+    <mat-form-field id="title-field" appearance="fill">
+      <mat-label for="title">Note Title</mat-label>
+      <input matInput placeholder="Enter title of note here" id="title" type="text" [formControl]="titleFormControl">
+    </mat-form-field>
+  </div>
+
+  <div class="content-container">
+    <div class="editor-container">
+      <app-editor [control]="noteFormControl"></app-editor>
+      <!-- <mat-form-field appearance="fill">
         <mat-label for="note">Note</mat-label>
         <textarea matInput placeholder="Enter note here" id="note" type="text" cols="40" rows="5" formControlName="note"></textarea>
-      </mat-form-field>
+      </mat-form-field> -->
     </div>
   
     <div class="sign-note-container">
       <mat-form-field appearance="fill">
         <mat-label for="signature">Sign here</mat-label>
-        <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature">
+        <input matInput placeholder="Enter signature here" id="signature" type="text" [formControl]="signatureFormControl">
       </mat-form-field>
       <div class="submit-btn-container">
-        <button mat-raised-button color = "accent" type="submit" [disabled]="!progressNoteForm.valid">Add Note</button>
+        <button mat-raised-button color = "accent" type="submit" [disabled]="!noteForm.valid">Add Note</button>
       </div>
     </div>
+  </div>
 </form>

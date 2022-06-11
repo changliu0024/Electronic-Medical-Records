@@ -135,6 +135,8 @@ import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
 import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
 import { HttpClientModule } from '@angular/common/http';
+import { EditorComponent } from './shared/editor/editor.component';
+import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 
 
 // Firebase DB configuration
@@ -261,6 +263,8 @@ initializeApp(firebaseConfig);
     StudentDialogComponent,
     ProviderOrdersTabComponent,
     ProgressNotesTabComponent,
+    EditorComponent,
+    HtmlDialogComponent,
   ],
   providers: [
     // Services

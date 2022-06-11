@@ -270,9 +270,10 @@ export class Patient {
     this.progressNotes = this.progressNotes.map((note) => {
       return new ProgressNote(
         note.date,
-        note.notes,
-        note.signature,
-        note.deleted);
+        note.title,
+        note.content,
+        note.signature
+      );
     })
 
     this.vitals = this.vitals.map((vital) => {

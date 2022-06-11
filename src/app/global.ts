@@ -57,6 +57,11 @@ export const aboutUsPicturesPath: string = 'about-us-pictures'
 export const profilePicLoadingError: string = 'Error in loading profile picture:';
 
 /**
+ * Invalid action error
+ */
+export const invalidActionErrorSuffix: string = 'is not a valid action!';
+
+/**
  * Valid email constants
  */
 export const calvinEmail: string = '@calvin.edu';
@@ -114,6 +119,7 @@ export const addStudentActionName: string = 'Add Student';
 export const updateStudentInfoActionName: string = 'Update Student Info';
 export const removeStudentActionName: string = 'Remove Student';
 
+export const viewNoteActionName: string = 'View Note'
 
 /**
  * QR code constants

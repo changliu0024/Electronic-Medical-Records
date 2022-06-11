@@ -3,8 +3,8 @@
     <p>* = required</p>
     <div class="med-container">
       <mat-form-field id="med-input" appearance="fill">
-        <mat-label>Medication*</mat-label>
-        <input type="text" placeholder="Select Medication" aria-label="Medication" matInput formControlName="medication"
+        <mat-label>Medication</mat-label>
+        <input type="text" placeholder="Enter medication name or ID" aria-label="Medication" matInput formControlName="medication"
           [matAutocomplete]="auto" />
         <mat-autocomplete #auto="matAutocomplete">
           <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
@@ -13,7 +13,7 @@
         </mat-autocomplete>
       </mat-form-field>
       <mat-form-field appearance="fill">
-        <mat-label>Route*</mat-label>
+        <mat-label>Route</mat-label>
         <mat-select formControlName="route">
           <mat-option *ngFor="let route of medRoutes" [value]="route">
             {{route}}
@@ -24,16 +24,16 @@
     <h3>How much and when to administer the medicine:</h3>
     <div class="med-container">
       <mat-form-field appearance="fill">
-        <mat-label for="dosage">Dosage to Administer*</mat-label>
+        <mat-label for="dosage">Dosage to Administer</mat-label>
         <input matInput placeholder="Enter dosage to administer here" type="text" formControlName="dosage" />
       </mat-form-field>
       <mat-form-field class="quantity-input" appearance="fill">
-        <mat-label>Quantity*</mat-label>
+        <mat-label>Quantity</mat-label>
         <input matInput type="number" [min]=0 formControlName="quantity">
         <mat-hint>Must be a number greater than or equal to 0.</mat-hint>
       </mat-form-field>
       <mat-form-field class="date-input" appearance="fill">
-        <mat-label>Date/Time to Administer*</mat-label>
+        <mat-label>Date/Time to Administer</mat-label>
         <input matInput type="datetime-local" formControlName="startDate">
       </mat-form-field>
     </div>
@@ -47,7 +47,7 @@
 
   <div class="signature-container">
     <mat-form-field appearance="fill">
-      <mat-label for="signature">Sign here*</mat-label>
+      <mat-label for="signature">Sign here</mat-label>
       <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature" />
     </mat-form-field>
     <div class="submit-btn-container">

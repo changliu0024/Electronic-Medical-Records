@@ -1,0 +1,13 @@
+<div mat-dialog-title class="title-container">
+  <h2 class="title-text">{{title}}</h2>
+  <span class="date-text">{{datetime}}</span>
+</div>
+
+<mat-dialog-content>
+  <div [innerHTML]="htmlString"></div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <span>Signed by: {{signature}}</span>
+  <button mat-button class="close-button" mat-dialog-close>Close</button>
+</mat-dialog-actions>
