@@ -9,13 +9,13 @@ import { ProviderOrder } from 'src/app/types/order.type';
   templateUrl: './order-edit-dialog.component.html',
   styleUrls: ['./order-edit-dialog.component.scss']
 })
-export class OrderEditDialog implements OnInit {
+export class OrderEditDialogComponent implements OnInit {
 
   title = "Update Order";
 
   @ViewChild('orderForm') providerOrderForm!: OrderFormComponent; 
 
-  constructor(public dialogRef: MatDialogRef<OrderEditDialog>,
+  constructor(public dialogRef: MatDialogRef<OrderEditDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public order: ProviderOrder) {}
 
   ngOnInit(): void {

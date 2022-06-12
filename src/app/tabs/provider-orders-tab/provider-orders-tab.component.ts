@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
 import { editActionName, deleteActionName, undoDeleteActionName, providerOrdersField } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
-import { OrderEditDialog } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
+import { OrderEditDialogComponent } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProviderOrder } from 'src/app/types/order.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
@@ -102,7 +102,7 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
   }
 
   editOrder(order: ProviderOrder) {
-    const dialogRef = this.dialog.open(OrderEditDialog, {
+    const dialogRef = this.dialog.open(OrderEditDialogComponent, {
       data: order,
       disableClose: true,
     });

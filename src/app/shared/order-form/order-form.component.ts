@@ -113,6 +113,7 @@ export class OrderFormComponent implements OnInit {
       dateCreated = this.order.dateCreated;
     }
     else {
+      // Set order ID to be the date in milliseconds
       id = "" + Date.now();
       quantityGiven = 0;
       dateCreated = Timestamp.now();

@@ -8,7 +8,7 @@
 
   <div class="content-container">
     <div class="editor-container">
-      <app-editor [control]="noteFormControl"></app-editor>
+      <angular-editor [formControl]="noteFormControl" [config]="editorConfig"></angular-editor>
       <!-- <mat-form-field appearance="fill">
         <mat-label for="note">Note</mat-label>
         <textarea matInput placeholder="Enter note here" id="note" type="text" cols="40" rows="5" formControlName="note"></textarea>
@@ -16,6 +16,10 @@
     </div>
   
     <div class="sign-note-container">
+      <mat-form-field appearance="fill">
+        <mat-label for="date">Date/Time</mat-label>
+        <input matInput placeholder="Enter date and time here" id="date" type="datetime-local" [formControl]="dateFormControl">
+      </mat-form-field>
       <mat-form-field appearance="fill">
         <mat-label for="signature">Sign here</mat-label>
         <input matInput placeholder="Enter signature here" id="signature" type="text" [formControl]="signatureFormControl">
@@ -26,3 +30,5 @@
     </div>
   </div>
 </form>
+
+{{noteFormControl.value}}

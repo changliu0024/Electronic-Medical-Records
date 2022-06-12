@@ -64,7 +64,7 @@ class Order {
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
     quantityGiven?: number, order?: string, signature?: string, dateCreated?: Timestamp) {
-    this.id = id ? id : "";
+    this.id = id ? id : '' + Date.now(); // Set order ID to be the date in milliseconds
     this.medId = medId ? medId : "";
     this.medName = medName ? medName : "";
     this.route = route ? route : "";

@@ -6,6 +6,11 @@ import { hour24DateOptions } from "../global";
  */
 export class ProgressNote {
   /**
+   * The order's unique identifier.
+   */
+  id: string;
+
+  /**
    * The date and time the note was created.
    */
   date: Timestamp;
@@ -25,7 +30,8 @@ export class ProgressNote {
    */
   signature: string;
 
-  constructor(date?: Timestamp, title?: string, content?: string, signature?: string) { 
+  constructor(id?: string, date?: Timestamp, title?: string, content?: string, signature?: string) { 
+    this.id = id ? id : '' + Date.now(); // Set note ID to be the date in milliseconds
     this.date = date ? date : Timestamp.fromDate(new Date());
     this.title = title ? title : '';
     this.content = content ? content : '';

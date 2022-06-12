@@ -269,6 +269,7 @@ export class Patient {
 
     this.progressNotes = this.progressNotes.map((note) => {
       return new ProgressNote(
+        note.id,
         note.date,
         note.title,
         note.content,

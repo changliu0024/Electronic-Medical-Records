@@ -4,6 +4,7 @@ import { Timestamp } from 'firebase/firestore';
 import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField, viewNoteActionName } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
+import { NoteEditDialogComponent } from 'src/app/shared/note-edit-dialog/note-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
@@ -93,19 +94,18 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   }
 
   editNote(note: ProgressNote) {
-    console.log("helo")
-    // const dialogRef = this.dialog.open(OrderEditDialog, {
-    //   data: order,
-    //   disableClose: true,
-    // });
+    const dialogRef = this.dialog.open(NoteEditDialogComponent, {
+      data: note,
+      disableClose: true,
+    });
 
-    // dialogRef.afterClosed().subscribe((newOrder: ProviderOrder) => {
-    //   if(newOrder) {
-    //     let indexToRemove = this.providerOrders.findIndex(o => o.id == order.id)
-    //     this.providerOrders.splice(indexToRemove, 1, newOrder)
-    //     this.updateProviderOrders();
-    //   }
-    // })
+    dialogRef.afterClosed().subscribe((note: ProgressNote) => {
+      if(note) {
+        let indexToRemove = this.progressNotes.findIndex(n => n.id == note.id)
+        this.progressNotes.splice(indexToRemove, 1, note)
+        this.updateProgressNotes();
+      }
+    })
   }
 
   deleteNote(note: ProgressNote) {
