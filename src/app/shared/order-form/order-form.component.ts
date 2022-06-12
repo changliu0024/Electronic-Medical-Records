@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { ProviderOrder } from 'src/app/types/order.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
@@ -19,7 +19,7 @@ export class OrderFormComponent implements OnInit {
 
   // --- begin autcomplete tutorial ---
   medications: Medication[] = [];
-  filteredOptions!: Observable<string[]>; // TODO: scrumbag needs to remove "!"
+  filteredOptions: Observable<string[]>;
   // --- end autcomplete tutorial ---
   providerOrderForm = this.fb.group({
     medication: ['', Validators.required],
@@ -32,51 +32,65 @@ export class OrderFormComponent implements OnInit {
   });
 
   constructor(private fb: FormBuilder,
-    private medService: MedicationService) { }
-
-  ngOnInit(): void {
-    this.medService.getMedications().subscribe(res => {
-      this.medications = res.map(item => {
-        let med = new Medication();
-        let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
-        Object.assign(med, obj)
-        return med;
+    private medService: MedicationService) { 
+      // Get all medications from backend
+      medService.getMedications().subscribe(res => {
+        this.medications = res.map(item => {
+          let med = new Medication();
+          let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
+          Object.assign(med, obj)
+          return med;
+        })
       })
-    })
-    // --- begin autcomplete tutorial ---
-    this.filteredOptions = this.providerOrderForm.get("medication")!.valueChanges.pipe(
-      startWith(''),
-      map(value => this._filter(value)),
-    );
-    // --- end autcomplete tutorial ---
 
-    // For pre-filling form in OrderEditDialogComponent
-    if(this.isPrefilled && this.order) {
-      let date = new Date(this.order?.startDate.seconds * 1000)
-      let start = date?.toLocaleDateString("en-CA", {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        weekday:"long",
-        hour: '2-digit', 
-        hour12: false, 
-        minute:'2-digit'})      // "Saturday, 2022-02-26, 19:23"       
-      .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
-      .slice(1)                 // ["2022-02-26", "19:23"]
-      .join("T");               // "2022-02-26T19:23"
-
-      this.providerOrderForm.setValue({
-        medication: this.order?.medName + " (" + this.order?.medId + ")",
-        route: this.order?.route,
-        dosage: this.order?.dosage,
-        startDate: start,
-        order: this.order?.order,
-        quantity: this.order?.quantity,
-        signature: this.order?.signature
-      })
+      // Set the filteredOptions array to observe any changes in the medication form field,
+      //  and change the displayed options accordingly
+      this.filteredOptions = this.medicationFormControl.valueChanges.pipe(
+        startWith(''),
+        map(value => this._filter(value)),
+      );
+  
+      // For pre-filling form in OrderEditDialogComponent:
+      //  If an order is provided, fill the form fields with their respective values
+      if(this.isPrefilled && this.order) {
+        let date = new Date(this.order?.startDate.seconds * 1000)
+        let start = date?.toLocaleDateString("en-CA", {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          weekday:"long",
+          hour: '2-digit', 
+          hour12: false, 
+          minute:'2-digit'})      // "Saturday, 2022-02-26, 19:23"       
+        .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
+        .slice(1)                 // ["2022-02-26", "19:23"]
+        .join("T");               // "2022-02-26T19:23"
+  
+        this.providerOrderForm.setValue({
+          medication: this.order?.medName + " (" + this.order?.medId + ")",
+          route: this.order?.route,
+          dosage: this.order?.dosage,
+          startDate: start,
+          order: this.order?.order,
+          quantity: this.order?.quantity,
+          signature: this.order?.signature
+        })
+      }
     }
-  }
 
+  /**
+   * Used to emit new order objects up to the parent component.
+   */
+  @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
+
+  ngOnInit(): void { }
+
+  /**
+   * 
+   * @param value String that specifies what to look for in the medication names or IDs.
+   * @returns A list of all medication names and IDs that contain the value. The list contains
+   * entries of the form '[Medication Name] ([Medication ID])'.
+   */
   private _filter(value: string): string[] {
     if(value != null) {
       const filterValue = value.toLowerCase();
@@ -88,8 +102,6 @@ export class OrderFormComponent implements OnInit {
     }
     return [];
   }
-
-  @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
 
   public getOrderFromForm() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
@@ -161,5 +173,9 @@ export class OrderFormComponent implements OnInit {
 
   get isPrefilled() {
     return this.order != null;
+  }
+
+  get medicationFormControl(): FormControl {
+    return this.providerOrderForm.controls.medication as FormControl;
   }
 }
