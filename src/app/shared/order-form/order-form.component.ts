@@ -7,6 +7,7 @@ import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
+import { datetimeInputConfig } from 'src/app/global';
 
 @Component({
   selector: 'app-order-form',
@@ -15,12 +16,25 @@ import {map, startWith} from 'rxjs/operators';
 })
 export class OrderFormComponent implements OnInit {
 
+  /**
+   * A ProviderOrder used to prefill the form. For example,
+   * if an order is being edited by the user.
+   */
   @Input() order?: ProviderOrder;
 
-  // --- begin autcomplete tutorial ---
+  /**
+   * The list of all medications.
+   */
   medications: Medication[] = [];
+
+  /**
+   * Observable that emits the list of medication names and IDs.
+   */
   filteredOptions: Observable<string[]>;
-  // --- end autcomplete tutorial ---
+
+  /**
+   * Form used to hold information about a provider order.
+   */
   providerOrderForm = this.fb.group({
     medication: ['', Validators.required],
     route: ['', Validators.required],
@@ -31,59 +45,65 @@ export class OrderFormComponent implements OnInit {
     signature: ['', Validators.required]
   });
 
-  constructor(private fb: FormBuilder,
-    private medService: MedicationService) { 
-      // Get all medications from backend
-      medService.getMedications().subscribe(res => {
-        this.medications = res.map(item => {
-          let med = new Medication();
-          let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
-          Object.assign(med, obj)
-          return med;
-        })
-      })
-
-      // Set the filteredOptions array to observe any changes in the medication form field,
-      //  and change the displayed options accordingly
-      this.filteredOptions = this.medicationFormControl.valueChanges.pipe(
-        startWith(''),
-        map(value => this._filter(value)),
-      );
-  
-      // For pre-filling form in OrderEditDialogComponent:
-      //  If an order is provided, fill the form fields with their respective values
-      if(this.isPrefilled && this.order) {
-        let date = new Date(this.order?.startDate.seconds * 1000)
-        let start = date?.toLocaleDateString("en-CA", {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          weekday:"long",
-          hour: '2-digit', 
-          hour12: false, 
-          minute:'2-digit'})      // "Saturday, 2022-02-26, 19:23"       
-        .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
-        .slice(1)                 // ["2022-02-26", "19:23"]
-        .join("T");               // "2022-02-26T19:23"
-  
-        this.providerOrderForm.setValue({
-          medication: this.order?.medName + " (" + this.order?.medId + ")",
-          route: this.order?.route,
-          dosage: this.order?.dosage,
-          startDate: start,
-          order: this.order?.order,
-          quantity: this.order?.quantity,
-          signature: this.order?.signature
-        })
-      }
-    }
-
   /**
    * Used to emit new order objects up to the parent component.
    */
   @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
 
-  ngOnInit(): void { }
+  /**
+   * Gets all medications from Firestore and initializes the filter for the
+   * 'Medication Name' form input.
+   * 
+   * @param fb FormBuilder used to create the providerOrderForm.
+   * @param medService Service used to retrieve medications from Firestore.
+   */
+  constructor(private fb: FormBuilder, private medService: MedicationService) { 
+    // Get all medications from backend
+    medService.getMedications().subscribe(res => {
+      this.medications = res.map(item => {
+        let med = new Medication();
+        let obj = { id: item.payload.doc.id, ...item.payload.doc.data() as object };
+        Object.assign(med, obj)
+        return med;
+      })
+    });
+
+    // Set the filteredOptions array to observe any changes in the medication form field,
+    //  and change the displayed options accordingly
+    this.filteredOptions = this.medicationFormControl.valueChanges.pipe(
+      startWith(''),
+      map(value => this._filter(value)),
+    );
+  }
+
+  /**
+   * If the form is specified to be prefilled (for example, when an order is being edited), 
+   * set all values in the form to match those of the provided ProviderOrder.
+   * ngOnInit must be used to set the form; otherwise, the form's value will be set before
+   * the Order object is passed to the OrderForm component.
+   */
+  ngOnInit(): void {
+    // For pre-filling form in OrderEditDialogComponent:
+    //  If an order is provided, fill the form fields with their respective values
+    if(this.isPrefilled && this.order) {
+      // const date = new Date(this.order?.startDate.seconds * 1000)
+      const start = this.order.startDate.toDate()
+      .toLocaleDateString("en-CA", datetimeInputConfig)      // "Saturday, 2022-02-26, 19:23"       
+      .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
+      .slice(1)                 // ["2022-02-26", "19:23"]
+      .join("T");               // "2022-02-26T19:23"
+
+      this.providerOrderForm.setValue({
+        medication: this.order?.medName + " (" + this.order?.medId + ")",
+        route: this.order?.route,
+        dosage: this.order?.dosage,
+        startDate: start,
+        order: this.order?.order,
+        quantity: this.order?.quantity,
+        signature: this.order?.signature
+      })
+    }
+  }
 
   /**
    * 
@@ -103,12 +123,22 @@ export class OrderFormComponent implements OnInit {
     return [];
   }
 
+  /**
+   * Retrieves and formats data from the form to put into a ProviderOrder object.
+   * 
+   * @returns A new ProviderOrder with values taken from the form.
+   */
   public getOrderFromForm() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
     let medInfo = this.providerOrderForm.controls.medication.value.split(" ")
     let medId = medInfo.pop().replace(/[\(\)]+/g, "");
     let medName = medInfo.join(" ");
+
+    // Remove whitespace
+    const dosage = this.providerOrderForm.value.dosage.trim();
+    const order = this.providerOrderForm.value.order.trim();
+    const signature = this.providerOrderForm.value.signature.trim();
 
     // Get times for start date and end date
     let startDate = new Date(this.providerOrderForm.value.startDate);
@@ -136,17 +166,20 @@ export class OrderFormComponent implements OnInit {
       medId,
       medName,
       this.providerOrderForm.value.route,
-      this.providerOrderForm.value.dosage,
+      dosage,
       this.providerOrderForm.value.quantity,
       quantityGiven,
-      this.providerOrderForm.value.order,
-      this.providerOrderForm.value.signature,
+      order,
+      signature,
       Timestamp.fromDate(startDate),
       Timestamp.fromDate(endDate),
       dateCreated);
   }
 
-  addNewOrder() {
+  /**
+   * Creates a new ProviderOrder from the form and emits the instance to the parent.
+   */
+  onSubmit() {
     let newOrder = this.getOrderFromForm();
     this.providerOrderForm.reset();
 
@@ -154,6 +187,10 @@ export class OrderFormComponent implements OnInit {
     this.newOrderEvent.emit(newOrder);
   }
 
+  /**
+   * Gets the possible routes associated with the selected medication to display
+   * as options in the form.
+   */
   get medRoutes(){
     let medName = this.providerOrderForm.controls.medication.value
     if(medName != null) {

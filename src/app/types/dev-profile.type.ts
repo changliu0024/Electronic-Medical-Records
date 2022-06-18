@@ -87,7 +87,7 @@ export class DeveloperProfile {
       this.majorSecond = "";
       this.minors = "";
       
-      this.graduation = Timestamp.fromDate(new Date());
+      this.graduation = Timestamp.now();
       this.linkedIn = "";
 
       this.hobby = "";

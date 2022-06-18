@@ -9,7 +9,7 @@ import { MAROrder, ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
-import { hour24TimeOptions, providerOrdersField } from 'src/app/global';
+import { hour24TimeConfig, providerOrdersField } from 'src/app/global';
 
 @Component({
   selector: 'app-mar-tab',
@@ -82,7 +82,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * The format of the time labels on the scheduler.
    */
   timeCellTemplate = function(e: any){
-    return new Date(e.date).toLocaleString([], hour24TimeOptions);  
+    return new Date(e.date).toLocaleString([], hour24TimeConfig);  
   }
 
   /**

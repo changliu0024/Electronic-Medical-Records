@@ -22,15 +22,20 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   * Columns passed into the emr-table used to display progress notes.
   */
   columns: TableColumn[] = [
-    new TableColumn("Created", "date",
+    new TableColumn("Date/Time", "date",
       (element: ProgressNote) => {
-        return this.getDateString(element.date.toDate());
+        return this.getDateString(element.simDateCreated.toDate());
       }
     ),
     new TableColumn("Title", "title",
       (element: ProgressNote) => element.title),
     new TableColumn("Signature", "signature",
-      (element: ProgressNote) => element.signature)
+      (element: ProgressNote) => element.signature),
+    new TableColumn("Created", "dateCreated",
+      (element: ProgressNote) => {
+        return this.getDateString(element.dateCreated.toDate());
+      }
+    ),
   ];
   
   /**
@@ -119,22 +124,13 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.progressNotes = ([] as any[]).concat(this.progressNotes);
-    super.updatePatient(progressNotesField, this.progressNotes);
+    this.updatePatient();
   }
 
-  updatePatient(field: string, data: any[]): void {
-    // Create new update object
-    let update = new Update(field, data);
-
-    // Reformat update to JSON
-    update = JSON.parse(JSON.stringify(update))
-
-    // Reformat datestrings in data to Timestamp
-    update.data.forEach((obj: any) => {
-      obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000)
-      obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
-      obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
-    });
+  updatePatient(): void {
+    // Prepare data for Firestore
+    const data = this.progressNotes.map((note: ProgressNote) => { return note.toFirebase(); })
+    let update = new Update(progressNotesField, data);
 
     this.updatePatientEvent.emit(update);
   }

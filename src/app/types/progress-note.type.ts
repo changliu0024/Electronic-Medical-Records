@@ -11,9 +11,9 @@ export class ProgressNote {
   id: string;
 
   /**
-   * The date and time the note was created.
+   * The simulated date and time the note was created.
    */
-  date: Timestamp;
+  simDateCreated: Timestamp;
 
   /**
    * The title of the note.
@@ -29,24 +29,31 @@ export class ProgressNote {
    * The signature of the individual that wrote the note.
    */
   signature: string;
+  
+  /**
+   * The date and time the note was created.
+   */
+  dateCreated: Timestamp;
 
-  constructor(id?: string, date?: Timestamp, title?: string, content?: string, signature?: string) { 
+  constructor(id?: string, simDateCreated?: Timestamp, title?: string, content?: string, signature?: string, dateCreated?: Timestamp) { 
     this.id = id ? id : '' + Date.now(); // Set note ID to be the date in milliseconds
-    this.date = date ? date : Timestamp.fromDate(new Date());
+    this.simDateCreated = simDateCreated ? simDateCreated : Timestamp.now();
     this.title = title ? title : '';
     this.content = content ? content : '';
     this.signature = signature ? signature : '';
+    this.dateCreated = dateCreated ? dateCreated : Timestamp.now();
   }
   
   /**
    * Prepares the ProgressNotes's format for Firebase by converting the note to a JSON object, 
-   * with the JSON object's date being a Timestamp.
+   * with the JSON object's dates being Timestamp objects.
    * 
-   * @returns a ProgressNote represented as JSON.
+   * @returns a ProgressNote represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
-    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+    obj.simDateCreated = this.simDateCreated;
+    obj.dateCreated = this.dateCreated;
 
     return obj;
   }
@@ -55,6 +62,6 @@ export class ProgressNote {
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
    get dateString() {
-    return this.date.toDate().toLocaleString([], hour24DateOptions).replace(',', ' at');
+    return this.simDateCreated.toDate().toLocaleString([], hour24DateOptions).replace(',', ' at');
   }
 }

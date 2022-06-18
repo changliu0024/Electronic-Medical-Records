@@ -25,10 +25,10 @@
         <input matInput placeholder="Enter signature here" id="signature" type="text" [formControl]="signatureFormControl">
       </mat-form-field>
       <div class="submit-btn-container">
-        <button mat-raised-button color = "accent" type="submit" [disabled]="!noteForm.valid">Add Note</button>
+        <button *ngIf="!isPrefilled" mat-raised-button color = "accent" type="submit" [disabled]="!noteForm.valid">Add Note</button>
       </div>
     </div>
   </div>
 </form>
 
-{{noteFormControl.value}}
+<!-- {{noteFormControl.value}} -->

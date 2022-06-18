@@ -9,6 +9,7 @@ import { Timestamp } from 'firebase/firestore';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 import { Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { female, male } from 'src/app/global';
 
 export interface MedicalConditionForm {
   name: string;
@@ -115,8 +116,8 @@ export class CreatePatientComponent implements OnInit {
    * The options for the "Sex" input.
    */
   sexOptions = [
-    new FormOption("Female"),
-    new FormOption("Male")
+    new FormOption(female),
+    new FormOption(male)
   ];
 
   constructor(private router: Router,

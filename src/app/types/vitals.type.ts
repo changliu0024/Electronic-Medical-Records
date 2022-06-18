@@ -47,7 +47,7 @@ export class Vital {
   deleted: boolean;
 
   constructor(date?: Timestamp, heartRate?: number, oxySat?: number, oxygen?: string, respirations?: number, temp?: number, systolic?: number, diastolic?: number, deleted?: boolean) {
-    this.date = date ? date : Timestamp.fromDate(new Date());
+    this.date = date ? date : Timestamp.now();
     this.heartRate = heartRate ? heartRate : 0;
     this.oxySat = oxySat ? oxySat : 0;
     this.oxygen = oxygen ? oxygen : '';

@@ -12,7 +12,7 @@ export class NoteEditDialogComponent implements OnInit {
 
   title = "Update Order";
 
-  @ViewChild('orderForm') progressNoteForm!: NoteFormComponent; 
+  @ViewChild('noteForm') progressNoteForm!: NoteFormComponent; 
 
   constructor(public dialogRef: MatDialogRef<NoteEditDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public note: ProgressNote) {}
