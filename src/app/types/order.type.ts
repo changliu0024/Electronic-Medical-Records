@@ -1,6 +1,9 @@
 import { Timestamp } from "firebase/firestore";
-import { hour24DateOptions, hour24TimeOptions } from "../global";
+import { hour24DateOptions, hour24TimeConfig } from "../global";
 
+/**
+ * The base class for provider orders.
+ */
 class Order {
   /**
    * The order's unique identifier.
@@ -64,7 +67,7 @@ class Order {
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
     quantityGiven?: number, order?: string, signature?: string, dateCreated?: Timestamp) {
-    this.id = id ? id : "";
+    this.id = id ? id : '' + Date.now(); // Set order ID to be the date in milliseconds
     this.medId = medId ? medId : "";
     this.medName = medName ? medName : "";
     this.route = route ? route : "";
@@ -99,6 +102,11 @@ class Order {
   }
 }
 
+
+/**
+ * Order class used to represent provider orders everywhere throughout the app,
+ * except for the MAR tab. See the MAROrder class for more details.
+ */
 export class ProviderOrder extends Order {
   /**
    * The scheduled date and time on when to administer the medication.
@@ -122,13 +130,14 @@ export class ProviderOrder extends Order {
    * Prepares the Order's format for Firebase by converting the order to a JSON object, 
    * with the JSON object's dates being Timestamps.
    * 
-   * @returns an Order represented as JSON.
+   * @returns an Order represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
     obj.startDate = this.startDate;
     obj.endDate = this.endDate;
     obj.dateCreated = this.dateCreated;
+    
     return obj;
   }
 
@@ -141,6 +150,11 @@ export class ProviderOrder extends Order {
 }
 
 
+/**
+ * Specialized Order class to handle provider orders passed to the MAR scheduler.
+ * Since the MAR scheduler cannot take Timestamps, MAROrder objects store the
+ * startDate and endDate properties as Date objects.
+ */
 export class MAROrder extends Order {
   /**
    * The scheduled date and time on when to administer the medication.
@@ -165,7 +179,7 @@ export class MAROrder extends Order {
    * with the JSON object's dates being Timestamps. Converts startDate and endDate from
    * Date to Timestamp objects.
    * 
-   * @returns an Order represented as JSON.
+   * @returns an Order represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
@@ -184,11 +198,11 @@ export class MAROrder extends Order {
   }
 
   get startTimeString(): string {
-    return this.startDate.toLocaleString([], hour24TimeOptions);
+    return this.startDate.toLocaleString([], hour24TimeConfig);
   }
 
   get endTimeString(): string {
-    return this.endDate.toLocaleString([], hour24TimeOptions);
+    return this.endDate.toLocaleString([], hour24TimeConfig);
   }
 
 

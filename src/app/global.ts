@@ -20,6 +20,12 @@ export const progressNotesField: string = 'progressNotes';
 export const vitalsField: string = 'vitals';
 
 /**
+ * Patient sex constants
+ */
+export const female: string = 'Female';
+export const male: string = 'Male';
+
+/**
  * Route constants
  */
 export const homePath: string = '';
@@ -55,6 +61,11 @@ export const aboutUsPicturesPath: string = 'about-us-pictures'
  * Loading error constants
  */
 export const profilePicLoadingError: string = 'Error in loading profile picture:';
+
+/**
+ * Invalid action error
+ */
+export const invalidActionErrorSuffix: string = 'is not a valid action!';
 
 /**
  * Valid email constants
@@ -114,6 +125,7 @@ export const addStudentActionName: string = 'Add Student';
 export const updateStudentInfoActionName: string = 'Update Student Info';
 export const removeStudentActionName: string = 'Remove Student';
 
+export const viewNoteActionName: string = 'View Note'
 
 /**
  * QR code constants
@@ -132,10 +144,20 @@ export const barcodeDownloadError: string = 'Error: unable to download barcode!'
  */
 export const twoDigitConfig: string = '2-digit';
 
-export const hour24TimeOptions: object = {
+export const hour24TimeConfig: object = {
   hour12: false,
   hour: twoDigitConfig,
   minute: twoDigitConfig,
+}
+
+export const datetimeInputConfig: object = {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  weekday:"long",
+  hour: '2-digit', 
+  hour12: false, 
+  minute:'2-digit'
 }
 
 // Enables 24-hour time and removes seconds from toLocaleString()

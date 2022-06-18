@@ -108,7 +108,7 @@ import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-pane
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
 import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
-import { OrderEditDialog } from './shared/order-edit-dialog/order-edit-dialog.component';
+import { OrderEditDialogComponent } from './shared/order-edit-dialog/order-edit-dialog.component';
 import { OrderFormComponent } from './shared/order-form/order-form.component';
 import { PageComponent } from './shared/page.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
@@ -123,7 +123,7 @@ import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-
 // Other components
 import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
-import { NoteFormComponent } from './component/notes-form/note-form.component';
+import { NoteFormComponent } from './shared/note-form/note-form.component';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
@@ -133,6 +133,10 @@ import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
+import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
+import { HttpClientModule } from '@angular/common/http';
+import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
+import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
 
 
 // Firebase DB configuration
@@ -188,6 +192,8 @@ initializeApp(firebaseConfig);
     DragDropModule,
     MatDividerModule,
     MatGridListModule,
+    AngularEditorModule,
+    HttpClientModule
   ],
   declarations: [
     AppComponent,
@@ -229,7 +235,7 @@ initializeApp(firebaseConfig);
     StudentListComponent,
     PatientHistoryFormComponent,
     AdministerMedDialogComponent,
-    OrderEditDialog,
+    OrderEditDialogComponent,
     ConfirmationDialogComponent,
     PsychosocialFormComponent,
     IntegumentaryFormComponent,
@@ -257,6 +263,8 @@ initializeApp(firebaseConfig);
     StudentDialogComponent,
     ProviderOrdersTabComponent,
     ProgressNotesTabComponent,
+    HtmlDialogComponent,
+    NoteEditDialogComponent,
   ],
   providers: [
     // Services

@@ -15,7 +15,6 @@ import { ProgressNote } from './progress-note.type';
 import { Assessment } from "./assessment.type";
 import { ProviderOrder } from "./order.type";
 
-
 export class Patient {
   id: string;           // ID is the unique identifier for patient
   mrn: string;          // MRN is the ID of the parent patient; used to reference changes in parent patient
@@ -56,8 +55,8 @@ export class Patient {
     this.firstName = firstName ? firstName : "";
     this.lastName = lastName ? lastName : "";
     this.middleName = "";
-    this.dateCreated = Timestamp.fromDate(new Date());
-    this.currentDate = Timestamp.fromDate(new Date());
+    this.dateCreated = Timestamp.now();
+    this.currentDate = Timestamp.now();
     this.studentId = studentId ? studentId : "";
     this.generalInfo = new GeneralInfo();
     this.historyAndPhysical = new HistoryAndPhysical();
@@ -137,11 +136,7 @@ export class Patient {
   }
 
   getSex() {
-    switch (this.generalInfo.sex.toLocaleLowerCase()) {
-      case "female": return "Female";
-      case "male": return "Male";
-      default: return "Other";
-    }
+    return this.generalInfo.sex;
   }
 
   getWeight(): number {
@@ -269,10 +264,13 @@ export class Patient {
 
     this.progressNotes = this.progressNotes.map((note) => {
       return new ProgressNote(
-        note.date,
-        note.notes,
+        note.id,
+        note.simDateCreated,
+        note.title,
+        note.content,
         note.signature,
-        note.deleted);
+        note.dateCreated
+      );
     })
 
     this.vitals = this.vitals.map((vital) => {

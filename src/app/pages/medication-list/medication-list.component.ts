@@ -15,7 +15,7 @@ import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
-import { barcodeDownloadError, barcodePDFName, barcodeSuffix, deleteActionName, downloadBarcodeActionName, editActionName } from 'src/app/global';
+import { barcodeDownloadError, barcodePDFName, barcodeSuffix, deleteActionName, downloadBarcodeActionName, editActionName, invalidActionErrorSuffix } from 'src/app/global';
 
 
 /**
@@ -256,7 +256,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
             break;
           }
           default: {
-            console.log(event?.action.name, "is not a valid action!")
+            console.log(event?.action.name, invalidActionErrorSuffix)
           }
         }
       }

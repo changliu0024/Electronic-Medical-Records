@@ -1,11 +1,15 @@
-<app-note-form *ngIf="isAdmin"
-  (newNoteEvent)="addNote($event)">
-</app-note-form>
-<app-emr-table
-  [tableData]="progressNotes"
-  [tableColumns]="columns"
-  [tableActions]="actions"
-  (rowAction)="handleActionClick($event)"
-  [paginated]="true"
->  
-</app-emr-table>
+<div class="editor-container">
+  <app-note-form *ngIf="isAdmin"
+    (newNoteEvent)="addNote($event)">
+  </app-note-form>
+</div>
+<div class="table-container">
+  <app-emr-table
+    [tableData]="progressNotes"
+    [tableColumns]="columns"
+    [tableActions]="actions"
+    (rowAction)="handleActionClick($event)"
+    [paginated]="true"
+  >  
+  </app-emr-table>
+</div>

@@ -1,47 +1,67 @@
 import { Timestamp } from "@firebase/firestore"
+import { hour24DateOptions } from "../global";
 
 /**
  * Holds information about a progress note.
  */
 export class ProgressNote {
   /**
-   * The date and time the note was created.
+   * The order's unique identifier.
    */
-  date: Timestamp;
+  id: string;
+
+  /**
+   * The simulated date and time the note was created.
+   */
+  simDateCreated: Timestamp;
+
+  /**
+   * The title of the note.
+   */
+  title: string;
 
   /**
    * The text of the note.
    */
-  notes: string;
+  content: string;
 
   /**
    * The signature of the individual that wrote the note.
    */
   signature: string;
-
+  
   /**
-   * Indicates whether the note was deleted by the user or not.
+   * The date and time the note was created.
    */
-  deleted: boolean;
+  dateCreated: Timestamp;
 
-  constructor(date?: Timestamp, notes?: string, signature?: string, deleted?: boolean
-  ) { 
-    this.date = date ? date : Timestamp.fromDate(new Date());
-    this.notes = notes ? notes : "";
-    this.signature = signature ? signature : ""
-    this.deleted = deleted != null ? deleted : false;
+  constructor(id?: string, simDateCreated?: Timestamp, title?: string, content?: string, signature?: string, dateCreated?: Timestamp) { 
+    this.id = id ? id : '' + Date.now(); // Set note ID to be the date in milliseconds
+    this.simDateCreated = simDateCreated ? simDateCreated : Timestamp.now();
+    this.title = title ? title : '';
+    this.content = content ? content : '';
+    this.signature = signature ? signature : '';
+    this.dateCreated = dateCreated ? dateCreated : Timestamp.now();
   }
   
   /**
    * Prepares the ProgressNotes's format for Firebase by converting the note to a JSON object, 
-   * with the JSON object's date being a Timestamp.
+   * with the JSON object's dates being Timestamp objects.
    * 
-   * @returns a ProgressNote represented as JSON.
+   * @returns a ProgressNote represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
-    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
+    obj.simDateCreated = this.simDateCreated;
+    obj.dateCreated = this.dateCreated;
 
     return obj;
+  }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+   get dateString() {
+    return this.simDateCreated.toDate().toLocaleString([], hour24DateOptions).replace(',', ' at');
   }
 }
