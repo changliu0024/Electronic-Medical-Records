@@ -137,6 +137,7 @@ import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNot
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
+import { PatientFormComponent } from './shared/patient-form/patient-form.component';
 
 
 // Firebase DB configuration
@@ -265,6 +266,7 @@ initializeApp(firebaseConfig);
     ProgressNotesTabComponent,
     HtmlDialogComponent,
     NoteEditDialogComponent,
+    PatientFormComponent,
   ],
   providers: [
     // Services

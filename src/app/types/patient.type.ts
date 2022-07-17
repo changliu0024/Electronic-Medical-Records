@@ -255,6 +255,7 @@ export class Patient {
         providerOrder.dosage,
         providerOrder.quantity,
         providerOrder.quantityGiven,
+        providerOrder.type,
         providerOrder.order,
         providerOrder.signature,
         providerOrder.startDate,

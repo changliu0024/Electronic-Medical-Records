@@ -67,13 +67,20 @@ export class NoteFormComponent implements OnInit {
 
   constructor(private fb: FormBuilder) {}
 
-   /**
+  ngOnInit(): void { }
+
+  /**
+   * Used to emit new note objects up to the parent component.
+   */
+  @Output() newNoteEvent = new EventEmitter<ProgressNote>();
+
+  /**
    * If the form is specified to be prefilled (for example, when a note is being edited), 
    * set all values in the form to match those of the provided ProgressNote.
    * ngOnInit must be used to set the form; otherwise, the form's value will be set before
    * the Note object is passed to the NoteForm component.
    */
-  ngOnInit(): void {
+  prefillForm() {
     // For pre-filling form in OrderEditDialogComponent
     if(this.isPrefilled && this.note) {
       const date = this.note.simDateCreated.toDate()
@@ -90,11 +97,6 @@ export class NoteFormComponent implements OnInit {
       })
     }
   }
-
-  /**
-   * Used to emit new note objects up to the parent component.
-   */
-  @Output() newNoteEvent = new EventEmitter<ProgressNote>();
 
   /**
    * Retrieves and formats data from the form to put into a ProgressNote object.

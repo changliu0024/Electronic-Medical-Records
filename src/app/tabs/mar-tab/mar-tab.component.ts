@@ -46,7 +46,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * The text to display above the first hour of the scheduler to indicate an
    * order is PRN ('as needed').
    */
-  allDayExpr: string = 'PRN';
+  allDayExpr: string = 'prn';
 
   /**
    * The Medication object property to use to define the start of an appointment.
@@ -172,6 +172,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
           apt.dosage, 
           apt.quantity, 
           apt.quantityGiven,
+          apt.type,
           apt.order,
           apt.signature,
           start,

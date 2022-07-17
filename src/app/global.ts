@@ -169,3 +169,9 @@ export const hour24DateOptions: object = {
   hour: twoDigitConfig, 
   minute: twoDigitConfig,
 }
+
+/**
+ * FormOption constants
+ */
+export const scheduledOption: string = 'Scheduled';
+export const prnOption: string = 'PRN';

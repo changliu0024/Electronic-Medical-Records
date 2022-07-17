@@ -47,6 +47,11 @@ class Order {
   quantityGiven: number;
 
   /**
+   * Specifies the type of order: scheduled or PRN.
+   */
+  type: string;
+
+  /**
    * Additional notes or instructions about the order.
    */
   order: string;
@@ -66,7 +71,7 @@ class Order {
   dateCreated: Timestamp;
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, dateCreated?: Timestamp) {
+    quantityGiven?: number, type?: string, order?: string, signature?: string, dateCreated?: Timestamp) {
     this.id = id ? id : '' + Date.now(); // Set order ID to be the date in milliseconds
     this.medId = medId ? medId : "";
     this.medName = medName ? medName : "";
@@ -74,6 +79,7 @@ class Order {
     this.dosage = dosage ? dosage : "";
     this.quantity = quantity ? quantity : 0;
     this.quantityGiven = quantityGiven ? quantityGiven : 0;
+    this.type = type ? type : "";
     this.order = order ? order : "";
     this.signature = signature ? signature : "";
     this.dateCreated = dateCreated ? dateCreated : Timestamp.now();
@@ -92,6 +98,10 @@ class Order {
    */
   get administered() {
     return this.quantityGiven >= this.quantity;
+  }
+
+  get isPRN() {
+    return this.type == 'PRN';
   }
 
   getAdministeredString() {
@@ -119,9 +129,9 @@ export class ProviderOrder extends Order {
   endDate: Timestamp;
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, startDate?: Timestamp, endDate?: Timestamp,
+    quantityGiven?: number, type?: string, order?: string, signature?: string, startDate?: Timestamp, endDate?: Timestamp,
     dateCreated?: Timestamp) {
-    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, type, order, signature, dateCreated);
     this.startDate = startDate ? startDate : Timestamp.now();
     this.endDate = endDate ? endDate : Timestamp.now();
   }
@@ -167,9 +177,9 @@ export class MAROrder extends Order {
   endDate: Date;
 
   constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, startDate?: Date, endDate?: Date,
+    quantityGiven?: number, type?: string, order?: string, signature?: string, startDate?: Date, endDate?: Date,
     dateCreated?: Timestamp) {
-    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, type, order, signature, dateCreated);
     this.startDate = startDate ? startDate : new Date();
     this.endDate = endDate ? endDate : new Date();
   }
@@ -204,6 +214,5 @@ export class MAROrder extends Order {
   get endTimeString(): string {
     return this.endDate.toLocaleString([], hour24TimeConfig);
   }
-
 
 }

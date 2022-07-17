@@ -7,7 +7,8 @@ import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
-import { datetimeInputConfig } from 'src/app/global';
+import { datetimeInputConfig, prnOption, scheduledOption } from 'src/app/global';
+import { FormOption } from 'src/app/types/form-option.type';
 
 @Component({
   selector: 'app-order-form',
@@ -40,10 +41,16 @@ export class OrderFormComponent implements OnInit {
     route: ['', Validators.required],
     dosage: ['', Validators.required],
     quantity: ['', [Validators.required, Validators.min(0)]],
-    startDate: ['', Validators.required],
+    type: ['', Validators.required],
+    startDate: [''],
     order: [''],
     signature: ['', Validators.required]
   });
+
+  orderTypeOptions: FormOption[] = [
+    new FormOption(scheduledOption),
+    new FormOption(prnOption),
+  ]
 
   /**
    * Used to emit new order objects up to the parent component.
@@ -76,17 +83,20 @@ export class OrderFormComponent implements OnInit {
     );
   }
 
+  ngOnInit(): void {
+    this.prefillForm();
+  }
+
   /**
    * If the form is specified to be prefilled (for example, when an order is being edited), 
    * set all values in the form to match those of the provided ProviderOrder.
    * ngOnInit must be used to set the form; otherwise, the form's value will be set before
    * the Order object is passed to the OrderForm component.
    */
-  ngOnInit(): void {
+  prefillForm() {
     // For pre-filling form in OrderEditDialogComponent:
     //  If an order is provided, fill the form fields with their respective values
     if(this.isPrefilled && this.order) {
-      // const date = new Date(this.order?.startDate.seconds * 1000)
       const start = this.order.startDate.toDate()
       .toLocaleDateString("en-CA", datetimeInputConfig)      // "Saturday, 2022-02-26, 19:23"       
       .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
@@ -97,6 +107,7 @@ export class OrderFormComponent implements OnInit {
         medication: this.order?.medName + " (" + this.order?.medId + ")",
         route: this.order?.route,
         dosage: this.order?.dosage,
+        type: this.order.type,
         startDate: start,
         order: this.order?.order,
         quantity: this.order?.quantity,
@@ -141,10 +152,14 @@ export class OrderFormComponent implements OnInit {
     const signature = this.providerOrderForm.value.signature.trim();
 
     // Get times for start date and end date
-    let startDate = new Date(this.providerOrderForm.value.startDate);
-    let endDate = new Date(this.providerOrderForm.value.startDate);
-    endDate.setTime( endDate.getTime() + (60*60*1000) );
-
+    const start = this.providerOrderForm.value.startDate;
+    let startDate = new Date();
+    let endDate = new Date();
+    if(this.isScheduled && start) {
+      startDate = start;
+      endDate = new Date(this.providerOrderForm.value.startDate);
+      endDate.setTime( endDate.getTime() + (60*60*1000) );
+    }
 
     // Create variables to use to store pre-filled or default data
     let id, quantityGiven, dateCreated;
@@ -169,6 +184,7 @@ export class OrderFormComponent implements OnInit {
       dosage,
       this.providerOrderForm.value.quantity,
       quantityGiven,
+      this.orderTypeFormControl.value,
       order,
       signature,
       Timestamp.fromDate(startDate),
@@ -212,7 +228,19 @@ export class OrderFormComponent implements OnInit {
     return this.order != null;
   }
 
+  get isScheduled() {
+    return this.orderTypeFormControl.value == scheduledOption;
+  }
+
   get medicationFormControl(): FormControl {
     return this.providerOrderForm.controls.medication as FormControl;
+  }
+
+  get orderTypeFormControl(): FormControl {
+    return this.providerOrderForm.controls.type as FormControl;
+  }
+
+  get startDateFormControl(): FormControl {
+    return this.providerOrderForm.controls.startDate as FormControl;
   }
 }

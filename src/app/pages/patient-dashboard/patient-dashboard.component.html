@@ -29,10 +29,21 @@
           (click)="toggleSnapshot()">
           <mat-icon>keyboard_arrow_left</mat-icon>
         </button>
-        <button mat-mini-fab *ngIf="isAdmin" class="qr-btn" (click)="downloadQR()"
-        aria-label="Download QR code">
-          <span class="material-icons">qr_code</span>
+
+        <button mat-raised-button *ngIf="isAdmin" [matMenuTriggerFor]="menu" aria-label="Show actions">
+          <span>Actions </span>
+          <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item class="menu-btn" routerLink="/edit-patient/{{currentPatient.getId()}}">
+            <mat-icon>edit</mat-icon>
+            <span> Edit General Info</span>
+          </button>
+          <button mat-menu-item class="menu-btn" (click)="downloadQR()" aria-label="Download QR code">
+            <span class="material-icons qr-icon">qr_code</span>
+            <span> Download QR Code</span>
+          </button>
+        </mat-menu>
       </div>
 
       <!-- Patient snapshot panel header -->

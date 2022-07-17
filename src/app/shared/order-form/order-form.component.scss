@@ -13,8 +13,19 @@ form {
 
 .med-container {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: space-between;
+}
+
+.dosage-container {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 1rem;
+}
+
+.type-container {
+  display: flex;
+  flex-direction: row;
   margin-bottom: 1rem;
 }
 

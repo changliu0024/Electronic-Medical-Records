@@ -22,9 +22,7 @@ import {
 import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
-import { getAuth } from 'firebase/auth';
-import { User } from 'src/app/types/user.type';
-import { patientsCollectionName, profilePicLoadingError, qrCodeSuffix } from 'src/app/global';
+import { profilePicLoadingError, qrCodeSuffix } from 'src/app/global';
 import { Subscription } from 'rxjs';
 
 
