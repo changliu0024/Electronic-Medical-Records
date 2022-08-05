@@ -85,49 +85,57 @@
       </mat-card-content>
     </mat-card>
   </div>
-  <div *ngIf="! isLoading" class="other-info" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
-    <mat-card class="other-info-container" >
-      <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)" #tabs>
-        <mat-tab label="Patient Charting">
-          <mat-tab-group mat-align-tabs="start">
-            <mat-tab label="Nursing Assessment">
+  <div *ngIf="!isLoading" class="other-info" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
+    <p-card class="other-info-container">
+      <p-tabView class="primary-tabs">
+        <p-tabPanel header="Patient Charting" styleClass="background-color:red">
+          <p-tabView class="secondary-tabs">
+            <p-tabPanel header="Nursing Assessment">
               <app-assessments-tab
                 [assessments]="currentPatient.assessments"
                 (updatePatientEvent)="updateCurrentPatient($event)">
               </app-assessments-tab>
-            </mat-tab>
-            <mat-tab label="Assessment History">
+            </p-tabPanel>
+            <p-tabPanel header="Assessment History">
               <app-assessments-history-tab
                 [assessments]="currentPatient.assessments">
               </app-assessments-history-tab>
-            </mat-tab>
-          </mat-tab-group>
-        </mat-tab>
-        <mat-tab label="Provider Charts">
-          <ng-template matTabContent>
+            </p-tabPanel>
+          </p-tabView>
+        </p-tabPanel>
+        <p-tabPanel header="Vital Signs">
+          <ng-template pTemplate="content">
+            <app-vitals-tab
+            [vitals]="currentPatient.vitals"
+            (updatePatientEvent)="updateCurrentPatient($event)"
+            ></app-vitals-tab>
+          </ng-template>
+        </p-tabPanel>
+        <p-tabPanel header="Provider Charts">
+          <!-- <ng-template matTabContent>
             <app-provider-charts-tab
               [providerOrders]="currentPatient.providerOrders"
               [historyAndPhysical]="currentPatient"
               [progressNotes]="currentPatient.progressNotes"
               (updatePatientEvent)="updateCurrentPatient($event)"
             ></app-provider-charts-tab>
-          </ng-template>
-        </mat-tab>
-        <mat-tab label="Vital Signs">
-          <app-vitals-tab
-            [vitals]="currentPatient.vitals"
+          </ng-template> -->
+        </p-tabPanel>
+        <p-tabPanel header="MAR">
+          <ng-template pTemplate="content">
+            <app-mar-tab
+            [currentDate]="currentPatient.getCurrentDateAsDate()"
+            [apts]="currentPatient.providerOrders"
+            [patientName]="currentPatient.getLastFirstMiddleName()"
+            [patientId]="currentPatient.id"
             (updatePatientEvent)="updateCurrentPatient($event)"
-          ></app-vitals-tab>
-        </mat-tab>
-        <mat-tab label="MAR"><app-mar-tab
-          [currentDate]="currentPatient.getCurrentDateAsDate()"
-          [apts]="currentPatient.providerOrders"
-          [patientName]="currentPatient.getLastFirstMiddleName()"
-          [patientId]="currentPatient.id"
-          (updatePatientEvent)="updateCurrentPatient($event)"
-          >
-        </app-mar-tab></mat-tab>
-      </mat-tab-group>
-    </mat-card>
+            ></app-mar-tab>
+          </ng-template>
+        </p-tabPanel>
+      </p-tabView>
+
+      <!-- <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)" #tabs> -->
+      <!-- </mat-tab-group> -->
+    </p-card>
   </div>
 </div>

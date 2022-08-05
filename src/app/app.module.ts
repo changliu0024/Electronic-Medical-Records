@@ -34,8 +34,10 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
+import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
+import { TabViewModule } from 'primeng/tabview';
 
 // Firebase
 import { AngularFireModule } from "@angular/fire/compat";
@@ -189,8 +191,10 @@ initializeApp(firebaseConfig);
     InputTextModule,
     PasswordModule,
     ButtonModule,
+    TooltipModule,
     CardModule,
     TableModule,
+    TabViewModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')

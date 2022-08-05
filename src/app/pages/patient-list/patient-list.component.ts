@@ -12,7 +12,7 @@ import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
-import { COLLECTION_PATIENTS, PATH_CREATE_PATIENT } from 'src/app/global';
+import { COLLECTION_PATIENTS, PATH_CREATE_PATIENT, PATH_PATIENTS } from 'src/app/global';
 
 @Component({
   selector: 'app-patient-list',
@@ -105,20 +105,12 @@ export class PatientListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Route to the patient page with the clicked row's patient id
+   * Route to the patient page with the clicked row's patient id.
    * 
-   * @param {TableEvent} event 
+   * @param {TableEvent} id 
    */
-  goToPatient(event: TableEvent) {
-    if (event.action.name == ActionName.Navigate) {
-      let patientId = event.data  // id is passed from emr-table
-
-      // allows patient page to show appropriate patient using patientId in URL
-      this.router.navigate(['/patient', "patients", patientId]);
-    }
-    else {
-      console.error("Error in navigating to patient: event is not category 'Navigate'")
-    }
+  goToPatient(id: string) {
+    this.router.navigate(['/patient', "patients", id]);
   }
 
   /**

@@ -2,6 +2,14 @@
   align-items: flex-start;
   height: auto;
   background-color: white;
+
+  ::ng-deep .p-card .p-card-content {
+    padding: 0;
+  }
+
+  ::ng-deep .p-card .p-card-body {
+    padding: 0;
+  }
 }
 
 .mat-progress-spinner {
@@ -71,4 +79,44 @@
 
 .other-info-container {
   background-color: #eee;
+}
+
+.primary-tabs ::ng-deep {
+  .p-tabview {
+    font-size: 1rem;
+  }
+
+  .p-tabview-panels {
+    padding: 0;
+  }
+
+  .p-tabview .p-tabview-nav {
+    background: var(--bluegray-400);
+  }
+
+  .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    background: var(--bluegray-400);
+  }
+
+  li.p-highlight .p-tabview-nav-link {
+    background: red;
+    border-color: #3B82F6;
+    color: var(--bluegray-400);
+  }
+}
+
+.secondary-tabs ::ng-deep {
+  .p-tabview {
+    font-size: 0.9rem;
+  }
+
+  .p-tabview-panels {
+    padding: 0 1rem 1rem 1rem;
+  }
+
+  li.p-highlight .p-tabview-nav-link {
+    background: white;
+    border-color: #3B82F6;
+    color: #3B82F6;
+  }
 }

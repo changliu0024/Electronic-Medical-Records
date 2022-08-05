@@ -94,8 +94,10 @@
               <span class="p-column-title">Date Created</span>
               {{ patient.getDisplayDateCreated() }}
             </td>
-            <td *ngIf="isAdmin" style="text-align: center">
-                <button pButton type="button" class="p-button-secondary" icon="pi pi-cog"></button>
+            <td style="text-align: center">
+              <button pButton type="button" class="p-button-success" icon="pi pi-arrow-right" pTooltip="View patient"
+                (click)="goToPatient(patient.id)">
+              </button>
             </td>
           </tr>
         </ng-template>
