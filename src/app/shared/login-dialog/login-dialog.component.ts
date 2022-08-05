@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EmailAuthProvider, getAuth, reauthenticateWithCredential } from 'firebase/auth';
 import { Subscription } from 'rxjs';
@@ -25,7 +25,7 @@ export class LoginDialogComponent implements OnInit {
   verifyButtonLabel: string = verifyButtonLabel;
 
   label: string = 'Enter your current password';
-  password: FormControl = new FormControl('', [Validators.required]);
+  password: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   passwordSub: Subscription;
   error: string = '';
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { forgotPasswordPath, invalidEmailError, noEmailError, noPasswordError, invalidPasswordError, returnKeyCode, patientsPath } from 'src/app/global';
@@ -25,12 +25,12 @@ export class LoginComponent implements OnInit {
   /**
    * FormControl for email input.
    */
-  email = new FormControl('', [Validators.required, Validators.email]);
+  email = new UntypedFormControl('', [Validators.required, Validators.email]);
 
   /**
    * FormControl for password input.
    */
-  password = new FormControl('', [Validators.required]);
+  password = new UntypedFormControl('', [Validators.required]);
 
   /**
    * Keeps track of the subscription to email FormControl valueChanges property.

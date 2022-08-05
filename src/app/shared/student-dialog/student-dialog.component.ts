@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 import { updateStudentInfoActionName } from 'src/app/global';
@@ -55,7 +55,7 @@ export class StudentDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<StudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: FormBuilder) {
+    private fb: UntypedFormBuilder) {
 
       // Get the User object passed into the dialog
       let obj = data.data as {student: User, ids: string[]}
@@ -132,20 +132,20 @@ export class StudentDialogComponent implements OnInit {
     return !this.form.valid && this.type != ActionName.Delete;
   }
 
-  get idFormControl(): FormControl {
-    return this.form.controls.id as FormControl;
+  get idFormControl(): UntypedFormControl {
+    return this.form.controls.id as UntypedFormControl;
   }
 
-  get emailFormControl(): FormControl {
-    return this.form.controls.email as FormControl;
+  get emailFormControl(): UntypedFormControl {
+    return this.form.controls.email as UntypedFormControl;
   }
 
-  get firstNameFormControl(): FormControl {
-    return this.form.controls.firstName as FormControl;
+  get firstNameFormControl(): UntypedFormControl {
+    return this.form.controls.firstName as UntypedFormControl;
   }
 
-  get lastNameFormControl(): FormControl {
-    return this.form.controls.lastName as FormControl;
+  get lastNameFormControl(): UntypedFormControl {
+    return this.form.controls.lastName as UntypedFormControl;
   }
 
 }

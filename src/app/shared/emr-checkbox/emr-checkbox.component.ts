@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 /**
  * A wrapper for the mat-checkbox component. Displays a checkbox with a label
@@ -32,7 +32,7 @@ export class EmrCheckboxComponent implements OnInit {
   /**
    * The FormControl to get/set the value for.
    */
-  @Input() control: FormControl = new FormControl();
+  @Input() control: UntypedFormControl = new UntypedFormControl();
 
   constructor() { }
 

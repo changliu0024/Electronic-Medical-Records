@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { ProgressNote } from '../../types/progress-note.type';
 import { Timestamp } from '@firebase/firestore';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
@@ -65,7 +65,7 @@ export class NoteFormComponent implements OnInit {
 
   @Input() note?: ProgressNote;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: UntypedFormBuilder) {}
 
   ngOnInit(): void { }
 
@@ -143,19 +143,19 @@ export class NoteFormComponent implements OnInit {
     return this.note != null;
   }
 
-  get titleFormControl(): FormControl {
-    return this.noteForm.controls.title as FormControl;
+  get titleFormControl(): UntypedFormControl {
+    return this.noteForm.controls.title as UntypedFormControl;
   }
 
-  get noteFormControl(): FormControl {
-    return this.noteForm.controls.note as FormControl;
+  get noteFormControl(): UntypedFormControl {
+    return this.noteForm.controls.note as UntypedFormControl;
   }
 
-  get dateFormControl(): FormControl {
-    return this.noteForm.controls.date as FormControl;
+  get dateFormControl(): UntypedFormControl {
+    return this.noteForm.controls.date as UntypedFormControl;
   }
 
-  get signatureFormControl(): FormControl {
-    return this.noteForm.controls.signature as FormControl;
+  get signatureFormControl(): UntypedFormControl {
+    return this.noteForm.controls.signature as UntypedFormControl;
   }
 }

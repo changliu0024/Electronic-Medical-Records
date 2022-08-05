@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { Timestamp } from 'firebase/firestore';
 import { Vital } from 'src/app/types/vitals.type';
 
@@ -22,7 +22,7 @@ export class VitalsFormComponent implements OnInit {
 
   @Output() newVitalEvent = new EventEmitter<Vital>();
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: UntypedFormBuilder) { }
 
   ngOnInit(): void {
   }
@@ -48,32 +48,32 @@ export class VitalsFormComponent implements OnInit {
     this.newVitalEvent.emit(newVital);
   }
 
-  get heartRateFormControl(): FormControl {
-    return this.vitalsForm.controls.heartRate as FormControl;
+  get heartRateFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.heartRate as UntypedFormControl;
   }
 
-  get oxySatFormControl(): FormControl {
-    return this.vitalsForm.controls.oxySat as FormControl;
+  get oxySatFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.oxySat as UntypedFormControl;
   }
 
-  get oxygenFormControl(): FormControl {
-    return this.vitalsForm.controls.oxygen as FormControl;
+  get oxygenFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.oxygen as UntypedFormControl;
   }
 
-  get respirationsFormControl(): FormControl {
-    return this.vitalsForm.controls.respirations as FormControl;
+  get respirationsFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.respirations as UntypedFormControl;
   }
 
-  get temperatureFormControl(): FormControl {
-    return this.vitalsForm.controls.temperature as FormControl;
+  get temperatureFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.temperature as UntypedFormControl;
   }
 
-  get systolicFormControl(): FormControl {
-    return this.vitalsForm.controls.systolic as FormControl;
+  get systolicFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.systolic as UntypedFormControl;
   }
 
-  get diastolicFormControl(): FormControl {
-    return this.vitalsForm.controls.diastolic as FormControl;
+  get diastolicFormControl(): UntypedFormControl {
+    return this.vitalsForm.controls.diastolic as UntypedFormControl;
   }
 
 }

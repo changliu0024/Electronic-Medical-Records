@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
 
@@ -35,12 +35,12 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     return this.controlList[this.moodIndex].default;
   }
 
-  get moodFormGroup(): FormGroup {
-    return this.formGroup.controls.mood as FormGroup;
+  get moodFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.mood as UntypedFormGroup;
   }
 
-  get suicidalFormControl(): FormControl {
-    return this.formGroup.controls.suicidal as FormControl;
+  get suicidalFormControl(): UntypedFormControl {
+    return this.formGroup.controls.suicidal as UntypedFormControl;
   }
 
 }

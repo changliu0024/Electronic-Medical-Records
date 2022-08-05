@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { ProviderOrder } from 'src/app/types/order.type';
 import {Observable} from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
@@ -64,7 +64,7 @@ export class OrderFormComponent implements OnInit {
    * @param fb FormBuilder used to create the providerOrderForm.
    * @param medService Service used to retrieve medications from Firestore.
    */
-  constructor(private fb: FormBuilder, private medService: MedicationService) { 
+  constructor(private fb: UntypedFormBuilder, private medService: MedicationService) { 
     // Get all medications from backend
     medService.getMedications().subscribe(res => {
       this.medications = res.map(item => {
@@ -232,15 +232,15 @@ export class OrderFormComponent implements OnInit {
     return this.orderTypeFormControl.value == scheduledOption;
   }
 
-  get medicationFormControl(): FormControl {
-    return this.providerOrderForm.controls.medication as FormControl;
+  get medicationFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.medication as UntypedFormControl;
   }
 
-  get orderTypeFormControl(): FormControl {
-    return this.providerOrderForm.controls.type as FormControl;
+  get orderTypeFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.type as UntypedFormControl;
   }
 
-  get startDateFormControl(): FormControl {
-    return this.providerOrderForm.controls.startDate as FormControl;
+  get startDateFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.startDate as UntypedFormControl;
   }
 }

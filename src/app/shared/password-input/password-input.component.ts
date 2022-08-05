@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-password-input',
@@ -11,7 +11,7 @@ export class PasswordInputComponent implements OnInit {
   /**
    * The control for the password input.
    */
-  @Input() control: FormControl = new FormControl();
+  @Input() control: UntypedFormControl = new UntypedFormControl();
 
   /**
    * The text to show in the form field.

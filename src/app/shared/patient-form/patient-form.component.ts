@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Validators, FormBuilder, FormGroup, FormArray, FormControl } from '@angular/forms';
+import { Validators, UntypedFormBuilder, UntypedFormGroup, UntypedFormArray, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
@@ -112,7 +112,7 @@ export class PatientFormComponent implements OnInit {
    ];
  
    constructor(private router: Router,
-               private fb: FormBuilder, 
+               private fb: UntypedFormBuilder, 
                private patientService: PatientService,
                private userService: UserService) { }
  
@@ -157,8 +157,8 @@ export class PatientFormComponent implements OnInit {
     * Default values of the controls in the FormGroup are empty strings.
     */
      addFormGroup(type: string) {
-       let formGroup!: FormGroup;
-       let formArray!: FormArray;
+       let formGroup!: UntypedFormGroup;
+       let formArray!: UntypedFormArray;
  
        // Create form group to push to form array
        switch(type.toLocaleLowerCase()) {
@@ -286,73 +286,73 @@ export class PatientFormComponent implements OnInit {
      return Timestamp.fromDate(date);
    }
  
-   get firstNameFormControl(): FormControl {
-     return this.newPatientForm.controls.firstName as FormControl;
+   get firstNameFormControl(): UntypedFormControl {
+     return this.newPatientForm.controls.firstName as UntypedFormControl;
    }
  
-   get middleNameFormControl(): FormControl {
-     return this.newPatientForm.controls.middleName as FormControl;
+   get middleNameFormControl(): UntypedFormControl {
+     return this.newPatientForm.controls.middleName as UntypedFormControl;
    }
  
-   get lastNameFormControl(): FormControl {
-     return this.newPatientForm.controls.lastName as FormControl;
+   get lastNameFormControl(): UntypedFormControl {
+     return this.newPatientForm.controls.lastName as UntypedFormControl;
    }
  
-   get idFormControl(): FormControl {
-     return this.newPatientForm.controls.id as FormControl;
+   get idFormControl(): UntypedFormControl {
+     return this.newPatientForm.controls.id as UntypedFormControl;
    }
  
-   get generalInfoFormGroup(): FormGroup {
-     return this.newPatientForm.get('generalInfo') as FormGroup;
+   get generalInfoFormGroup(): UntypedFormGroup {
+     return this.newPatientForm.get('generalInfo') as UntypedFormGroup;
    }
  
-   get codeStatusFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.codeStatus') as FormControl;
+   get codeStatusFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.codeStatus') as UntypedFormControl;
    }
  
-   get dobFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.dob') as FormControl;
+   get dobFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.dob') as UntypedFormControl;
    }
  
-   get ageFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.age') as FormControl;
+   get ageFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.age') as UntypedFormControl;
    }
  
-   get sexFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.sex') as FormControl;
+   get sexFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.sex') as UntypedFormControl;
    }
  
-   get weightFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.weight') as FormControl;
+   get weightFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.weight') as UntypedFormControl;
    }
  
-   get heightFeetFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.heightFeet') as FormControl;
+   get heightFeetFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.heightFeet') as UntypedFormControl;
    }
  
-   get heightInchesFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.heightInches') as FormControl;
+   get heightInchesFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.heightInches') as UntypedFormControl;
    }
  
-   get isolationFormControl(): FormControl {
-     return this.newPatientForm.get('generalInfo.isolation') as FormControl;
+   get isolationFormControl(): UntypedFormControl {
+     return this.newPatientForm.get('generalInfo.isolation') as UntypedFormControl;
    }
  
    // Form Arrays
-   get teamFormArray(): FormArray {
-     return this.newPatientForm.controls.interdisciplinaryTeam as FormArray;
+   get teamFormArray(): UntypedFormArray {
+     return this.newPatientForm.controls.interdisciplinaryTeam as UntypedFormArray;
    }
  
-   get activeMedProblemsFormArray(): FormArray {
-     return this.newPatientForm.controls.activeMedicalProblems as FormArray;
+   get activeMedProblemsFormArray(): UntypedFormArray {
+     return this.newPatientForm.controls.activeMedicalProblems as UntypedFormArray;
    }
  
-   get allergiesFormArray(): FormArray {
-     return this.newPatientForm.controls.allergies as FormArray;
+   get allergiesFormArray(): UntypedFormArray {
+     return this.newPatientForm.controls.allergies as UntypedFormArray;
    }
  
-   get profilePicNameFormControl(): FormControl {
-     return this.newPatientForm.controls.profilePicName as FormControl;
+   get profilePicNameFormControl(): UntypedFormControl {
+     return this.newPatientForm.controls.profilePicName as UntypedFormControl;
    }
 
 }

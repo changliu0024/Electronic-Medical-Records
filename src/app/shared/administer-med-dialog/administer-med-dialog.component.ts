@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { hour24DateOptions } from 'src/app/global';
@@ -35,7 +35,7 @@ export class AdministerMedDialogComponent implements OnInit {
 
   constructor(public dialogRef: MatDialogRef<AdministerMedDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: AdministerMedDialogData,
-    private fb: FormBuilder) { 
+    private fb: UntypedFormBuilder) { 
 
     // Set submitted to false whenever the form's value changes;
     // this gets rid of any error messages when the user starts typing
@@ -83,8 +83,8 @@ export class AdministerMedDialogComponent implements OnInit {
     return "Something went wrong - try again."
   }
 
-  get medIdFormControl(): FormControl {
-    return this.form.controls.medId as FormControl;
+  get medIdFormControl(): UntypedFormControl {
+    return this.form.controls.medId as UntypedFormControl;
   }
 
   get correctMedId(): boolean {

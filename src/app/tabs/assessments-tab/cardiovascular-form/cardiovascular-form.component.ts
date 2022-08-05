@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
 
@@ -67,20 +67,20 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     return this.controlList[this.rhythmIndex].default;
   }
 
-  get pulsePatternFormControl(): FormControl {
-    return this.formGroup.get("heartTones.pulsePattern") as FormControl;
+  get pulsePatternFormControl(): UntypedFormControl {
+    return this.formGroup.get("heartTones.pulsePattern") as UntypedFormControl;
   }
 
-  get heartTonesFormControl(): FormControl {
-    return this.formGroup.get("heartTones.heartTones") as FormControl;
+  get heartTonesFormControl(): UntypedFormControl {
+    return this.formGroup.get("heartTones.heartTones") as UntypedFormControl;
   }
 
-  get rhythmFormControl(): FormControl {
-    return this.formGroup.get("heartTones.rhythm") as FormControl;
+  get rhythmFormControl(): UntypedFormControl {
+    return this.formGroup.get("heartTones.rhythm") as UntypedFormControl;
   }
 
-  get otherRhythmFormControl(): FormControl {
-    return this.formGroup.get("heartTones.otherRhythm") as FormControl;
+  get otherRhythmFormControl(): UntypedFormControl {
+    return this.formGroup.get("heartTones.otherRhythm") as UntypedFormControl;
   }
 
   get isOtherRhythm() {
@@ -108,28 +108,28 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     return this.controlList[this.rightHandIndex].default;
   }
 
-  get jvdFormControl(): FormControl {
-    return this.formGroup.get("edema.jvd") as FormControl;
+  get jvdFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.jvd") as UntypedFormControl;
   }
 
-  get gnpeFormControl(): FormControl {
-    return this.formGroup.get("edema.gnpe") as FormControl;
+  get gnpeFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.gnpe") as UntypedFormControl;
   }
 
-  get rightHandFormControl(): FormControl {
-    return this.formGroup.get("edema.pittingEdema.rightHand") as FormControl;
+  get rightHandFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.pittingEdema.rightHand") as UntypedFormControl;
   }
 
-  get rightFootFormControl(): FormControl {
-    return this.formGroup.get("edema.pittingEdema.rightFoot") as FormControl;
+  get rightFootFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.pittingEdema.rightFoot") as UntypedFormControl;
   }
 
-  get leftFootFormControl(): FormControl {
-    return this.formGroup.get("edema.pittingEdema.leftFoot") as FormControl;
+  get leftFootFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.pittingEdema.leftFoot") as UntypedFormControl;
   }
 
-  get leftHandFormControl(): FormControl {
-    return this.formGroup.get("edema.pittingEdema.leftHand") as FormControl;
+  get leftHandFormControl(): UntypedFormControl {
+    return this.formGroup.get("edema.pittingEdema.leftHand") as UntypedFormControl;
   }
 
   /**
@@ -172,28 +172,28 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     return this.controlList[this.rueIndex].default;
   }
 
-  get generalizedPerfusionFormControl(): FormControl {
-    return this.formGroup.get("generalizedPerfusion") as FormControl;
+  get generalizedPerfusionFormControl(): UntypedFormControl {
+    return this.formGroup.get("generalizedPerfusion") as UntypedFormControl;
   }
 
-  get capRefillFormControl(): FormControl {
-    return this.formGroup.get("capRefill") as FormControl;
+  get capRefillFormControl(): UntypedFormControl {
+    return this.formGroup.get("capRefill") as UntypedFormControl;
   }
 
-  get rueFormControl(): FormControl {
-    return this.formGroup.get("pulses.rue") as FormControl;
+  get rueFormControl(): UntypedFormControl {
+    return this.formGroup.get("pulses.rue") as UntypedFormControl;
   }
 
-  get rleFormControl(): FormControl {
-    return this.formGroup.get("pulses.rle") as FormControl;
+  get rleFormControl(): UntypedFormControl {
+    return this.formGroup.get("pulses.rle") as UntypedFormControl;
   }
 
-  get lueFormControl(): FormControl {
-    return this.formGroup.get("pulses.lue") as FormControl;
+  get lueFormControl(): UntypedFormControl {
+    return this.formGroup.get("pulses.lue") as UntypedFormControl;
   }
 
-  get lleFormControl(): FormControl {
-    return this.formGroup.get("pulses.lle") as FormControl;
+  get lleFormControl(): UntypedFormControl {
+    return this.formGroup.get("pulses.lle") as UntypedFormControl;
   }
 
 }

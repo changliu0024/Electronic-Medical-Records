@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, UntypedFormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Patient } from 'src/app/types/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 import { FormOption } from 'src/app/types/form-option.type';
@@ -31,7 +31,7 @@ export class CreatePatientComponent implements OnInit {
 
   prefillForm: boolean = false;
 
-  constructor(private router: Router, private route: ActivatedRoute, private fb: FormBuilder, 
+  constructor(private router: Router, private route: ActivatedRoute, private fb: UntypedFormBuilder, 
     private patientService: PatientService, private userService: UserService) { 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');

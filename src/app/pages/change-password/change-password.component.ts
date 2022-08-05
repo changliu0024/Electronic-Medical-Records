@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthCredential, getAuth, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
@@ -59,7 +59,7 @@ export class ChangePasswordComponent implements OnInit {
    * @param fb FormBuilder class.
    * @param router Router to use when routing user after password has been changed.
    */
-  constructor(private fb: FormBuilder, private router: Router, public dialog: MatDialog) { 
+  constructor(private fb: UntypedFormBuilder, private router: Router, public dialog: MatDialog) { 
     this.passwordSub = this.passwordForm.valueChanges.subscribe(() => {
       this.error = '';
     })
@@ -137,12 +137,12 @@ export class ChangePasswordComponent implements OnInit {
     return passwordMiscError;
   }
 
-  get password(): FormControl {
-    return this.passwordForm.controls.password as FormControl;
+  get password(): UntypedFormControl {
+    return this.passwordForm.controls.password as UntypedFormControl;
   }
 
-  get retypedPassword(): FormControl {
-    return this.passwordForm.controls.retypedPassword as FormControl;
+  get retypedPassword(): UntypedFormControl {
+    return this.passwordForm.controls.retypedPassword as UntypedFormControl;
   }
   
   get passwordsMatch() {

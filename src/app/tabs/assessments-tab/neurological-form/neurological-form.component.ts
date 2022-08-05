@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
 
@@ -77,28 +77,28 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
     return this.controlList[this.pupillaryResponseIndex].default;
   }
 
-  get locFormControl(): FormControl {
-    return this.formGroup.controls.loc as FormControl;
+  get locFormControl(): UntypedFormControl {
+    return this.formGroup.controls.loc as UntypedFormControl;
   }
 
-  get orientationFormGroup(): FormGroup {
-    return this.formGroup.controls.orientation as FormGroup;
+  get orientationFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.orientation as UntypedFormGroup;
   }
 
-  get extremityMovementFormControl(): FormControl {
-    return this.formGroup.controls.extremityMovement as FormControl;
+  get extremityMovementFormControl(): UntypedFormControl {
+    return this.formGroup.controls.extremityMovement as UntypedFormControl;
   }
 
-  get handGripsFormControl(): FormControl {
-    return this.formGroup.controls.handGrips as FormControl;
+  get handGripsFormControl(): UntypedFormControl {
+    return this.formGroup.controls.handGrips as UntypedFormControl;
   }
 
-  get lePushPullFormControl(): FormControl {
-    return this.formGroup.controls.lePushPull as FormControl;
+  get lePushPullFormControl(): UntypedFormControl {
+    return this.formGroup.controls.lePushPull as UntypedFormControl;
   }
 
-  get pupillaryResponseFormControl(): FormControl {
-    return this.formGroup.controls.pupillaryResponse as FormControl;
+  get pupillaryResponseFormControl(): UntypedFormControl {
+    return this.formGroup.controls.pupillaryResponse as UntypedFormControl;
   }
 
   /**
@@ -119,12 +119,12 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
     return this.controlList[this.leftPupillaryDilationIndex].default;
   }
 
-  get leftPupillaryDilationFormControl(): FormControl {
-    return this.formGroup.get("pupillaryDilation.left") as FormControl;
+  get leftPupillaryDilationFormControl(): UntypedFormControl {
+    return this.formGroup.get("pupillaryDilation.left") as UntypedFormControl;
   }
 
-  get rightPupillaryDilationFormControl(): FormControl {
-    return this.formGroup.get("pupillaryDilation.right") as FormControl;
+  get rightPupillaryDilationFormControl(): UntypedFormControl {
+    return this.formGroup.get("pupillaryDilation.right") as UntypedFormControl;
   }
 
 
@@ -132,8 +132,8 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
    * Glasgow Coma Scale Score
    */
 
-   get gcssFormControl(): FormControl {
-    return this.formGroup.controls.gcss as FormControl;
+   get gcssFormControl(): UntypedFormControl {
+    return this.formGroup.controls.gcss as UntypedFormControl;
   }
 
 
@@ -156,20 +156,20 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
     return this.controlList[this.rueIndex].default;
   }
 
-  get rueFormControl(): FormControl {
-    return this.formGroup.get("sensation.rue") as FormControl;
+  get rueFormControl(): UntypedFormControl {
+    return this.formGroup.get("sensation.rue") as UntypedFormControl;
   }
 
-  get rleFormControl(): FormControl {
-    return this.formGroup.get("sensation.rle") as FormControl;
+  get rleFormControl(): UntypedFormControl {
+    return this.formGroup.get("sensation.rle") as UntypedFormControl;
   }
 
-  get lueFormControl(): FormControl {
-    return this.formGroup.get("sensation.lue") as FormControl;
+  get lueFormControl(): UntypedFormControl {
+    return this.formGroup.get("sensation.lue") as UntypedFormControl;
   }
 
-  get lleFormControl(): FormControl {
-    return this.formGroup.get("sensation.lle") as FormControl;
+  get lleFormControl(): UntypedFormControl {
+    return this.formGroup.get("sensation.lle") as UntypedFormControl;
   }
 
 
@@ -186,8 +186,8 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
     new FormOption("LUE", "lue"),
   ]
 
-  get tremorsFormGroup(): FormGroup {
-    return this.formGroup.controls.tremors as FormGroup;
+  get tremorsFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.tremors as UntypedFormGroup;
   }
  
 }

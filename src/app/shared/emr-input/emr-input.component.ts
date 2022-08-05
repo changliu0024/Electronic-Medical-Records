@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { FormOption } from 'src/app/types/form-option.type';
 
 /**
@@ -59,7 +59,7 @@ export class EmrInputComponent implements OnInit {
   /**
    * The FormControl to get/set the value for.
    */
-  @Input() control: FormControl = new FormControl();
+  @Input() control: UntypedFormControl = new UntypedFormControl();
 
   /**
    * The value that should be automatically entered when the "Within Normal Limits" checkbox
