@@ -7,7 +7,7 @@ import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 
 import {map, startWith} from 'rxjs/operators';
-import { datetimeInputConfig, prnOption, scheduledOption } from 'src/app/global';
+import { DATETIME_INPUT_CONFIG, prnOption, scheduledOption } from 'src/app/global';
 import { FormOption } from 'src/app/types/form-option.type';
 
 @Component({
@@ -98,7 +98,7 @@ export class OrderFormComponent implements OnInit {
     //  If an order is provided, fill the form fields with their respective values
     if(this.isPrefilled && this.order) {
       const start = this.order.startDate.toDate()
-      .toLocaleDateString("en-CA", datetimeInputConfig)      // "Saturday, 2022-02-26, 19:23"       
+      .toLocaleDateString("en-CA", DATETIME_INPUT_CONFIG)      // "Saturday, 2022-02-26, 19:23"       
       .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
       .slice(1)                 // ["2022-02-26", "19:23"]
       .join("T");               // "2022-02-26T19:23"

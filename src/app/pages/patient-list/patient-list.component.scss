@@ -8,36 +8,111 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 75%;
+  width: 90%;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: flex-end;
+
+  p-button {
+    margin-bottom: 1rem;
+  }
+
+  p-button:not(:last-child) {
+    margin-right: 1rem;
+  }
 }
 
 .mat-raised-button {
   margin: 1rem 1rem 1rem 0rem;
 }
 
-.patient-list-header {
-  padding-top: 65px;
-  display: flex;
-  flex-direction: row;
+// -----
+// Table styling from https://github.com/primefaces/primeng/blob/master/src/app/showcase/components/table/tabledemo.scss
+// -----
+:host ::ng-deep {
+  .p-paginator {
+    .p-paginator-current {
+      margin-left: auto;
+    }
+  }
+  
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .p-datatable.p-datatable-patients {
+    .p-datatable-header {
+      padding: 1rem;
+      text-align: left;
+      font-size: 1.5rem;
+    }
+
+    .p-paginator {
+      padding: 1rem;
+    }
+
+    .p-datatable-thead > tr > th {
+      text-align: left;
+    }
+
+    .p-datatable-tbody > tr > td {
+      cursor: auto;
+    }
+
+    .p-dropdown-label:not(.p-placeholder) {
+      text-transform: uppercase;
+    }
+  }
+
+  .p-w-100 {
+    width: 100%;
+  }
+  
+  /* Responsive */
+  .p-datatable-patients .p-datatable-tbody > tr > td .p-column-title {
+    display: none;
+  }
 }
 
-table {
-  width: 75vw;
-}
+@media screen and (max-width: 960px) {
+  :host ::ng-deep {
+    .p-datatable {
+      &.p-datatable-patients {
+        .p-datatable-thead > tr > th,
+        .p-datatable-tfoot > tr > td {
+          display: none !important;
+        }
+  
+        .p-datatable-tbody > tr {
+          border-bottom: 1px solid var(--layer-2);
+  
+          > td {
+            text-align: left;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border: 0 none;
+  
+            .p-column-title {
+              min-width: 30%;
+              display: inline-block;
+              font-weight: bold;
+            }
+      
+            p-progressbar {
+              width: 100%;
+            }
 
-.mat-header-cell {
-  padding: 0 1rem 0 1rem;
-}
-
-.mat-row {
-  height: auto;
-}
-
-.mat-cell {
-  padding: 0 1rem 0 1rem;
-}
-
-ol {
-  list-style-position: inside;
-  padding-left: 0;
+            &:last-child {
+              border-bottom: 1px solid var(--surface-d);
+            }
+          }
+        }
+      }
+    }
+  }
 }

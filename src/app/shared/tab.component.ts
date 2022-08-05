@@ -10,7 +10,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Timestamp } from 'firebase/firestore';
-import { hour24DateOptions, hour24TimeConfig } from '../global';
+import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../global';
 import { Update } from '../types/update.type';
 
 @Component({
@@ -52,7 +52,7 @@ export class TabComponent implements OnInit {
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
   getDateString(date: Date): string {
-    return date.toLocaleString([], hour24DateOptions).replace(',', ' @');
+    return date.toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 
   /**
@@ -61,7 +61,7 @@ export class TabComponent implements OnInit {
    * @returns A time as string, formatted as 'HH:MM' (24-hour time).
    */
   getTimeString(date: Date): string {
-    return date.toLocaleString([], hour24TimeConfig);
+    return date.toLocaleString([], HOUR24_TIME_CONFIG);
   }
 
   /**

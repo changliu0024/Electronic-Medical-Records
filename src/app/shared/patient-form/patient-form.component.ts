@@ -5,7 +5,7 @@ import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
-import { female, male } from 'src/app/global';
+import { FEMALE, MALE } from 'src/app/global';
 import { PatientService } from 'src/app/services/patient.service';
 import { UserService } from 'src/app/services/user.service';
 import { FormOption } from 'src/app/types/form-option.type';
@@ -107,8 +107,8 @@ export class PatientFormComponent implements OnInit {
     * The options for the "Sex" input.
     */
    sexOptions = [
-     new FormOption(female),
-     new FormOption(male)
+     new FormOption(FEMALE),
+     new FormOption(MALE)
    ];
  
    constructor(private router: Router,

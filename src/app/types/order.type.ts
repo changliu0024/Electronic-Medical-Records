@@ -1,5 +1,5 @@
 import { Timestamp } from "firebase/firestore";
-import { hour24DateOptions, hour24TimeConfig } from "../global";
+import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from "../global";
 
 /**
  * The base class for provider orders.
@@ -155,7 +155,7 @@ export class ProviderOrder extends Order {
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
   getDateString(separator: string) {
-    return this.startDate.toDate().toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+    return this.startDate.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' ' + separator);
   }
 }
 
@@ -204,15 +204,15 @@ export class MAROrder extends Order {
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
   getDateString(separator: string) {
-    return this.startDate.toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+    return this.startDate.toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' ' + separator);
   }
 
   get startTimeString(): string {
-    return this.startDate.toLocaleString([], hour24TimeConfig);
+    return this.startDate.toLocaleString([], HOUR24_TIME_CONFIG);
   }
 
   get endTimeString(): string {
-    return this.endDate.toLocaleString([], hour24TimeConfig);
+    return this.endDate.toLocaleString([], HOUR24_TIME_CONFIG);
   }
 
 }

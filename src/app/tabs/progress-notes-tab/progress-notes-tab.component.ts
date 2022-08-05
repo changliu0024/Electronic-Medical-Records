@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
-import { editActionName, deleteActionName, undoDeleteActionName, progressNotesField, viewNoteActionName } from 'src/app/global';
+import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROGRESS_NOTES_FIELD, ACTION_VIEW_NOTE } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/shared/note-edit-dialog/note-edit-dialog.component';
@@ -56,14 +56,14 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     // EMR table only has actions if user is admin
     if (this.userService.isCurrentUserAdmin) {
       this.actions = [
-        new TableAction(viewNoteActionName, "arrow_right_alt"),
-        new TableAction(editActionName, "edit"),
-        new TableAction(deleteActionName, "delete", undoDeleteActionName, "undo"),
+        new TableAction(ACTION_VIEW_NOTE, "arrow_right_alt"),
+        new TableAction(ACTION_EDIT, "edit"),
+        new TableAction(ACTION_DELETE, "delete", ACTION_UNDO_DELETE, "undo"),
       ];
     }
     else {
       this.actions = [
-        new TableAction(viewNoteActionName, "arrow_right_alt")
+        new TableAction(ACTION_VIEW_NOTE, "arrow_right_alt")
       ];
     }
     
@@ -74,7 +74,7 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     const action = event.action.name;
     const note = event.data as ProgressNote
 
-    if(action == viewNoteActionName) {
+    if(action == ACTION_VIEW_NOTE) {
       this.viewNote(note)
     }
     else if(action == ActionName.Edit) {
@@ -130,7 +130,7 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   updatePatient(): void {
     // Prepare data for Firestore
     const data = this.progressNotes.map((note: ProgressNote) => { return note.toFirebase(); })
-    let update = new Update(progressNotesField, data);
+    let update = new Update(PROGRESS_NOTES_FIELD, data);
 
     this.updatePatientEvent.emit(update);
   }

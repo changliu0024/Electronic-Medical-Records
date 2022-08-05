@@ -82,9 +82,14 @@ export class Patient {
   }
 
   getLastFirstMiddleName() {
-    return this.middleName ?
-      this.lastName + ", " + this.firstName + " " + this.middleName[0] + "." :
-      this.lastName + ", " + this.firstName;
+    return this.middleName ? 
+      `${this.lastName}, ${this.firstName} ${this.middleName[0]}.` :
+      `${this.lastName}, ${this.firstName}`;
+  }
+
+  getDisplayDateCreated(): string {
+    let date = this.dateCreated.toDate();
+    return `${date.getUTCMonth()}/${date.getUTCDate()}/${date.getUTCFullYear()}`;
   }
 
   getCurrentDateAsDate(): Date {

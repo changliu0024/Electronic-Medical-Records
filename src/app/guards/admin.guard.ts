@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
-import { patientsPath } from '../global';
+import { PATH_PATIENTS } from '../global';
 import { UserService } from '../services/user.service';
 import { User } from '../types/user.type';
 
@@ -31,7 +31,7 @@ export class AdminGuard implements CanActivate {
           return true;
         }
         else {
-          this.router.navigateByUrl(patientsPath);
+          this.router.navigateByUrl(PATH_PATIENTS);
           return false;
         }
       }),

@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
-import { hour24DateOptions } from 'src/app/global';
+import { HOUR24_DATE_CONFIG } from 'src/app/global';
 import { MAROrder } from 'src/app/types/order.type';
 
 export interface AdministerMedDialogData {

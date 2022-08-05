@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
-import { editActionName, deleteActionName, undoDeleteActionName, providerOrdersField } from 'src/app/global';
+import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROVIDER_ORDERS_FIELD } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { OrderEditDialogComponent } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
@@ -74,8 +74,8 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
     // EMR table only has actions if user is admin
     if (this.isAdmin) {
       this.actions = [
-        new TableAction(editActionName, "edit"),
-        new TableAction(deleteActionName, "delete", undoDeleteActionName, "undo"),
+        new TableAction(ACTION_EDIT, "edit"),
+        new TableAction(ACTION_DELETE, "delete", ACTION_UNDO_DELETE, "undo"),
       ]
     }
     else {
@@ -127,7 +127,7 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.providerOrders = ([] as any[]).concat(this.providerOrders);
-    this.updatePatient(providerOrdersField, this.providerOrders);
+    this.updatePatient(PROVIDER_ORDERS_FIELD, this.providerOrders);
   }
 
   updatePatient(field: string, data: any[]): void {

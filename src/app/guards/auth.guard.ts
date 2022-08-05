@@ -3,7 +3,7 @@ import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Rout
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/services/auth.service';
-import { loginPath } from '../global';
+import { PATH_LOGIN } from '../global';
 
 @Injectable({
   providedIn: 'root'
@@ -39,7 +39,7 @@ export class AuthGuard implements CanActivate {
       map(auth => {
         const authenticated = !!auth
         if(!authenticated) {
-          this.router.navigateByUrl(loginPath);
+          this.router.navigateByUrl(PATH_LOGIN);
           return false;
         }
         else {
@@ -69,7 +69,7 @@ export class AuthGuard implements CanActivate {
       map(auth => {
         const authenticated = !!auth
         if(!authenticated) {
-          this.router.navigateByUrl(loginPath);
+          this.router.navigateByUrl(PATH_LOGIN);
           return false;
         }
         else {

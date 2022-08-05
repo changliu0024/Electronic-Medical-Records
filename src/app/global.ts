@@ -2,55 +2,62 @@
  * Because this is an extensive list of global variables, 
  * use the search function to find the variable you are looking for.
  * The variables are organized by categories based on how they are used.
+ * 
+ * All variable names are named using the following format:
+ *      CATEGORY_ITEM
+ * 
+ * For example, the "admin" role would be labeled
+ *      ROLE_ADMIN
+ * since ROLE describes the category and ADMIN describes the specific role label.
  */
 
 /**
  * Role name constants
  */
-export const studentRole: string = 'student';
-export const adminRole: string = 'admin';
+export const ROLE_STUDENT: string = 'student';
+export const ROLE_ADMIN: string = 'admin';
 
 /**
  * Patient key constants
  */
-export const nursingAssessmentsField: string = 'assessments';
-export const historyAndPhysicalField: string = 'historyAndPhysical';
-export const providerOrdersField: string = 'providerOrders';
-export const progressNotesField: string = 'progressNotes';
-export const vitalsField: string = 'vitals';
+export const NURSING_ASSESSMENTS_FIELD: string = 'assessments';
+export const HISTORY_AND_PHYSICAL_FIELD: string = 'historyAndPhysical';
+export const PROVIDER_ORDERS_FIELD: string = 'providerOrders';
+export const PROGRESS_NOTES_FIELD: string = 'progressNotes';
+export const VITALS_FIELD: string = 'vitals';
 
 /**
  * Patient sex constants
  */
-export const female: string = 'Female';
-export const male: string = 'Male';
+export const FEMALE: string = 'Female';
+export const MALE: string = 'Male';
 
 /**
  * Route constants
  */
-export const homePath: string = '';
-export const loginPath: string = 'login';
-export const forgotPasswordPath: string = 'forgot-password';
-export const changePasswordPath: string = 'change-password';
-export const patientsPath: string = 'patients';
-export const studentsPath: string = 'students';
-export const createPatientPath: string = 'create-patient';
-export const medicationsPath: string = 'medications';
-export const settingsPath: string = 'settings';
-export const settingsProfilePath: string = '/settings';
-export const settingsGeneralPath: string = 'general';
-export const settingsHelpPath: string = 'help';
-export const aboutUsPath: string = 'about-us';
-export const pageNotFoundPath: string = 'page-not-found';
+export const PATH_HOME: string = '';
+export const PATH_LOGIN: string = 'login';
+export const PATH_FORGOT_PASSWORD: string = 'forgot-password';
+export const PATH_CHANGE_PASSWORD: string = 'change-password';
+export const PATH_PATIENTS: string = 'patients';
+export const PATH_STUDENTS: string = 'students';
+export const PATH_CREATE_PATIENT: string = 'create-patient';
+export const PATH_MEDICATIONS: string = 'medications';
+export const PATH_SETTINGS: string = 'settings';
+export const PATH_SETTINGS_PROFILE: string = '/settings';
+export const PATH_SETTINGS_GENERAL: string = 'general';
+export const PATH_SETTINGS_HELP: string = 'help';
+export const PATH_ABOUT_US: string = 'about-us';
+export const PATH_PAGE_NOT_FOUND: string = 'page-not-found';
 
 /**
  * Firestore collection constants
  */
-export const patientsCollectionName: string = 'patients';
-export const studentPatientsCollectionName: string = 'studentPatients';
-export const usersCollectionName: string = 'users';
-export const medicationsCollectionName: string = 'medications';
-export const developersCollectionName: string = 'developers';
+export const COLLECTION_PATIENTS: string = 'patients';
+export const COLLECTION_STUDENT_PATIENTS: string = 'studentPatients';
+export const COLLECTION_USERS: string = 'users';
+export const COLLECTION_MEDICATIONS: string = 'medications';
+export const COLLECTION_DEVELOPERS: string = 'developers';
 
 /**
  * Firebase Storage constants
@@ -60,7 +67,7 @@ export const aboutUsPicturesPath: string = 'about-us-pictures'
 /**
  * Loading error constants
  */
-export const profilePicLoadingError: string = 'Error in loading profile picture:';
+export const ERROR_PROFILE_PIC_LOADING: string = 'Error in loading profile picture:';
 
 /**
  * Invalid action error
@@ -70,40 +77,40 @@ export const invalidActionErrorSuffix: string = 'is not a valid action!';
 /**
  * Valid email constants
  */
-export const calvinEmail: string = '@calvin.edu';
-export const calvinStudentEmail: string = '@students.calvin.edu';
+export const CALVIN_EMAIL_SUFFIX: string = '@calvin.edu';
+export const CALVIN_STUDENT_EMAIL_SUFFIX: string = '@students.calvin.edu';
 
 /**
  * Email error message constants
  */
-export const noEmailError: string = 'You must enter an email.';
-export const invalidEmailError: string = 'Not a valid email.';
+export const ERROR_NO_EMAIL: string = 'You must enter an email.';
+export const ERROR_INVALID_EMAIL: string = 'Not a valid email.';
 
 /**
  * Password hint text constants
  */
-export const passwordLengthHint: string = 'Password must be between 6 and 32 characters in length.';
+export const HINT_PASSWORD_LENGTH: string = 'Password must be between 6 and 32 characters in length.';
 
 /**
  * Password error message constants
  */
-export const invalidPasswordError: string = 'Password is incorrect.';
-export const noPasswordError: string = 'You must enter a password';
-export const passwordInvalidLengthError: string = 'Password must be between 6 and 32 characters in length!';
-export const passwordMatchError: string = 'Passwords do not match!';
-export const passwordMiscError: string = 'Something went wrong - try again.';
-export const notLoggedInError: string = 'You are not currently signed in. Please log out and log back in to try again.';
+export const ERROR_NO_PASSWORD: string = 'You must enter a password';
+export const ERROR_INVALID_PASSWORD: string = 'Password is incorrect.';
+export const ERROR_PASSWORD_INVALID_LENGTH: string = 'Password must be between 6 and 32 characters in length!';
+export const ERROR_PASSWORD_MATCH: string = 'Passwords do not match!';
+export const ERROR_PASSWORD_MISC: string = 'Something went wrong - try again.';
+export const ERROR_NOT_LOGGED_IN: string = 'You are not currently signed in. Please log out and log back in to try again.';
 
 /**
  * Keyboard key constants
  */
-export const returnKeyCode = 13;  // 13 stands for the return key
+export const KEY_CODE_RETURN = 13;  // 13 stands for the return key
 
 /**
  * Button label constants
  */
-export const cancelButtonLabel: string = 'Cancel';
-export const verifyButtonLabel: string = 'Verify';
+export const BUTTON_LABEL_CANCEL: string = 'Cancel';
+export const BUTTON_LABEL_VERIFY: string = 'Verify';
 
 /**
  * LoginDialog constants
@@ -114,43 +121,43 @@ export const verifyPrompt: string = 'Please enter your current password to verif
 /**
  * Action constants
  */
-export const addActionName: string = 'Add';
-export const editActionName: string = 'Edit';
-export const deleteActionName: string = 'Delete';
-export const undoDeleteActionName: string = 'Undo Delete';
-export const downloadBarcodeActionName: string = 'Download Barcode';
-export const managePatientsActionName: string = 'Manage Patients';
+export const ACTION_ADD: string = 'Add';
+export const ACTION_EDIT: string = 'Edit';
+export const ACTION_DELETE: string = 'Delete';
+export const ACTION_UNDO_DELETE: string = 'Undo Delete';
+export const ACTION_DOWNLOAD_BARCODE: string = 'Download Barcode';
+export const ACTION_MANAGE_PATIENTS: string = 'Manage Patients';
 
-export const addStudentActionName: string = 'Add Student';
-export const updateStudentInfoActionName: string = 'Update Student Info';
-export const removeStudentActionName: string = 'Remove Student';
+export const ACTION_ADD_STUDENT: string = 'Add Student';
+export const ACTION_UPDATE_STUDENT_INFO: string = 'Update Student Info';
+export const ACTION_REMOVE_STUDENT: string = 'Remove Student';
 
-export const viewNoteActionName: string = 'View Note'
+export const ACTION_VIEW_NOTE: string = 'View Note'
 
 /**
  * QR code constants
  */
-export const qrCodeSuffix: string = '.png';
+export const QR_CODE_SUFFIX: string = '.png';
 
 /**
  * Barcode constants
  */
-export const barcodeSuffix: string = '_barcode.png';
-export const barcodePDFName: string = 'barcodes.pdf';
-export const barcodeDownloadError: string = 'Error: unable to download barcode!';
+export const BARCODE_SUFFIX: string = '_barcode.png';
+export const BARCODE_PDF_NAME: string = 'barcodes.pdf';
+export const BARCODE_ERROR_DOWNLOAD: string = 'Error: unable to download barcode!';
 
 /**
  * Time constants
  */
-export const twoDigitConfig: string = '2-digit';
+export const TWO_DIGIT_CONFIG: string = '2-digit';
 
-export const hour24TimeConfig: object = {
+export const HOUR24_TIME_CONFIG: object = {
   hour12: false,
-  hour: twoDigitConfig,
-  minute: twoDigitConfig,
+  hour: TWO_DIGIT_CONFIG,
+  minute: TWO_DIGIT_CONFIG,
 }
 
-export const datetimeInputConfig: object = {
+export const DATETIME_INPUT_CONFIG: object = {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
@@ -161,13 +168,13 @@ export const datetimeInputConfig: object = {
 }
 
 // Enables 24-hour time and removes seconds from toLocaleString()
-export const hour24DateOptions: object = {
+export const HOUR24_DATE_CONFIG: object = {
   hour12: false,
-  year: twoDigitConfig,
-  month: twoDigitConfig,
-  day: twoDigitConfig,
-  hour: twoDigitConfig, 
-  minute: twoDigitConfig,
+  year: TWO_DIGIT_CONFIG,
+  month: TWO_DIGIT_CONFIG,
+  day: TWO_DIGIT_CONFIG,
+  hour: TWO_DIGIT_CONFIG, 
+  minute: TWO_DIGIT_CONFIG,
 }
 
 /**

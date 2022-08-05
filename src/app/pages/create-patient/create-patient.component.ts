@@ -9,7 +9,7 @@ import { Timestamp } from 'firebase/firestore';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 import { Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { female, male } from 'src/app/global';
+import { FEMALE, MALE } from 'src/app/global';
 
 export interface MedicalConditionForm {
   name: string;

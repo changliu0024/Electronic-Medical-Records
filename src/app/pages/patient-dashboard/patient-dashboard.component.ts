@@ -22,7 +22,7 @@ import {
 import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
-import { profilePicLoadingError, qrCodeSuffix } from 'src/app/global';
+import { ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX } from 'src/app/global';
 import { Subscription } from 'rxjs';
 
 
@@ -129,7 +129,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
               this.stopLoading();
             })
             .catch((error) => {
-              console.error(profilePicLoadingError, error);
+              console.error(ERROR_PROFILE_PIC_LOADING, error);
             });
         },
         (err) => console.error("Error loading patient data!"),
@@ -183,7 +183,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    */
   downloadQR() {
     QRCode.toDataURL(this.currentPatient.getId(), (err, url) => {
-      saveAs(url, this.currentPatient.getId() + qrCodeSuffix);
+      saveAs(url, this.currentPatient.getId() + QR_CODE_SUFFIX);
     })
   }
 }

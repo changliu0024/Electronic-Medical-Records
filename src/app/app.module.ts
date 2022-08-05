@@ -35,6 +35,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
 
 // Firebase
 import { AngularFireModule } from "@angular/fire/compat";
@@ -189,6 +190,7 @@ initializeApp(firebaseConfig);
     PasswordModule,
     ButtonModule,
     CardModule,
+    TableModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')

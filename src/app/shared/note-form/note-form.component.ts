@@ -3,7 +3,7 @@ import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/for
 import { ProgressNote } from '../../types/progress-note.type';
 import { Timestamp } from '@firebase/firestore';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
-import { datetimeInputConfig } from 'src/app/global';
+import { DATETIME_INPUT_CONFIG } from 'src/app/global';
 
 @Component({
   selector: 'app-note-form',
@@ -84,7 +84,7 @@ export class NoteFormComponent implements OnInit {
     // For pre-filling form in OrderEditDialogComponent
     if(this.isPrefilled && this.note) {
       const date = this.note.simDateCreated.toDate()
-      .toLocaleDateString("en-CA", datetimeInputConfig)      // "Saturday, 2022-02-26, 19:23"       
+      .toLocaleDateString("en-CA", DATETIME_INPUT_CONFIG)      // "Saturday, 2022-02-26, 19:23"       
       .split(", ")              // ["Saturday", "2022-02-26", "19:23"]
       .slice(1)                 // ["2022-02-26", "19:23"]
       .join("T");               // "2022-02-26T19:23"

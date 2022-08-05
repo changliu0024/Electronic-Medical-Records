@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../types/user.type';
 import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
-import { TableColumn } from 'src/app/types/table-column.type';
+import { Table } from 'primeng/table';
 import { Router } from '@angular/router';
 import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
@@ -12,7 +12,7 @@ import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
-import { patientsCollectionName } from 'src/app/global';
+import { COLLECTION_PATIENTS, PATH_CREATE_PATIENT } from 'src/app/global';
 
 @Component({
   selector: 'app-patient-list',
@@ -21,22 +21,28 @@ import { patientsCollectionName } from 'src/app/global';
 })
 export class PatientListComponent extends PageComponent implements OnInit {
 
+  /**
+   * Array of all patients held by the current user.
+   */
   patients: Patient[] = [];
+
   students: User[] = [];
   histAndPhysForm = new HistoryAndPhysical();
 
+  // Table configuration
+
+  /**
+   * The PrimeNG table HTML element.
+   */
+  @ViewChild('dt') dt: Table | undefined;
+
+  /**
+   * The fields to filter the table by when using the search bar.
+   */
+  globalFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName']
+
   // Variable used for accepting return value from modal
   selectedPatient: string = "";
-
-  // Patient table configurations
-  public columns: TableColumn[] = [
-    new TableColumn("MRN", "mrn",
-      (element: Patient) => element.getMRN()),
-    new TableColumn("ID", "id",
-      (element: Patient) => element.getId()),
-    new TableColumn("Patient Name", "patientName",
-      (element: Patient) => element.getLastFirstMiddleName())
-  ];
 
   // Used for importing users
   importedStudents: string[] = [];
@@ -44,6 +50,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
 
   // Used for importing history and physical form
   importedPatientHistory: string[] = [];
+
+  /**
+   * Path local constant to direct to "Create Patient" page.
+   */
+  createPatientPath: string = `/${PATH_CREATE_PATIENT}`;
 
   constructor(private router: Router,
               userService: UserService, 
@@ -78,7 +89,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.patients = [];
     this.runLoadingCheck();
     this.currentUser.patientIds.forEach((id) => {
-      this.patientService.getStaticPatient(id, patientsCollectionName).then((res: Patient | null) => {
+      this.patientService.getStaticPatient(id, COLLECTION_PATIENTS).then((res: Patient | null) => {
         if(res != null) {
           this.patients.push(res);
         }
@@ -117,6 +128,19 @@ export class PatientListComponent extends PageComponent implements OnInit {
   runLoadingCheck() {
     if(this.patients.length >= this.numPatients) {
       this.stopLoading(); 
+    }
+  }
+
+  /**
+   * Filters the data in the table based on the text in the search field
+   * HTML input element. The data is filtered based on whether the any
+   * of the fields in the globalFilterFields array contain the text.
+   * 
+   * @param target The search field HTML input element.
+   */
+  applyGlobalFilter(target: EventTarget | null) {
+    if(target) {
+      this.dt?.filterGlobal((target as HTMLInputElement).value, 'contains');
     }
   }
 

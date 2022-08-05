@@ -4,7 +4,7 @@ import { getFirestore, collection, query, where, getDocs, doc } from '@angular/f
 import { Patient } from '../types/patient.type';
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
-import { patientsCollectionName, studentPatientsCollectionName } from '../global';
+import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../global';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class PatientService {
   async getStaticPatient(id: string, col: string): Promise<Patient | null> {
     const db = getFirestore();
 
-    const docRef = doc(db, patientsCollectionName, id);
+    const docRef = doc(db, COLLECTION_PATIENTS, id);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
@@ -56,7 +56,7 @@ export class PatientService {
   }
 
   getAllMRNs() {
-    return this.db.collection(patientsCollectionName).snapshotChanges();
+    return this.db.collection(COLLECTION_PATIENTS).snapshotChanges();
   }
 
   /**
@@ -86,7 +86,7 @@ export class PatientService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection(patientsCollectionName)
+    this.db.collection(COLLECTION_PATIENTS)
       .doc(patient.getId())
       .set(obj)
       .then(fn)
@@ -101,7 +101,7 @@ export class PatientService {
    * @param id  Patient unique document id value 
    */
   async deletePatient(id: string) {
-    this.db.collection(patientsCollectionName)
+    this.db.collection(COLLECTION_PATIENTS)
       .doc(id)
       .delete()
       .catch((err) => {
@@ -120,7 +120,7 @@ export class PatientService {
 
     // Use "add" method to create unique ID as 
     // patient ID cannot be used for the document ID
-    this.db.collection(studentPatientsCollectionName).add(obj)
+    this.db.collection(COLLECTION_STUDENT_PATIENTS).add(obj)
     .then(res => {
         console.log(res);
     })
@@ -195,7 +195,7 @@ export class PatientService {
 
     // query(collectionReference, condition)
     // Goes through studentpatients collection and find a patient assigned to a specific user
-    const q = query(collection(db, studentPatientsCollectionName), where("studentId", "==", id));
+    const q = query(collection(db, COLLECTION_STUDENT_PATIENTS), where("studentId", "==", id));
 
     const querySnapshot = await getDocs(q);
 

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { vitalsField } from 'src/app/global';
+import { VITALS_FIELD } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
@@ -118,7 +118,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
    */
   updateVitals(): void {
     this.vitals = ([] as any[]).concat(this.vitals);
-    this.updatePatient(vitalsField, this.vitals);
+    this.updatePatient(VITALS_FIELD, this.vitals);
   }
 
   /**

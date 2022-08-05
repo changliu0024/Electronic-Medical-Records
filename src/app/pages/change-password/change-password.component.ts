@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthCredential, getAuth, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { Subscription } from 'rxjs';
-import { passwordInvalidLengthError, passwordLengthHint, passwordMatchError, passwordMiscError, patientsPath, returnKeyCode, settingsProfilePath } from 'src/app/global';
+import { ERROR_PASSWORD_INVALID_LENGTH, HINT_PASSWORD_LENGTH, ERROR_PASSWORD_MATCH, ERROR_PASSWORD_MISC, PATH_PATIENTS, KEY_CODE_RETURN, PATH_SETTINGS_PROFILE } from 'src/app/global';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 
 @Component({
@@ -17,7 +17,7 @@ export class ChangePasswordComponent implements OnInit {
   /**
    * Local constant to store the value of global variable 'passwordLengthHint'.
    */
-  passwordLengthHint = passwordLengthHint;
+  passwordLengthHint = HINT_PASSWORD_LENGTH;
 
   /**
    * 
@@ -73,7 +73,7 @@ export class ChangePasswordComponent implements OnInit {
     const dialogRef = this.dialog.open(LoginDialogComponent);
     dialogRef.afterClosed().subscribe((authenticated: boolean) => {
       if(!authenticated) {
-        this.router.navigateByUrl(settingsProfilePath);
+        this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
       }
     })
   }
@@ -91,7 +91,7 @@ export class ChangePasswordComponent implements OnInit {
    * @param event Object passed by (keyup) property of input tag.
    */
    handleKeyUp(event: any) {
-    if(event.keyCode == returnKeyCode) {
+    if(event.keyCode == KEY_CODE_RETURN) {
       this.onSubmit();
     }
   }
@@ -111,7 +111,7 @@ export class ChangePasswordComponent implements OnInit {
       if(user) {
         updatePassword(user, this.password.value).then(() => {
           // Update successful
-          this.router.navigateByUrl(patientsPath);
+          this.router.navigateByUrl(PATH_PATIENTS);
         }).catch((error) => {
           this.error = error.message;
         });
@@ -129,12 +129,12 @@ export class ChangePasswordComponent implements OnInit {
    */
   getError(): string {
     if(!this.isValidLength) {
-      return passwordInvalidLengthError;
+      return ERROR_PASSWORD_INVALID_LENGTH;
     }
     if(!this.passwordsMatch) {
-      return passwordMatchError;
+      return ERROR_PASSWORD_MATCH;
     }
-    return passwordMiscError;
+    return ERROR_PASSWORD_MISC;
   }
 
   get password(): UntypedFormControl {
