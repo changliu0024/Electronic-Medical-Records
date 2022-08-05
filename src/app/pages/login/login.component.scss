@@ -6,7 +6,7 @@
   font-size: large;
 }
 
-mat-card {
+p-card {
   padding: 5%;
   height: fit-content;
   width: fit-content;
@@ -16,15 +16,20 @@ mat-card {
   flex-direction: column;
 }
 
+.login-input {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
 .error-msg {
   color: red;
 }
 
-button {
-  padding: 0.5em;
+.login-btn {
+  background-color: red;
   width: 100%;
-  cursor: pointer;
-  margin-bottom: 15px;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
   font-size: 1.3em;
 }
 
@@ -32,12 +37,3 @@ button {
   text-align: center;
   display: block;
 }
-
-
-
-
-// .text {
-//   text-align: center;
-//   display: block;
-//   margin: 15px 0;
-// }

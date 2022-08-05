@@ -30,6 +30,12 @@ import {MatDividerModule} from '@angular/material/divider';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
+// PrimeNG
+import { InputTextModule } from 'primeng/inputtext';
+import { PasswordModule } from 'primeng/password';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+
 // Firebase
 import { AngularFireModule } from "@angular/fire/compat";
 import { AngularFireAuthModule } from "@angular/fire/compat/auth";
@@ -178,6 +184,12 @@ initializeApp(firebaseConfig);
     MatInputModule,
     MatProgressSpinnerModule,
     MatCheckboxModule,
+
+    InputTextModule,
+    PasswordModule,
+    ButtonModule,
+    CardModule,
+
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')
     }),

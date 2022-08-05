@@ -24,14 +24,9 @@ export class PasswordInputComponent implements OnInit {
   @Input() hint?: string;
 
   /**
-   * Function to run whenever a key is pressed.
+   * Function to run whenever a key is pressed. Defaults to nothing.
    */
-  @Input() keyupHandler?: Function;
-
-  /**
-   * Flag indicating whether or not to hide the password.
-   */
-  hidePassword: boolean = true;
+  @Input() keyupHandler: Function = () => {};
 
   constructor() { }
 
