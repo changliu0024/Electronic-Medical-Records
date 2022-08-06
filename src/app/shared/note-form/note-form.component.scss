@@ -10,8 +10,9 @@ form {
   margin-bottom: 1rem;
 }
 
-#title-field {
-  flex: 1;
+.input-field {
+  margin-bottom: 1rem;
+  width: 100%;
 }
 
 .content-container {
@@ -24,12 +25,6 @@ form {
   display: flex;
   flex-direction: column;
   padding-right: 3rem;
-
-
-}
-
-textarea {
-  resize: none;
 }
 
 .sign-note-container {
@@ -42,8 +37,4 @@ textarea {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.submit-btn {
-  height: 50%;
 }

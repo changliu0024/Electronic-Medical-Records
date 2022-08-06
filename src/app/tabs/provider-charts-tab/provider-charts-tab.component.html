@@ -1,21 +1,19 @@
-<!-- <div *ngIf="!isLoading"> -->
-  <mat-tab-group mat-align-tabs="start">
-    <mat-tab label="Provider Orders">
-      <app-provider-orders-tab 
-        [providerOrders]="providerOrders"
-        (updatePatientEvent)="emitUpdateToParent($event)">
-      </app-provider-orders-tab>
-    </mat-tab>
-    <mat-tab label="History and Physical">
-      <app-patient-history-form 
-        [currentPatient]="historyAndPhysical">
-      </app-patient-history-form>
-    </mat-tab>
-    <mat-tab label="Progress Notes">
-      <app-progress-notes-tab 
-        [progressNotes]="progressNotes" 
-        (updatePatientEvent)="emitUpdateToParent($event)">
-      </app-progress-notes-tab>
-    </mat-tab>
-  </mat-tab-group>
-<!-- </div> -->
+<p-tabView class="secondary-tabs">
+  <p-tabPanel header="Provider Orders">
+    <app-provider-orders-tab 
+    [providerOrders]="providerOrders"
+    (updatePatientEvent)="emitUpdateToParent($event)">
+    </app-provider-orders-tab>
+  </p-tabPanel>
+  <p-tabPanel header="History and Physical">
+    <app-patient-history-form 
+    [currentPatient]="historyAndPhysical">
+    </app-patient-history-form>
+  </p-tabPanel>
+  <p-tabPanel header="Progress Notes">
+    <app-progress-notes-tab 
+    [progressNotes]="progressNotes" 
+    (updatePatientEvent)="emitUpdateToParent($event)">
+    </app-progress-notes-tab>
+  </p-tabPanel>
+</p-tabView>

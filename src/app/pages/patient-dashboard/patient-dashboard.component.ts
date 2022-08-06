@@ -154,16 +154,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * 
-   * @param event object sent by openCloseSnapshot animation on complete.
-   *  Realigns the tab ink bar when the size of the tab group changes due to
-   * snapshot open/close animation.
-   */
-  onAnimationEvent(event: any) {
-    this.tabs.realignInkBar();
-  }
-
-  /**
    * tabClick
    * 
    * @param event MatTabChange event containing the tab clicked

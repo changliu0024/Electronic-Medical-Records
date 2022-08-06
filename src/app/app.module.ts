@@ -38,6 +38,8 @@ import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TabViewModule } from 'primeng/tabview';
+import { EditorModule } from 'primeng/editor';
+import { CalendarModule } from 'primeng/calendar';
 
 // Firebase
 import { AngularFireModule } from "@angular/fire/compat";
@@ -142,12 +144,10 @@ import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
-import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
 import { PatientFormComponent } from './shared/patient-form/patient-form.component';
-
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -195,6 +195,8 @@ initializeApp(firebaseConfig);
     CardModule,
     TableModule,
     TabViewModule,
+    EditorModule,
+    CalendarModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')
@@ -211,7 +213,6 @@ initializeApp(firebaseConfig);
     DragDropModule,
     MatDividerModule,
     MatGridListModule,
-    AngularEditorModule,
     HttpClientModule
   ],
   declarations: [

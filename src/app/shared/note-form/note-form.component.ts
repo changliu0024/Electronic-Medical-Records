@@ -2,7 +2,6 @@ import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { ProgressNote } from '../../types/progress-note.type';
 import { Timestamp } from '@firebase/firestore';
-import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { DATETIME_INPUT_CONFIG } from 'src/app/global';
 
 @Component({
@@ -18,50 +17,6 @@ export class NoteFormComponent implements OnInit {
     date: ['', Validators.required],
     signature: ['', Validators.required],
   });
-
-  /**
-   * Configuration for the AngularEditor.
-   * 
-   * @see https://github.com/kolkov/angular-editor
-   */
-  editorConfig: AngularEditorConfig = {
-    editable: true,
-    spellcheck: true,
-    sanitize: true,
-    height: 'auto',
-    minHeight: '100',
-    maxHeight: 'auto',
-    width: 'auto',
-    minWidth: '0',
-    translate: 'yes',
-    enableToolbar: true,
-    showToolbar: true,
-    placeholder: 'Enter note here',
-    defaultParagraphSeparator: 'p',
-    defaultFontName: '',
-    defaultFontSize: '',
-    fonts: [
-      {class: 'arial', name: 'Arial'},
-      {class: 'times-new-roman', name: 'Times New Roman'},
-      {class: 'calibri', name: 'Calibri'},
-      {class: 'comic-sans-ms', name: 'Comic Sans MS'}
-    ],
-    customClasses: [
-      {
-        name: 'redText',
-        class: 'redText',
-        tag: 'h1'
-      },
-    ],
-    uploadUrl: 'v1/image',
-    // upload: (file: File) => { cons }
-    uploadWithCredentials: false,
-    toolbarPosition: 'top',
-    toolbarHiddenButtons: [
-      ['justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull', 'fontName'],
-      ['backgroundColor', 'customClasses', 'insertImage', 'insertVideo', 'toggleEditorMode']
-    ]
-  };
 
   @Input() note?: ProgressNote;
 
