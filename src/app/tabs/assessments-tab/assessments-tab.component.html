@@ -34,9 +34,9 @@
   <mat-card *ngIf="isAdmin" class="assessment-date">
     <mat-card-content>
       <h3>Date and Time of Assessment</h3>
-      <emr-input type="datetime-local" label="Assessment Date" [control]="dateFormControl"></emr-input>
+      <p-calendar class="input-field" [formControl]="dateFormControl" [showTime]="true" hourFormat="24" placeholder="Assessment Date/Time *" [showIcon]="true"></p-calendar>
     </mat-card-content>
   </mat-card>
 
-  <button mat-raised-button class="add-assessment-btn" color="accent" (click)="onSubmit()">Add Assessment</button>
+  <button pButton class="add-assessment-btn" color="accent" (click)="onSubmit()">Add Assessment</button>
 </mat-accordion>

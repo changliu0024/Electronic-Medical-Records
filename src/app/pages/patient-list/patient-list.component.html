@@ -16,7 +16,7 @@
     <div class="table-container">
       <p-table #dt [value]="patients" styleClass="p-datatable-patients" [loading]="isLoading" 
         [rowHover]="true" [rows]="10" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" 
-        responsiveLayout="scroll" [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        responsiveLayout="scroll" [paginator]="true" currentPageReportTemplate="Showing {0} to {1} of {totalRecords} entries"
         [filterDelay]="0" [globalFilterFields]="globalFilterFields">
         <ng-template pTemplate="caption">
           <div class="table-header">

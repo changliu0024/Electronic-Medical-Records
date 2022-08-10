@@ -58,18 +58,13 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 .wrapper {
-  padding-top: 65px;
+  padding: 1rem 0 1rem 0;
   display: flex;
-  height: calc(100vh - 65px); // height: 95vh;
+  height: 100%;
   width: auto;
-  // justify-content: row;
   align-items: center;
 }
-.loading-wrapper {
-  padding-top: 65px;
-  display: flex;
-  height: 100vh;
-  width: 100vw;
-  align-items: center;
-  justify-content: center;
+.input-field {
+  margin-bottom: 1rem;
+  width: 100%;
 }

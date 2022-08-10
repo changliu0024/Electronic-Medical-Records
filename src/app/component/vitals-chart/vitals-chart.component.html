@@ -1,16 +1,14 @@
 <div>
   <h4>View vital: </h4>
-  <mat-form-field appearance="fill">
-    <mat-label>Choose an option</mat-label>
-    <mat-select [(value)]="selectedVital" (selectionChange)="changeView()">
-      <mat-option [value]="option" *ngFor="let option of views">{{option}}</mat-option>
-    </mat-select>
-  </mat-form-field>
+  <p-dropdown [options]="viewableVitals" [(ngModel)]="selectedVital"></p-dropdown>
 </div>
 
-<div
+<!-- <div
   echarts 
   *ngIf="hasData"
   [options]="options"
   class="vitals-chart">
-</div>
+</div> -->
+
+<!-- <p-chart type="line" [data]="displayedData"></p-chart> -->
+<!-- <p-chart type="line" [data]="ddata"></p-chart> -->

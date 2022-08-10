@@ -1,12 +1,8 @@
-<!-- Loading indicator -->
-<div *ngIf="isLoading" class="loading-wrapper">
-  <mat-progress-spinner [mode]="mode" [value]="value">
-  </mat-progress-spinner>
-</div>
+<p-progressBar *ngIf="isLoading" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
 
 <div class="wrapper" *ngIf="!isLoading">
   <!-- Tab that shows up when snapshot is closed -->
-  <div *ngIf="!isSnapshotOpen" 
+  <!-- <div *ngIf="!isSnapshotOpen" 
     class="arrow"
     [@openCloseSnapshot]="isSnapshotOpen ? 'open' : 'closed'">
     <mat-card class="open-snapshot">
@@ -15,13 +11,12 @@
         <mat-icon>keyboard_arrow_right</mat-icon>
       </button>
     </mat-card>
-  </div>
+  </div> -->
 
   <!-- Patient snapshot panel -->
-  <div *ngIf="isSnapshotOpen" class="snapshot" 
+  <!-- <div *ngIf="isSnapshotOpen" class="snapshot" 
     [@openCloseSnapshot]="isSnapshotOpen ? 'open' : 'closed'">
     <mat-card class="snapshot-container">
-      <!-- Button to close/open patient snapshot panel -->
       <div class="btn-container">
         <button mat-icon-button aria-label="Close snapshot"
           (click)="toggleSnapshot()">
@@ -44,7 +39,6 @@
         </mat-menu>
       </div>
 
-      <!-- Patient snapshot panel header -->
       <mat-card-header class="snapshot-header">
         <img class="patient-headshot" [src]="profilePicSrc" id="profile"/>
         <mat-card-title>{{ currentPatient.getLastFirstMiddleName() }}
@@ -82,12 +76,12 @@
         </ul>
       </mat-card-content>
     </mat-card>
-  </div>
+  </div> -->
   <div *ngIf="!isLoading" class="other-info" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
     <div class="other-info-container">
     <!-- <p-card class="other-info-container"> -->
       <p-tabView class="primary-tabs">
-        <p-tabPanel header="Patient Charting" styleClass="background-color:red">
+        <p-tabPanel header="Patient Charting">
           <p-tabView class="secondary-tabs">
             <p-tabPanel header="Nursing Assessment">
               <app-assessments-tab
@@ -132,10 +126,6 @@
           </ng-template>
         </p-tabPanel>
       </p-tabView>
-
-      <!-- <mat-tab-group mat-align-tabs="center" (selectedTabChange)="tabClick($event)" #tabs> -->
-      <!-- </mat-tab-group> -->
-    <!-- </p-card> -->
     </div>
   </div>
 </div>

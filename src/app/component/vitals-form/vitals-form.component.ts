@@ -11,13 +11,13 @@ import { Vital } from 'src/app/types/vitals.type';
 export class VitalsFormComponent implements OnInit {
 
   vitalsForm = this.fb.group({
-    heartRate: [''],
-    oxySat: [''],
-    oxygen: [''],
-    respirations: [''],
-    temperature: [''],
-    systolic: [''],
-    diastolic: ['']
+    heartRate: [],
+    oxySat: [],
+    oxygen: [],
+    respirations: [],
+    temperature: [],
+    systolic: [],
+    diastolic: []
   });
 
   @Output() newVitalEvent = new EventEmitter<Vital>();

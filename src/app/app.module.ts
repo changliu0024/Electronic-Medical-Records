@@ -31,15 +31,25 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
 // PrimeNG
+import { MenubarModule } from 'primeng/menubar';
+import { SidebarModule } from 'primeng/sidebar';
+import { MenuModule } from 'primeng/menu';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
+import { InputNumberModule } from 'primeng/inputnumber';
 import { PasswordModule } from 'primeng/password';
+import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
+import { SplitButtonModule } from 'primeng/splitbutton';
 import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TabViewModule } from 'primeng/tabview';
+import { PanelModule } from 'primeng/panel';
 import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
+import { ChartModule } from 'primeng/chart';
 
 // Firebase
 import { AngularFireModule } from "@angular/fire/compat";
@@ -188,15 +198,26 @@ initializeApp(firebaseConfig);
     MatProgressSpinnerModule,
     MatCheckboxModule,
 
+    // PrimeNG
+    MenubarModule,
+    SidebarModule,
+    MenuModule,
+    ProgressBarModule,
+    DialogModule,
     InputTextModule,
+    InputNumberModule,
     PasswordModule,
+    DropdownModule,
     ButtonModule,
+    SplitButtonModule,
     TooltipModule,
     CardModule,
     TableModule,
     TabViewModule,
+    PanelModule,
     EditorModule,
     CalendarModule,
+    ChartModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts')
