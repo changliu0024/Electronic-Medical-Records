@@ -28,6 +28,12 @@ form {
   flex-direction: column;
 }
 
+.calendar-field {
+  :host ::ng-deep span {
+    width: 100%;
+  }
+}
+
 .submit-btn-container {
   display: flex;
   justify-content: center;

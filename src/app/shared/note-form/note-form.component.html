@@ -1,14 +1,27 @@
 <form [formGroup]="noteForm" (ngSubmit)="onSubmit()" autocomplete="off">
   <div class="title-container">
-    <input pInputText type="text" class="input-field" [formControl]="titleFormControl" placeholder="Note Title *"/>
+    <input pInputText type="text" class="input-field" [formControl]="titleFormControl" placeholder="Note Title *" />
   </div>
   <div class="content-container">
     <div class="editor-container">
-      <p-editor [formControl]="noteFormControl" [style]="{'height':'10rem'}" placeholder="Enter note here"></p-editor>
+      <p-editor [formControl]="noteFormControl" [style]="{ height: '10rem' }" placeholder="Enter note here"></p-editor>
     </div>
     <div class="sign-note-container">
-      <p-calendar class="input-field" [formControl]="dateFormControl" [showTime]="true" hourFormat="24" placeholder="Date/Time *" [showIcon]="true"></p-calendar>
-      <input pInputText type="text" class="input-field" [formControl]="signatureFormControl" placeholder="Sign Here *"/>
+      <p-calendar
+        class="input-field calendar-field"
+        [formControl]="dateFormControl"
+        [showTime]="true"
+        hourFormat="24"
+        placeholder="Date/Time *"
+        [showIcon]="true"
+      ></p-calendar>
+      <input
+        pInputText
+        type="text"
+        class="input-field"
+        [formControl]="signatureFormControl"
+        placeholder="Sign Here *"
+      />
       <div class="submit-btn-container">
         <button pButton *ngIf="!isPrefilled" type="submit" [disabled]="!noteForm.valid">Add Note</button>
       </div>

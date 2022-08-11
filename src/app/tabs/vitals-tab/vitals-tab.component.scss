@@ -1,18 +1,24 @@
 .vitals-container {
   display: flex;
   flex-direction: column;
-  margin: 1rem;
 }
 
 .form-table-container {
   display: flex;
-  margin-bottom: 10vh;
+  margin-bottom: 1rem;
 }
 
 .vitals-form {
   flex: 1;
+  padding-right: 1rem;
 }
 
 .vitals-table {
   flex: 3;
+}
+
+.actions-container {
+  button:not(:last-child) {
+    margin-bottom: 1rem;
+  }
 }

@@ -24,9 +24,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import {MatDialogModule} from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import {MatDividerModule} from '@angular/material/divider';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
@@ -51,12 +51,13 @@ import { PanelModule } from 'primeng/panel';
 import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
 import { ChartModule } from 'primeng/chart';
+import { AccordionModule } from 'primeng/accordion';
 
 // Firebase
-import { AngularFireModule } from "@angular/fire/compat";
-import { AngularFireAuthModule } from "@angular/fire/compat/auth";
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
-import { initializeApp } from "firebase/app";
+import { initializeApp } from 'firebase/app';
 
 // Application stuff
 import { AppRoutingModule } from './app-routing.module';
@@ -163,13 +164,13 @@ import { PatientFormComponent } from './shared/patient-form/patient-form.compone
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
 const firebaseConfig = {
-  apiKey: "AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw",
-  authDomain: "calvin-emr.firebaseapp.com",
-  projectId: "calvin-emr",
-  storageBucket: "calvin-emr.appspot.com",
-  messagingSenderId: "796970903777",
-  appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
-  measurementId: "G-RKYF0QG1YN"
+  apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
+  authDomain: 'calvin-emr.firebaseapp.com',
+  projectId: 'calvin-emr',
+  storageBucket: 'calvin-emr.appspot.com',
+  messagingSenderId: '796970903777',
+  appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
+  measurementId: 'G-RKYF0QG1YN',
 };
 
 // Initialize firebase
@@ -220,9 +221,10 @@ initializeApp(firebaseConfig);
     EditorModule,
     CalendarModule,
     ChartModule,
+    AccordionModule,
 
     NgxEchartsModule.forRoot({
-      echarts: () => import('echarts')
+      echarts: () => import('echarts'),
     }),
     MatSelectModule,
     MatExpansionModule,
@@ -236,7 +238,7 @@ initializeApp(firebaseConfig);
     DragDropModule,
     MatDividerModule,
     MatGridListModule,
-    HttpClientModule
+    HttpClientModule,
   ],
   declarations: [
     AppComponent,
@@ -323,6 +325,6 @@ initializeApp(firebaseConfig);
     AuthGuard,
     LoginGuard,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
