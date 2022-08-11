@@ -1,3 +1,15 @@
 .editor-container {
   margin-bottom: 1rem;
 }
+
+.actions-title-container {
+  :host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+    text-align: center;
+  }
+}
+
+.actions-container {
+  button {
+    margin-right: 1rem;
+  }
+}

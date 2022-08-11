@@ -42,6 +42,7 @@ import { PasswordModule } from 'primeng/password';
 import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
 import { SplitButtonModule } from 'primeng/splitbutton';
+import { SpeedDialModule } from 'primeng/speeddial';
 import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
@@ -210,6 +211,7 @@ initializeApp(firebaseConfig);
     DropdownModule,
     ButtonModule,
     SplitButtonModule,
+    SpeedDialModule,
     TooltipModule,
     CardModule,
     TableModule,

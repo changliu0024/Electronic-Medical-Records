@@ -1,11 +1,11 @@
 /**
- * Because this is an extensive list of global variables, 
+ * Because this is an extensive list of global variables,
  * use the search function to find the variable you are looking for.
  * The variables are organized by categories based on how they are used.
- * 
+ *
  * All variable names are named using the following format:
  *      CATEGORY_ITEM
- * 
+ *
  * For example, the "admin" role would be labeled
  *      ROLE_ADMIN
  * since ROLE describes the category and ADMIN describes the specific role label.
@@ -62,7 +62,7 @@ export const COLLECTION_DEVELOPERS: string = 'developers';
 /**
  * Firebase Storage constants
  */
-export const aboutUsPicturesPath: string = 'about-us-pictures'
+export const aboutUsPicturesPath: string = 'about-us-pictures';
 
 /**
  * Loading error constants
@@ -99,12 +99,13 @@ export const ERROR_INVALID_PASSWORD: string = 'Password is incorrect.';
 export const ERROR_PASSWORD_INVALID_LENGTH: string = 'Password must be between 6 and 32 characters in length!';
 export const ERROR_PASSWORD_MATCH: string = 'Passwords do not match!';
 export const ERROR_PASSWORD_MISC: string = 'Something went wrong - try again.';
-export const ERROR_NOT_LOGGED_IN: string = 'You are not currently signed in. Please log out and log back in to try again.';
+export const ERROR_NOT_LOGGED_IN: string =
+  'You are not currently signed in. Please log out and log back in to try again.';
 
 /**
  * Keyboard key constants
  */
-export const KEY_CODE_RETURN = 13;  // 13 stands for the return key
+export const KEY_CODE_RETURN = 13; // 13 stands for the return key
 
 /**
  * Button label constants
@@ -132,7 +133,7 @@ export const ACTION_ADD_STUDENT: string = 'Add Student';
 export const ACTION_UPDATE_STUDENT_INFO: string = 'Update Student Info';
 export const ACTION_REMOVE_STUDENT: string = 'Remove Student';
 
-export const ACTION_VIEW_NOTE: string = 'View Note'
+export const ACTION_VIEW_NOTE: string = 'View Note';
 
 /**
  * QR code constants
@@ -155,17 +156,16 @@ export const HOUR24_TIME_CONFIG: object = {
   hour12: false,
   hour: TWO_DIGIT_CONFIG,
   minute: TWO_DIGIT_CONFIG,
-}
+};
 
 export const DATETIME_INPUT_CONFIG: object = {
+  hour12: false,
+  month: TWO_DIGIT_CONFIG,
+  day: TWO_DIGIT_CONFIG,
   year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  weekday:"long",
-  hour: '2-digit', 
-  hour12: false, 
-  minute:'2-digit'
-}
+  hour: TWO_DIGIT_CONFIG,
+  minute: TWO_DIGIT_CONFIG,
+};
 
 // Enables 24-hour time and removes seconds from toLocaleString()
 export const HOUR24_DATE_CONFIG: object = {
@@ -173,9 +173,9 @@ export const HOUR24_DATE_CONFIG: object = {
   year: TWO_DIGIT_CONFIG,
   month: TWO_DIGIT_CONFIG,
   day: TWO_DIGIT_CONFIG,
-  hour: TWO_DIGIT_CONFIG, 
+  hour: TWO_DIGIT_CONFIG,
   minute: TWO_DIGIT_CONFIG,
-}
+};
 
 /**
  * FormOption constants

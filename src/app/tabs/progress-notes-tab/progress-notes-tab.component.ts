@@ -14,77 +14,41 @@ import { Update } from 'src/app/types/update.type';
 @Component({
   selector: 'app-progress-notes-tab',
   templateUrl: './progress-notes-tab.component.html',
-  styleUrls: ['./progress-notes-tab.component.scss']
+  styleUrls: ['./progress-notes-tab.component.scss'],
 })
 export class ProgressNotesTabComponent extends TabComponent implements OnInit {
-
   /**
-  * Columns passed into the emr-table used to display progress notes.
-  */
-  columns: TableColumn[] = [
-    new TableColumn("Date/Time", "date",
-      (element: ProgressNote) => {
-        return this.getDateString(element.simDateCreated.toDate());
-      }
-    ),
-    new TableColumn("Title", "title",
-      (element: ProgressNote) => element.title),
-    new TableColumn("Signature", "signature",
-      (element: ProgressNote) => element.signature),
-    new TableColumn("Created", "dateCreated",
-      (element: ProgressNote) => {
-        return this.getDateString(element.dateCreated.toDate());
-      }
-    ),
-  ];
-  
-  /**
-   * List of actions to display in the emr-table.
+   * Columns passed into the emr-table used to display progress notes.
    */
-  actions: TableAction[] = [];
+  menuItems = [
+    {
+      icon: 'pi pi-pencil',
+      command: () => {
+        console.log('edit');
+      },
+    },
+    {
+      icon: 'pi pi-trash',
+      command: () => {
+        console.log('delete');
+      },
+    },
+    {
+      icon: 'pi pi-right-arrow',
+      command: () => {
+        console.log('view');
+      },
+    },
+  ];
 
   @Input() progressNotes: ProgressNote[] = [];
 
-  constructor(private userService: UserService, public dialog: MatDialog) { 
+  constructor(private userService: UserService, public dialog: MatDialog) {
     super();
-   }
+  }
 
   ngOnInit(): void {
-  }
-
-  ngOnChanges(): void {
-    // EMR table only has actions if user is admin
-    if (this.userService.isCurrentUserAdmin) {
-      this.actions = [
-        new TableAction(ACTION_VIEW_NOTE, "arrow_right_alt"),
-        new TableAction(ACTION_EDIT, "edit"),
-        new TableAction(ACTION_DELETE, "delete", ACTION_UNDO_DELETE, "undo"),
-      ];
-    }
-    else {
-      this.actions = [
-        new TableAction(ACTION_VIEW_NOTE, "arrow_right_alt")
-      ];
-    }
-    
     this.stopLoading();
-  }
-
-  handleActionClick(event: TableEvent) {
-    const action = event.action.name;
-    const note = event.data as ProgressNote
-
-    if(action == ACTION_VIEW_NOTE) {
-      this.viewNote(note)
-    }
-    else if(action == ActionName.Edit) {
-      this.editNote(note);
-    }
-    else if(action == ActionName.Delete) {
-      this.deleteNote(note)
-    }
-
-    this.updateProgressNotes();
   }
 
   viewNote(note: ProgressNote) {
@@ -105,31 +69,34 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe((note: ProgressNote) => {
-      if(note) {
-        let indexToRemove = this.progressNotes.findIndex(n => n.id == note.id)
-        this.progressNotes.splice(indexToRemove, 1, note)
+      if (note) {
+        let indexToRemove = this.progressNotes.findIndex((n) => n.id == note.id);
+        this.progressNotes.splice(indexToRemove, 1, note);
         this.updateProgressNotes();
       }
-    })
+    });
   }
 
-  deleteNote(note: ProgressNote) {
-    this.progressNotes = this.progressNotes.filter((n) => {
-      return n != note
-    })
+  deleteNote(id: string) {
+    this.progressNotes = this.progressNotes.filter((note) => {
+      return note.id !== id;
+    });
+    this.updateProgressNotes();
   }
 
   updateProgressNotes(): void {
     // Merge progressNotes array with empty array - this triggers the
-    //  ngOnChanges() in the emr-table component, since pushing to an
-    //  array is not seen as a change by onChanges()
+    //  change event in the p-table component, since changing the array
+    //  itself is not seen as a change.
     this.progressNotes = ([] as any[]).concat(this.progressNotes);
     this.updatePatient();
   }
 
   updatePatient(): void {
     // Prepare data for Firestore
-    const data = this.progressNotes.map((note: ProgressNote) => { return note.toFirebase(); })
+    const data = this.progressNotes.map((note: ProgressNote) => {
+      return note.toFirebase();
+    });
     let update = new Update(PROGRESS_NOTES_FIELD, data);
 
     this.updatePatientEvent.emit(update);
@@ -138,5 +105,4 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   get isAdmin() {
     return this.userService.isCurrentUserAdmin;
   }
-
 }

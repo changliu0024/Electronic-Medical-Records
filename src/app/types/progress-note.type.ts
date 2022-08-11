@@ -61,7 +61,14 @@ export class ProgressNote {
   /**
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-   get dateString() {
-    return this.simDateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' at');
+  get dateString() {
+    return this.simDateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
+  }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+   get dateCreatedString() {
+    return this.dateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 }
