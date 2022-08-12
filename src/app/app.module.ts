@@ -149,7 +149,7 @@ import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.comp
 import { NoteFormComponent } from './shared/note-form/note-form.component';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
-import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
+import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
 import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart

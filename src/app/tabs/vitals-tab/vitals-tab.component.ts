@@ -12,49 +12,6 @@ import { Vital } from 'src/app/types/vitals.type';
   styleUrls: ['./vitals-tab.component.scss'],
 })
 export class VitalsTabComponent extends TabComponent implements OnInit {
-  // Vitals table configurations
-
-  /**
-   * The TableColumn configurations for Vitals is different from other components' TableColumn configurations.
-   * The "cell" function returns an object containing the vital value and a boolean indicating whether that
-   * vital is within a normal range or not. The emr-table component uses this information to decide whether to
-   * display the vital in red or not.
-   */
-  columns: TableColumn[] = [
-    new TableColumn('Day/Time', 'date', (element: Vital) => {
-      return { vital: this.getDateString(element.date.toDate()), normal: true };
-    }),
-    new TableColumn('Heart Rate (bpm)', 'heartRate', (element: Vital) => {
-      return { vital: element.heartRate, normal: element.isHeartRateWithinNormalRange() };
-    }),
-    new TableColumn('Oxygen saturation (%)', 'oxySat', (element: Vital) => {
-      return { vital: element.oxySat, normal: element.isOxySatWithinNormalRange() };
-    }),
-    new TableColumn('Oxygen', 'oxygen', (element: Vital) => {
-      return { vital: element.oxygen, normal: true };
-    }),
-    new TableColumn('Respirations', 'respirations', (element: Vital) => {
-      return { vital: element.respirations, normal: element.isRespirationsWithinNormalRange() };
-    }),
-    new TableColumn('Temperature (°C)', 'temperature', (element: Vital) => {
-      return { vital: element.temp, normal: element.isTempWithinNormalRange() };
-    }),
-    new TableColumn('Systolic', 'systolic', (element: Vital) => {
-      return { vital: element.systolic, normal: element.isSystolicWithinNormalRange() };
-    }),
-    new TableColumn('Diastolic', 'diastolic', (element: Vital) => {
-      return { vital: element.diastolic, normal: element.isDiastolicWithinNormalRange() };
-    }),
-  ];
-
-  /**
-   * Actions to pass to the Vitals emr-table.
-   */
-  actions: TableAction[] = [
-    new TableAction('Edit', 'edit'),
-    new TableAction('Delete', 'delete', 'Undo Delete', 'undo'),
-  ];
-
   /**
    * Vitals that can be viewed in the Vitals chart.
    */

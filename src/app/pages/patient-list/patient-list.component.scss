@@ -37,13 +37,13 @@
       margin-left: auto;
     }
   }
-  
+
   .table-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  
+
   .p-datatable.p-datatable-patients {
     .p-datatable-header {
       padding: 1rem;
@@ -71,7 +71,7 @@
   .p-w-100 {
     width: 100%;
   }
-  
+
   /* Responsive */
   .p-datatable-patients .p-datatable-tbody > tr > td .p-column-title {
     display: none;
@@ -86,23 +86,23 @@
         .p-datatable-tfoot > tr > td {
           display: none !important;
         }
-  
+
         .p-datatable-tbody > tr {
           border-bottom: 1px solid var(--layer-2);
-  
+
           > td {
             text-align: left;
             width: 100%;
             display: flex;
             align-items: center;
             border: 0 none;
-  
+
             .p-column-title {
               min-width: 30%;
               display: inline-block;
               font-weight: bold;
             }
-      
+
             p-progressbar {
               width: 100%;
             }

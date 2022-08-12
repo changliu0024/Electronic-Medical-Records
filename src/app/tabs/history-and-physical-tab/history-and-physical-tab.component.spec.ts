@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PatientHistoryFormComponent } from './patient-history-form.component';
+import { PatientHistoryFormComponent } from './history-and-physical-tab.component';
 
 describe('PatientHistoryFormComponent', () => {
   let component: PatientHistoryFormComponent;
@@ -8,9 +8,8 @@ describe('PatientHistoryFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PatientHistoryFormComponent ]
-    })
-    .compileComponents();
+      declarations: [PatientHistoryFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

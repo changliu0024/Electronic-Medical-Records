@@ -1,11 +1,172 @@
-<app-order-form *ngIf="isAdmin"
-  (newOrderEvent)="addOrder($event)">
-</app-order-form>
-<app-emr-table
-  [tableData]="providerOrders"
-  [tableColumns]="columns"
-  [tableActions]="actions"
-  (rowAction)="handleActionClick($event)"
-  [paginated]="true"
->  
-</app-emr-table>
+<app-order-form *ngIf="isAdmin" (newOrderEvent)="addOrder($event)"> </app-order-form>
+
+<p-table
+  #dt
+  [value]="providerOrders"
+  styleClass="p-datatable"
+  [rowHover]="true"
+  [rows]="5"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[5, 10, 25]"
+  responsiveLayout="scroll"
+  [paginator]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} orders"
+  [filterDelay]="0"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="medication">
+        <div class="flex justify-content-between align-items-center">
+          Medication
+          <p-sortIcon field="medication"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="dosage">
+        <div class="flex justify-content-between align-items-center">
+          Dosage
+          <p-sortIcon field="dosage"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="quantityGiven">
+        <div class="flex justify-content-between align-items-center">
+          Quantity Given
+          <p-sortIcon field="quantityGiven"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="quantity">
+        <div class="flex justify-content-between align-items-center">
+          Quantity
+          <p-sortIcon field="quantity"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="route">
+        <div class="flex justify-content-between align-items-center">
+          Route
+          <p-sortIcon field="route"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="order">
+        <div class="flex justify-content-between align-items-center">
+          Order
+          <p-sortIcon field="order"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="whenToGive">
+        <div class="flex justify-content-between align-items-center">
+          When to Give
+          <p-sortIcon field="whenToGive"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="latestToGive">
+        <div class="flex justify-content-between align-items-center">
+          Latest to Give
+          <p-sortIcon field="latestToGive"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="signature">
+        <div class="flex justify-content-between align-items-center">
+          Signature
+          <p-sortIcon field="signature"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="administered">
+        <div class="flex justify-content-between align-items-center">
+          Administered
+          <p-sortIcon field="administered"></p-sortIcon>
+        </div>
+      </th>
+      <th *ngIf="isAdmin" pSortableColumn="dateCreated">
+        <div class="flex justify-content-between align-items-center">
+          Date Created
+          <p-sortIcon field="dateCreated"></p-sortIcon>
+        </div>
+      </th>
+      <th *ngIf="isAdmin">
+        <div class="flex justify-content-between align-items-center">
+          <div class="actions-title-container">Actions</div>
+        </div>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-order>
+    <tr class="p-selectable-row">
+      <td>
+        <span class="p-column-title">Medication</span>
+        {{ order.medName }}
+      </td>
+      <td>
+        <span class="p-column-title">Dosage</span>
+        {{ order.dosage }}
+      </td>
+      <td>
+        <span class="p-column-title">Quantity Given</span>
+        {{ order.quantityGiven }}
+      </td>
+      <td>
+        <span class="p-column-title">Quantity</span>
+        {{ order.quantity }}
+      </td>
+      <td>
+        <span class="p-column-title">Route</span>
+        {{ order.route }}
+      </td>
+      <td>
+        <span class="p-column-title">Order</span>
+        {{ order.order }}
+      </td>
+      <td>
+        <span class="p-column-title">When to Give</span>
+        {{ order.getStartDateString() }}
+      </td>
+      <td>
+        <span class="p-column-title">Lastest to Give</span>
+        {{ order.getEndDateString() }}
+      </td>
+      <td>
+        <span class="p-column-title">Signature</span>
+        {{ order.signature }}
+      </td>
+      <td>
+        <span class="p-column-title">Administered</span>
+        {{ order.getAdministeredString() }}
+      </td>
+      <td *ngIf="isAdmin">
+        <span class="p-column-title">Date Created</span>
+        {{ order.getDateCreatedString() }}
+      </td>
+      <td *ngIf="isAdmin" class="actions-container">
+        <!-- <button
+          pButton
+          type="button"
+          class="p-button-success"
+          icon="pi pi-arrow-right"
+          pTooltip="View note"
+          (click)="viewNote(note)"
+        ></button> -->
+        <button
+          pButton
+          type="button"
+          class="p-button-primary"
+          icon="pi pi-pencil"
+          pTooltip="Edit order"
+          (click)="editOrder(order)"
+        ></button>
+        <button
+          pButton
+          type="button"
+          class="p-button-danger"
+          icon="pi pi-trash"
+          pTooltip="Delete order"
+          (click)="deleteOrder(order.id)"
+        ></button>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="8">No notes found.</td>
+    </tr>
+  </ng-template>
+</p-table>

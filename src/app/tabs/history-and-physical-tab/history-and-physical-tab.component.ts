@@ -12,9 +12,9 @@ import { PatientListDialogComponent } from 'src/app/component/patient-list-dialo
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
-  selector: 'app-patient-history-form',
-  templateUrl: './patient-history-form.component.html',
-  styleUrls: ['./patient-history-form.component.scss'],
+  selector: 'app-history-and-physical-tab',
+  templateUrl: './history-and-physical-tab.component.html',
+  styleUrls: ['./history-and-physical-tab.component.scss'],
 })
 export class PatientHistoryFormComponent extends TabComponent implements OnInit {
   panelOpenState = false;
