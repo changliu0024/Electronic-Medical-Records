@@ -1,14 +1,18 @@
 form {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   padding: 1rem;
 }
 
 .order-container {
-  flex: 3;
   display: flex;
-  flex-direction: column;
-  padding-right: 3rem;
+  flex-direction: row;
+  column-gap: 3rem;
+  justify-content: space-between;
+}
+
+.order-subcontainer {
+  flex: 1;
 }
 
 .med-container {
@@ -17,31 +21,30 @@ form {
   justify-content: space-between;
 }
 
+:host ::ng-deep .dropdown-field > div {
+  width: 100%;
+}
+
+.input-span {
+  margin: 1rem 0 2rem 0;
+}
+
 .dosage-container {
   display: flex;
   flex-direction: row;
+  column-gap: 1rem;
   margin-bottom: 1rem;
 }
 
 .type-container {
   display: flex;
   flex-direction: row;
+  column-gap: 1rem;
   margin-bottom: 1rem;
 }
 
-mat-form-field {
-  margin-right: 1rem;
-}
-
-#med-input {
-  flex: 2;
-}
-
-textarea {
-  resize: none;
-}
-
 .signature-container {
+  flex: 1;
   padding-top: 2rem;
 }
 
@@ -52,10 +55,6 @@ textarea {
   align-items: center;
 }
 
-.submit-btn {
-  height: 50%;
-}
-
-.date-input {
+.calendar-field {
   flex: 2;
 }

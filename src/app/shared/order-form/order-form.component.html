@@ -1,80 +1,102 @@
 <form [formGroup]="providerOrderForm" (ngSubmit)="onSubmit()" autocomplete="off">
-  <div class="order-container">
+  <div class="header-container">
     <p>* = required</p>
-    <div class="med-container">
-      <mat-label>Medication</mat-label>
-      <p-dropdown
-        class="input-field"
-        [options]="medicationOptions"
-        [formControl]="medicationFormControl"
-        optionLabel="name"
-        [filter]="true"
-        filterBy="name"
-        [showClear]="true"
-        placeholder="Select a medication"
-      >
-        <ng-template pTemplate="selectedItem"> hello </ng-template>
-      </p-dropdown>
+  </div>
+  <div class="order-container">
+    <div class="order-subcontainer">
+      <h2>Medication</h2>
+      <span class="p-float-label input-span">
+        <p-dropdown
+          class="dropdown-field"
+          inputId="medicationName"
+          [options]="medications"
+          [formControl]="medicationFormControl"
+          [filter]="true"
+          filterBy="id,name"
+          [showClear]="true"
+          placeholder="Select a medication"
+        >
+          <ng-template pTemplate="selectedItem">
+            {{ medicationFormControl.value.name }} ({{ medicationFormControl.value.id }})
+          </ng-template>
+          <ng-template let-med pTemplate="item"> {{ med.name }} ({{ med.id }}) </ng-template>
+        </p-dropdown>
+        <label for="medicationName">Medication Name *</label>
+      </span>
+      <span class="p-float-label input-span">
+        <p-dropdown
+          class="dropdown-field"
+          inputId="routes"
+          [options]="medRoutes"
+          [formControl]="routeFormControl"
+          emptyMessage="Select a medication to view routes"
+        ></p-dropdown>
+        <label for="routes">Route *</label>
+      </span>
 
-      <mat-form-field appearance="fill">
-        <mat-label>Route</mat-label>
-        <mat-select formControlName="route">
-          <mat-option *ngFor="let route of medRoutes" [value]="route">
-            {{ route }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <h3>How much and when to administer the medicine:</h3>
-    <div class="med-container">
-      <div class="dosage-container">
-        <mat-form-field appearance="fill">
-          <mat-label for="dosage">Dosage to Administer</mat-label>
-          <input matInput placeholder="Enter dosage to administer here" type="text" formControlName="dosage" />
-        </mat-form-field>
-        <mat-form-field class="quantity-input" appearance="fill">
-          <mat-label>Quantity</mat-label>
-          <input matInput type="number" [min]="0" formControlName="quantity" />
-          <mat-hint>Must be a number greater than or equal to 0.</mat-hint>
-        </mat-form-field>
+      <h2>Dosage</h2>
+      <div class="med-container">
+        <div class="dosage-container">
+          <emr-input type="text" label="Dosage" placeholder="Enter dosage to administer" [control]="dosageFormControl">
+          </emr-input>
+          <emr-input
+            type="number"
+            label="Quantity"
+            placeholder="Enter quantity"
+            hint="Must be a number greater than or equal to 0."
+            [control]="quantityFormControl"
+          ></emr-input>
+        </div>
+        <div class="type-container">
+          <span class="p-float-label input-span">
+            <p-dropdown
+              class="dropdown-field"
+              inputId="orderType"
+              placeholder="Select order schedule"
+              [options]="orderTypeOptions"
+              [formControl]="orderTypeFormControl"
+            ></p-dropdown>
+            <label for="orderType">Order Type</label>
+          </span>
+          <span *ngIf="isScheduled" class="p-float-label input-span">
+            <p-calendar
+              class="input-field calendar-field"
+              inputId="date"
+              [formControl]="startDateFormControl"
+              [showTime]="true"
+              hourFormat="24"
+              placeholder="Date/Time *"
+              [showIcon]="true"
+            ></p-calendar>
+            <label for="date">Date/Time</label>
+          </span>
+        </div>
       </div>
-      <div class="type-container">
-        <emr-input
-          type="select"
-          label="Order Type"
-          [control]="orderTypeFormControl"
-          [options]="orderTypeOptions"
-        ></emr-input>
-        <mat-form-field *ngIf="isScheduled" class="date-input" appearance="fill">
-          <mat-label>Date/Time to Administer</mat-label>
-          <input matInput type="datetime-local" formControlName="startDate" />
-        </mat-form-field>
-      </div>
     </div>
-    <h3>Any additional orders or instructions:</h3>
-    <mat-form-field appearance="fill">
-      <mat-label for="order">Order</mat-label>
+
+    <div class="order-subcontainer">
+      <h2>Order/Additional Instructions</h2>
       <textarea
-        cdkTextareaAutosize
-        matInput
+        class="input-field"
+        rows="8"
+        cols="30"
+        pInputTextarea
+        [formControl]="orderFormControl"
         placeholder="Enter order here"
-        id="order"
-        type="text"
-        cols="40"
-        formControlName="order"
       ></textarea>
-    </mat-form-field>
+    </div>
   </div>
 
   <div class="signature-container">
-    <mat-form-field appearance="fill">
-      <mat-label for="signature">Sign here</mat-label>
-      <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature" />
-    </mat-form-field>
+    <h2>Signature</h2>
+    <span class="p-float-label input-span">
+      <input pInputText inputId="signature" type="text" [formControl]="signatureFormControl" placeholder="Sign Here" />
+      <label for="signature">Signature *</label>
+    </span>
     <div class="submit-btn-container">
-      <button *ngIf="!isPrefilled" mat-raised-button color="accent" type="submit" [disabled]="!providerOrderForm.valid">
-        Add Order
-      </button>
+      <p-button *ngIf="!isPrefilled" type="submit" label="Add Order" [disabled]="!providerOrderForm.valid"></p-button>
+
+      <button mat-raised-button type="button" (click)="onPress()">View Form Value</button>
     </div>
   </div>
 </form>

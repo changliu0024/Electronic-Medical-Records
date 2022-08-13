@@ -1,19 +1,21 @@
 <div class="wnl-header">
-  <p>
-    WNL: Skin warm, clean, dry and intact. Pink mucus membranes.
-  </p>
-  <mat-checkbox
-    [checked]="allWNL"
-    [indeterminate]="someWNL()"
-    (change)="setAllWNL($event.checked)">
+  <p>WNL: Skin warm, clean, dry and intact. Pink mucus membranes.</p>
+  <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
   </mat-checkbox>
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Skin Appearance">
-    <emr-checkbox-group [hasWNL]="true" [group]="skinAppearanceFormGroup" [options]="skinAppearanceOptions"
-      [default]="skinAppearanceDefault" wnlLabel="WNL" [(wnl)]="this.controlList[0].wnl" (wnlChange)="updateAllWNL()">
+    <emr-checkbox-group
+      [hasWNL]="true"
+      [group]="skinAppearanceFormGroup"
+      [options]="skinAppearanceOptions"
+      [default]="skinAppearanceDefault"
+      wnlLabel="WNL"
+      [(wnl)]="this.controlList[0].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-checkbox-group>
   </assessment-row>
 
@@ -30,5 +32,4 @@
   <assessment-row title="Wound Care">
     <emr-checkbox-group [group]="careFormGroup" [options]="careOptions"></emr-checkbox-group>
   </assessment-row>
-
 </div>

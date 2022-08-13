@@ -37,6 +37,7 @@ import { MenuModule } from 'primeng/menu';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { PasswordModule } from 'primeng/password';
 import { DropdownModule } from 'primeng/dropdown';
@@ -144,7 +145,7 @@ import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
 import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
 
 // Other components
-import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
+import { VitalsFormComponent } from './shared/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './shared/note-form/note-form.component';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
@@ -207,6 +208,7 @@ initializeApp(firebaseConfig);
     ProgressBarModule,
     DialogModule,
     InputTextModule,
+    InputTextareaModule,
     InputNumberModule,
     PasswordModule,
     DropdownModule,

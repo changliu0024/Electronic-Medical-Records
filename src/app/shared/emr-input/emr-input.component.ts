@@ -3,29 +3,28 @@ import { UntypedFormControl } from '@angular/forms';
 import { FormOption } from 'src/app/types/form-option.type';
 
 /**
- * Customizable input used throughout the app (but mostly for the Nursing Assessments tab). 
- * Input can be rendered as a text, numerical, select, or date input. 
- * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox, 
+ * Customizable input used throughout the app (but mostly for the Nursing Assessments tab).
+ * Input can be rendered as a text, numerical, select, or date input.
+ * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox,
  * which when checked, disables the input and fills it with a provided default value.
- * 
+ *
  * To see examples where this component is used, visit the any of the classes that extend the
  * AssessmentForm class (e.g. Neurological, Gastrointestinal, Cardiovascular).
- * 
+ *
  * Note: WNL = "Within Normal Limits"
  */
 @Component({
   selector: 'emr-input',
   templateUrl: './emr-input.component.html',
-  styleUrls: ['./emr-input.component.scss']
+  styleUrls: ['./emr-input.component.scss'],
 })
 export class EmrInputComponent implements OnInit {
-
   /**
    * The type of HTML input to display.
-   * 
+   *
    * Available options: "text", "number", "select", "date"
    */
-  @Input() type: string = "";
+  @Input() type: string = '';
 
   /** General Inputs */
 
@@ -42,8 +41,13 @@ export class EmrInputComponent implements OnInit {
   /**
    * Label displayed next to the input element that describes what the input is for.
    */
-  @Input() label: string = "";
-  
+  @Input() label: string = '';
+
+  /**
+   * Text displayed within the input when nothing has been entered.
+   */
+  @Input() placeholder: string = '';
+
   /**
    * Hint that appears under the input box.
    */
@@ -73,7 +77,7 @@ export class EmrInputComponent implements OnInit {
   @Input() wnl: boolean = false;
 
   /** Inputs for "number" type */
-  
+
   /**
    * The minimum value that can be entered in the input.
    * Only used with the "number" type.
@@ -99,17 +103,16 @@ export class EmrInputComponent implements OnInit {
    */
   @Output() wnlChange = new EventEmitter<boolean>();
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   /**
    * Run when the "Set All WNL" checkbox has been set to true, so that
    * the input's value can be set to the default value.
    */
   ngOnChanges(): void {
-    if(this.hasWNL) {
+    if (this.hasWNL) {
       this.toggleWNL();
     }
   }
@@ -119,10 +122,9 @@ export class EmrInputComponent implements OnInit {
    * the default value depending on the value of WNL checkbox.
    */
   toggleWNL() {
-    if(this.wnl) {
+    if (this.wnl) {
       this.toDefaultValue();
-    }
-    else {
+    } else {
       this.clearControl();
     }
   }
@@ -135,8 +137,8 @@ export class EmrInputComponent implements OnInit {
   toDefaultValue() {
     // use {onlySelf: true} to restrict validity checking to the current control,
     // rather than the entire form
-    this.control?.setValue(this.default, {onlySelf: true});
-    this.control?.disable({onlySelf: true});
+    this.control?.setValue(this.default, { onlySelf: true });
+    this.control?.disable({ onlySelf: true });
     this.wnlChange.emit(this.wnl);
   }
 
@@ -147,8 +149,8 @@ export class EmrInputComponent implements OnInit {
    */
   clearControl() {
     // Enable control and clear it of any value
-    this.control?.enable({onlySelf: true});
-    this.control?.setValue('', {onlySelf: true});
+    this.control?.enable({ onlySelf: true });
+    this.control?.setValue('', { onlySelf: true });
     this.wnlChange.emit(this.wnl);
   }
 
@@ -156,11 +158,11 @@ export class EmrInputComponent implements OnInit {
    * Event handler that is called whenever the input has been changed,
    * if the input is the "select" type. This is used to toggle the
    * "WNL" checkbox whenever the default/WNL option has been selected.
-   * 
+   *
    * @param event The value that the select input has been changed to.
    */
   selectionChanged(event: any) {
-    if(event.value == this.default) {
+    if (event.value == this.default) {
       this.wnl = !this.wnl;
       this.toDefaultValue();
     }

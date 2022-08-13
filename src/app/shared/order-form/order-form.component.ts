@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { ProviderOrder } from 'src/app/types/order.type';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
@@ -30,7 +30,7 @@ export class OrderFormComponent implements OnInit {
   /**
    * The list of all medications along with their IDs concatenated in a string.
    */
-  medicationOptions: { name: string }[] = [];
+  medicationOptions: string[] = [];
 
   /**
    * Form used to hold information about a provider order.
@@ -46,7 +46,7 @@ export class OrderFormComponent implements OnInit {
     signature: ['', Validators.required],
   });
 
-  orderTypeOptions: FormOption[] = [new FormOption(scheduledOption), new FormOption(prnOption)];
+  orderTypeOptions: string[] = [scheduledOption, prnOption];
 
   medicationSubscription: Subscription;
 
@@ -73,7 +73,7 @@ export class OrderFormComponent implements OnInit {
       });
 
       this.medicationOptions = this.medications.map((med) => {
-        return { name: `(${med.id}) ${med.name}` };
+        return `${med.name} (${med.id})`;
       });
     });
   }
@@ -174,6 +174,10 @@ export class OrderFormComponent implements OnInit {
     );
   }
 
+  onPress() {
+    console.log(this.providerOrderForm.value);
+  }
+
   /**
    * Creates a new ProviderOrder from the form and emits the instance to the parent.
    */
@@ -190,20 +194,10 @@ export class OrderFormComponent implements OnInit {
    * as options in the form.
    */
   get medRoutes() {
-    let medName = this.providerOrderForm.controls.medication.value;
-    if (medName != null) {
-      let name = medName.split('(')[0];
-      let medIndex = this.medications.findIndex((med) => med.name.trim() == name.trim());
-      let med = this.medications[medIndex] as Medication;
-      if (med) {
-        let routes = med.getRoutes();
-        if (routes.length == 1) {
-          this.providerOrderForm.controls.route.setValue(routes[0]);
-        }
-        return routes;
-      }
+    if (this.medicationFormControl.value === null || this.medicationFormControl.value === '') {
+      return [];
     }
-    return [];
+    return (this.medicationFormControl.value as Medication).routes;
   }
 
   get isPrefilled() {
@@ -218,11 +212,31 @@ export class OrderFormComponent implements OnInit {
     return this.providerOrderForm.controls.medication as UntypedFormControl;
   }
 
+  get routeFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.route as UntypedFormControl;
+  }
+
+  get dosageFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.dosage as UntypedFormControl;
+  }
+
+  get quantityFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.quantity as UntypedFormControl;
+  }
+
   get orderTypeFormControl(): UntypedFormControl {
     return this.providerOrderForm.controls.type as UntypedFormControl;
   }
 
   get startDateFormControl(): UntypedFormControl {
     return this.providerOrderForm.controls.startDate as UntypedFormControl;
+  }
+
+  get orderFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.order as UntypedFormControl;
+  }
+
+  get signatureFormControl(): UntypedFormControl {
+    return this.providerOrderForm.controls.signature as UntypedFormControl;
   }
 }
