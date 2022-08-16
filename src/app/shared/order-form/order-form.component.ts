@@ -50,6 +50,8 @@ export class OrderFormComponent implements OnInit {
 
   medicationSubscription: Subscription;
 
+  medicationInputSubscription: Subscription;
+
   /**
    * Used to emit new order objects up to the parent component.
    */
@@ -76,6 +78,11 @@ export class OrderFormComponent implements OnInit {
         return `${med.name} (${med.id})`;
       });
     });
+
+    this.toggleRouteFormControlEnable();
+    this.medicationInputSubscription = this.medicationFormControl.valueChanges.subscribe(() => {
+      this.toggleRouteFormControlEnable();
+    });
   }
 
   ngOnInit(): void {
@@ -84,6 +91,7 @@ export class OrderFormComponent implements OnInit {
 
   ngOnDestroy(): void {
     this.medicationSubscription.unsubscribe();
+    this.medicationInputSubscription.unsubscribe();
   }
 
   /**
@@ -122,11 +130,10 @@ export class OrderFormComponent implements OnInit {
    * @returns A new ProviderOrder with values taken from the form.
    */
   public getOrderFromForm() {
-    // We assume nothing from the providerOrders array can be truly deleted, so use
-    //  array length as provider order ID
-    let medInfo = this.providerOrderForm.controls.medication.value.split(' ');
-    let medId = medInfo.pop().replace(/[\(\)]+/g, '');
-    let medName = medInfo.join(' ');
+    // Get medication information
+    let med = this.medicationFormControl.value as Medication;
+    let medId = med.getId();
+    let medName = med.getName();
 
     // Remove whitespace
     const dosage = this.providerOrderForm.value.dosage.trim();
@@ -134,12 +141,13 @@ export class OrderFormComponent implements OnInit {
     const signature = this.providerOrderForm.value.signature.trim();
 
     // Get times for start date and end date
-    const start = this.providerOrderForm.value.startDate;
+    const start = new Date(this.startDateFormControl.value);
     let startDate = new Date();
     let endDate = new Date();
     if (this.isScheduled && start) {
       startDate = start;
-      endDate = new Date(this.providerOrderForm.value.startDate);
+      endDate = new Date(this.startDateFormControl.value);
+      // Set end date time to be 1 hour after start date time
       endDate.setTime(endDate.getTime() + 60 * 60 * 1000);
     }
 
@@ -161,9 +169,9 @@ export class OrderFormComponent implements OnInit {
       id,
       medId,
       medName,
-      this.providerOrderForm.value.route,
+      this.routeFormControl.value,
       dosage,
-      this.providerOrderForm.value.quantity,
+      this.quantityFormControl.value,
       quantityGiven,
       this.orderTypeFormControl.value,
       order,
@@ -172,6 +180,14 @@ export class OrderFormComponent implements OnInit {
       Timestamp.fromDate(endDate),
       dateCreated
     );
+  }
+
+  toggleRouteFormControlEnable() {
+    if (!this.didSelectMedication) {
+      this.routeFormControl.disable();
+    } else {
+      this.routeFormControl.enable();
+    }
   }
 
   onPress() {
@@ -206,6 +222,14 @@ export class OrderFormComponent implements OnInit {
 
   get isScheduled() {
     return this.orderTypeFormControl.value == scheduledOption;
+  }
+
+  get didSelectMedication() {
+    return (
+      this.medicationFormControl.value !== undefined &&
+      this.medicationFormControl.value !== null &&
+      this.medicationFormControl.value !== ''
+    );
   }
 
   get medicationFormControl(): UntypedFormControl {

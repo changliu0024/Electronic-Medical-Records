@@ -5,20 +5,56 @@
     pInputText
     [id]="label"
     class="input-field"
-    [ngClass]="{ width: 100% }"
+    [style.width]="width"
     aria-describedby="input-hint"
     [placeholder]="placeholder"
     [formControl]="control"
   />
 
+  <textarea
+    *ngIf="isTextAreaType"
+    pInputTextarea
+    class="input-field"
+    rows="8"
+    cols="30"
+    [placeholder]="placeholder"
+    [formControl]="control"
+  ></textarea>
+
   <p-inputNumber
     *ngIf="isNumberType"
     [id]="label"
     class="input-field"
-    [ngClass]="{ width: 100% }"
+    [style.width]="width"
     aria-describedby="input-hint"
     [placeholder]="placeholder"
     [formControl]="control"
   ></p-inputNumber>
+
+  <p-dropdown
+    *ngIf="isSelectType"
+    [id]="label"
+    class="input-field dropdown-field"
+    [style.width]="width"
+    aria-describedby="input-hint"
+    [placeholder]="placeholder"
+    [emptyMessage]="emptyMessage"
+    [options]="options"
+    [formControl]="control"
+  >
+  </p-dropdown>
+
+  <p-calendar
+    *ngIf="isDateType"
+    [id]="label"
+    class="input-field calendar-field"
+    [style.width]="width"
+    [formControl]="control"
+    [showTime]="true"
+    hourFormat="24"
+    [placeholder]="placeholder"
+    [showIcon]="true"
+  ></p-calendar>
+
   <small class="input-hint">{{ hint }}</small>
 </div>

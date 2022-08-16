@@ -2,38 +2,18 @@
   align-items: flex-start;
   height: auto;
   background-color: white;
+  column-gap: 1rem;
+}
 
-  ::ng-deep .p-card .p-card-content {
-    padding: 0;
+:host ::ng-deep .snapshot-container.p-panel {
+  flex: none;
+  margin-left: 1rem;
+
+  .p-panel-header,
+  .p-panel-content {
+    background-color: var(--primary-800);
+    color: white;
   }
-
-  ::ng-deep .p-card .p-card-body {
-    padding: 0;
-  }
-}
-
-.mat-progress-spinner {
-  margin: 0 auto;
-  align-self: center;
-}
-
-.open-snapshot {
-  background-color: #3f51b5;
-  color: white;
-  height: 1vw;
-  width: 1vw;
-  margin-top: 1vw;
-  margin-left: -1vw;
-}
-
-.snapshot {
-  margin: 1vw;
-}
-
-.snapshot-container {
-  background-color: #3f51b5;
-  height: auto;
-  color: white;
 }
 
 .btn-container {
@@ -71,14 +51,10 @@
   margin: 1vw;
 }
 
-.other-info {
-  // flex: 3;
-  margin: 1vw;
-  // background-color: red;
-}
-
 .other-info-container {
-  background-color: #eee;
+  flex: 3 0 0;
+  flex-basis: 0 0 75%;
+  margin-right: 1rem;
 }
 
 .primary-tabs ::ng-deep {
@@ -86,19 +62,17 @@
     font-size: 1rem;
   }
 
-  .p-tabview .p-tabview-nav {
-    background: var(--bluegray-400);
-  }
+  // .p-tabview .p-tabview-nav {
+  //   background: var(--primary-800);
+  // }
 
   .p-tabview .p-tabview-nav li .p-tabview-nav-link {
-    background: var(--bluegray-400);
+    background: var(--primary-800);
     color: white;
   }
 
   li.p-highlight .p-tabview-nav-link {
-    background: white;
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--primary-100);
   }
 
   .p-tabview-panels {
@@ -120,13 +94,11 @@
     color: #6c757d;
   }
 
-  li.p-highlight .p-tabview-nav-link {
-    background: white;
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-  }
-
   .p-tabview-panels {
     padding: 0 1rem 1rem 1rem;
   }
+}
+
+.tab-content {
+  padding: 1rem;
 }

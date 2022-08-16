@@ -1,33 +1,39 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { MenuItem } from 'primeng/api';
 import { HOUR24_DATE_CONFIG } from 'src/app/global';
 import { Assessment } from 'src/app/types/assessment.type';
 
 @Component({
   selector: 'app-assessments-history-tab',
   templateUrl: './assessments-history-tab.component.html',
-  styleUrls: ['./assessments-history-tab.component.scss']
+  styleUrls: ['./assessments-history-tab.component.scss'],
 })
 export class AssessmentsHistoryTabComponent implements OnInit {
-
   @Input() assessments: Assessment[] = [];
 
-  displayedColumns = ["date/time"]
-  selectedRow: number = 0;
+  menuItems: MenuItem[] = [];
 
-  constructor() { }
+  selectedAssessment: Assessment = new Assessment();
+
+  constructor() {}
 
   ngOnInit(): void {
-  }
+    if (this.hasAssessments) {
+      this.selectedAssessment = this.assessments[0];
+    }
 
-  selectRow(row: any, index: number): void {
-    this.selectedRow = index
+    this.menuItems = this.assessments.map((assessment) => {
+      return {
+        label: this.getAssessmentDateString(assessment),
+        command: () => {
+          this.selectedAssessment = assessment;
+        },
+      };
+    });
   }
 
   getAssessmentDateString(assessment: Assessment) {
-    return assessment.date
-      .toDate()
-      .toLocaleString([], HOUR24_DATE_CONFIG)
-      .replace(',', ' @'); 
+    return assessment.date.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 
   get hasAssessments(): boolean {
@@ -35,41 +41,41 @@ export class AssessmentsHistoryTabComponent implements OnInit {
   }
 
   get selectedAssessmentDateString(): string {
-    return this.assessments[this.selectedRow].date
-      .toDate()
-      .toLocaleString([], HOUR24_DATE_CONFIG)
-      .replace(',', ' at');
+    if (this.hasAssessments && this.selectedAssessment) {
+      return this.selectedAssessment?.date.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' at');
+    }
+    return 'NULL';
   }
 
   get cardiovascular() {
-    return this.assessments[this.selectedRow].cardiovascular;
+    return this.selectedAssessment.cardiovascular;
   }
 
   get respiratory() {
-    return this.assessments[this.selectedRow].respiratory;
+    return this.selectedAssessment.respiratory;
   }
 
   get neurological() {
-    return this.assessments[this.selectedRow].neurological;
+    return this.selectedAssessment.neurological;
   }
 
   get musculoskeletal() {
-    return this.assessments[this.selectedRow].musculoskeletal;
+    return this.selectedAssessment.musculoskeletal;
   }
 
   get gastrointestinal() {
-    return this.assessments[this.selectedRow].gastrointestinal;
+    return this.selectedAssessment.gastrointestinal;
   }
 
   get genitourinary() {
-    return this.assessments[this.selectedRow].genitourinary;
+    return this.selectedAssessment.genitourinary;
   }
 
   get psychosocial() {
-    return this.assessments[this.selectedRow].psychosocial;
+    return this.selectedAssessment.psychosocial;
   }
 
   get integumentary() {
-    return this.assessments[this.selectedRow].integumentary;
+    return this.selectedAssessment.integumentary;
   }
 }

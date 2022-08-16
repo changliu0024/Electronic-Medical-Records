@@ -36,7 +36,7 @@ export class EmrInputComponent implements OnInit {
   /**
    * Controls the width of the mat-form-field element that is displayed.
    */
-  @Input() width?: string;
+  @Input() width: string = '100%';
 
   /**
    * Label displayed next to the input element that describes what the input is for.
@@ -96,7 +96,9 @@ export class EmrInputComponent implements OnInit {
    * The options to display in the list the user can select from.
    * Only used with the "select" type.
    */
-  @Input() options: FormOption[] = [];
+  @Input() options: any[] = [];
+
+  @Input() emptyMessage: string = 'No data';
 
   /**
    * Emits when the "WNL" checkbox is changed.
@@ -169,22 +171,22 @@ export class EmrInputComponent implements OnInit {
   }
 
   get isTextType() {
-    return this.type == 'text';
+    return this.type.toLocaleLowerCase() === 'text';
+  }
+
+  get isTextAreaType() {
+    return this.type.toLocaleLowerCase() === 'textarea';
   }
 
   get isNumberType() {
-    return this.type == 'number';
+    return this.type.toLocaleLowerCase() === 'number';
   }
 
   get isSelectType() {
-    return this.type == 'select';
+    return this.type.toLocaleLowerCase() === 'select';
   }
 
   get isDateType() {
-    return this.type == 'date';
-  }
-
-  get isDateTimeType() {
-    return this.type == 'datetime-local';
+    return this.type.toLocaleLowerCase() === 'date';
   }
 }

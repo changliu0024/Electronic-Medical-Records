@@ -1,6 +1,48 @@
-<p-progressBar *ngIf="isLoading" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+<p-progressBar *ngIf="isLoading" mode="indeterminate" [style]="{ height: '6px' }"></p-progressBar>
 
 <div class="wrapper" *ngIf="!isLoading">
+  <p-panel
+    styleClass="snapshot-container"
+    [header]="currentPatient.getLastFirstMiddleName()"
+    [toggleable]="true"
+    [transitionOptions]="'0ms'"
+  >
+    <img class="patient-headshot" [src]="profilePicSrc" id="profile" />
+    <div class="snapshot-content">
+      <p>MRN: {{ currentPatient.getId() }}</p>
+      <p>Code Status: {{ currentPatient.getCodeStatus() }}</p>
+      <p>Date of Birth: {{ currentPatient.getDOBString() }}</p>
+      <p>Age: {{ currentPatient.getAge() }}</p>
+      <p>Sex: {{ currentPatient.getSex() }}</p>
+      <p>Weight: {{ currentPatient.getWeight() }} kgs</p>
+      <p>Height: {{ currentPatient.getHeightString() }}</p>
+      <p>BMI: {{ currentPatient.getBMI() }}</p>
+      <p>Isolation: {{ currentPatient.getIsolation() }}</p>
+
+      <p>Interdisciplinary Team Members</p>
+      <ul class="team-members">
+        <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
+          <span>{{ member.specialization }}: {{ member.name }}</span>
+          <span *ngIf="member.title && member.title != ''"> ({{ member.title }})</span>
+        </li>
+      </ul>
+      <p>Allergies:</p>
+      <ul class="allergies">
+        <li *ngFor="let allergy of currentPatient.allergies">
+          <span>{{ allergy.name }}</span>
+          <span *ngIf="allergy.altName && allergy.altName != ''"> ({{ allergy.altName }})</span>
+        </li>
+      </ul>
+      <p>Current Active Medical Problems:</p>
+      <ul class="active-medical-problems">
+        <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
+          <span>{{ medProb.name }}</span>
+          <span *ngIf="medProb.altName && medProb.altName != ''"> ({{ medProb.altName }})</span>
+        </li>
+      </ul>
+    </div>
+  </p-panel>
+
   <!-- Tab that shows up when snapshot is closed -->
   <!-- <div *ngIf="!isSnapshotOpen" 
     class="arrow"
@@ -38,94 +80,54 @@
           </button>
         </mat-menu>
       </div>
-
-      <mat-card-header class="snapshot-header">
-        <img class="patient-headshot" [src]="profilePicSrc" id="profile"/>
-        <mat-card-title>{{ currentPatient.getLastFirstMiddleName() }}
-        </mat-card-title>
-      </mat-card-header>
-      <mat-card-content class="snapshot-content">
-        <p>MRN: {{ currentPatient.getId() }} </p>
-        <p>Code Status: {{ currentPatient.getCodeStatus() }} </p>
-        <p>Date of Birth: {{ currentPatient.getDOBString() }}</p>
-        <p>Age: {{ currentPatient.getAge() }}</p>
-        <p>Sex: {{ currentPatient.getSex() }}</p>
-        <p>Weight: {{ currentPatient.getWeight() }} kgs</p>
-        <p>Height: {{ currentPatient.getHeightString() }}</p>
-        <p>BMI: {{ currentPatient.getBMI() }}</p>
-        <p>Isolation: {{ currentPatient.getIsolation() }}</p>
-        
-        <p>Interdisciplinary Team Members</p>
-        <ul class="team-members">
-          <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
-            <span>{{ member.specialization }}: {{ member.name }}</span>
-            <span *ngIf=" member.title && member.title != '' "> ({{ member.title }})</span>
-          </li>
-        </ul>
-        <p>Allergies:</p>
-        <ul class="allergies">
-          <li *ngFor="let allergy of currentPatient.allergies">
-            <span>{{ allergy.name }}</span> <span *ngIf=" allergy.altName && allergy.altName != '' "> ({{ allergy.altName }})</span>
-          </li>
-        </ul>
-        <p>Current Active Medical Problems:</p>
-        <ul class="active-medical-problems">
-          <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
-            <span>{{ medProb.name }}</span> <span *ngIf=" medProb.altName && medProb.altName != '' "> ({{ medProb.altName }})</span>
-          </li>
-        </ul>
-      </mat-card-content>
-    </mat-card>
   </div> -->
-  <div *ngIf="!isLoading" class="other-info" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
-    <div class="other-info-container">
-    <!-- <p-card class="other-info-container"> -->
-      <p-tabView class="primary-tabs">
-        <p-tabPanel header="Patient Charting">
-          <p-tabView class="secondary-tabs">
-            <p-tabPanel header="Nursing Assessment">
-              <app-assessments-tab
-                [assessments]="currentPatient.assessments"
-                (updatePatientEvent)="updateCurrentPatient($event)">
-              </app-assessments-tab>
-            </p-tabPanel>
-            <p-tabPanel header="Assessment History">
-              <app-assessments-history-tab
-                [assessments]="currentPatient.assessments">
-              </app-assessments-history-tab>
-            </p-tabPanel>
-          </p-tabView>
-        </p-tabPanel>
-        <p-tabPanel header="Vital Signs">
-          <ng-template pTemplate="content">
-            <app-vitals-tab
+  <div *ngIf="!isLoading" class="other-info-container" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
+    <p-tabView class="primary-tabs">
+      <p-tabPanel header="Patient Charting">
+        <p-tabView class="secondary-tabs">
+          <p-tabPanel header="Nursing Assessment">
+            <app-assessments-tab
+              class="tab-content"
+              [assessments]="currentPatient.assessments"
+              (updatePatientEvent)="updateCurrentPatient($event)"
+            >
+            </app-assessments-tab>
+          </p-tabPanel>
+          <p-tabPanel header="Assessment History">
+            <app-assessments-history-tab class="tab-content" [assessments]="currentPatient.assessments">
+            </app-assessments-history-tab>
+          </p-tabPanel>
+        </p-tabView>
+      </p-tabPanel>
+      <p-tabPanel header="Vital Signs">
+        <ng-template pTemplate="content">
+          <app-vitals-tab
+            class="tab-content"
             [vitals]="currentPatient.vitals"
             (updatePatientEvent)="updateCurrentPatient($event)"
-            ></app-vitals-tab>
-          </ng-template>
-        </p-tabPanel>
-        <p-tabPanel header="Provider Charts">
-          <!-- <ng-template matTabContent> -->
-            <app-provider-charts-tab
-              [providerOrders]="currentPatient.providerOrders"
-              [historyAndPhysical]="currentPatient"
-              [progressNotes]="currentPatient.progressNotes"
-              (updatePatientEvent)="updateCurrentPatient($event)"
-            ></app-provider-charts-tab>
-          <!-- </ng-template> -->
-        </p-tabPanel>
-        <p-tabPanel header="MAR">
-          <ng-template pTemplate="content">
-            <app-mar-tab
+          ></app-vitals-tab>
+        </ng-template>
+      </p-tabPanel>
+      <p-tabPanel header="Provider Charts">
+        <app-provider-charts-tab
+          [providerOrders]="currentPatient.providerOrders"
+          [historyAndPhysical]="currentPatient"
+          [progressNotes]="currentPatient.progressNotes"
+          (updatePatientEvent)="updateCurrentPatient($event)"
+        ></app-provider-charts-tab>
+      </p-tabPanel>
+      <p-tabPanel header="MAR">
+        <ng-template pTemplate="content">
+          <app-mar-tab
+            class="tab-content"
             [currentDate]="currentPatient.getCurrentDateAsDate()"
             [apts]="currentPatient.providerOrders"
             [patientName]="currentPatient.getLastFirstMiddleName()"
             [patientId]="currentPatient.id"
             (updatePatientEvent)="updateCurrentPatient($event)"
-            ></app-mar-tab>
-          </ng-template>
-        </p-tabPanel>
-      </p-tabView>
-    </div>
+          ></app-mar-tab>
+        </ng-template>
+      </p-tabPanel>
+    </p-tabView>
   </div>
 </div>

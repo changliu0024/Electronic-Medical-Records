@@ -22,11 +22,8 @@ form {
 }
 
 :host ::ng-deep .dropdown-field > div {
+  margin-bottom: 1rem;
   width: 100%;
-}
-
-.input-span {
-  margin: 1rem 0 2rem 0;
 }
 
 .dosage-container {
@@ -45,7 +42,6 @@ form {
 
 .signature-container {
   flex: 1;
-  padding-top: 2rem;
 }
 
 .submit-btn-container {
