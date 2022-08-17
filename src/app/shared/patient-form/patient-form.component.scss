@@ -1,3 +1,11 @@
+.patient-form {
+  padding: 1vh 2vw 1vh 2vw;
+}
+
+.fieldset-container {
+  margin-bottom: 1.5%;
+}
+
 mat-card {
   padding-top: 1.5%;
   padding-bottom: 1.5%;
@@ -5,10 +13,6 @@ mat-card {
   padding-right: 2vw;
   margin: 2em;
   flex-wrap: wrap;
-}
-
-mat-card-title {
-  margin-bottom: 4vh;
 }
 
 emr-input {
@@ -20,10 +24,6 @@ emr-input {
   flex-direction: row;
   align-items: center;
   margin-bottom: 1rem;
-}
-
-.mrn-btn {
-  height: 50%;
 }
 
 .med-info-form-row {

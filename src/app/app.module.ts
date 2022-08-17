@@ -53,6 +53,8 @@ import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
 import { ChartModule } from 'primeng/chart';
 import { AccordionModule } from 'primeng/accordion';
+import { FieldsetModule } from 'primeng/fieldset';
+import { FileUploadModule } from 'primeng/fileupload';
 
 // Firebase
 import { AngularFireModule } from '@angular/fire/compat';
@@ -224,6 +226,8 @@ initializeApp(firebaseConfig);
     CalendarModule,
     ChartModule,
     AccordionModule,
+    FieldsetModule,
+    FileUploadModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts'),

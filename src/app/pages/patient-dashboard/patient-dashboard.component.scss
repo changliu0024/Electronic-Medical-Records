@@ -16,14 +16,12 @@
   }
 }
 
-.btn-container {
-  display: flex;
-  justify-content: space-between;
+:host ::ng-deep .p-panel .p-panel-header .p-panel-header-icon {
+  color: white;
 }
 
-.snapshot-header {
-  text-align: center;
-  flex-direction: column-reverse;
+:host ::ng-deep .settings-btn .p-button-label {
+  display: none;
 }
 
 .patient-headshot {
@@ -42,19 +40,15 @@
   align-items: center;
 }
 
-.qr-icon {
-  margin-right: 16px;
-  color: rgba(0, 0, 0, 0.54);
-}
-
 .snapshot-content {
   margin: 1vw;
 }
 
 .other-info-container {
-  flex: 3 0 0;
-  flex-basis: 0 0 75%;
+  // flex: 3 0 0;
+  // flex-basis: 0 0 75%;
   margin-right: 1rem;
+  box-sizing: border-box;
 }
 
 .primary-tabs ::ng-deep {

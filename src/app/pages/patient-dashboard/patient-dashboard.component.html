@@ -7,6 +7,13 @@
     [toggleable]="true"
     [transitionOptions]="'0ms'"
   >
+    <ng-template pTemplate="icons">
+      <button pButton class="p-panel-header-icon p-link settings-btn" (click)="menu.toggle($event)">
+        <span class="pi pi-cog"></span>
+      </button>
+      <p-menu #menu id="config_menu" [model]="menuItems" [popup]="true"></p-menu>
+    </ng-template>
+
     <img class="patient-headshot" [src]="profilePicSrc" id="profile" />
     <div class="snapshot-content">
       <p>MRN: {{ currentPatient.getId() }}</p>
@@ -81,7 +88,7 @@
         </mat-menu>
       </div>
   </div> -->
-  <div *ngIf="!isLoading" class="other-info-container" [@expandMainDiv]="isSnapshotOpen ? 'open' : 'closed'">
+  <div *ngIf="!isLoading" class="other-info-container">
     <p-tabView class="primary-tabs">
       <p-tabPanel header="Patient Charting">
         <p-tabView class="secondary-tabs">

@@ -1,15 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, UntypedFormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Patient } from 'src/app/types/patient.type';
-import { PatientService } from 'src/app/services/patient.service';
-import { FormOption } from 'src/app/types/form-option.type';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UserService } from 'src/app/services/user.service';
-import { Timestamp } from 'firebase/firestore';
-import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
-import { Subscription } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { FEMALE, MALE } from 'src/app/global';
 
 export interface MedicalConditionForm {
   name: string;
@@ -25,23 +15,37 @@ export interface InterdisciplinaryTeamForm {
 @Component({
   selector: 'app-create-patient',
   templateUrl: './create-patient.component.html',
-  styleUrls: ['./create-patient.component.scss']
+  styleUrls: ['./create-patient.component.scss'],
 })
 export class CreatePatientComponent implements OnInit {
-
   prefillForm: boolean = false;
+  type: string = '';
+  pid: string | null;
 
-  constructor(private router: Router, private route: ActivatedRoute, private fb: UntypedFormBuilder, 
-    private patientService: PatientService, private userService: UserService) { 
-    // Get id from the router URL, set from PatientList component
-    let pId = this.route.snapshot.paramMap.get('id');
-    if(!pId) {
+  constructor(private router: Router, private route: ActivatedRoute) {
+    // Get type from the router URL ('create-patient' or 'edit-patient/:id')
+    this.type = (this.route.snapshot.routeConfig?.path as string).split('/')[0];
+
+    // Get patient ID (if it exists in path)
+    this.pid = this.route.snapshot.paramMap.get('id');
+    if (!this.isValidPath) {
       this.router.navigate(['/page-not-found']);
-    }
-    else {
+    } else {
       this.prefillForm = true;
     }
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
+
+  get isValidPath() {
+    return this.isCreatePatientPage || (this.isEditPatientPage && this.pid !== null && this.pid !== '');
+  }
+
+  get isCreatePatientPage() {
+    return this.type.toLocaleLowerCase() === 'create-patient';
+  }
+
+  get isEditPatientPage() {
+    return this.type.toLocaleLowerCase() === 'edit-patient';
+  }
 }
