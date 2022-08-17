@@ -51,7 +51,7 @@ export class PatientFormComponent implements OnInit {
   /**
    * The form containing all controls.
    */
-  newPatientForm = this.fb.group({
+  patientForm = this.fb.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     middleName: [''],
@@ -132,7 +132,7 @@ export class PatientFormComponent implements OnInit {
       )
       .subscribe(() => {
         // Add validator to MRN FormControl to ensure it is unique
-        this.newPatientForm.controls['id'].addValidators([uniqueEntryValidator(this.mrns)]);
+        this.patientForm.controls['id'].addValidators([uniqueEntryValidator(this.mrns)]);
       });
   }
 
@@ -221,27 +221,20 @@ export class PatientFormComponent implements OnInit {
   }
 
   /**
-   * Show uploaded file as a small image.
+   * Get the image selected as a File object, and store the object
+   * and its name.
    *
    * @param event
    */
   onFileChange(event: any) {
-    // Display image below upload area
-    let image = document.getElementById('img') as HTMLImageElement;
-    let file = event.target.files[0];
-    if (image) {
-      if (file) {
-        image.height = 200;
-        image.src = URL.createObjectURL(event.target.files[0]);
-      } else {
-        image.height = 0;
-        image.src = '';
-      }
+    let files = event.currentFiles as File[];
+    if (files && files.length > 0) {
+      this.profilePic = event.currentFiles[0];
+      this.profilePicNameFormControl.setValue(this.profilePic?.name);
+    } else {
+      this.profilePic = undefined;
+      this.profilePicNameFormControl.setValue('');
     }
-
-    // Convert image to File
-    this.profilePic = event.target.files[0];
-    this.profilePicNameFormControl.setValue(this.profilePic?.name);
   }
 
   /**
@@ -255,7 +248,7 @@ export class PatientFormComponent implements OnInit {
     let heightInches = this.heightFeetFormControl.value * 12 + this.heightInchesFormControl.value;
 
     // Remove heightFeet from the object, since we converted it to inches
-    let formValue = this.newPatientForm.value;
+    let formValue = this.patientForm.value;
     delete formValue.heightFeet;
 
     // Assign form value to Patient object
@@ -275,7 +268,7 @@ export class PatientFormComponent implements OnInit {
       this.router.navigate(['/patient/patients', newPatient.id]);
 
       // Reset form
-      this.newPatientForm.reset();
+      this.patientForm.reset();
     });
   }
 
@@ -289,71 +282,76 @@ export class PatientFormComponent implements OnInit {
   }
 
   get firstNameFormControl(): UntypedFormControl {
-    return this.newPatientForm.controls.firstName as UntypedFormControl;
+    return this.patientForm.controls.firstName as UntypedFormControl;
   }
 
   get middleNameFormControl(): UntypedFormControl {
-    return this.newPatientForm.controls.middleName as UntypedFormControl;
+    return this.patientForm.controls.middleName as UntypedFormControl;
   }
 
   get lastNameFormControl(): UntypedFormControl {
-    return this.newPatientForm.controls.lastName as UntypedFormControl;
+    return this.patientForm.controls.lastName as UntypedFormControl;
   }
 
   get idFormControl(): UntypedFormControl {
-    return this.newPatientForm.controls.id as UntypedFormControl;
+    return this.patientForm.controls.id as UntypedFormControl;
   }
 
   get generalInfoFormGroup(): UntypedFormGroup {
-    return this.newPatientForm.get('generalInfo') as UntypedFormGroup;
+    return this.patientForm.get('generalInfo') as UntypedFormGroup;
   }
 
   get codeStatusFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.codeStatus') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.codeStatus') as UntypedFormControl;
   }
 
   get dobFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.dob') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.dob') as UntypedFormControl;
   }
 
   get ageFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.age') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.age') as UntypedFormControl;
   }
 
   get sexFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.sex') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.sex') as UntypedFormControl;
   }
 
   get weightFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.weight') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.weight') as UntypedFormControl;
   }
 
   get heightFeetFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.heightFeet') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.heightFeet') as UntypedFormControl;
   }
 
   get heightInchesFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.heightInches') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.heightInches') as UntypedFormControl;
   }
 
   get isolationFormControl(): UntypedFormControl {
-    return this.newPatientForm.get('generalInfo.isolation') as UntypedFormControl;
+    return this.patientForm.get('generalInfo.isolation') as UntypedFormControl;
   }
 
   // Form Arrays
   get teamFormArray(): UntypedFormArray {
-    return this.newPatientForm.controls.interdisciplinaryTeam as UntypedFormArray;
+    return this.patientForm.controls.interdisciplinaryTeam as UntypedFormArray;
   }
 
   get activeMedProblemsFormArray(): UntypedFormArray {
-    return this.newPatientForm.controls.activeMedicalProblems as UntypedFormArray;
+    return this.patientForm.controls.activeMedicalProblems as UntypedFormArray;
   }
 
   get allergiesFormArray(): UntypedFormArray {
-    return this.newPatientForm.controls.allergies as UntypedFormArray;
+    return this.patientForm.controls.allergies as UntypedFormArray;
   }
 
   get profilePicNameFormControl(): UntypedFormControl {
-    return this.newPatientForm.controls.profilePicName as UntypedFormControl;
+    return this.patientForm.controls.profilePicName as UntypedFormControl;
+  }
+
+  viewFormValue() {
+    console.log(this.patientForm.value);
+    console.log(this.profilePic);
   }
 }

@@ -1,4 +1,4 @@
-<form class="patient-form" [formGroup]="newPatientForm" (ngSubmit)="createPatient()" autocomplete="off">
+<form class="patient-form" [formGroup]="patientForm" (ngSubmit)="createPatient()" autocomplete="off">
   <h1>Create Patient</h1>
   <p>* = required</p>
 
@@ -24,12 +24,11 @@
       <!-- Errors for MRN -->
       <span
         *ngIf="
-          newPatientForm.controls['id'].invalid &&
-          (newPatientForm.controls['id'].dirty || newPatientForm.controls['id'].touched)
+          patientForm.controls['id'].invalid && (patientForm.controls['id'].dirty || patientForm.controls['id'].touched)
         "
       >
-        <span *ngIf="newPatientForm.controls['id'].errors?.['required']" class="error-msg"> MRN is required. </span>
-        <span *ngIf="newPatientForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
+        <span *ngIf="patientForm.controls['id'].errors?.['required']" class="error-msg"> MRN is required. </span>
+        <span *ngIf="patientForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
           This MRN is already in use by another patient.
         </span>
       </span>
@@ -196,10 +195,21 @@
   </div>
   <div class="fieldset-container">
     <p-fieldset legend="Upload Profile Picture" [toggleable]="true">
-      <p-fileUpload name="myfile[]" url="./upload.php" accept="image/*" maxFileSize="500000"></p-fileUpload>
+      <p-fileUpload
+        name="myfile[]"
+        [formControl]="profilePicNameFormControl"
+        accept="image/*"
+        [maxFileSize]="500000"
+        chooseLabel="Browse Files"
+        [showUploadButton]="false"
+        [showCancelButton]="false"
+        (onSelect)="onFileChange($event)"
+        (onRemove)="onFileChange($event)"
+      ></p-fileUpload>
     </p-fieldset>
   </div>
   <div class="submit-btn-container">
-    <button pButton label="Create Patient" type="submit" [disabled]="!newPatientForm.valid"></button>
+    <button pButton label="Create Patient" type="submit" [disabled]="!patientForm.valid"></button>
+    <button pButton label="View Form Value" type="button" (click)="viewFormValue()"></button>
   </div>
 </form>
