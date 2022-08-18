@@ -39,15 +39,12 @@ export class NoteFormComponent implements OnInit {
   prefillForm() {
     // For pre-filling form in OrderEditDialogComponent
     if (this.note !== undefined && this.note !== null) {
-      const date = this.note.simDateCreated
-        .toDate()
-        .toLocaleDateString([], DATETIME_INPUT_CONFIG) // "02/26/2022, 19:23"
-        .replace(',', ''); // "02/26/2022 19:23"
+      const date = this.note.simDateCreated.toDate();
+      this.dateFormControl.setValue(date);
 
-      this.noteForm.setValue({
+      this.noteForm.patchValue({
         title: this.note.title,
         note: this.note.content,
-        date: '02/26/2022 19:23',
         signature: this.note.signature,
       });
     }

@@ -1,17 +1,18 @@
-<form class="patient-form" [formGroup]="patientForm" (ngSubmit)="createPatient()" autocomplete="off">
-  <h1>Create Patient</h1>
+<form class="patient-form" [formGroup]="patientForm" autocomplete="off">
+  <h1>{{ pageTitle }}</h1>
   <p>* = required</p>
 
   <div class="fieldset-container">
     <p-fieldset legend="Identification" [toggleable]="true">
       <div class="form-container">
-        <emr-input type="text" label="First Name" [control]="firstNameFormControl"></emr-input>
+        <emr-input type="text" label="First Name *" [control]="firstNameFormControl"></emr-input>
         <emr-input type="text" label="Middle Name" [control]="middleNameFormControl"></emr-input>
-        <emr-input type="text" label="Last Name" [control]="lastNameFormControl"></emr-input>
+        <emr-input type="text" label="Last Name *" [control]="lastNameFormControl"></emr-input>
       </div>
       <div class="form-container">
-        <emr-input type="text" label="Medical Record Number" [control]="idFormControl"></emr-input>
+        <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
         <button
+          *ngIf="isCreateType"
           pButton
           pRipple
           class="mrn-btn"
@@ -22,7 +23,7 @@
         ></button>
       </div>
       <!-- Errors for MRN -->
-      <span *ngIf="idFormControl.invalid && (idFormControl.dirty || idFormControl.touched)">
+      <span *ngIf="isCreateType && idFormControl.invalid && (idFormControl.dirty || idFormControl.touched)">
         <span *ngIf="idFormControl.errors?.['required']" class="error-msg"> MRN is required. </span>
         <span *ngIf="idFormControl.errors?.['uniqueEntry']" class="error-msg">
           This MRN is already in use by another patient.
@@ -34,21 +35,21 @@
   <div class="fieldset-container" formGroupName="generalInfo">
     <p-fieldset legend="General Information" [toggleable]="true">
       <div class="form-container">
-        <emr-input type="date" label="Date of Birth" [control]="dobFormControl"></emr-input>
+        <emr-input type="date" label="Date of Birth *" [control]="dobFormControl"></emr-input>
         <emr-input
           type="number"
-          label="Age"
+          label="Age *"
           hint="Number from 0-130"
           [control]="ageFormControl"
           [min]="minMeasurement"
           [max]="maxAge"
         ></emr-input>
-        <emr-input type="select" label="Sex" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+        <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
       </div>
       <div class="form-container">
         <emr-input
           type="number"
-          label="Weight (kilograms)"
+          label="Weight (kilograms) *"
           hint="Number from 0-300"
           [control]="weightFormControl"
           [min]="minMeasurement"
@@ -56,7 +57,7 @@
         ></emr-input>
         <emr-input
           type="number"
-          label="Height (feet)"
+          label="Height (feet) *"
           hint="Number from 0-10"
           [control]="heightFeetFormControl"
           [min]="minMeasurement"
@@ -64,7 +65,7 @@
         ></emr-input>
         <emr-input
           type="number"
-          label="Height (inches)"
+          label="Height (inches) *"
           hint="Number from 0-11"
           [control]="heightInchesFormControl"
           [min]="minMeasurement"
@@ -74,11 +75,11 @@
       <div class="form-container">
         <emr-input
           type="select"
-          label="Code Status"
+          label="Code Status *"
           [control]="codeStatusFormControl"
           [options]="codeStatusOptions"
         ></emr-input>
-        <emr-input type="text" label="Isolation" [control]="isolationFormControl"></emr-input>
+        <emr-input type="text" label="Isolation *" [control]="isolationFormControl"></emr-input>
       </div>
     </p-fieldset>
   </div>
@@ -93,7 +94,10 @@
       <div class="med-info">
         <h2>Interdisciplinary Team</h2>
         <ng-container formArrayName="interdisciplinaryTeam">
-          <ng-container *ngFor="let providerFormGroup of teamFormArray.controls; let i = index" [formGroupName]="i">
+          <ng-container
+            *ngFor="let providerFormGroup of interdisciplinaryTeamFormArray.controls; let i = index"
+            [formGroupName]="i"
+          >
             <div class="med-info-form-row">
               <div class="med-info-input-div">
                 <label for="providerSpecialization">Provider {{ i + 1 }} Specialization</label>
@@ -123,7 +127,7 @@
             type="button"
             icon="pi pi-plus"
             class="p-button-rounded"
-            (click)="addFormGroup('team')"
+            (click)="addEmptyFormGroup('team')"
           ></button>
         </ng-container>
       </div>
@@ -162,7 +166,7 @@
             type="button"
             icon="pi pi-plus"
             class="p-button-rounded"
-            (click)="addFormGroup('problem')"
+            (click)="addEmptyFormGroup('problem')"
           ></button>
         </ng-container>
       </div>
@@ -198,7 +202,7 @@
             type="button"
             icon="pi pi-plus"
             class="p-button-rounded"
-            (click)="addFormGroup('allergy')"
+            (click)="addEmptyFormGroup('allergy')"
           ></button>
         </ng-container>
       </div>
@@ -218,7 +222,12 @@
     </p-fieldset>
   </div>
   <div class="submit-btn-container">
-    <button pButton label="Create Patient" type="submit" [disabled]="!patientForm.valid"></button>
-    <button pButton label="View Form Value" type="button" (click)="viewFormValue()"></button>
+    <button
+      pButton
+      [label]="submitButtonLabel"
+      type="button"
+      (click)="upsertPatient()"
+      [disabled]="!patientForm.valid"
+    ></button>
   </div>
 </form>

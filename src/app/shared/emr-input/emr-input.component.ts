@@ -82,13 +82,13 @@ export class EmrInputComponent implements OnInit {
    * The minimum value that can be entered in the input.
    * Only used with the "number" type.
    */
-  @Input() min?: number;
+  @Input() min: number = 0;
 
   /**
    * The maximum value that can be entered in the input.
    * Only used with the "number" type.
    */
-  @Input() max?: number;
+  @Input() max: number = 9999999999;
 
   /** Inputs for "select" type */
 

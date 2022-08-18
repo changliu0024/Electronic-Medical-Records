@@ -8,8 +8,9 @@ import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive'
 import { FEMALE, MALE } from 'src/app/global';
 import { PatientService } from 'src/app/services/patient.service';
 import { UserService } from 'src/app/services/user.service';
-import { FormOption } from 'src/app/types/form-option.type';
 import { Patient } from 'src/app/types/patient.type';
+import { SimPerson } from 'src/app/types/sim-person.type';
+import { MedicalCondition } from 'src/app/types/medical-condition.type';
 
 @Component({
   selector: 'app-patient-form',
@@ -48,6 +49,8 @@ export class PatientFormComponent implements OnInit {
    */
   maxInches: number = 11;
 
+  patient: Patient = new Patient();
+
   /**
    * The form containing all controls.
    */
@@ -61,11 +64,11 @@ export class PatientFormComponent implements OnInit {
     generalInfo: this.fb.group({
       codeStatus: ['', Validators.required],
       dob: ['', [Validators.required]],
-      age: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)]],
+      age: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)]],
       sex: ['', Validators.required],
-      weight: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
-      heightFeet: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)]],
-      heightInches: ['', [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)]],
+      weight: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
+      heightFeet: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)]],
+      heightInches: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)]],
       isolation: ['', Validators.required],
     }),
 
@@ -142,36 +145,60 @@ export class PatientFormComponent implements OnInit {
     if (this.prefill) {
       const pid = this.route.snapshot.paramMap.get('id');
       if (pid) {
-        console.log(pid);
         let patientSubscription = this.patientService.getPatient(pid, 'patients').subscribe((res) => {
           let patient = new Patient();
           let obj = { id: res.payload.id, ...(res.payload.data() as object) };
           Object.assign(patient, obj);
           patient.toJSObject();
-          this.setFormValues(patient);
+          this.patient = patient;
+          this.setFormValues();
+          patientSubscription.unsubscribe();
         });
-        // patientSubscription.unsubscribe();
       }
     }
   }
 
-  setFormValues(patient: Patient) {
-    this.firstNameFormControl.setValue(patient.firstName);
-    this.middleNameFormControl.setValue(patient.middleName);
-    this.lastNameFormControl.setValue(patient.lastName);
+  setFormValues() {
+    // Split height into feet and inches
+    const totalInches = this.patient.getHeightInches();
+    const feet = Math.floor(totalInches / 12);
+    const inches = totalInches % 12;
 
+    this.patientForm.patchValue({
+      firstName: this.patient.firstName,
+      middleName: this.patient.middleName,
+      lastName: this.patient.lastName,
+      id: this.patient.id,
+
+      // General info
+      generalInfo: {
+        codeStatus: this.patient.getCodeStatus(),
+        dob: this.patient.getDOB().toDate(),
+        age: this.patient.getAge(),
+        sex: this.patient.getSex(),
+        weight: this.patient.getWeight(),
+        heightFeet: feet,
+        heightInches: inches,
+        isolation: this.patient.getIsolation(),
+      },
+
+      // profile pic name
+      profilePicName: this.patient.getProfilePicURL(),
+    });
+
+    // Disable ID field
     this.idFormControl.disable();
-    this.idFormControl.setValue(patient.id);
 
-    this.codeStatusFormControl.setValue(patient.getCodeStatus());
-    // this.dobFormControl.setValue(patient.getDOBString()); TODO
-    this.ageFormControl.setValue(patient.getAge());
-    this.sexFormControl.setValue(patient.getSex());
-    this.weightFormControl.setValue(patient.getWeight());
-    // this.heightFeetFormControl.setValue(patient);
-    // this.heightInchesFormControl.setValue(patient.firstName);
-    this.isolationFormControl.setValue(patient.getIsolation());
-    this.ageFormControl.setValue(patient.firstName);
+    // Set medical info
+    this.patient.interdisciplinaryTeam.forEach((member: SimPerson) => {
+      this.addInterdisciplinaryTeamFormGroup(member);
+    });
+    this.patient.activeMedicalProblems.forEach((problem: MedicalCondition) => {
+      this.addMedicalProblemFormGroup(problem);
+    });
+    this.patient.allergies.forEach((allergy: MedicalCondition) => {
+      this.addAllergyFormGroup(allergy);
+    });
   }
 
   /**
@@ -186,52 +213,88 @@ export class PatientFormComponent implements OnInit {
   /**
    * Adds a FormGroup to a FormArray, depending on the desired FormArray.
    * Default values of the controls in the FormGroup are empty strings.
+   *
+   * @param type Specifies which FormGroup to add.
    */
-  addFormGroup(type: string) {
-    let formGroup!: UntypedFormGroup;
-    let formArray!: UntypedFormArray;
-
-    // Create form group to push to form array
+  addEmptyFormGroup(type: string) {
     switch (type.toLocaleLowerCase()) {
       case 'team': {
-        formGroup = this.fb.group({
-          specialization: ['', Validators.required],
-          name: ['', Validators.required],
-          title: [''],
-        });
-        formArray = this.teamFormArray;
+        this.addInterdisciplinaryTeamFormGroup();
         break;
       }
       case 'problem': {
-        formGroup = this.fb.group({
-          name: ['', Validators.required],
-          altName: [''],
-        });
-        formArray = this.activeMedProblemsFormArray;
+        this.addMedicalProblemFormGroup();
         break;
       }
       case 'allergy': {
-        formGroup = this.fb.group({
-          name: ['', Validators.required],
-          altName: [''],
-        });
-        formArray = this.allergiesFormArray;
+        this.addAllergyFormGroup();
         break;
       }
     }
-
-    formArray.push(formGroup);
   }
 
   /**
-   * @param index The index of the FormGroup to delete in the FormArray.
+   * Adds a FormGroup for an interdisciplinary team member to the form.
    *
+   * @param member Optional parameter that is used to prefill the FormGroup's control values.
+   */
+  addInterdisciplinaryTeamFormGroup(member?: SimPerson) {
+    let specialization = member?.specialization ? member.specialization : '';
+    let name = member?.name ? member.name : '';
+    let title = member?.title ? member.title : '';
+
+    const formGroup = this.fb.group({
+      specialization: [specialization, Validators.required],
+      name: [name, Validators.required],
+      title: [title],
+    });
+
+    this.interdisciplinaryTeamFormArray.push(formGroup);
+  }
+
+  /**
+   * Adds a FormGroup for an active medical problem to the form.
+   *
+   * @param problem Optional parameter that is used to prefill the FormGroup's control values.
+   */
+  addMedicalProblemFormGroup(problem?: MedicalCondition) {
+    let name = problem?.name ? problem.name : '';
+    let altName = problem?.altName ? problem.altName : '';
+
+    const formGroup = this.fb.group({
+      name: [name, Validators.required],
+      altName: [altName],
+    });
+
+    this.activeMedProblemsFormArray.push(formGroup);
+  }
+
+  /**
+   * Adds a FormGroup for an allergy to the form.
+   *
+   * @param allergy Optional parameter that is used to prefill the FormGroup's control values.
+   */
+  addAllergyFormGroup(allergy?: MedicalCondition) {
+    let name = allergy?.name ? allergy.name : '';
+    let altName = allergy?.altName ? allergy.altName : '';
+
+    const formGroup = this.fb.group({
+      name: [name, Validators.required],
+      altName: [altName],
+    });
+
+    this.allergiesFormArray.push(formGroup);
+  }
+
+  /**
    * Deletes the FormGroup at the specified index in the specified FormArray.
+   *
+   * @param index The index of the FormGroup to delete in the FormArray.
    */
   deleteFormGroup(index: number, type: string) {
     switch (type.toLocaleLowerCase()) {
       case 'team': {
-        this.teamFormArray.removeAt(index);
+        this.interdisciplinaryTeamFormArray.removeAt(index);
         break;
       }
       case 'problem': {
@@ -249,8 +312,7 @@ export class PatientFormComponent implements OnInit {
   }
 
   /**
-   * Get the image selected as a File object, and store the object
-   * and its name.
+   * Get the image selected as a File object, and store the object and its name.
    *
    * @param event
    */
@@ -266,38 +328,55 @@ export class PatientFormComponent implements OnInit {
   }
 
   /**
-   * Create patient using the patient form and stores height information as inch unit.
+   *
+   * @returns A Patient object using the data from the form.
    */
-  createPatient(): void {
+  getPatientFromForm() {
     // Format form as Patient object
-    let newPatient = new Patient();
+    let patient = new Patient();
 
     // Change height in feet to height in inches, store only inches in patient
-    let heightInches = this.heightFeetFormControl.value * 12 + this.heightInchesFormControl.value;
+    const heightInches = this.heightFeetFormControl.value * 12 + this.heightInchesFormControl.value;
 
     // Remove heightFeet from the object, since we converted it to inches
-    let formValue = this.patientForm.value;
+    let formValue = this.patientForm.getRawValue();
     delete formValue.heightFeet;
 
     // Assign form value to Patient object
-    Object.assign(newPatient, formValue);
+    Object.assign(patient, formValue);
 
     // Set specific fields
-    newPatient.setHeight(heightInches);
-    newPatient.setDOB(this.getDOBTimestamp());
-    newPatient.setMRN(newPatient.id);
+    patient.setHeight(heightInches);
+    patient.setDOB(this.getDOBTimestamp());
+    patient.setMRN(patient.id);
 
-    // Add patient to user's patient list
-    this.userService.addPatientId(newPatient.getId());
+    return patient;
+  }
+
+  /**
+   * Create patient using the patient form and stores height information as inch unit.
+   */
+  upsertPatient(): void {
+    this.patient = this.getPatientFromForm();
+
+    if (!this.patientId) {
+      // Add patient to user's patient list
+      this.userService.addPatientId(this.patient.getId());
+    }
 
     // Send formatted patient to PatientService
-    this.patientService.createPatient(newPatient, this.profilePic, () => {
-      // Navigate to newly-created patient dashboard
-      this.router.navigate(['/patient/patients', newPatient.id]);
+    this.patientService
+      .upsertPatient(this.patient, this.profilePic)
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        // Navigate to newly-created patient dashboard
+        this.router.navigate(['/patient/patients', this.patient.id]);
 
-      // Reset form
-      this.patientForm.reset();
-    });
+        // Reset form
+        this.patientForm.reset();
+      });
   }
 
   /**
@@ -307,6 +386,30 @@ export class PatientFormComponent implements OnInit {
   getDOBTimestamp() {
     let date = new Date(this.dobFormControl.value);
     return Timestamp.fromDate(date);
+  }
+
+  get isCreateType() {
+    return this.type === 'create-patient';
+  }
+
+  get isEditType() {
+    return this.type === 'edit-patient';
+  }
+
+  get pageTitle() {
+    if (this.isCreateType) {
+      return 'Create Patient';
+    } else {
+      return 'Edit Patient';
+    }
+  }
+
+  get submitButtonLabel() {
+    if (this.isCreateType) {
+      return 'Create Patient';
+    } else {
+      return 'Update Patient';
+    }
   }
 
   get firstNameFormControl(): UntypedFormControl {
@@ -362,7 +465,7 @@ export class PatientFormComponent implements OnInit {
   }
 
   // Form Arrays
-  get teamFormArray(): UntypedFormArray {
+  get interdisciplinaryTeamFormArray(): UntypedFormArray {
     return this.patientForm.controls.interdisciplinaryTeam as UntypedFormArray;
   }
 
@@ -376,10 +479,5 @@ export class PatientFormComponent implements OnInit {
 
   get profilePicNameFormControl(): UntypedFormControl {
     return this.patientForm.controls.profilePicName as UntypedFormControl;
-  }
-
-  viewFormValue() {
-    console.log(this.patientForm.value);
-    console.log(this.profilePic);
   }
 }
