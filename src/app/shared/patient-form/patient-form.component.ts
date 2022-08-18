@@ -11,6 +11,7 @@ import { UserService } from 'src/app/services/user.service';
 import { Patient } from 'src/app/types/patient.type';
 import { SimPerson } from 'src/app/types/sim-person.type';
 import { MedicalCondition } from 'src/app/types/medical-condition.type';
+import { FormOption } from 'src/app/types/form-option.type';
 
 @Component({
   selector: 'app-patient-form',
@@ -100,12 +101,17 @@ export class PatientFormComponent implements OnInit {
   /**
    * The options for the "Code Status" input.
    */
-  codeStatusOptions: string[] = ['Full', 'Limited', 'DNR', 'Comfort Care'];
+  codeStatusOptions: FormOption[] = [
+    new FormOption('Full'),
+    new FormOption('Limited'),
+    new FormOption('DNR'),
+    new FormOption('Comfort Care'),
+  ];
 
   /**
    * The options for the "Sex" input.
    */
-  sexOptions: string[] = [FEMALE, MALE];
+  sexOptions: FormOption[] = [new FormOption(FEMALE), new FormOption(MALE)];
 
   constructor(
     private router: Router,

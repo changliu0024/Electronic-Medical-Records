@@ -15,10 +15,15 @@ form {
   flex: 1;
 }
 
+.order-section {
+  margin-bottom: 1rem;
+}
+
 .med-container {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  margin-bottom: 1rem;
 }
 
 :host ::ng-deep .dropdown-field > div {

@@ -46,7 +46,7 @@ export class OrderFormComponent implements OnInit {
     signature: ['', Validators.required],
   });
 
-  orderTypeOptions: string[] = [scheduledOption, prnOption];
+  orderTypeOptions: FormOption[] = [new FormOption(scheduledOption), new FormOption(prnOption)];
 
   medicationSubscription: Subscription;
 
@@ -209,10 +209,11 @@ export class OrderFormComponent implements OnInit {
    * Gets the possible routes associated with the selected medication to display
    * as options in the form.
    */
-  get medRoutes() {
+  get medRoutes(): string[] {
     if (this.medicationFormControl.value === null || this.medicationFormControl.value === '') {
       return [];
     }
+
     return (this.medicationFormControl.value as Medication).routes;
   }
 

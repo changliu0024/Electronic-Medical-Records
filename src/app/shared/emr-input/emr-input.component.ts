@@ -96,9 +96,11 @@ export class EmrInputComponent implements OnInit {
    * The options to display in the list the user can select from.
    * Only used with the "select" type.
    */
-  @Input() options: any[] = [];
+  @Input() options: FormOption[] = [];
 
   @Input() emptyMessage: string = 'No data';
+
+  @Input() required: boolean = false;
 
   /**
    * Emits when the "WNL" checkbox is changed.

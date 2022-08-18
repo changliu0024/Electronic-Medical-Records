@@ -1,5 +1,5 @@
 <div class="input-div">
-  <label [for]="label">{{ label }}</label>
+  <label [for]="label">{{ required ? label + ' *' : label }}</label>
   <input
     *ngIf="isTextType"
     pInputText
