@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Validators, UntypedFormBuilder, UntypedFormGroup, UntypedFormArray, UntypedFormControl } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
@@ -106,6 +106,7 @@ export class PatientFormComponent implements OnInit {
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private fb: UntypedFormBuilder,
     private patientService: PatientService,
     private userService: UserService
@@ -129,6 +130,8 @@ export class PatientFormComponent implements OnInit {
         // Add validator to MRN FormControl to ensure it is unique
         this.patientForm.controls['id'].addValidators([uniqueEntryValidator(this.mrns)]);
       });
+
+    this.prefillForm();
   }
 
   ngOnDestroy(): void {
@@ -137,8 +140,38 @@ export class PatientFormComponent implements OnInit {
 
   prefillForm() {
     if (this.prefill) {
-      console.log('Prefill this!');
+      const pid = this.route.snapshot.paramMap.get('id');
+      if (pid) {
+        console.log(pid);
+        let patientSubscription = this.patientService.getPatient(pid, 'patients').subscribe((res) => {
+          let patient = new Patient();
+          let obj = { id: res.payload.id, ...(res.payload.data() as object) };
+          Object.assign(patient, obj);
+          patient.toJSObject();
+          this.setFormValues(patient);
+        });
+        // patientSubscription.unsubscribe();
+      }
     }
+  }
+
+  setFormValues(patient: Patient) {
+    this.firstNameFormControl.setValue(patient.firstName);
+    this.middleNameFormControl.setValue(patient.middleName);
+    this.lastNameFormControl.setValue(patient.lastName);
+
+    this.idFormControl.disable();
+    this.idFormControl.setValue(patient.id);
+
+    this.codeStatusFormControl.setValue(patient.getCodeStatus());
+    // this.dobFormControl.setValue(patient.getDOBString()); TODO
+    this.ageFormControl.setValue(patient.getAge());
+    this.sexFormControl.setValue(patient.getSex());
+    this.weightFormControl.setValue(patient.getWeight());
+    // this.heightFeetFormControl.setValue(patient);
+    // this.heightInchesFormControl.setValue(patient.firstName);
+    this.isolationFormControl.setValue(patient.getIsolation());
+    this.ageFormControl.setValue(patient.firstName);
   }
 
   /**
