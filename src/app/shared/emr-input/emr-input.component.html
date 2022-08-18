@@ -39,6 +39,7 @@
     aria-describedby="input-hint"
     [placeholder]="placeholder"
     [emptyMessage]="emptyMessage"
+    [autoDisplayFirst]="false"
     [options]="options"
     [formControl]="control"
   >
@@ -56,5 +57,6 @@
     [showIcon]="true"
   ></p-calendar>
 
-  <small class="input-hint">{{ hint }}</small>
+  <span *ngIf="hasHint" style="font-size: 0.8em" class="input-hint">{{ hint }}</span>
+  <span *ngIf="!hasHint" style="font-size: 0.8em" class="input-hint">&nbsp;</span>
 </div>

@@ -22,13 +22,9 @@
         ></button>
       </div>
       <!-- Errors for MRN -->
-      <span
-        *ngIf="
-          patientForm.controls['id'].invalid && (patientForm.controls['id'].dirty || patientForm.controls['id'].touched)
-        "
-      >
-        <span *ngIf="patientForm.controls['id'].errors?.['required']" class="error-msg"> MRN is required. </span>
-        <span *ngIf="patientForm.controls['id'].errors?.['uniqueEntry']" class="error-msg">
+      <span *ngIf="idFormControl.invalid && (idFormControl.dirty || idFormControl.touched)">
+        <span *ngIf="idFormControl.errors?.['required']" class="error-msg"> MRN is required. </span>
+        <span *ngIf="idFormControl.errors?.['uniqueEntry']" class="error-msg">
           This MRN is already in use by another patient.
         </span>
       </span>
@@ -99,21 +95,26 @@
         <ng-container formArrayName="interdisciplinaryTeam">
           <ng-container *ngFor="let providerFormGroup of teamFormArray.controls; let i = index" [formGroupName]="i">
             <div class="med-info-form-row">
-              <mat-form-field class="condition-name" appearance="fill">
-                <mat-label for="provider">Provider {{ i + 1 }} Specialization</mat-label>
-                <input matInput id="specialization" name="specialization" formControlName="specialization" />
-              </mat-form-field>
-              <mat-form-field class="condition-name" appearance="fill">
-                <mat-label for="provider">Provider {{ i + 1 }} Name</mat-label>
-                <input matInput id="name" name="name" formControlName="name" />
-              </mat-form-field>
-              <mat-form-field class="condition-name" appearance="fill">
-                <mat-label for="provider">Provider {{ i + 1 }} Title</mat-label>
-                <input matInput id="title" name="title" formControlName="title" />
-              </mat-form-field>
-              <button mat-icon-button type="button" (click)="deleteFormGroup(i, 'team')">
-                <mat-icon>delete_forever</mat-icon>
-              </button>
+              <div class="med-info-input-div">
+                <label for="providerSpecialization">Provider {{ i + 1 }} Specialization</label>
+                <input id="providerSpecialization" type="text" pInputText formControlName="specialization" />
+              </div>
+              <div class="med-info-input-div">
+                <label for="providerName">Provider {{ i + 1 }} Name</label>
+                <input id="providerName" type="text" pInputText formControlName="name" />
+              </div>
+              <div class="med-info-input-div">
+                <label for="providerTitle">Provider {{ i + 1 }} Title</label>
+                <input id="providerTitle" type="text" pInputText formControlName="title" />
+              </div>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-danger p-button-text"
+                (click)="deleteFormGroup(i, 'team')"
+              ></button>
             </div>
           </ng-container>
           <button
@@ -137,17 +138,22 @@
             [formGroupName]="i"
           >
             <div class="med-info-form-row">
-              <mat-form-field class="condition-name" appearance="fill">
-                <mat-label for="medicalProblem">Medical Problem {{ i + 1 }}</mat-label>
-                <input matInput id="name" name="name" formControlName="name" />
-              </mat-form-field>
-              <mat-form-field class="condition-alt-name" appearance="fill">
-                <mat-label for="altName">Enter alternate name (if any)</mat-label>
-                <input matInput id="altName" name="altName" formControlName="altName" />
-              </mat-form-field>
-              <button mat-icon-button type="button" (click)="deleteFormGroup(i, 'problem')">
-                <mat-icon>delete_forever</mat-icon>
-              </button>
+              <div class="med-info-input-div">
+                <label for="medicalProblem">Medical Problem {{ i + 1 }} Name</label>
+                <input id="medicalProblem" type="text" pInputText formControlName="name" />
+              </div>
+              <div class="med-info-input-div">
+                <label for="altName">Enter alternate name (if any)</label>
+                <input id="altName" type="text" pInputText formControlName="altName" />
+              </div>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-danger p-button-text"
+                (click)="deleteFormGroup(i, 'problem')"
+              ></button>
             </div>
           </ng-container>
           <button
@@ -168,17 +174,22 @@
         <ng-container formArrayName="allergies">
           <ng-container *ngFor="let allergyFormGroup of allergiesFormArray.controls; let i = index" [formGroupName]="i">
             <div class="med-info-form-row">
-              <mat-form-field class="condition-name" appearance="fill">
-                <mat-label for="allergy">Allergy {{ i + 1 }}</mat-label>
-                <input matInput id="name" name="name" formControlName="name" />
-              </mat-form-field>
-              <mat-form-field class="condition-alt-name" appearance="fill">
-                <mat-label for="otherName">Enter other name</mat-label>
-                <input matInput id="altName" name="altName" formControlName="altName" />
-              </mat-form-field>
-              <button mat-icon-button type="button" (click)="deleteFormGroup(i, 'allergy')">
-                <mat-icon>delete_forever</mat-icon>
-              </button>
+              <div class="med-info-input-div">
+                <label for="medicalProblem">Allergy {{ i + 1 }}</label>
+                <input id="medicalProblem" type="text" pInputText formControlName="name" />
+              </div>
+              <div class="med-info-input-div">
+                <label for="altName">Enter alternate name (if any)</label>
+                <input id="altName" type="text" pInputText formControlName="altName" />
+              </div>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-danger p-button-text"
+                (click)="deleteFormGroup(i, 'allergy')"
+              ></button>
             </div>
           </ng-container>
           <button
@@ -196,8 +207,6 @@
   <div class="fieldset-container">
     <p-fieldset legend="Upload Profile Picture" [toggleable]="true">
       <p-fileUpload
-        name="myfile[]"
-        [formControl]="profilePicNameFormControl"
         accept="image/*"
         [maxFileSize]="500000"
         chooseLabel="Browse Files"

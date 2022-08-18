@@ -97,17 +97,12 @@ export class PatientFormComponent implements OnInit {
   /**
    * The options for the "Code Status" input.
    */
-  codeStatusOptions = [
-    new FormOption('Full'),
-    new FormOption('Limited'),
-    new FormOption('DNR'),
-    new FormOption('Comfort Care'),
-  ];
+  codeStatusOptions: string[] = ['Full', 'Limited', 'DNR', 'Comfort Care'];
 
   /**
    * The options for the "Sex" input.
    */
-  sexOptions = [new FormOption(FEMALE), new FormOption(MALE)];
+  sexOptions: string[] = [FEMALE, MALE];
 
   constructor(
     private router: Router,

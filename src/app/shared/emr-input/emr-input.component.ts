@@ -189,4 +189,8 @@ export class EmrInputComponent implements OnInit {
   get isDateType() {
     return this.type.toLocaleLowerCase() === 'date';
   }
+
+  get hasHint() {
+    return this.hint !== undefined && this.hint !== null && this.hint !== '';
+  }
 }

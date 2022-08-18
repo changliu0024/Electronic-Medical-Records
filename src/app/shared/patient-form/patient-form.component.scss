@@ -6,15 +6,6 @@
   margin-bottom: 1.5%;
 }
 
-mat-card {
-  padding-top: 1.5%;
-  padding-bottom: 1.5%;
-  padding-left: 2vw;
-  padding-right: 2vw;
-  margin: 2em;
-  flex-wrap: wrap;
-}
-
 emr-input {
   margin-right: 1vw;
 }
@@ -26,10 +17,23 @@ emr-input {
   margin-bottom: 1rem;
 }
 
+.mrn-btn-container {
+  display: flex;
+  flex-direction: column;
+}
+
 .med-info-form-row {
   display: flex;
   flex-direction: row;
   justify-content: left;
+  align-items: center;
+  column-gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.med-info-input-div {
+  display: flex;
+  flex-direction: column;
 }
 
 .med-info-note {
