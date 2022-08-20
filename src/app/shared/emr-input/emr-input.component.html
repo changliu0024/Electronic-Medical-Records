@@ -1,64 +1,69 @@
-<div class="input-div">
-  <label [for]="label">{{ required ? label + ' *' : label }}</label>
-  <input
-    *ngIf="isTextType"
-    pInputText
-    [id]="label"
-    class="input-field"
-    [style.width]="width"
-    aria-describedby="input-hint"
-    [placeholder]="placeholder"
-    [formControl]="control"
-  />
+<div class="container">
+  <div class="input-container">
+    <label [for]="label">{{ required ? label + ' *' : label }}</label>
+    <input
+      *ngIf="isTextType"
+      pInputText
+      [id]="label"
+      class="input-field"
+      [style.width]="width"
+      aria-describedby="input-hint"
+      [placeholder]="placeholder"
+      [formControl]="control"
+    />
 
-  <textarea
-    *ngIf="isTextAreaType"
-    pInputTextarea
-    class="input-field"
-    rows="8"
-    cols="30"
-    [placeholder]="placeholder"
-    [formControl]="control"
-  ></textarea>
+    <textarea
+      *ngIf="isTextAreaType"
+      pInputTextarea
+      class="input-field"
+      rows="8"
+      cols="30"
+      [placeholder]="placeholder"
+      [formControl]="control"
+    ></textarea>
 
-  <p-inputNumber
-    *ngIf="isNumberType"
-    [id]="label"
-    class="input-field"
-    [style.width]="width"
-    aria-describedby="input-hint"
-    [placeholder]="placeholder"
-    [min]="min"
-    [max]="max"
-    [formControl]="control"
-  ></p-inputNumber>
+    <p-inputNumber
+      *ngIf="isNumberType"
+      [id]="label"
+      class="input-field"
+      [style.width]="width"
+      aria-describedby="input-hint"
+      [placeholder]="placeholder"
+      [min]="min"
+      [max]="max"
+      [formControl]="control"
+    ></p-inputNumber>
 
-  <p-dropdown
-    *ngIf="isSelectType"
-    [id]="label"
-    class="input-field dropdown-field"
-    [style.width]="width"
-    aria-describedby="input-hint"
-    [placeholder]="placeholder"
-    [emptyMessage]="emptyMessage"
-    [autoDisplayFirst]="false"
-    [options]="options"
-    [formControl]="control"
-  >
-  </p-dropdown>
+    <p-dropdown
+      *ngIf="isSelectType"
+      [id]="label"
+      class="input-field dropdown-field"
+      [style.width]="width"
+      aria-describedby="input-hint"
+      [placeholder]="placeholder"
+      [emptyMessage]="emptyMessage"
+      [autoDisplayFirst]="false"
+      [options]="options"
+      [formControl]="control"
+    >
+    </p-dropdown>
 
-  <p-calendar
-    *ngIf="isDateType"
-    [id]="label"
-    class="input-field calendar-field"
-    [style.width]="width"
-    [formControl]="control"
-    [showTime]="true"
-    hourFormat="24"
-    [placeholder]="placeholder"
-    [showIcon]="true"
-  ></p-calendar>
+    <p-calendar
+      *ngIf="isDateType"
+      [id]="label"
+      class="input-field calendar-field"
+      [style.width]="width"
+      [formControl]="control"
+      [showTime]="true"
+      hourFormat="24"
+      [placeholder]="placeholder"
+      [showIcon]="true"
+    ></p-calendar>
 
-  <span *ngIf="hasHint" style="font-size: 0.8em" class="input-hint">{{ hint }}</span>
-  <span *ngIf="!hasHint" style="font-size: 0.8em" class="input-hint">&nbsp;</span>
+    <span *ngIf="hasHint" style="font-size: 0.8em" class="input-hint">{{ hint }}</span>
+    <span *ngIf="hasBottomSpace" style="font-size: 0.8em" class="input-hint">&nbsp;</span>
+  </div>
+  <div *ngIf="hasWNL" class="wnl-checkbox">
+    <p-checkbox inputId="wnl" [(ngModel)]="wnl" [binary]="true" label="WNL" (ngModelChange)="toggleWNL()"> </p-checkbox>
+  </div>
 </div>

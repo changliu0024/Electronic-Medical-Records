@@ -19,7 +19,6 @@
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="Quality"
       [control]="qualityFormControl"
       [options]="qualityOptions"
       [default]="qualityDefault"
@@ -41,6 +40,7 @@
         [default]="lungSoundDefault"
         [(wnl)]="controlList[rulIndex].wnl"
         (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
       >
       </emr-input>
       <emr-input *ngIf="isOtherRUL" type="text" label="Other" [control]="otherRULFormControl"></emr-input>
@@ -56,6 +56,7 @@
         [default]="lungSoundDefault"
         [(wnl)]="controlList[rmlIndex].wnl"
         (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
       >
       </emr-input>
       <emr-input *ngIf="isOtherRML" type="text" label="Other" [control]="otherRMLFormControl"></emr-input>
@@ -71,6 +72,7 @@
         [default]="lungSoundDefault"
         [(wnl)]="controlList[rllIndex].wnl"
         (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
       >
       </emr-input>
       <emr-input *ngIf="isOtherRLL" type="text" label="Other" [control]="otherRLLFormControl"></emr-input>
@@ -86,6 +88,7 @@
         [default]="lungSoundDefault"
         [(wnl)]="controlList[lulIndex].wnl"
         (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
       >
       </emr-input>
       <emr-input *ngIf="isOtherLUL" type="text" label="Other" [control]="otherLULFormControl"></emr-input>
@@ -101,6 +104,7 @@
         [default]="lungSoundDefault"
         [(wnl)]="controlList[lllIndex].wnl"
         (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
       >
       </emr-input>
       <emr-input *ngIf="isOtherLLL" type="text" label="Other" [control]="otherLLLFormControl"></emr-input>

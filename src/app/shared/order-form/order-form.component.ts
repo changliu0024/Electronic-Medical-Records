@@ -190,10 +190,6 @@ export class OrderFormComponent implements OnInit {
     }
   }
 
-  onPress() {
-    console.log(this.providerOrderForm.value);
-  }
-
   /**
    * Creates a new ProviderOrder from the form and emits the instance to the parent.
    */

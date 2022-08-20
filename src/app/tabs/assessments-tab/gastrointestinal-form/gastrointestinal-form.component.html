@@ -21,6 +21,7 @@
       [default]="bowelSoundsDefault"
       [(wnl)]="controlList[luqIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
 
@@ -33,6 +34,7 @@
       [default]="bowelSoundsDefault"
       [(wnl)]="controlList[ruqIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
 
@@ -45,6 +47,7 @@
       [default]="bowelSoundsDefault"
       [(wnl)]="controlList[llqIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
 
@@ -57,6 +60,7 @@
       [default]="bowelSoundsDefault"
       [(wnl)]="controlList[rlqIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
   </div>
@@ -86,7 +90,6 @@
       <emr-input
         type="select"
         [hasWNL]="true"
-        label="Emesis"
         [control]="emesisFormControl"
         [options]="emesisOptions"
         [default]="emesisDefault"
@@ -106,7 +109,6 @@
         <emr-input
           type="select"
           [hasWNL]="true"
-          label="Stoma Site"
           [control]="stomaSiteFormControl"
           [options]="stomaSiteOptions"
           [default]="stomaSiteDefault"
@@ -120,7 +122,6 @@
         <emr-input
           type="select"
           [hasWNL]="true"
-          label="Output"
           [control]="outputFormControl"
           [options]="outputOptions"
           [default]="outputDefault"

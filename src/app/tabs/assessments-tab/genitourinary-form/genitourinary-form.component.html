@@ -25,7 +25,6 @@
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="Urine Color"
       [control]="urineColorFormControl"
       [options]="urineColorOptions"
       [default]="urineColorDefault"
@@ -50,12 +49,10 @@
 
   <h2>Foley</h2>
   <assessment-row title="Justification">
-    <emr-input type="text" [hasWNL]="false" width="50%" label="Justification" [control]="foleyJustificationFormControl">
-    </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleyJustificationFormControl"> </emr-input>
   </assessment-row>
 
   <assessment-row title="Securement">
-    <emr-input type="text" [hasWNL]="false" width="50%" label="Securement" [control]="foleySecurementFormControl">
-    </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleySecurementFormControl"> </emr-input>
   </assessment-row>
 </div>

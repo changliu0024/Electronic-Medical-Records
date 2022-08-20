@@ -13,7 +13,6 @@
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="LOC"
       [control]="locFormControl"
       [options]="locOptions"
       [default]="locDefault"
@@ -28,14 +27,13 @@
   </assessment-row>
 
   <assessment-row title="Extremity Movement">
-    <emr-input type="text" label="Extremity Movement" [control]="extremityMovementFormControl"> </emr-input>
+    <emr-input type="text" [control]="extremityMovementFormControl"> </emr-input>
   </assessment-row>
 
   <assessment-row title="Hand Grips">
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="Hand Grips"
       [control]="handGripsFormControl"
       [options]="extremityStrengthOptions"
       [default]="handGripsDefault"
@@ -49,7 +47,6 @@
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="LE Push/Pull"
       [control]="lePushPullFormControl"
       [options]="extremityStrengthOptions"
       [default]="lePushPullDefault"
@@ -63,7 +60,6 @@
     <emr-input
       type="select"
       [hasWNL]="true"
-      label="Pupillary Response"
       [control]="pupillaryResponseFormControl"
       [options]="pupillaryResponseOptions"
       [default]="pupillaryResponseDefault"
@@ -84,6 +80,7 @@
       [default]="sensationDefault"
       [(wnl)]="this.controlList[leftPupillaryDilationIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
     <emr-input
@@ -95,12 +92,13 @@
       [default]="pupillaryDilationDefault"
       [(wnl)]="this.controlList[rightPupillaryDilationIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
   </div>
 
   <assessment-row title="Glascow Coma Scale Score">
-    <emr-input type="text" label="Glascow Coma Scale Score" [control]="gcssFormControl"> </emr-input>
+    <emr-input type="text" [control]="gcssFormControl"> </emr-input>
   </assessment-row>
 
   <h2>Sensation</h2>
@@ -114,6 +112,7 @@
       [default]="sensationDefault"
       [(wnl)]="this.controlList[rueIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
     <emr-input
@@ -125,6 +124,7 @@
       [default]="sensationDefault"
       [(wnl)]="this.controlList[lueIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
     <emr-input
@@ -136,6 +136,7 @@
       [default]="sensationDefault"
       [(wnl)]="this.controlList[rleIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
     <emr-input
@@ -147,6 +148,7 @@
       [default]="sensationDefault"
       [(wnl)]="this.controlList[lleIndex].wnl"
       (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
     >
     </emr-input>
   </div>

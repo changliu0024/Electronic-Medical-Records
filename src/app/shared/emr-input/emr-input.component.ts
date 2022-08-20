@@ -102,6 +102,8 @@ export class EmrInputComponent implements OnInit {
 
   @Input() required: boolean = false;
 
+  @Input() bottomSpace: boolean = false;
+
   /**
    * Emits when the "WNL" checkbox is changed.
    */
@@ -194,5 +196,9 @@ export class EmrInputComponent implements OnInit {
 
   get hasHint() {
     return this.hint !== undefined && this.hint !== null && this.hint !== '';
+  }
+
+  get hasBottomSpace() {
+    return this.bottomSpace;
   }
 }

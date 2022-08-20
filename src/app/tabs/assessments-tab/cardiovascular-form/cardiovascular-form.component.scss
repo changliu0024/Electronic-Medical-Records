@@ -1,4 +1,12 @@
-.pitting-edema, .pulses {
+.edema-checkboxes {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pitting-edema,
+.pulses {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;

@@ -41,6 +41,7 @@ import { InputTextareaModule } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { PasswordModule } from 'primeng/password';
 import { DropdownModule } from 'primeng/dropdown';
+import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { SplitButtonModule } from 'primeng/splitbutton';
 import { SpeedDialModule } from 'primeng/speeddial';
@@ -214,6 +215,7 @@ initializeApp(firebaseConfig);
     InputNumberModule,
     PasswordModule,
     DropdownModule,
+    CheckboxModule,
     ButtonModule,
     SplitButtonModule,
     SpeedDialModule,
