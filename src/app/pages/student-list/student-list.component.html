@@ -1,29 +1,30 @@
 <div class="wrapper">
-    <!-- Loading indicator -->
-    <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
-    </mat-progress-spinner>
+  <!-- Loading indicator -->
+  <p-progressSpinner *ngIf="isLoading" class="loading-indicator"> </p-progressSpinner>
 
-    <div class="student-list-container" *ngIf="! isLoading">
-      <h1>{{currentUser.firstName}}'s Student List</h1>
-      <div class="student-list-header">
-        <div *ngIf="isAdmin">
-          <button mat-raised-button (click)="openUploadStudentDialog()"
-          aria-label="Upload students">
+  <div class="student-list-container" *ngIf="!isLoading">
+    <h1>{{ currentUser.firstName }}'s Student List</h1>
+    <div class="student-list-header">
+      <div *ngIf="isAdmin">
+        <button mat-raised-button (click)="openUploadStudentDialog()" aria-label="Upload students">
           Upload students
-          </button>
-        </div>
-      </div>
-
-      <div class="table-container">
-        <app-emr-table *ngIf="numStudents > 0; else noStudents" [tableData]="students"
-          [tableColumns]="columns" [tableActions]="actions"
-          (rowAction)="handleAction($event)"
-          [numbered]="true"
-        >  
-        </app-emr-table>
-        <ng-template #noStudents>
-          <h3>You currently have no students.</h3>
-        </ng-template>
+        </button>
       </div>
     </div>
+
+    <div class="table-container">
+      <app-emr-table
+        *ngIf="numStudents > 0; else noStudents"
+        [tableData]="students"
+        [tableColumns]="columns"
+        [tableActions]="actions"
+        (rowAction)="handleAction($event)"
+        [numbered]="true"
+      >
+      </app-emr-table>
+      <ng-template #noStudents>
+        <h3>You currently have no students.</h3>
+      </ng-template>
+    </div>
+  </div>
 </div>

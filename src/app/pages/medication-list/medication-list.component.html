@@ -1,44 +1,126 @@
 <!-- Loading indicator -->
 <div class="loading-wrapper" *ngIf="isLoading">
-  <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
-  </mat-progress-spinner>
+  <p-progressSpinner class="loading-indicator"> </p-progressSpinner>
 </div>
 
-<div class="wrapper" *ngIf="! isLoading">
-  <div class="med-list-container">
+<div class="wrapper" *ngIf="!isLoading">
+  <div class="emr-page-container">
+    <div class="emr-page-title">Medication List</div>
     <div>
       <canvas id="barcode"></canvas>
     </div>
-    <h1>Medication List</h1>
     <div class="btn-container">
-      <button mat-raised-button (click)="openMedDialog()">
-        <mat-icon>add</mat-icon>
-        <span>New Medication</span>
-      </button>
-      <button mat-raised-button (click)="openImportMedDialog()">
-        <mat-icon>upload</mat-icon>
-        <span>Import Medications</span>
-      </button>
-      <button mat-raised-button (click)="downloadAllBarcodes()">
-        <mat-icon>get_app</mat-icon>
-        <span>Download All Barcodes</span>
-      </button>
-      <button mat-raised-button (click)="deleteAllMeds()">
-        <mat-icon>delete_forever</mat-icon>
-        <span>Delete All Medications</span>
-      </button>
+      <button pButton pRipple type="button" label="New Medication" icon="pi pi-plus" (click)="openMedDialog()"></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Import Medications"
+        icon="pi pi-upload"
+        (click)="openImportMedDialog()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Download All Barcodes"
+        icon="pi pi-download"
+        (click)="downloadAllBarcodes()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        class="p-button-danger"
+        label="Delete All Medications"
+        icon="pi pi-trash"
+        (click)="deleteAllMeds()"
+      ></button>
     </div>
-    <app-emr-table
-      *ngIf="medications.length > 0; else noMeds"
-      [tableData]="medications"
-      [tableColumns]="columns"
-      [tableActions]="actions"
-      (rowAction)="handleAction($event)"
-      [numbered]="true"
+    <p-table
+      #medTable
+      [value]="medications"
+      class="emr-table"
+      styleClass="data-table"
+      [loading]="isLoading"
+      [rowHover]="true"
+      [rows]="25"
+      [showCurrentPageReport]="true"
+      [rowsPerPageOptions]="[25, 50, 100]"
+      responsiveLayout="scroll"
+      [paginator]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} medications"
+      [filterDelay]="0"
+      [globalFilterFields]="globalFilterFields"
     >
-    </app-emr-table>
-    <ng-template #noMeds>
-      <h3>You currently have no medications.</h3>
-    </ng-template>
+      <ng-template pTemplate="caption">
+        <div class="table-header">
+          <span class="p-input-icon-left">
+            <i class="pi pi-search"></i>
+            <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search medications" />
+          </span>
+        </div>
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 3rem">
+            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+          </th>
+          <th pSortableColumn="name">
+            <div class="flex justify-content-between align-items-center">
+              Name
+              <p-sortIcon field="name"></p-sortIcon>
+              <p-columnFilter type="text" field="name" display="menu" class="ml-auto"></p-columnFilter>
+            </div>
+          </th>
+          <th pSortableColumn="id">
+            <div class="flex justify-content-between align-items-center">
+              ID
+              <p-sortIcon field="id"></p-sortIcon>
+              <p-columnFilter type="text" field="id" display="menu" class="ml-auto"></p-columnFilter>
+            </div>
+          </th>
+          <th pSortableColumn="routes">
+            <div class="flex justify-content-between align-items-center">
+              Routes
+              <p-sortIcon field="routes"></p-sortIcon>
+              <p-columnFilter type="text" field="routes" display="menu" class="ml-auto"></p-columnFilter>
+            </div>
+          </th>
+          <th>
+            <div class="flex justify-content-between align-items-center">Actions</div>
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-med>
+        <tr class="p-selectable-row">
+          <td *ngIf="isAdmin">
+            <p-tableCheckbox [value]="med"></p-tableCheckbox>
+          </td>
+          <td>
+            <span class="p-column-title">Name</span>
+            {{ med.name }}
+          </td>
+          <td>
+            <span class="p-column-title">ID</span>
+            {{ med.id }}
+          </td>
+          <td>
+            <span class="p-column-title">Routes</span>
+            {{ med.getRoutes() }}
+          </td>
+          <td style="text-align: center">
+            <button
+              pButton
+              type="button"
+              class="p-button-success"
+              icon="pi pi-arrow-right"
+              pTooltip="View patient"
+            ></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </div>

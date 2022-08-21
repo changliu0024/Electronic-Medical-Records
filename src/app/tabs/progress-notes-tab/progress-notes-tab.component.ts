@@ -18,7 +18,7 @@ import { Update } from 'src/app/types/update.type';
 })
 export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   /**
-   * Columns passed into the emr-table used to display progress notes.
+   * Columns passed into the table used to display progress notes.
    */
   menuItems = [
     {

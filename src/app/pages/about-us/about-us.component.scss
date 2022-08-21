@@ -13,11 +13,10 @@
   height: 75%;
   // height: 75vh;
   text-align: center;
-  background: linear-gradient( rgba(0, 0, 0, 0.3), 
-  rgba(0, 0, 0, 0.3) ), 
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
     url('../../../assets/images/EHR_students_photo_2022-04-06.jpg');
   // background-image: url("../../../assets/images/EHR_students_photo_2022-04-06.jpg");
-  background-position: 50% 25% ;
+  background-position: 50% 25%;
   background-size: cover;
   color: white;
 }
@@ -46,7 +45,7 @@ html {
   box-sizing: inherit;
 }
 
-.profile-picture{
+.profile-picture {
   display: block;
   margin-left: auto;
   margin-right: auto;
@@ -84,7 +83,7 @@ mat-card-content {
   margin-right: 1rem;
 }
 
-.flex-container{
+.flex-container {
   display: flex;
   flex-flow: row wrap;
   justify-content: space-around;
@@ -97,14 +96,6 @@ mat-card-content {
 .flex-items {
   padding: 5px;
 }
-
-
-// mat-grid-list {
-//   margin-left: 15%;
-//   margin-right: 15%;
-//   display: flex;
-//   justify-content: space-evenly;
-// }
 
 .li-button {
   display: flex;

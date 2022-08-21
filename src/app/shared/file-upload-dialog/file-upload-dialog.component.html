@@ -1,5 +1,5 @@
 <div *ngIf="!isLoading">
-  <h1 mat-dialog-title>{{data.title}}</h1>
+  <h1 mat-dialog-title>{{ data.title }}</h1>
   <div mat-dialog-content>
     <div class="center">
       <label for="file-upload" class="custom-file-upload">
@@ -9,9 +9,9 @@
       </label>
     </div>
     <div>
-      <p><b>File Name:</b> {{fileName}}</p>
-      <p><b>Last Modified Date:</b> {{lastModifiedDate}} {{lastModifiedTime}}</p>
-      <p><b>File Size:</b> {{fileSize}} KB</p>
+      <p><b>File Name:</b> {{ fileName }}</p>
+      <p><b>Last Modified Date:</b> {{ lastModifiedDate }} {{ lastModifiedTime }}</p>
+      <p><b>File Size:</b> {{ fileSize }} KB</p>
     </div>
   </div>
   <div mat-dialog-actions>
@@ -21,8 +21,7 @@
 </div>
 
 <div *ngIf="isLoading">
-  <mat-progress-spinner class="loading-indicator" [mode]="mode" [value]="value">
-  </mat-progress-spinner>
+  <p-progressSpinner class="loading-indicator"> </p-progressSpinner>
 </div>
 
 <!-- <div class="widget-container">

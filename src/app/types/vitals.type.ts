@@ -83,8 +83,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for heart rates not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for heart rates not in normal range.
    * Normal range: 40-100 bpm.
    *
    * @returns whether the heart rate is within a normal range.
@@ -94,8 +93,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for oxygen saturations not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for oxygen saturations not in normal range.
    * Normal range: 92-100%.
    *
    * @returns whether the oxygen saturation is within a normal range.
@@ -105,8 +103,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for respirations not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for respirations not in normal range.
    * Normal range: 12-25 respirations.
    *
    * @returns whether the number of respirations is within a normal range.
@@ -116,8 +113,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for temperatures not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for temperatures not in normal range.
    * Normal range: 36.1-37.2 °C.
    *
    * @returns whether the temperature is within a normal range.
@@ -127,8 +123,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for systolic blood pressures not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for systolic blood pressures not in normal range.
    * Normal range: below 180.
    *
    * @returns whether the systolic blood pressure is within a normal range.
@@ -138,8 +133,7 @@ export class Vital {
   }
 
   /**
-   * Used to display different color for diastolic blood pressures not in normal range
-   * (see the emr-table component for more details).
+   * Used to display different color for diastolic blood pressures not in normal range.
    * Normal range: 60-100.
    *
    * @returns whether the diastolic blood pressure is within a normal range.

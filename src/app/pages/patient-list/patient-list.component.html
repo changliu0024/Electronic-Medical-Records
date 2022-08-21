@@ -1,5 +1,6 @@
 <div class="wrapper">
-  <div class="patient-list-container">
+  <div class="emr-page-container">
+    <div class="emr-page-title">{{ currentUser.firstName }}'s Patient List</div>
     <div class="patient-list-header">
       <div *ngIf="isAdmin" class="btn-container">
         <p-button label="New Patient" icon="pi pi-plus" iconPos="right" [routerLink]="createPatientPath"></p-button>
@@ -14,13 +15,24 @@
     </div>
 
     <div class="table-container">
-      <p-table #dt [value]="patients" styleClass="p-datatable-patients" [loading]="isLoading" 
-        [rowHover]="true" [rows]="10" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" 
-        responsiveLayout="scroll" [paginator]="true" currentPageReportTemplate="Showing {0} to {1} of {totalRecords} entries"
-        [filterDelay]="0" [globalFilterFields]="globalFilterFields">
+      <p-table
+        #patientTable
+        [value]="patients"
+        class="emr-table"
+        styleClass="data-table"
+        [loading]="isLoading"
+        [rowHover]="true"
+        [rows]="10"
+        [showCurrentPageReport]="true"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        responsiveLayout="scroll"
+        [paginator]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [filterDelay]="0"
+        [globalFilterFields]="globalFilterFields"
+      >
         <ng-template pTemplate="caption">
           <div class="table-header">
-            {{currentUser.firstName}}'s Patient List
             <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
               <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search patients" />
@@ -72,32 +84,37 @@
         <ng-template pTemplate="body" let-patient>
           <tr class="p-selectable-row">
             <td *ngIf="isAdmin">
-                <p-tableCheckbox [value]="patient"></p-tableCheckbox>
+              <p-tableCheckbox [value]="patient"></p-tableCheckbox>
             </td>
             <td>
               <span class="p-column-title">MRN</span>
-              {{patient.mrn}}
+              {{ patient.mrn }}
             </td>
             <td>
               <span class="p-column-title">ID</span>
-              {{patient.id}}
+              {{ patient.id }}
             </td>
             <td>
               <span class="p-column-title">Patient First Name</span>
-              {{patient.firstName}}
+              {{ patient.firstName }}
             </td>
             <td>
               <span class="p-column-title">Patient Last Name</span>
-              {{patient.lastName}}
+              {{ patient.lastName }}
             </td>
             <td *ngIf="isAdmin">
               <span class="p-column-title">Date Created</span>
               {{ patient.getDisplayDateCreated() }}
             </td>
             <td style="text-align: center">
-              <button pButton type="button" class="p-button-success" icon="pi pi-arrow-right" pTooltip="View patient"
-                (click)="goToPatient(patient.id)">
-              </button>
+              <button
+                pButton
+                type="button"
+                class="p-button-success"
+                icon="pi pi-arrow-right"
+                pTooltip="View patient"
+                (click)="goToPatient(patient.id)"
+              ></button>
             </td>
           </tr>
         </ng-template>
