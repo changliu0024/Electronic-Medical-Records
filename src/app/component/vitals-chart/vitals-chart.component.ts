@@ -18,29 +18,43 @@ export class VitalsChartComponent implements OnInit {
   options: EChartsOption = {};
   selectedVital: string = "Heart Rate";
 
-  @Input() chartData: Vital[] = [];
-  @Input() views: string[] = [];
+  @Input() data: Vital[] = [];
+  @Input() viewableVitals: string[] = [];
 
-  constructor() { }
+  displayedData: any = {}
 
-  ngOnInit(): void {
-    this.setOptions();
+  ddata = {};
+
+  constructor() { 
+    this.ddata = {
+      labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+      datasets: [
+        {
+          label: 'First Dataset',
+          data: [65, 59, 80, 81, 56, 55, 40]
+        },
+      ]
+    }
   }
 
-  ngOnChanges(changes: SimpleChanges) {
-    this.setOptions();
+  ngOnInit(): void {
+    // this.configChart();
+  }
+
+  ngOnChanges() {
+    // this.configChart();
   }
 
   changeView() {
-    this.setOptions();
+    // this.configChart();
   }
 
-  setOptions() {
-    if (this.chartData.length > 0) {
+  configChart() {
+    if (this.data.length > 0) {
       // Filter out deleted vitals
-      let filteredVitals = this.chartData.filter((vital) => !vital.deleted)
+      let filteredVitals = this.data.filter((vital) => !vital.deleted)
 
-      // Get dates for x-axis
+      // Get dates as string for x-axis
       let dates = filteredVitals.map((vital) => new Date(vital.date.seconds * 1000).toDateString())
 
       // Default vital to view is heart rate
@@ -118,57 +132,66 @@ export class VitalsChartComponent implements OnInit {
       let unit = currentVitalUnit == "" ? "" : " (" + currentVitalUnit + ")"
 
       // Get specific property from data based on user's selection
-      let data = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number)
+      let dataset = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number)
+
+      this.setDisplayedData(dates, dataset);
 
       // Initialize chart options
-      this.options = {
-        xAxis: {
-          type: 'category',
-          name: "Date/Time",
-          nameLocation: "end",
-          data: dates,
-        },
-        yAxis: {
-          type: 'value',
-          name: this.selectedVital + unit,
-          nameLocation: 'end',
-          min: currentVitalMin,
-          max: currentVitalMax
-        },
-        tooltip: {
-          trigger: 'axis',
-          formatter: (params: any) => {
-            params = params[0];
-            return params.name + ' : ' + params.value + currentVitalUnit;
-          },
-          axisPointer: {
-            animation: false
-          }
-        },
-        series: [
-          {
-            data: data,
-            type: 'line',
-            // Boundary lines for vital
-            markLine: {
-              data: [
-                {name: 'Upper', yAxis: currentVitalUpperBound},
-                {name: 'Lower', yAxis: currentVitalLowerBound}
-              ],
-              lineStyle: {
-                color: 'red'
-              },
-              // Remove arrow at the end of the line
-              symbol: ['none', 'none']
-            }
-          }
-        ]
-      };
+      // this.options = {
+      //   xAxis: {
+      //     type: 'category',
+      //     name: "Date/Time",
+      //     nameLocation: "end",
+      //     data: dates,
+      //   },
+      //   yAxis: {
+      //     type: 'value',
+      //     name: this.selectedVital + unit,
+      //     nameLocation: 'end',
+      //     min: currentVitalMin,
+      //     max: currentVitalMax
+      //   },
+      //   tooltip: {
+      //     trigger: 'axis',
+      //     formatter: (params: any) => {
+      //       params = params[0];
+      //       return params.name + ' : ' + params.value + currentVitalUnit;
+      //     },
+      //     axisPointer: {
+      //       animation: false
+      //     }
+      //   },
+      //   series: [
+      //     {
+      //       data: dataset,
+      //       type: 'line',
+      //       // Boundary lines for vital
+      //       markLine: {
+      //         data: [
+      //           {name: 'Upper', yAxis: currentVitalUpperBound},
+      //           {name: 'Lower', yAxis: currentVitalLowerBound}
+      //         ],
+      //         lineStyle: {
+      //           color: 'red'
+      //         },
+      //         // Remove arrow at the end of the line
+      //         symbol: ['none', 'none']
+      //       }
+      //     }
+      //   ]
+      // };
+    }
+  }
+
+  setDisplayedData(labels: string[], datasets: number[]) {
+    this.displayedData = {
+      labels: labels,
+      datasets: datasets,
     }
   }
 
   get hasData(): boolean {
-    return this.chartData.length > 0;
+    return this.data.length > 0;
   }
 
 }

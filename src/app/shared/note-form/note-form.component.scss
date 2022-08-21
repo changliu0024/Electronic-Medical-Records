@@ -1,3 +1,7 @@
+emr-input {
+  width: 100%;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -10,10 +14,6 @@ form {
   margin-bottom: 1rem;
 }
 
-#title-field {
-  flex: 1;
-}
-
 .content-container {
   display: flex;
   flex-direction: row;
@@ -24,12 +24,6 @@ form {
   display: flex;
   flex-direction: column;
   padding-right: 3rem;
-
-
-}
-
-textarea {
-  resize: none;
 }
 
 .sign-note-container {
@@ -38,12 +32,12 @@ textarea {
   flex-direction: column;
 }
 
+:host ::ng-deep .calendar-field > span {
+  width: 100%;
+}
+
 .submit-btn-container {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.submit-btn {
-  height: 50%;
 }

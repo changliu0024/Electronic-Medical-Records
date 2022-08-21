@@ -1,65 +1,17 @@
-.sidenav-container {
-  height: 100%;
+:host ::ng-deep .p-menubar {
+  background: var(--primary-100);
+  color: #dee2e6;
+  border: 1px solid var(--primary-100);
+  border-radius: 0;
 }
 
-.sidenav {
-  width: 200px;
+:host ::ng-deep .p-button.p-button-text:enabled:hover {
+  background: var(--primary-200);
 }
 
-.sidenav .mat-toolbar {
-  background: inherit;
-}
-
-.mat-toolbar.mat-primary {
-  position: fixed;
-  top: 0;
-  z-index: 9999;
-}
-
-#nav-button-container {
-  display: flex;
-  flex: 1;
-  justify-content: flex-end;
-}
-
-// underline animation code from https://codepen.io/franzskuffka/pen/wKLPjo
-#nav-button-container a:before {
-  content: "";
-  border-bottom: 1px solid white;
-  padding: 0 10px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: 0;
-  transition: 0.3s;
-}
-#nav-button-container a:hover:before {
-  width: 100%;
-  padding: 0;
-}
-#nav-button-container a:active {
-  color: #fff;
-  transition: none;
-}
-
-#emr-nav-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.logo {
-  width: 20%;
-}
-
-.about {
-  margin-right: 15px;
-}
-
-.analyze {
-  border: 1px solid black;
-  border-radius: 20px;
+:host ::ng-deep .p-splitbutton.p-button-text > .p-button:enabled:hover,
+.p-splitbutton.p-button-text > .p-button:not(button):not(a):not(.p-disabled):hover {
+  background: var(--primary-200);
 }
 
 @media only screen and (max-width: 599px) {
@@ -74,39 +26,3 @@
     display: none;
   }
 }
-
-// ------------ Zach's Code Below -----------
-
-// mat-toolbar {
-//   background: #004a9f;
-//   color: white;
-// }
-
-// mat-sidenav {
-//   margin: 16px;
-//   width: 200px;
-//   border-right: none;
-//   background: #002b5c;
-//   color: white;
-//   border-radius: 10px;
-//   padding: 16px;
-//   text-align: center;
-// }
-
-// .content {
-//   height: calc(100vh - 98px);
-//   border-radius: 10px;
-//   margin: 16px;
-//   margin-left: 32px;
-
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-
-//   font-size: 2rem;
-//   color: lightgray;
-// }
-
-// mat-sidenav-container {
-//   height: calc(100vh - 65px);
-// }

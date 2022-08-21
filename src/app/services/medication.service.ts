@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { medicationsCollectionName } from '../global';
+import { COLLECTION_MEDICATIONS } from '../global';
 import { Medication } from '../types/medication.type';
 
 @Injectable({
@@ -43,7 +43,7 @@ export class MedicationService {
    * @returns A snapshot of the medication.
    */
   getMedication(id: string) {
-    return this.db.collection(medicationsCollectionName).doc(id).get()
+    return this.db.collection(COLLECTION_MEDICATIONS).doc(id).get()
   }
 
   /**
@@ -51,7 +51,7 @@ export class MedicationService {
    * @returns A snapshot of the entire Medications collection.
    */
   getMedications() {
-    return this.db.collection(medicationsCollectionName).snapshotChanges()
+    return this.db.collection(COLLECTION_MEDICATIONS).snapshotChanges()
   }
 
   /**
@@ -66,7 +66,7 @@ export class MedicationService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection(medicationsCollectionName)
+    this.db.collection(COLLECTION_MEDICATIONS)
       .doc(med.id)
       .set(obj)
       .catch(e => {
@@ -85,7 +85,7 @@ export class MedicationService {
     let obj = this.extractMedData(med);
 
     try {
-      this.db.collection(medicationsCollectionName)
+      this.db.collection(COLLECTION_MEDICATIONS)
         .doc(med.id)
         .set(obj);
     } catch (e) {
@@ -99,7 +99,7 @@ export class MedicationService {
    */
   deleteMedication(id: string) {
     try {
-      this.db.collection(medicationsCollectionName)
+      this.db.collection(COLLECTION_MEDICATIONS)
         .doc(id)
         .delete();
     } catch (e) {

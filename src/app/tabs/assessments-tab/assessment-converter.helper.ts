@@ -3,25 +3,25 @@
  * Nursing Assessment form.
  */
 
-import { FormControl, FormGroup } from "@angular/forms";
+import { UntypedFormControl, UntypedFormGroup } from "@angular/forms";
 import { Timestamp } from "firebase/firestore";
 import { Assessment, Cardiovascular, Gastrointestinal, Genitourinary, Integumentary, Musculoskeletal, Neurological, Psychosocial, Respiratory } from "src/app/types/assessment.type";
 
-export function formToAssessment(fg: FormGroup): Assessment {
+export function formToAssessment(fg: UntypedFormGroup): Assessment {
   return new Assessment(
-    getFormDate(fg.controls.date as FormControl),
-    formToCardiovascular(fg.controls.cardiovascular as FormGroup),
-    formToRespiratory(fg.controls.respiratory as FormGroup),
-    formToNeurological(fg.controls.neurological as FormGroup),
-    formToMusculoskeletal(fg.controls.musculoskeletal as FormGroup),
-    formToGastrointestinal(fg.controls.gastrointestinal as FormGroup),
-    formToGenitourinary(fg.controls.genitourinary as FormGroup),
-    formToPsychosocial(fg.controls.psychosocial as FormGroup),
-    formToIntegumentary(fg.controls.integumentary as FormGroup)
+    getFormDate(fg.controls.date as UntypedFormControl),
+    formToCardiovascular(fg.controls.cardiovascular as UntypedFormGroup),
+    formToRespiratory(fg.controls.respiratory as UntypedFormGroup),
+    formToNeurological(fg.controls.neurological as UntypedFormGroup),
+    formToMusculoskeletal(fg.controls.musculoskeletal as UntypedFormGroup),
+    formToGastrointestinal(fg.controls.gastrointestinal as UntypedFormGroup),
+    formToGenitourinary(fg.controls.genitourinary as UntypedFormGroup),
+    formToPsychosocial(fg.controls.psychosocial as UntypedFormGroup),
+    formToIntegumentary(fg.controls.integumentary as UntypedFormGroup)
   )
 }
 
-export function getFormDate(fc: FormControl) {
+export function getFormDate(fc: UntypedFormControl) {
   // Assume fc.value is of the form YYYY-MM-DDTHH:MM; this allows us to convert it
   //  to a date
   let val = fc.value;
@@ -33,7 +33,7 @@ export function getFormDate(fc: FormControl) {
   }
 }
 
-export function formToCardiovascular(fg: FormGroup) {
+export function formToCardiovascular(fg: UntypedFormGroup) {
   // Heart tones
   let pulsePattern = fg.get("heartTones.pulsePattern")?.value;
   let heartTones = fg.get("heartTones.heartTones")?.value;
@@ -62,7 +62,7 @@ export function formToCardiovascular(fg: FormGroup) {
     generalizedPerfusion, capRefill, rue, rle, lue, lle);
 }
 
-export function formToRespiratory(fg: FormGroup) {
+export function formToRespiratory(fg: UntypedFormGroup) {
   // Respiratory Pattern
   let irregularRhythm = fg.get("respiratoryPattern.irregularRhythm")?.value;
   let quality = fg.get("respiratoryPattern.quality")?.value;
@@ -89,7 +89,7 @@ export function formToRespiratory(fg: FormGroup) {
   return new Respiratory(irregularRhythm, quality, rul, rll, rml, lul, lll, cough, coughDescription, productiveDescription);
 }
 
-export function formToNeurological(fg: FormGroup) {
+export function formToNeurological(fg: UntypedFormGroup) {
   let loc = fg.controls.loc.value;
   let orientation = getAllTrueValues(fg.controls.orientation.value);
   let extremityMovement = fg.controls.extremityMovement.value;
@@ -112,7 +112,7 @@ export function formToNeurological(fg: FormGroup) {
     leftPupillaryDilation, rightPupillaryDilation, gcss, rue, rle, lle, lue, tremors);
 }
 
-export function formToMusculoskeletal(fg: FormGroup) {
+export function formToMusculoskeletal(fg: UntypedFormGroup) {
   // Fall Risk
   let age = fg.get("fallRisk.age")?.value;
   let fallHistory = fg.get("fallRisk.fallHistory")?.value;
@@ -133,7 +133,7 @@ export function formToMusculoskeletal(fg: FormGroup) {
     cognition, fallScore, mobilityAndTransfers, assistiveDevices);
 }
 
-export function formToGastrointestinal(fg: FormGroup) {
+export function formToGastrointestinal(fg: UntypedFormGroup) {
   let controls = fg.controls
 
   // Bowel Sounds
@@ -157,7 +157,7 @@ export function formToGastrointestinal(fg: FormGroup) {
     incontinence, stomaSite, output, hemorrhoids);
 }
 
-export function formToGenitourinary(fg: FormGroup) {
+export function formToGenitourinary(fg: UntypedFormGroup) {
   let urineColor = fg.controls.urineColor.value;
   let urineChars = getAllTrueValues(fg.controls.urineCharacteristics.value);
   let urinaryPattern = getAllTrueValues(fg.controls.urinaryPattern.value);
@@ -169,14 +169,14 @@ export function formToGenitourinary(fg: FormGroup) {
   return new Genitourinary(urineColor, urineChars, urinaryPattern, justification, securement);
 }
 
-export function formToPsychosocial(fg: FormGroup) {
+export function formToPsychosocial(fg: UntypedFormGroup) {
   let mood = getAllTrueValues(fg.controls.mood.value);
   let suicidal = fg.controls.suicidal.value;
 
   return new Psychosocial(mood, suicidal);
 }
 
-export function formToIntegumentary(fg: FormGroup) {
+export function formToIntegumentary(fg: UntypedFormGroup) {
   let skinAppearance = getAllTrueValues(fg.get("skinAppearance")?.value);
   
   // Wounds

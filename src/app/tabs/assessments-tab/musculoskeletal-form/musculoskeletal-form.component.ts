@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
 
@@ -56,12 +56,12 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.controlList[this.assistiveDevicesIndex].default;
   }
 
-  get mobilityAndTransfersFormControl(): FormControl {
-    return this.formGroup.controls.mobilityAndTransfers as FormControl;
+  get mobilityAndTransfersFormControl(): UntypedFormControl {
+    return this.formGroup.controls.mobilityAndTransfers as UntypedFormControl;
   }
 
-  get assistiveDevicesFormGroup(): FormGroup {
-    return this.formGroup.controls.assistiveDevices as FormGroup;
+  get assistiveDevicesFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.assistiveDevices as UntypedFormGroup;
   }
 
 
@@ -111,40 +111,40 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.controlList[0].default;
   }
 
-  get fallRiskFormGroup(): FormGroup {
-    return this.formGroup.controls.fallRisk as FormGroup;
+  get fallRiskFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.fallRisk as UntypedFormGroup;
   }
 
-  get ageFormControl(): FormControl {
-    return this.formGroup.get("fallRisk.age") as FormControl;
+  get ageFormControl(): UntypedFormControl {
+    return this.formGroup.get("fallRisk.age") as UntypedFormControl;
   }
 
-  get fallHistoryFormControl(): FormControl {
-    return this.formGroup.get("fallRisk.fallHistory") as FormControl;
+  get fallHistoryFormControl(): UntypedFormControl {
+    return this.formGroup.get("fallRisk.fallHistory") as UntypedFormControl;
   }
 
-  get ebuFormControl(): FormControl {
-    return this.formGroup.get("fallRisk.ebu") as FormControl;
+  get ebuFormControl(): UntypedFormControl {
+    return this.formGroup.get("fallRisk.ebu") as UntypedFormControl;
   }
 
-  get medicationsFormControl(): FormControl {
-    return this.formGroup.get("fallRisk.medications") as FormControl;
+  get medicationsFormControl(): UntypedFormControl {
+    return this.formGroup.get("fallRisk.medications") as UntypedFormControl;
   }
 
-  get pceFormControl(): FormControl {
-    return this.formGroup.get("fallRisk.pce") as FormControl;
+  get pceFormControl(): UntypedFormControl {
+    return this.formGroup.get("fallRisk.pce") as UntypedFormControl;
   }
 
-  get mobilityFallRiskFormGroup(): FormGroup {
-    return this.formGroup.get("fallRisk.mobility") as FormGroup;
+  get mobilityFallRiskFormGroup(): UntypedFormGroup {
+    return this.formGroup.get("fallRisk.mobility") as UntypedFormGroup;
   }
 
-  get cognitionFormGroup(): FormGroup {
-    return this.formGroup.get("fallRisk.cognition") as FormGroup;
+  get cognitionFormGroup(): UntypedFormGroup {
+    return this.formGroup.get("fallRisk.cognition") as UntypedFormGroup;
   }
 
-  get fallScoreFormControl(): FormControl {
-    return this.formGroup.controls.fallScore as FormControl;
+  get fallScoreFormControl(): UntypedFormControl {
+    return this.formGroup.controls.fallScore as UntypedFormControl;
   }
 
   get ageScore() {

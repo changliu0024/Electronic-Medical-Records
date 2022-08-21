@@ -7,7 +7,7 @@
  */
 
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroupDirective, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormControl, FormGroupDirective, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormOption } from 'src/app/types/form-option.type';
 import { Medication } from 'src/app/types/medication.type';
@@ -87,7 +87,7 @@ export class MedDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<MedDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) { 
     // Split the passed data into the medication and the list of medication IDs
     let obj = data.data as {medication: Medication, ids: string[]}
@@ -293,15 +293,15 @@ export class MedDialogComponent implements OnInit {
     return !this.form.valid && this.type != ActionName.Delete;
   }
 
-  get routesFormArray(): FormArray {
-    return this.form.controls["routes"] as FormArray;
+  get routesFormArray(): UntypedFormArray {
+    return this.form.controls["routes"] as UntypedFormArray;
   }
 
-  get idFormControl(): FormControl {
-    return this.form.controls.id as FormControl;
+  get idFormControl(): UntypedFormControl {
+    return this.form.controls.id as UntypedFormControl;
   }
 
-  get nameFormControl(): FormControl {
-    return this.form.controls.name as FormControl;
+  get nameFormControl(): UntypedFormControl {
+    return this.form.controls.name as UntypedFormControl;
   }
 }

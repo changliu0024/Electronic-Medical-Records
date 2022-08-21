@@ -5,7 +5,7 @@
 import { Injectable } from '@angular/core';
 import { collection, doc, getDoc, getDocs, getFirestore } from 'firebase/firestore';
 import { getDownloadURL, getStorage, ref } from 'firebase/storage';
-import { aboutUsPicturesPath, developersCollectionName, profilePicLoadingError } from '../global';
+import { aboutUsPicturesPath, COLLECTION_DEVELOPERS, ERROR_PROFILE_PIC_LOADING } from '../global';
 import { DeveloperProfile } from '../types/dev-profile.type';
 
 @Injectable({
@@ -25,7 +25,7 @@ export class AboutService {
   async getDeveloper(id: string): Promise<DeveloperProfile | null> {
     // Set up and execute query
     const db = getFirestore();
-    const docRef = doc(db, developersCollectionName, id);
+    const docRef = doc(db, COLLECTION_DEVELOPERS, id);
     const docSnap = await getDoc(docRef);
 
     // Return result of query
@@ -48,7 +48,7 @@ export class AboutService {
   async getDevelopers(): Promise<DeveloperProfile[]> {
     // Set up query
     const db = getFirestore();
-    const collRef = collection(db, developersCollectionName);
+    const collRef = collection(db, COLLECTION_DEVELOPERS);
     const collSnap = await getDocs(collRef);
 
     // Map each document to a DeveloperProfile object, and return the array
@@ -84,7 +84,7 @@ export class AboutService {
         dev.imageURL = url;
       })
       .catch((error) => {
-        console.error(profilePicLoadingError, error);
+        console.error(ERROR_PROFILE_PIC_LOADING, error);
       });
   }
 }

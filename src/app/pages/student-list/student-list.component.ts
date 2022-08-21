@@ -18,7 +18,7 @@ import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/fil
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { addStudentActionName, editActionName, invalidActionErrorSuffix, managePatientsActionName, removeStudentActionName, studentRole, updateStudentInfoActionName, usersCollectionName } from 'src/app/global';
+import { ACTION_ADD_STUDENT, ACTION_EDIT, invalidActionErrorSuffix, ACTION_MANAGE_PATIENTS, ACTION_REMOVE_STUDENT, ROLE_STUDENT, ACTION_UPDATE_STUDENT_INFO, COLLECTION_USERS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
 
 @Component({
@@ -57,9 +57,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * Actions to show up in the Medication table's row buttons.
    */
    actions: TableAction[] = [
-    new TableAction(managePatientsActionName, "assignment_ind"),
-    new TableAction(updateStudentInfoActionName, "person"),
-    new TableAction(removeStudentActionName, "delete"),
+    new TableAction(ACTION_MANAGE_PATIENTS, "assignment_ind"),
+    new TableAction(ACTION_UPDATE_STUDENT_INFO, "person"),
+    new TableAction(ACTION_REMOVE_STUDENT, "delete"),
   ]
 
   // Used for importing users
@@ -506,9 +506,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   getActionName(action: string) {
     switch(action) {
-      case addStudentActionName: return ActionName.Add;
-      case updateStudentInfoActionName: return ActionName.Edit;
-      case removeStudentActionName: return ActionName.Delete;
+      case ACTION_ADD_STUDENT: return ActionName.Add;
+      case ACTION_UPDATE_STUDENT_INFO: return ActionName.Edit;
+      case ACTION_REMOVE_STUDENT: return ActionName.Delete;
       default: return 'Error';
     }
   }

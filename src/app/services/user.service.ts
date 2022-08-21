@@ -7,7 +7,7 @@ import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove, getDoc } from 'firebase/firestore';
-import { adminRole, studentRole, usersCollectionName } from '../global';
+import { ROLE_ADMIN, ROLE_STUDENT, COLLECTION_USERS } from '../global';
 import { BehaviorSubject, Observable, ReplaySubject, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 
@@ -49,7 +49,7 @@ export class UserService {
    * @param id The ID of the user to get from the "users" Firestore collection.
    */
   setUser(id: string) {
-    this.currentUserSub = this.db.collection(usersCollectionName).doc(id).snapshotChanges().subscribe(
+    this.currentUserSub = this.db.collection(COLLECTION_USERS).doc(id).snapshotChanges().subscribe(
       (action) => {
         let obj = { id: action.payload.id, ...action.payload.data() as object };
         Object.assign(this.currentUser, obj)
@@ -67,21 +67,21 @@ export class UserService {
 
   // Temporary function until Won-Seok understands how addPatientId() works
   tempAddPatientId(id: string, userId: string){
-    const updateRef = this.db.collection(usersCollectionName).doc(userId);
+    const updateRef = this.db.collection(COLLECTION_USERS).doc(userId);
     updateRef.update({
       patientIds: arrayUnion(id)
     });
   }
 
   addPatientId(id: string) {
-    const updateRef = this.db.collection(usersCollectionName).doc(this.currentUser?.getId());
+    const updateRef = this.db.collection(COLLECTION_USERS).doc(this.currentUser?.getId());
     updateRef.update({
       patientIds: arrayUnion(id)
     });
   }
 
   deletePatientId(id: string) {
-    const updateRef = this.db.collection(usersCollectionName).doc(this.currentUser?.getId());
+    const updateRef = this.db.collection(COLLECTION_USERS).doc(this.currentUser?.getId());
     updateRef.update({
       patientIds: arrayRemove(id)
     })
@@ -96,7 +96,7 @@ export class UserService {
    */
    async getStaticUser(id: string): Promise<User | null> {
     const db = getFirestore();
-    const docRef = doc(db, usersCollectionName, id);
+    const docRef = doc(db, COLLECTION_USERS, id);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
@@ -118,7 +118,7 @@ export class UserService {
     const db = getFirestore();
 
     // query(collectionReference, condition)
-    const q = query(collection(db, usersCollectionName), where("role", "==", studentRole));
+    const q = query(collection(db, COLLECTION_USERS), where("role", "==", ROLE_STUDENT));
 
     const querySnapshot = await getDocs(q);
 
@@ -128,7 +128,7 @@ export class UserService {
   async setPatient(id: string, data: any){
     const db = getFirestore();
     
-    const ref = doc(db, usersCollectionName, id);
+    const ref = doc(db, COLLECTION_USERS, id);
 
     await updateDoc(ref, data);
   }
@@ -181,7 +181,7 @@ export class UserService {
     let obj = this.extractUserData(user);
 
     try {
-      this.db.collection(usersCollectionName)
+      this.db.collection(COLLECTION_USERS)
         .doc(user.id)
         .set(obj);
     } catch (e) {
@@ -214,7 +214,7 @@ export class UserService {
   }
 
   get isCurrentUserAdmin() {
-    return this.currentUser.role.toLocaleLowerCase() == adminRole;
+    return this.currentUser.role.toLocaleLowerCase() == ROLE_ADMIN;
   }
 
   /**

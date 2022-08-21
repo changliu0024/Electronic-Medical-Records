@@ -1,0 +1,40 @@
+<form [formGroup]="vitalsForm" (ngSubmit)="addNewVital()" autocomplete="off">
+  <span class="p-float-label input-field">
+    <p-inputNumber id="heart-rate-float-input" [formControl]="heartRateFormControl"></p-inputNumber>
+    <label for="heart-rate-float-input">Heart Rate (bpm)</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <p-inputNumber id="oxy-sat-float-input" [formControl]="oxySatFormControl"></p-inputNumber>
+    <label for="oxy-sat-float-input">Oxygen Saturation (%)</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <input pInputText id="oxygen-float-input" [formControl]="oxygenFormControl" />
+    <label for="oxygen-float-input">Oxygen</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <p-inputNumber id="respirations-float-input" [formControl]="respirationsFormControl"></p-inputNumber>
+    <label for="respirations-float-input">Respirations</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <p-inputNumber id="temperature-float-input" [formControl]="temperatureFormControl"></p-inputNumber>
+    <label for="temperature-float-input">Temperature (°C)</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <p-inputNumber id="systolic-float-input" [formControl]="systolicFormControl"></p-inputNumber>
+    <label for="systolic-float-input">Systolic Blood Pressure</label>
+  </span>
+
+  <span class="p-float-label input-field">
+    <p-inputNumber id="diastolic-float-input" [formControl]="diastolicFormControl"></p-inputNumber>
+    <label for="diastolic-float-input">Diastolic Blood Pressure</label>
+  </span>
+
+  <div class="submit-btn-container">
+    <button pButton type="submit" [disabled]="!vitalsForm.valid">Add Vital</button>
+  </div>
+</form>

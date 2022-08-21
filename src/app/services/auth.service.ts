@@ -11,7 +11,7 @@ import {
   UserCredential,
 } from 'firebase/auth'
 import { UserService } from './user.service';
-import { changePasswordPath, loginPath, patientsPath } from '../global';
+import { PATH_CHANGE_PASSWORD, PATH_LOGIN, PATH_PATIENTS } from '../global';
 import { ReplaySubject } from 'rxjs';
 
 
@@ -57,7 +57,7 @@ export class AuthService {
         console.log("User is not logged in.")
         this.userService.unsetUser();
         this.emitLoggedOut();
-        this.router.navigateByUrl(loginPath);
+        this.router.navigateByUrl(PATH_LOGIN);
       }
     });
   }

@@ -6,19 +6,19 @@ import { ProgressNote } from 'src/app/types/progress-note.type';
 @Component({
   selector: 'app-note-edit-dialog',
   templateUrl: './note-edit-dialog.component.html',
-  styleUrls: ['./note-edit-dialog.component.scss']
+  styleUrls: ['./note-edit-dialog.component.scss'],
 })
 export class NoteEditDialogComponent implements OnInit {
+  title = 'Update Note';
 
-  title = "Update Order";
+  @ViewChild('noteForm') progressNoteForm!: NoteFormComponent;
 
-  @ViewChild('noteForm') progressNoteForm!: NoteFormComponent; 
+  constructor(
+    public dialogRef: MatDialogRef<NoteEditDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public note: ProgressNote
+  ) {}
 
-  constructor(public dialogRef: MatDialogRef<NoteEditDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public note: ProgressNote) {}
-
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   /**
    *  Submit the order form and send the order data to the patient component
@@ -27,5 +27,4 @@ export class NoteEditDialogComponent implements OnInit {
     this.note = this.progressNoteForm.getNoteFromForm();
     this.dialogRef.close(this.note);
   }
-
 }

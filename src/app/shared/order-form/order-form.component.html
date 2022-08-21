@@ -1,59 +1,96 @@
 <form [formGroup]="providerOrderForm" (ngSubmit)="onSubmit()" autocomplete="off">
-  <div class="order-container">
+  <div class="header-container">
     <p>* = required</p>
-    <div class="med-container">
-      <mat-form-field id="med-input" appearance="fill">
-        <mat-label>Medication</mat-label>
-        <input type="text" placeholder="Enter medication name or ID" aria-label="Medication" matInput formControlName="medication"
-          [matAutocomplete]="auto" />
-        <mat-autocomplete #auto="matAutocomplete">
-          <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-            {{ option }}
-          </mat-option>
-        </mat-autocomplete>
-      </mat-form-field>
-      <mat-form-field appearance="fill">
-        <mat-label>Route</mat-label>
-        <mat-select formControlName="route">
-          <mat-option *ngFor="let route of medRoutes" [value]="route">
-            {{route}}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+  </div>
+  <div class="order-container">
+    <div class="order-subcontainer">
+      <div class="order-section">
+        <h2>Medication</h2>
+        <p-dropdown
+          class="dropdown-field"
+          inputId="medicationName"
+          [options]="medications"
+          [formControl]="medicationFormControl"
+          [filter]="true"
+          filterBy="id,name"
+          [showClear]="true"
+          placeholder="Select a medication *"
+        >
+          <ng-template pTemplate="selectedItem">
+            {{ medicationFormControl.value.name }} ({{ medicationFormControl.value.id }})
+          </ng-template>
+          <ng-template let-med pTemplate="item"> {{ med.name }} ({{ med.id }}) </ng-template>
+        </p-dropdown>
+
+        <label for="route-dropdown">Route *</label>
+        <p-dropdown
+          id="route-dropdown"
+          class="input-field dropdown-field"
+          [style.width]="'100%'"
+          placeholder="Select a medication to view routes"
+          emptyMessage="No routes available for this medication"
+          [autoDisplayFirst]="false"
+          [options]="medRoutes"
+          [formControl]="routeFormControl"
+        >
+        </p-dropdown>
+      </div>
+
+      <div class="order-section">
+        <h2>Dosage</h2>
+        <div class="dosage-container">
+          <emr-input
+            type="text"
+            [control]="dosageFormControl"
+            label="Dosage"
+            placeholder="Enter dosage to administer"
+            [required]="true"
+          >
+          </emr-input>
+          <emr-input
+            type="number"
+            [control]="quantityFormControl"
+            label="Quantity"
+            placeholder="Enter quantity"
+            hint="Must be a number greater than or equal to 0."
+            [required]="true"
+          ></emr-input>
+        </div>
+      </div>
+
+      <div class="order-section">
+        <h2>Order Schedule</h2>
+        <div>
+          <emr-input
+            type="select"
+            [control]="orderTypeFormControl"
+            [options]="orderTypeOptions"
+            placeholder="Select order type *"
+          ></emr-input>
+          <div *ngIf="isScheduled">
+            <emr-input
+              type="date"
+              label="Scheduled for"
+              [control]="startDateFormControl"
+              placeholder="Date/Time"
+              [required]="true"
+            ></emr-input>
+          </div>
+        </div>
+      </div>
     </div>
-    <h3>How much and when to administer the medicine:</h3>
-    <div class="med-container">
-      <mat-form-field appearance="fill">
-        <mat-label for="dosage">Dosage to Administer</mat-label>
-        <input matInput placeholder="Enter dosage to administer here" type="text" formControlName="dosage" />
-      </mat-form-field>
-      <mat-form-field class="quantity-input" appearance="fill">
-        <mat-label>Quantity</mat-label>
-        <input matInput type="number" [min]=0 formControlName="quantity">
-        <mat-hint>Must be a number greater than or equal to 0.</mat-hint>
-      </mat-form-field>
-      <mat-form-field class="date-input" appearance="fill">
-        <mat-label>Date/Time to Administer</mat-label>
-        <input matInput type="datetime-local" formControlName="startDate">
-      </mat-form-field>
+
+    <div class="order-subcontainer">
+      <h2>Order/Additional Instructions</h2>
+      <emr-input type="textarea" [control]="orderFormControl" placeholder="Enter order here"></emr-input>
     </div>
-    <h3>Any additional orders or instructions:</h3>
-    <mat-form-field appearance="fill">
-      <mat-label for="order">Order</mat-label>
-      <textarea cdkTextareaAutosize matInput placeholder="Enter order here" id="order" type="text" cols="40"
-        formControlName="order"></textarea>
-    </mat-form-field>
   </div>
 
   <div class="signature-container">
-    <mat-form-field appearance="fill">
-      <mat-label for="signature">Sign here</mat-label>
-      <input matInput placeholder="Enter your signature" id="signature" type="text" formControlName="signature" />
-    </mat-form-field>
+    <h2>Signature</h2>
+    <emr-input type="text" width="25%" [control]="signatureFormControl" placeholder="Signature *"> </emr-input>
     <div class="submit-btn-container">
-      <button *ngIf="!isPrefilled" mat-raised-button color="accent" type="submit" [disabled]="!providerOrderForm.valid">
-        Add Order
-      </button>
+      <p-button *ngIf="!isPrefilled" type="submit" label="Add Order" [disabled]="!providerOrderForm.valid"></p-button>
     </div>
   </div>
 </form>

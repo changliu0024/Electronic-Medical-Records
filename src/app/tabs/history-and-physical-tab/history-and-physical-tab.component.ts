@@ -12,9 +12,9 @@ import { PatientListDialogComponent } from 'src/app/component/patient-list-dialo
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
-  selector: 'app-patient-history-form',
-  templateUrl: './patient-history-form.component.html',
-  styleUrls: ['./patient-history-form.component.scss']
+  selector: 'app-history-and-physical-tab',
+  templateUrl: './history-and-physical-tab.component.html',
+  styleUrls: ['./history-and-physical-tab.component.scss'],
 })
 export class PatientHistoryFormComponent extends TabComponent implements OnInit {
   panelOpenState = false;
@@ -23,12 +23,10 @@ export class PatientHistoryFormComponent extends TabComponent implements OnInit 
   importedPatientHistory: string[] = [];
   importErrors: string[] = [];
 
-
   @Input() currentPatient = new Patient();
 
-  constructor(private patientService: PatientService,
-    private dialog: MatDialog) {
-    super()
+  constructor(private patientService: PatientService, private dialog: MatDialog) {
+    super();
   }
 
   ngOnInit(): void {
@@ -37,54 +35,56 @@ export class PatientHistoryFormComponent extends TabComponent implements OnInit 
 
   createPatientHistory(patientHistoryList: string) {
     console.log(patientHistoryList);
-    console.log("Create Patient History Test 1 - Load Data...Passed!");
+    console.log('Create Patient History Test 1 - Load Data...Passed!');
     // Ignore first row, since first row is column headers
     let newPatientHistory = patientHistoryList.split('\r').slice(1);
     // element 0 is the MRN, and element 1 is the date of when the form was created
     // start at element 0 and remove the MRN and Date from the remaining array
-    let mrn = newPatientHistory.splice(0, 2)[0]
+    let mrn = newPatientHistory
+      .splice(0, 2)[0]
       .split(',')
-      .filter(x => x != "")
-      .map(x => x.trim())[1]; // the 0th element is key "mrn" and element 1 is the value to "mrn"
-    if (mrn == this.currentPatient.id){
+      .filter((x) => x != '')
+      .map((x) => x.trim())[1]; // the 0th element is key "mrn" and element 1 is the value to "mrn"
+    if (mrn == this.currentPatient.id) {
       this.isLoading = true;
-      console.log("Create Patient History Test 2 - Assign MRN and remove date...Passed!");
+      console.log('Create Patient History Test 2 - Assign MRN and remove date...Passed!');
 
       // now, newPatientHistory should only have keys starting from "allergies"
       // get values from "values" column in .csv
       let histAndPhysVal: string[] = newPatientHistory.map(
-        (string) => string.split(",")
-          .map(x => x.trim())[1] // the value is element in position 1
+        (string) => string.split(',').map((x) => x.trim())[1] // the value is element in position 1
       );
 
       let histAndPhysForm = new HistoryAndPhysical();
-      console.log("Create Patient History Test 3 - created histAndPhysForm...Passed!");
+      console.log('Create Patient History Test 3 - created histAndPhysForm...Passed!');
 
       // assign values from .csv to attributes in the histAndPhysForm Object
       Object.keys(histAndPhysForm).forEach((key: string, index: number) => {
         histAndPhysForm[key] = histAndPhysVal[index];
-      })
+      });
       console.log(histAndPhysForm);
-      console.log("Create Patient History Test 4 - Mapped key-value pairs...Passed!");
-      console.log(mrn)
-      console.log("Create Patient History Test 5 - Retrieved MRN...Passed!")
+      console.log('Create Patient History Test 4 - Mapped key-value pairs...Passed!');
+      console.log(mrn);
+      console.log('Create Patient History Test 5 - Retrieved MRN...Passed!');
       // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
-      let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)))
-      this.patientService.setPatient(mrn, { "historyAndPhysical": obj }, "patients"); // upload to firebase
-      console.log("Create Patient History Test 6 - Pushing to firebase...Passed!");
-      alert("Your history and physical form has been uploaded!");
+      let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)));
+      this.patientService.setPatient(mrn, { historyAndPhysical: obj }, 'patients'); // upload to firebase
+      console.log('Create Patient History Test 6 - Pushing to firebase...Passed!');
+      alert('Your history and physical form has been uploaded!');
       // Try to add data; if data is not valid, add to errors array
       this.stopLoading();
     } else {
-      alert("MRN in the uploaded file does not match the current patient!")
+      alert('MRN in the uploaded file does not match the current patient!');
     }
-    
 
     // Display errors, if any
     if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join("\n")
-      console.error("Could not import the following data:", errorString,
-        "\nVerify that your file is correctly formatted and that no data is missing.")
+      let errorString = this.importErrors.join('\n');
+      console.error(
+        'Could not import the following data:',
+        errorString,
+        '\nVerify that your file is correctly formatted and that no data is missing.'
+      );
       // TODO: make this a dialog box
     }
   }
@@ -93,12 +93,17 @@ export class PatientHistoryFormComponent extends TabComponent implements OnInit 
     this.importErrors = [];
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '500px',
-      data: { title: "Import History and Physical", fileResult: this.importedPatientHistory }
-    })
+      data: { title: 'Import History and Physical', fileResult: this.importedPatientHistory },
+    });
 
     // result is string, since fileReader returns string after parsing file
     dialogRef.afterClosed().subscribe((result: string) => {
       this.createPatientHistory(result);
-    })
+    });
+  }
+
+  // TODO: add observable
+  get isAdmin() {
+    return true;
   }
 }

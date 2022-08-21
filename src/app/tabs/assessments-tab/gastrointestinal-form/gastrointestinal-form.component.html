@@ -1,13 +1,10 @@
 <div class="wnl-header">
   <p>
-    WDL: No constipation, diarrhea or nausea. BM brown and formed. 
-    BS present and active. Full bowel control. Abdomen not tender to palpation.
+    WDL: No constipation, diarrhea or nausea. BM brown and formed. BS present and active. Full bowel control. Abdomen
+    not tender to palpation.
   </p>
 
-  <mat-checkbox
-    [checked]="allWNL"
-    [indeterminate]="someWNL()"
-    (change)="setAllWNL($event.checked)">
+  <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
   </mat-checkbox>
 </div>
@@ -15,20 +12,56 @@
 <div [formGroup]="formGroup" class="form-container">
   <h2>Bowel Sounds</h2>
   <div class="bowel-sounds">
-    <emr-input type="select" [hasWNL]="true" label="LUQ" [control]="luqFormControl" [options]="bowelSoundsOptions" 
-      [default]="bowelSoundsDefault" [(wnl)]="controlList[luqIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      label="LUQ"
+      [control]="luqFormControl"
+      [options]="bowelSoundsOptions"
+      [default]="bowelSoundsDefault"
+      [(wnl)]="controlList[luqIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
+    >
     </emr-input>
 
-    <emr-input type="select" [hasWNL]="true" label="RUQ" [control]="ruqFormControl" [options]="bowelSoundsOptions" 
-      [default]="bowelSoundsDefault" [(wnl)]="controlList[ruqIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      label="RUQ"
+      [control]="ruqFormControl"
+      [options]="bowelSoundsOptions"
+      [default]="bowelSoundsDefault"
+      [(wnl)]="controlList[ruqIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
+    >
     </emr-input>
 
-    <emr-input type="select" [hasWNL]="true" label="LLQ" [control]="llqFormControl" [options]="bowelSoundsOptions" 
-      [default]="bowelSoundsDefault" [(wnl)]="controlList[llqIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      label="LLQ"
+      [control]="llqFormControl"
+      [options]="bowelSoundsOptions"
+      [default]="bowelSoundsDefault"
+      [(wnl)]="controlList[llqIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
+    >
     </emr-input>
 
-    <emr-input type="select" [hasWNL]="true" label="RLQ" [control]="rlqFormControl" [options]="bowelSoundsOptions" 
-      [default]="bowelSoundsDefault" [(wnl)]="controlList[rlqIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      label="RLQ"
+      [control]="rlqFormControl"
+      [options]="bowelSoundsOptions"
+      [default]="bowelSoundsDefault"
+      [(wnl)]="controlList[rlqIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+      [bottomSpace]="true"
+    >
     </emr-input>
   </div>
 
@@ -36,7 +69,14 @@
     <assessment-row title="Date of Last Bowel Movement">
       <mat-form-field appearance="fill">
         <mat-label>Date of Last Bowel Movement</mat-label>
-        <input matInput formControlName="dateLastBM" [min]="minDate" [max]="maxDate" [matDatepicker]="picker" name="dateLastBM">
+        <input
+          matInput
+          formControlName="dateLastBM"
+          [min]="minDate"
+          [max]="maxDate"
+          [matDatepicker]="picker"
+          name="dateLastBM"
+        />
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
       </mat-form-field>
@@ -44,35 +84,57 @@
 
     <assessment-row title="Nausea">
       <emr-checkbox [control]="nauseaFormControl" label="Yes"></emr-checkbox>
-    </assessment-row>  
+    </assessment-row>
 
     <assessment-row title="Emesis">
-      <emr-input type="select" [hasWNL]="true" label="Emesis" [control]="emesisFormControl" [options]="emesisOptions"
-        [default]="emesisDefault" [(wnl)]="controlList[emesisIndex].wnl" (wnlChange)="updateAllWNL()">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        [control]="emesisFormControl"
+        [options]="emesisOptions"
+        [default]="emesisDefault"
+        [(wnl)]="controlList[emesisIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+      >
       </emr-input>
-    </assessment-row>  
+    </assessment-row>
 
     <assessment-row title="Bowel Control">
       <emr-checkbox [control]="incontinenceFormControl" label="Incontinence"></emr-checkbox>
-    </assessment-row>  
-    
-  <h2>Ostomy</h2>
-  <div class="ostomy">
-    <assessment-row title="Stoma Site">
-      <emr-input type="select" [hasWNL]="true" label="Stoma Site" [control]="stomaSiteFormControl" [options]="stomaSiteOptions"
-        [default]="stomaSiteDefault" [(wnl)]="controlList[stomaSiteIndex].wnl" (wnlChange)="updateAllWNL()">
-      </emr-input>    
     </assessment-row>
 
-    <assessment-row title="Output">
-      <emr-input type="select" [hasWNL]="true" label="Output" [control]="outputFormControl" [options]="outputOptions" 
-        [default]="outputDefault" [(wnl)]="controlList[outputIndex].wnl" (wnlChange)="updateAllWNL()">
-      </emr-input>    
-    </assessment-row>    
-  </div>
+    <h2>Ostomy</h2>
+    <div class="ostomy">
+      <assessment-row title="Stoma Site">
+        <emr-input
+          type="select"
+          [hasWNL]="true"
+          [control]="stomaSiteFormControl"
+          [options]="stomaSiteOptions"
+          [default]="stomaSiteDefault"
+          [(wnl)]="controlList[stomaSiteIndex].wnl"
+          (wnlChange)="updateAllWNL()"
+        >
+        </emr-input>
+      </assessment-row>
 
-  <h2>Hemorrhoids</h2>
-  <assessment-row title="Hemorrhoids">
-    <emr-checkbox [control]="hemorrhoidsFormControl" label="Present"></emr-checkbox>
-  </assessment-row>
+      <assessment-row title="Output">
+        <emr-input
+          type="select"
+          [hasWNL]="true"
+          [control]="outputFormControl"
+          [options]="outputOptions"
+          [default]="outputDefault"
+          [(wnl)]="controlList[outputIndex].wnl"
+          (wnlChange)="updateAllWNL()"
+        >
+        </emr-input>
+      </assessment-row>
+    </div>
+
+    <h2>Hemorrhoids</h2>
+    <assessment-row title="Hemorrhoids">
+      <emr-checkbox [control]="hemorrhoidsFormControl" label="Present"></emr-checkbox>
+    </assessment-row>
+  </div>
 </div>

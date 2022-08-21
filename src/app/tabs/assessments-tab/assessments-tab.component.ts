@@ -10,15 +10,15 @@
  */
 
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { nursingAssessmentsField } from 'src/app/global';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
 
 export interface FormControlData {
-  control: FormControl, 
+  control: UntypedFormControl, 
   default: string, 
   wnl: any
 }
@@ -251,7 +251,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     }),
   })
 
-  constructor(private fb: FormBuilder, private userService: UserService) { 
+  constructor(private fb: UntypedFormBuilder, private userService: UserService) { 
     super();
   }
 
@@ -265,7 +265,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     this.assessments.push(assessment);
   
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient(nursingAssessmentsField, this.assessments)
+    this.updatePatient(NURSING_ASSESSMENTS_FIELD, this.assessments)
 
     this.form.reset();
     alert("Assessment submitted!")
@@ -278,44 +278,44 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     return this.userService.isCurrentUserAdmin;
   }
 
-  get dateFormControl(): FormControl {
-    return this.form.controls.date as FormControl;
+  get dateFormControl(): UntypedFormControl {
+    return this.form.controls.date as UntypedFormControl;
   }
 
-  get cardiovascularFormGroup(): FormGroup {
-    return this.form.controls.cardiovascular as FormGroup;
+  get cardiovascularFormGroup(): UntypedFormGroup {
+    return this.form.controls.cardiovascular as UntypedFormGroup;
   }
 
-  get respiratoryFormGroup(): FormGroup {
-    return this.form.controls.respiratory as FormGroup;
+  get respiratoryFormGroup(): UntypedFormGroup {
+    return this.form.controls.respiratory as UntypedFormGroup;
   }
 
-  get neurologicalFormGroup(): FormGroup {
-    return this.form.controls.neurological as FormGroup;
+  get neurologicalFormGroup(): UntypedFormGroup {
+    return this.form.controls.neurological as UntypedFormGroup;
   }
 
-  get musculoskeletalFormGroup(): FormGroup {
-    return this.form.controls.musculoskeletal as FormGroup;
+  get musculoskeletalFormGroup(): UntypedFormGroup {
+    return this.form.controls.musculoskeletal as UntypedFormGroup;
   }
 
-  get gastrointestinalFormGroup(): FormGroup {
-    return this.form.controls.gastrointestinal as FormGroup;
+  get gastrointestinalFormGroup(): UntypedFormGroup {
+    return this.form.controls.gastrointestinal as UntypedFormGroup;
   }
   
-  get genitourinaryFormGroup(): FormGroup {
-    return this.form.controls.genitourinary as FormGroup;
+  get genitourinaryFormGroup(): UntypedFormGroup {
+    return this.form.controls.genitourinary as UntypedFormGroup;
   }
 
-  get psychosocialFormGroup(): FormGroup {
-    return this.form.controls.psychosocial as FormGroup;
+  get psychosocialFormGroup(): UntypedFormGroup {
+    return this.form.controls.psychosocial as UntypedFormGroup;
   }
 
-  get integumentaryFormGroup(): FormGroup {
-    return this.form.controls.integumentary as FormGroup;
+  get integumentaryFormGroup(): UntypedFormGroup {
+    return this.form.controls.integumentary as UntypedFormGroup;
   }
 
-  get drainsAndTubesFormGroup(): FormGroup {
-    return this.form.controls.drainsAndTubes as FormGroup;
+  get drainsAndTubesFormGroup(): UntypedFormGroup {
+    return this.form.controls.drainsAndTubes as UntypedFormGroup;
   }
 
 }

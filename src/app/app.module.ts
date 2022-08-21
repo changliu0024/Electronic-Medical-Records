@@ -24,17 +24,44 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import {MatDialogModule} from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import {MatDividerModule} from '@angular/material/divider';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
+// PrimeNG
+import { MenubarModule } from 'primeng/menubar';
+import { SidebarModule } from 'primeng/sidebar';
+import { MenuModule } from 'primeng/menu';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { PasswordModule } from 'primeng/password';
+import { DropdownModule } from 'primeng/dropdown';
+import { CheckboxModule } from 'primeng/checkbox';
+import { ButtonModule } from 'primeng/button';
+import { SplitButtonModule } from 'primeng/splitbutton';
+import { SpeedDialModule } from 'primeng/speeddial';
+import { TooltipModule } from 'primeng/tooltip';
+import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
+import { TabViewModule } from 'primeng/tabview';
+import { PanelModule } from 'primeng/panel';
+import { EditorModule } from 'primeng/editor';
+import { CalendarModule } from 'primeng/calendar';
+import { ChartModule } from 'primeng/chart';
+import { AccordionModule } from 'primeng/accordion';
+import { FieldsetModule } from 'primeng/fieldset';
+import { FileUploadModule } from 'primeng/fileupload';
+
 // Firebase
-import { AngularFireModule } from "@angular/fire/compat";
-import { AngularFireAuthModule } from "@angular/fire/compat/auth";
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
-import { initializeApp } from "firebase/app";
+import { initializeApp } from 'firebase/app';
 
 // Application stuff
 import { AppRoutingModule } from './app-routing.module';
@@ -121,34 +148,33 @@ import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
 import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
 
 // Other components
-import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
+import { VitalsFormComponent } from './shared/vitals-form/vitals-form.component';
 import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './shared/note-form/note-form.component';
 import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
-import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
+import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
 import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
-import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
-
+import { PatientFormComponent } from './shared/patient-form/patient-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
 const firebaseConfig = {
-  apiKey: "AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw",
-  authDomain: "calvin-emr.firebaseapp.com",
-  projectId: "calvin-emr",
-  storageBucket: "calvin-emr.appspot.com",
-  messagingSenderId: "796970903777",
-  appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
-  measurementId: "G-RKYF0QG1YN"
+  apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
+  authDomain: 'calvin-emr.firebaseapp.com',
+  projectId: 'calvin-emr',
+  storageBucket: 'calvin-emr.appspot.com',
+  messagingSenderId: '796970903777',
+  appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
+  measurementId: 'G-RKYF0QG1YN',
 };
 
 // Initialize firebase
@@ -177,8 +203,36 @@ initializeApp(firebaseConfig);
     MatInputModule,
     MatProgressSpinnerModule,
     MatCheckboxModule,
+
+    // PrimeNG
+    MenubarModule,
+    SidebarModule,
+    MenuModule,
+    ProgressBarModule,
+    DialogModule,
+    InputTextModule,
+    InputTextareaModule,
+    InputNumberModule,
+    PasswordModule,
+    DropdownModule,
+    CheckboxModule,
+    ButtonModule,
+    SplitButtonModule,
+    SpeedDialModule,
+    TooltipModule,
+    CardModule,
+    TableModule,
+    TabViewModule,
+    PanelModule,
+    EditorModule,
+    CalendarModule,
+    ChartModule,
+    AccordionModule,
+    FieldsetModule,
+    FileUploadModule,
+
     NgxEchartsModule.forRoot({
-      echarts: () => import('echarts')
+      echarts: () => import('echarts'),
     }),
     MatSelectModule,
     MatExpansionModule,
@@ -192,8 +246,7 @@ initializeApp(firebaseConfig);
     DragDropModule,
     MatDividerModule,
     MatGridListModule,
-    AngularEditorModule,
-    HttpClientModule
+    HttpClientModule,
   ],
   declarations: [
     AppComponent,
@@ -265,6 +318,7 @@ initializeApp(firebaseConfig);
     ProgressNotesTabComponent,
     HtmlDialogComponent,
     NoteEditDialogComponent,
+    PatientFormComponent,
   ],
   providers: [
     // Services
@@ -279,6 +333,6 @@ initializeApp(firebaseConfig);
     AuthGuard,
     LoginGuard,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

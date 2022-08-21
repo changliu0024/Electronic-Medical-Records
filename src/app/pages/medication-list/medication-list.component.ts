@@ -15,7 +15,7 @@ import { jsPDF } from 'jspdf';
 import { UserService } from 'src/app/services/user.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
-import { barcodeDownloadError, barcodePDFName, barcodeSuffix, deleteActionName, downloadBarcodeActionName, editActionName, invalidActionErrorSuffix } from 'src/app/global';
+import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ACTION_DELETE, ACTION_DOWNLOAD_BARCODE, ACTION_EDIT, invalidActionErrorSuffix } from 'src/app/global';
 
 
 /**
@@ -79,9 +79,9 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Actions to show up in the Medication table's row buttons.
    */
   actions: TableAction[] = [
-    new TableAction(downloadBarcodeActionName, "get_app"),
-    new TableAction(editActionName, "edit"),
-    new TableAction(deleteActionName, "delete"),
+    new TableAction(ACTION_DOWNLOAD_BARCODE, "get_app"),
+    new TableAction(ACTION_EDIT, "edit"),
+    new TableAction(ACTION_DELETE, "delete"),
   ]
 
   constructor(private medService: MedicationService,
@@ -134,7 +134,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * @param event Specifies the action to carry out and the Medication object to act upon.
    */
   handleAction(event?: TableEvent) {
-    if(event?.action.name == downloadBarcodeActionName) {
+    if(event?.action.name == ACTION_DOWNLOAD_BARCODE) {
       this.downloadBarcode(event.data as Medication);
     }
     else {
@@ -168,10 +168,10 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     let barcode = this.generateHTMLCanvasElement(med);
     barcode.toBlob((blob) => {
       if(blob) {
-        saveAs(blob, med.getId() + barcodeSuffix);
+        saveAs(blob, med.getId() + BARCODE_SUFFIX);
       }
       else {
-        console.log(barcodeDownloadError)
+        console.log(BARCODE_ERROR_DOWNLOAD)
       }
     });
   }
@@ -201,7 +201,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     })
 
     // Save the PDF to the user's downloads folder.
-    pdf.save(barcodePDFName);
+    pdf.save(BARCODE_PDF_NAME);
   }
 
   /**

@@ -1,46 +1,58 @@
 <div class="wnl-header">
   <p>
-    WDL: Voiding without difficulty, Urine straw color, no bladder distention noted.
-    Continent with bladder control.
+    WDL: Voiding without difficulty, Urine straw color, no bladder distention noted. Continent with bladder control.
   </p>
-  <mat-checkbox
-    [checked]="allWNL"
-    [indeterminate]="someWNL()"
-    (change)="setAllWNL($event.checked)">
+  <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
   </mat-checkbox>
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Urine Characteristics">
-    <emr-checkbox-group [hasWNL]="true" [group]="urineCharacteristicsFormGroup"
-      [options]="urineCharacteristicsOptions" [default]="urineCharacteristicsDefault" wnlLabel="WNL"
-      [(wnl)]="this.controlList[characteristicsIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-checkbox-group
+      [hasWNL]="true"
+      [group]="urineCharacteristicsFormGroup"
+      [options]="urineCharacteristicsOptions"
+      [default]="urineCharacteristicsDefault"
+      wnlLabel="WNL"
+      [(wnl)]="this.controlList[characteristicsIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-checkbox-group>
   </assessment-row>
 
   <assessment-row title="Urine Color">
-    <emr-input type="select" [hasWNL]="true" label="Urine Color" [control]="urineColorFormControl"
-      [options]="urineColorOptions" [default]="urineColorDefault" [(wnl)]="controlList[colorIndex].wnl"
-      (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      [control]="urineColorFormControl"
+      [options]="urineColorOptions"
+      [default]="urineColorDefault"
+      [(wnl)]="controlList[colorIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-input>
   </assessment-row>
 
   <assessment-row title="Urinary Pattern">
-    <emr-checkbox-group [hasWNL]="true" [group]="urinaryPatternFormGroup"
-      [options]="urinaryPatternOptions" [default]="urinaryPatternDefault" wnlLabel="WNL" 
-      [(wnl)]="controlList[patternIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-checkbox-group
+      [hasWNL]="true"
+      [group]="urinaryPatternFormGroup"
+      [options]="urinaryPatternOptions"
+      [default]="urinaryPatternDefault"
+      wnlLabel="WNL"
+      [(wnl)]="controlList[patternIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-checkbox-group>
   </assessment-row>
 
   <h2>Foley</h2>
   <assessment-row title="Justification">
-    <emr-input type="text" [hasWNL]="false" width="50%" label="Justification" [control]="foleyJustificationFormControl">
-    </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleyJustificationFormControl"> </emr-input>
   </assessment-row>
 
   <assessment-row title="Securement">
-    <emr-input type="text" [hasWNL]="false" width="50%" label="Securement" [control]="foleySecurementFormControl">
-    </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleySecurementFormControl"> </emr-input>
   </assessment-row>
 </div>

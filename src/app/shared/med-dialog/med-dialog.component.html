@@ -1,31 +1,36 @@
 <div class="dialog-container">
-  <h1 mat-dialog-title>{{title}}</h1>
+  <h1 mat-dialog-title>{{ title }}</h1>
 
-  <p *ngIf="isAddType"><b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.</p>
-  <p *ngIf="isEditType"><b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new medication.</p>
+  <p *ngIf="isAddType">
+    <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
+  </p>
+  <p *ngIf="isEditType">
+    <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
+    medication.
+  </p>
 
   <div mat-dialog-content>
     <!-- Add/edit medication -->
-    <form *ngIf="isAddType || isEditType; else deleteMed"
-    [formGroup]="form" (ngSubmit)="onSubmit()" id="form" #documentEditForm="ngForm" autocomplete="off">
+    <form
+      *ngIf="isAddType || isEditType; else deleteMed"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      id="form"
+      #documentEditForm="ngForm"
+      autocomplete="off"
+    >
       <div *ngIf="isAddType">
         <div class="id-container">
           <mat-form-field appearance="fill">
             <mat-label for="id">Medication ID</mat-label>
-            <input matInput id="id" name="id" formControlName="id">
+            <input matInput id="id" name="id" formControlName="id" />
           </mat-form-field>
-          <button mat-stroked-button color="primary" type="button" (click)="generateID()">
-            Generate ID
-          </button>
+          <button mat-stroked-button color="primary" type="button" (click)="generateID()">Generate ID</button>
         </div>
-  
+
         <span *ngIf="hasIdError">
-          <span *ngIf="hasIdRequiredError" class="error-msg">
-            ID is required.
-          </span>
-          <span *ngIf="hasIdMinLengthError" class="warn-msg">
-            ID must be at least 4 characters.
-          </span>
+          <span *ngIf="hasIdRequiredError" class="error-msg"> ID is required. </span>
+          <span *ngIf="hasIdMinLengthError" class="warn-msg"> ID must be at least 4 characters. </span>
           <span *ngIf="hasIdUniqueEntryError" class="error-msg">
             This ID is already in use by another medication!
           </span>
@@ -33,46 +38,56 @@
       </div>
 
       <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
-      <p *ngIf="isEditType">ID: {{med.id}}</p>
+      <p *ngIf="isEditType">ID: {{ med.id }}</p>
 
       <mat-form-field appearance="fill">
         <mat-label for="name">Medication Name</mat-label>
-        <input matInput id="name" name="name" formControlName="name">
+        <input matInput id="name" name="name" formControlName="name" />
       </mat-form-field>
 
       <h3>Administration Routes</h3>
-        <ng-container formArrayName="routes">
-          <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
-            <div class="route-form-row">
-              <mat-form-field appearance="fill">
-                <mat-label for="route">Route {{i + 1}}</mat-label>
-                <mat-select class="route-select" formControlName="routeName" (selectionChange)="routeChanged(routeFormGroup)">
-                  <mat-option *ngFor="let route of routes" [value]="route.viewValue">
-                    {{route.viewValue}}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-              <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
-                <mat-label for="otherName">Enter other route name</mat-label>
-                <input matInput id="otherName" name="otherName" formControlName="otherName">
-              </mat-form-field>
-              <button mat-icon-button type="button" (click)="deleteRoute(i)">
-                <mat-icon>delete_forever</mat-icon>
-              </button>
-            </div>
-          </ng-container>
-          <button mat-stroked-button color="primary" type="button" (click)="addRoute()">
-            <mat-icon>add</mat-icon> Add Route
-          </button>
+      <ng-container formArrayName="routes">
+        <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+          <div class="route-form-row">
+            <mat-form-field appearance="fill">
+              <mat-label for="route">Route {{ i + 1 }}</mat-label>
+              <mat-select
+                class="route-select"
+                formControlName="routeName"
+                (selectionChange)="routeChanged(routeFormGroup)"
+              >
+                <mat-option *ngFor="let route of routes" [value]="route.label">
+                  {{ route.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+              <mat-label for="otherName">Enter other route name</mat-label>
+              <input matInput id="otherName" name="otherName" formControlName="otherName" />
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="deleteRoute(i)">
+              <mat-icon>delete_forever</mat-icon>
+            </button>
+          </div>
         </ng-container>
+        <button mat-stroked-button color="primary" type="button" (click)="addRoute()">
+          <mat-icon>add</mat-icon> Add Route
+        </button>
+      </ng-container>
     </form>
 
     <!-- Delete medication -->
     <ng-template #deleteMed>
       <p>Are you sure you would like to delete the following medication?</p>
-      <p>ID: <b>{{med.getId()}}</b></p>
-      <p>Name: <b>{{med.getName()}}</b></p>
-      <p>Adminstration routes: <b>{{med.getRoutesAsCSV()}}</b></p>
+      <p>
+        ID: <b>{{ med.getId() }}</b>
+      </p>
+      <p>
+        Name: <b>{{ med.getName() }}</b>
+      </p>
+      <p>
+        Adminstration routes: <b>{{ med.getRoutesAsCSV() }}</b>
+      </p>
     </ng-template>
 
     <div class="spacer"></div>
@@ -82,9 +97,8 @@
     <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
 
     <!-- Add/edit medication -->
-    <button mat-button type="submit" color="accent"
-    (click)="onSubmit()" [disabled]="isSubmitDisabled">
-      {{btnLabel}} Medication
+    <button mat-button type="submit" color="accent" (click)="onSubmit()" [disabled]="isSubmitDisabled">
+      {{ btnLabel }} Medication
     </button>
   </div>
 </div>

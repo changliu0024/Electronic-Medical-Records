@@ -1,34 +1,44 @@
 <div class="wnl-header">
   <p>
-    WNL:  Independent with ADL, no assistive devices, strong gait, not scored as fall risk on fall scale. 
-    Moves all extremities.
+    WNL: Independent with ADL, no assistive devices, strong gait, not scored as fall risk on fall scale. Moves all
+    extremities.
   </p>
-  <mat-checkbox
-    [checked]="allWNL"
-    [indeterminate]="someWNL()"
-    (change)="setAllWNL($event.checked)">
+  <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
   </mat-checkbox>
 </div>
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Mobility/Transfers">
-    <emr-input type="select" [hasWNL]="true" label="Mobility/Transfers" [control]="mobilityAndTransfersFormControl" [options]="mobilityAndTransfersOptions"
-      [default]="mobilityAndTransfersDefault" [(wnl)]="this.controlList[mobilityAndTransfersIndex].wnl" (wnlChange)="updateAllWNL()">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      [control]="mobilityAndTransfersFormControl"
+      [options]="mobilityAndTransfersOptions"
+      [default]="mobilityAndTransfersDefault"
+      [(wnl)]="this.controlList[mobilityAndTransfersIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-input>
   </assessment-row>
-  
+
   <assessment-row title="Assistive Devices">
-    <emr-checkbox-group [hasWNL]="true" [group]="assistiveDevicesFormGroup" [options]="deviceOptions"
-      [default]="assistiveDevicesDefault" wnlLabel="None" [(wnl)]="this.controlList[assistiveDevicesIndex].wnl"
-      (wnlChange)="updateAllWNL()">
+    <emr-checkbox-group
+      [hasWNL]="true"
+      [group]="assistiveDevicesFormGroup"
+      [options]="deviceOptions"
+      [default]="assistiveDevicesDefault"
+      wnlLabel="None"
+      [(wnl)]="this.controlList[assistiveDevicesIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
     </emr-checkbox-group>
   </assessment-row>
 
   <h2>Fall Risk</h2>
   <div class="fall-risk">
     <assessment-row title="Age" subtitle="(single-select)">
-      <emr-input type="select" width="60%" label="Age" [control]="ageFormControl" [options]="ageOptions"></emr-input>
+      <emr-input type="select" width="60%" [control]="ageFormControl" [options]="ageOptions"></emr-input>
     </assessment-row>
 
     <assessment-row title="Fall History" subtitle="(single-select)">
@@ -36,20 +46,26 @@
     </assessment-row>
 
     <assessment-row title="Elimination, Bowel and Urine" subtitle="(single-select)">
-      <emr-input type="select" width="60%" label="Elimination, Bowel and Urine" [control]="ebuFormControl" [options]="ebuOptions">
+      <emr-input type="select" width="60%" [control]="ebuFormControl" [options]="ebuOptions"> </emr-input>
+    </assessment-row>
+
+    <assessment-row
+      title="Medications"
+      subtitle="(single-select)"
+      description="Includes PCA/opiates, anticonvulsants, 
+      anti-hypertensives, diuretics, hypnotics, laxatives, sedatives, and psychotropics"
+    >
+      <emr-input type="select" width="60%" [control]="medicationsFormControl" [options]="medicationsOptions">
       </emr-input>
     </assessment-row>
 
-    <assessment-row title="Medications" subtitle="(single-select)" description="Includes PCA/opiates, anticonvulsants, 
-      anti-hypertensives, diuretics, hypnotics, laxatives, sedatives, and psychotropics">
-      <emr-input type="select" width="60%" label="Medications" [control]="medicationsFormControl" [options]="medicationsOptions">
-      </emr-input>
-    </assessment-row>
-
-    <assessment-row title="Patient Care Equipment" subtitle="(single-select)" description="Any equipment that 
-      tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, etc.)">
-      <emr-input type="select" width="60%" label="Patient Care Equipment" [control]="pceFormControl" [options]="pceOptions">
-      </emr-input>
+    <assessment-row
+      title="Patient Care Equipment"
+      subtitle="(single-select)"
+      description="Any equipment that 
+      tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, etc.)"
+    >
+      <emr-input type="select" width="60%" [control]="pceFormControl" [options]="pceOptions"> </emr-input>
     </assessment-row>
 
     <assessment-row title="Mobility" subtitle="(multi-select; choose all that apply)">
@@ -61,12 +77,12 @@
     </assessment-row>
 
     <assessment-row title="Total Fall Risk Score" description="Sum of all points per category">
-      <h3 class="fr-score">{{fallRiskScore}}</h3>
-      {{fallScoreFormControl.value}}
+      <h3 class="fr-score">{{ fallRiskScore }}</h3>
+      {{ fallScoreFormControl.value }}
     </assessment-row>
 
     <assessment-row title="Fall Risk">
-      <h3 class="fr-label">{{fallRiskCategory}}</h3>
+      <h3 class="fr-label">{{ fallRiskCategory }}</h3>
     </assessment-row>
   </div>
 </div>
