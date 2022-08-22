@@ -8,19 +8,23 @@ form {
   justify-content: space-between;
 }
 
+.content-section {
+  margin-bottom: 1rem;
+}
+
 .id-container {
   display: flex;
   flex-direction: row;
+  justify-content: center;
   align-items: center;
+  column-gap: 1rem;
 
-  mat-form-field {
-    flex: 4;
-    margin-right: 1rem;
-  };
+  emr-input {
+    flex: 2;
+  }
 
   button {
     flex: 1;
-    height: 25%;
   }
 }
 

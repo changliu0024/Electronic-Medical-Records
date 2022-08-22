@@ -20,9 +20,18 @@
       autocomplete="off"
     >
       <div *ngIf="isAddType">
-        <div class="id-container">
-          <emr-input label="Medication ID" [control]="idFormControl"></emr-input>
-          <button mat-stroked-button color="primary" type="button" (click)="generateID()">Generate ID</button>
+        <div class="content-section">
+          <div class="id-container">
+            <emr-input type="text" label="Medication ID" [control]="idFormControl" [bottomSpace]="true"></emr-input>
+            <button
+              pButton
+              pRipple
+              type="button"
+              class="p-button-outlined"
+              label="Generate ID"
+              (click)="generateID()"
+            ></button>
+          </div>
         </div>
 
         <span *ngIf="hasIdError">
@@ -36,41 +45,68 @@
 
       <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
       <p *ngIf="isEditType">ID: {{ med.id }}</p>
-      <emr-input label="Medication Name" [control]="nameFormControl"></emr-input>
 
-      <h3>Administration Routes</h3>
-      <ng-container formArrayName="routes">
-        <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
-          <div class="route-form-row">
-            <mat-form-field appearance="fill">
-              <mat-label for="route">Route {{ i + 1 }}</mat-label>
-              <mat-select
-                class="route-select"
+      <div class="content-section">
+        <emr-input type="text" label="Medication Name" [control]="nameFormControl"></emr-input>
+      </div>
+
+      <div class="content-section">
+        <h3>Administration Routes</h3>
+        <ng-container formArrayName="routes">
+          <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+            <div class="route-form-row">
+              <p-dropdown
+                id="routeInput"
+                class="input-field dropdown-field"
+                aria-describedby="input-hint"
+                placeholder="Route {{ i + 1 }}"
+                emptyMessage="No routes found."
+                [autoDisplayFirst]="false"
+                [options]="routes"
                 formControlName="routeName"
-                (selectionChange)="routeChanged(routeFormGroup)"
               >
-                <mat-option *ngFor="let route of routes" [value]="route.label">
-                  {{ route.label }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
+              </p-dropdown>
 
-            <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
+              <!-- <mat-form-field appearance="fill">
+                <mat-label for="route">Route {{ i + 1 }}</mat-label>
+                <mat-select
+                  class="route-select"
+                  formControlName="routeName"
+                  (selectionChange)="routeChanged(routeFormGroup)"
+                >
+                  <mat-option *ngFor="let route of routes" [value]="route.label">
+                    {{ route.label }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field> -->
+
+              <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
  -->
-            <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+              <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
               <mat-label for="otherName">Enter other route name</mat-label>
               <input matInput id="otherName" name="otherName" formControlName="otherName" />
             </mat-form-field> -->
-
-            <button mat-icon-button type="button" (click)="deleteRoute(i)">
-              <mat-icon>delete_forever</mat-icon>
-            </button>
-          </div>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-secondary p-button-text"
+                (click)="deleteRoute(i)"
+              ></button>
+            </div>
+          </ng-container>
+          <button
+            pButton
+            pRipple
+            type="button"
+            class="p-button-outlined"
+            label="Add Route"
+            icon="pi pi-plus"
+            (click)="addRoute()"
+          ></button>
         </ng-container>
-        <button mat-stroked-button color="primary" type="button" (click)="addRoute()">
-          <mat-icon>add</mat-icon> Add Route
-        </button>
-      </ng-container>
+      </div>
     </form>
 
     <!-- Delete medication -->
