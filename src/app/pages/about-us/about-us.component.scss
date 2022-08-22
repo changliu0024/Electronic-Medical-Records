@@ -1,23 +1,45 @@
-.wrapper {
-  height: 100%;
-  width: 100%;
-  flex-direction: column;
+html {
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.about-section {
-  padding: 50px;
-  width: 100%;
-  height: 75%;
-  text-align: center;
+.hero-section {
+  // Background image
   background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
     url('../../../assets/images/EHR_students_photo_2022-04-06.jpg');
+  min-height: 30rem;
+
+  // Text
+  display: grid;
+  row-gap: 1rem;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: 700;
+
+  // Parallax scrolling
   background-position: 50% 25%;
   background-size: cover;
-  color: white;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@media only screen and (max-device-width: 1366px) {
+  .hero-section {
+    background-attachment: scroll;
+  }
 }
 
-.about-section h1 {
-  text-shadow: 1px 1px 5px black;
+.text-wrapper {
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  justify-content: center;
+  align-items: center;
 }
 
 .about-section p {
@@ -27,58 +49,48 @@
   margin-right: 25%;
 }
 
-#about-us-description {
-  text-align: left;
-}
-html {
-  box-sizing: border-box;
-}
-
-*,
-*:before,
-*:after {
-  box-sizing: inherit;
-}
-
-.profile-picture {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 2rem;
+.text-container {
+  width: 50vw;
   margin-bottom: 2rem;
 
-  width: 200px;
-  border-radius: 50%;
+  h1 {
+    text-align: center;
+  }
 }
 
-#cs-dept {
-  text-decoration: none;
-  color: black;
+.btn-container {
+  display: flex;
+  flex-direction: row;
+  column-gap: 2rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+
+  .outlined-btn,
+  .filled-btn {
+    font-size: 1rem;
+  }
 }
 
-#cs-dept:hover {
-  text-decoration: underline;
+.outlined-btn:hover {
+  color: var(--primary-color-text);
+  background: var(--primary-color);
 }
 
-.vision-section {
-  width: 50vw;
-}
-.vision-section h1 {
-  text-align: center;
+.filled-btn:hover {
+  color: var(--primary-color);
+  background: var(--primary-color-text);
 }
 
-mat-card {
-  min-width: 250px;
-  width: 33%;
-  max-width: 400px;
-  margin-top: 2rem;
-}
-mat-card-content {
-  margin-left: 1rem;
-  margin-right: 1rem;
+.team-wrapper {
+  margin-bottom: 2rem;
 }
 
-.flex-container {
+.subtitle-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-content {
   display: flex;
   flex-flow: row wrap;
   justify-content: space-around;
@@ -86,34 +98,21 @@ mat-card-content {
   margin-left: 15%;
   margin-right: 15%;
   list-style: none;
+  column-gap: 1rem;
 }
 
-.li-button {
+p-card {
+  min-width: 16rem;
+  width: 30%;
+  max-width: 25rem;
+  margin-top: 2rem;
+}
+
+.profile-picture {
+  display: block;
+}
+
+.team-card-footer {
   display: flex;
-  flex-direction: column;
-  // padding: 8px;
-  // margin: 10%;
-  // cursor: pointer;
-  // width: 200px;
-}
-
-.li-button a:hover {
-  background-color: maroon;
-}
-
-a {
-  text-decoration: none;
-}
-.mat-raised-button {
-  margin: 10px;
-}
-
-@media screen and (min-width: 1080px) {
-  #about-us-description {
-    text-align: center;
-  }
-}
-
-.team-card-header {
-  margin: 1rem;
+  justify-content: center;
 }

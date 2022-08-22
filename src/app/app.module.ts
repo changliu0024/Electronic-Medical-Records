@@ -58,7 +58,7 @@ import { initializeApp } from 'firebase/app';
 // Application stuff
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { MainNavComponent } from './main-nav/main-nav.component';
+import { NavBarComponent } from './nav-bar/nav-bar.component';
 
 // Assessments
 import { AssessmentsTabComponent } from './tabs/assessments-tab/assessments-tab.component';
@@ -234,7 +234,7 @@ initializeApp(firebaseConfig);
   ],
   declarations: [
     AppComponent,
-    MainNavComponent,
+    NavBarComponent,
     LoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,

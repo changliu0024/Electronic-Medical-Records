@@ -65,15 +65,14 @@ export class Developer {
     this.hobby = devDTO.hobby;
   }
 
-  getDegreeInfoString(): string {
+  getDegreeInfoArray(): string[] {
     let separator = '';
-    let infoArray = this.degreeInfo.map((info: DegreeInfo) => {
+    return this.degreeInfo.map((info: DegreeInfo) => {
       if (info.label.toLocaleLowerCase() === 'minor') {
         separator = 'in';
       }
       return `${info.label} ${separator} ${info.content}`;
     });
-    return infoArray.join(', ');
   }
 }
 

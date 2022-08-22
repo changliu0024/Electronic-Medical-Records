@@ -18,7 +18,7 @@ export class AboutUsComponent implements OnInit {
    */
   constructor(private aboutService: AboutService) {
     this.aboutService.getDevelopers().then((devs: Developer[]) => {
-      this.developers = devs;
+      this.developers = devs.sort((a, b) => a.lastName.localeCompare(b.lastName));
     });
   }
 
@@ -26,7 +26,7 @@ export class AboutUsComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  getDevDegreeInfo(dev: Developer): string {
-    return dev.getDegreeInfoString();
+  getDevDegreeInfo(dev: Developer): string[] {
+    return dev.getDegreeInfoArray();
   }
 }

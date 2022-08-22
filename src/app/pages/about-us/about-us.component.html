@@ -1,37 +1,60 @@
 <html>
-  <div class="about-section">
-    <h1>About Us</h1>
-    <div id="about-us-description">
-      <p>
-        We are a group of four seniors at Calvin University in the Class of 2022 who started this project for CS-396 &
-        CS-398.
-      </p>
-      <p>
-        The journey to create an Electronic Medical Record (EMR) began in the Fall of 2021 and is wrapping up in April
-        2022.
-      </p>
-    </div>
-    <p>Click the following to view our:</p>
-    <a
-      mat-raised-button
-      target="_blank"
-      href="https://docs.google.com/presentation/d/191Mw8o8r3RNw1uggdftDC9i4JXY3yhRvOvY3sZSzrTo/edit?usp=sharing"
-      >Presentation</a
-    >
-    <a
-      mat-raised-button
-      target="_blank"
-      href="https://docs.google.com/document/d/1iX-2iQIjbwqY-v_al4zF-whOICt0uo3EFHY9Pj13_CE/edit"
-      >Project Proposal</a
-    >
-    <p>Please sign in with your Calvin login to view our presentation slides and our project proposal</p>
-    <h1>Our Sponsor</h1>
-    <a mat-raised-button color="accent" id="cs-dept" href="https://computing.calvin.edu/"
-      >Calvin University Department of Computer Science</a
-    >
+  <div class="hero-section">
+    <p>Calvin University</p>
+    <p>Electronic Medical Record</p>
   </div>
-  <div class="wrapper">
-    <div class="vision-section">
+  <div class="text-wrapper">
+    <div class="text-container">
+      <h1>About Us</h1>
+      <div id="about-us-description">
+        <p>
+          We are a group of four seniors at Calvin University in the Class of 2022 who started this project for CS-396 &
+          CS-398.
+        </p>
+        <p>
+          The journey to create an Electronic Medical Record (EMR) began in the Fall of 2021 and wrapped up in April
+          2022.
+        </p>
+      </div>
+      <p>Click the following to view our:</p>
+      <div class="btn-container">
+        <a
+          pButton
+          class="p-button-outlined outlined-btn"
+          label="Presentation"
+          target="_blank"
+          href="https://docs.google.com/presentation/d/191Mw8o8r3RNw1uggdftDC9i4JXY3yhRvOvY3sZSzrTo/edit?usp=sharing"
+        ></a>
+        <a
+          pButton
+          class="p-button-outlined outlined-btn"
+          label="Project Proposal"
+          target="_blank"
+          href="https://docs.google.com/presentation/d/191Mw8o8r3RNw1uggdftDC9i4JXY3yhRvOvY3sZSzrTo/edit?usp=sharing"
+        ></a>
+      </div>
+      <p>Please sign in with your Calvin login to view our presentation slides and our project proposal.</p>
+    </div>
+    <div class="text-container">
+      <h1>Our Sponsors</h1>
+      <div class="btn-container">
+        <a
+          pButton
+          class="filled-btn"
+          label="Calvin University Department of Computer Science"
+          target="_blank"
+          href="https://computing.calvin.edu/"
+        ></a>
+        <a
+          pButton
+          class="filled-btn"
+          label="Calvin University Department of Nursing"
+          target="_blank"
+          href="https://calvin.edu/academics/departments-programs/nursing/"
+        ></a>
+      </div>
+    </div>
+    <div class="text-container">
       <h1>Our Vision</h1>
       <p>By the start of the Fall 2022 semester, we want every nursing student at Calvin using our EMR.</p>
       <h2>Summary of Our Project</h2>
@@ -49,59 +72,36 @@
     </div>
   </div>
 
-  <div class="team-container">
-    <div class="team-title">
-      <h1 style="text-align: center">Our Team</h1>
-    </div>
-    <div class="team-content">
-      <p-card
-        *ngFor="let dev of developers"
-        header="{{ dev.firstName }} {{ dev.lastName }}"
-        [subheader]="getDevDegreeInfo(dev)"
-      >
-        <ng-template pTemplate="header">
-          <img class="profile-picture" [src]="dev.imageUrl" />
-        </ng-template>
-        <b>Hobbies:</b> {{ dev.hobby }}
-        <ng-template pTemplate="footer">
-          <button pButton type="button" [label]="dev.hasLinkedIn ? 'Add Me on LinkedIn' : 'Calvin Directory'"></button>
-        </ng-template>
-      </p-card>
-    </div>
-  </div>
-
-  <div class="flex-container">
-    <!-- <mat-card class="flex-item" *ngFor="let dev of developers">
-      <img class="profile-picture" [src]="dev.imageURL" />
-      <mat-card-header>
-        <mat-card-title> {{ dev.firstName }} {{ dev.lastName }} </mat-card-title>
-        <mat-card-subtitle *ngIf="dev.isStudent; else notStudentMajor">
-          {{ dev.degreeFirst }} in {{ dev.majorFirst }}
-          <div *ngIf="dev.degreeSecond != ''">{{ dev.degreeSecond }} in {{ dev.majorSecond }}</div>
-          <div *ngIf="dev.minors != ''">
-            <div *ngIf="dev.minors.split(' ').length == 1">with a minor in {{ dev.minors }}</div>
-            <div *ngIf="dev.minors.split(' ').length > 2">with minors in {{ dev.minors }}</div>
-          </div>
-        </mat-card-subtitle>
-        <ng-template #notStudentMajor>
-          <mat-card-subtitle>
-            {{ dev.degreeFirst }}
-            <div>{{ dev.degreeSecond }} in {{ dev.majorSecond }}</div>
-          </mat-card-subtitle>
-        </ng-template>
-      </mat-card-header>
-      <mat-card-content>
-        <b>Hobbies:</b> {{ dev.hobby }}
-        <div *ngIf="dev.isStudent"><b>Graduating on:</b> {{ dev.graduation.toDate().toDateString() }}</div>
-      </mat-card-content>
-      <div class="li-button" *ngIf="dev.isStudent; else notStudentLinkedIn">
-        <a [href]="dev.linkedIn" mat-flat-button color="primary">Add Me on LinkedIn</a>
+  <div class="team-wrapper">
+    <div class="team-container">
+      <div class="team-title">
+        <h1 style="text-align: center">Our Team</h1>
       </div>
-      <ng-template #notStudentLinkedIn>
-        <div class="li-button">
-          <a [href]="dev.linkedIn" mat-flat-button color="primary">Calvin Directory</a>
-        </div>
-      </ng-template>
-    </mat-card> -->
+      <div class="team-content">
+        <p-card *ngFor="let dev of developers" header="{{ dev.firstName }} {{ dev.lastName }}">
+          <ng-template class="team-card-header" pTemplate="header">
+            <div class="profile-picture-container">
+              <img class="profile-picture" [src]="dev.imageUrl" />
+            </div>
+          </ng-template>
+          <ng-template pTemplate="subtitle">
+            <div class="subtitle-container">
+              <span *ngFor="let infoLine of getDevDegreeInfo(dev)">{{ infoLine }}</span>
+            </div>
+          </ng-template>
+          <b>Hobbies:</b> {{ dev.hobby }}
+          <ng-template pTemplate="footer">
+            <div class="team-card-footer">
+              <button
+                pButton
+                class="filled-btn"
+                type="button"
+                [label]="dev.hasLinkedIn ? 'Add Me on LinkedIn' : 'Calvin Directory'"
+              ></button>
+            </div>
+          </ng-template>
+        </p-card>
+      </div>
+    </div>
   </div>
 </html>
