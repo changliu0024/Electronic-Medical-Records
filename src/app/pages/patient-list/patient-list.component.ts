@@ -10,7 +10,7 @@ import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
+import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { COLLECTION_PATIENTS, PATH_CREATE_PATIENT, PATH_PATIENTS } from 'src/app/global';
 

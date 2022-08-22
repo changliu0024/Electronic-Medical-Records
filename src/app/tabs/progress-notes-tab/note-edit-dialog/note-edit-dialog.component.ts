@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { NoteFormComponent } from 'src/app/shared/note-form/note-form.component';
+import { NoteFormComponent } from 'src/app/tabs/progress-notes-tab/note-form/note-form.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 
 @Component({

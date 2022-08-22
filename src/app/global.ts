@@ -182,3 +182,11 @@ export const HOUR24_DATE_CONFIG: object = {
  */
 export const scheduledOption: string = 'Scheduled';
 export const prnOption: string = 'PRN';
+
+/**
+ * Severity constants
+ */
+export const SUCCESS: string = 'success';
+export const INFO: string = 'info';
+export const WARN: string = 'warn';
+export const ERROR: string = 'error';

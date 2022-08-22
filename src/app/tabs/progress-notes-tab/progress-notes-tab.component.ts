@@ -4,7 +4,7 @@ import { Timestamp } from 'firebase/firestore';
 import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROGRESS_NOTES_FIELD, ACTION_VIEW_NOTE } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
-import { NoteEditDialogComponent } from 'src/app/shared/note-edit-dialog/note-edit-dialog.component';
+import { NoteEditDialogComponent } from 'src/app/tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';

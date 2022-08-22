@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
 import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROVIDER_ORDERS_FIELD } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
-import { OrderEditDialogComponent } from 'src/app/shared/order-edit-dialog/order-edit-dialog.component';
+import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProviderOrder } from 'src/app/types/order.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';

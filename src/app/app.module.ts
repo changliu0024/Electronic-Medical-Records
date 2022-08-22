@@ -41,6 +41,7 @@ import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TabViewModule } from 'primeng/tabview';
 import { PanelModule } from 'primeng/panel';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
 import { ChartModule } from 'primeng/chart';
@@ -48,6 +49,10 @@ import { AccordionModule } from 'primeng/accordion';
 import { FieldsetModule } from 'primeng/fieldset';
 import { FileUploadModule } from 'primeng/fileupload';
 import { DividerModule } from 'primeng/divider';
+import { ToastModule } from 'primeng/toast';
+
+// PrimeNG Services
+import { MessageService } from 'primeng/api';
 
 // Firebase
 import { AngularFireModule } from '@angular/fire/compat';
@@ -114,9 +119,10 @@ import { AuthService } from './services/auth.service';
 import { MedicationService } from './services/medication.service';
 import { PatientService } from './services/patient.service';
 import { UserService } from './services/user.service';
+import { ToastService } from './services/toast.service';
 
 // Shared
-import { AdministerMedDialogComponent } from './shared/administer-med-dialog/administer-med-dialog.component';
+import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dialog/administer-med-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
 import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
@@ -126,12 +132,12 @@ import { EmrTableComponent } from './shared/emr-table/emr-table.component';
 import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-panel.component';
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
-import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
-import { OrderEditDialogComponent } from './shared/order-edit-dialog/order-edit-dialog.component';
-import { OrderFormComponent } from './shared/order-form/order-form.component';
+import { MedDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
+import { OrderEditDialogComponent } from './tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
+import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
 import { PageComponent } from './shared/page.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
-import { StudentDialogComponent } from './shared/student-dialog/student-dialog.component';
+import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
 import { TabComponent } from './shared/tab.component';
 
 // Tabs
@@ -140,11 +146,11 @@ import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
 import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
 
 // Other components
-import { VitalsFormComponent } from './shared/vitals-form/vitals-form.component';
-import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
-import { NoteFormComponent } from './shared/note-form/note-form.component';
-import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.component';
+import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
+import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
+import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
+import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
@@ -154,8 +160,8 @@ import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
-import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
-import { PatientFormComponent } from './shared/patient-form/patient-form.component';
+import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
+import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -211,6 +217,7 @@ initializeApp(firebaseConfig);
     TableModule,
     TabViewModule,
     PanelModule,
+    OverlayPanelModule,
     EditorModule,
     CalendarModule,
     ChartModule,
@@ -218,6 +225,7 @@ initializeApp(firebaseConfig);
     FieldsetModule,
     FileUploadModule,
     DividerModule,
+    ToastModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts'),
@@ -311,6 +319,8 @@ initializeApp(firebaseConfig);
     MedicationService,
     PatientService,
     UserService,
+    MessageService,
+    ToastService,
 
     // Guards
     AdminGuard,

@@ -1,8 +1,9 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { ProgressNote } from '../../types/progress-note.type';
+import { ProgressNote } from '../../../types/progress-note.type';
 import { Timestamp } from '@firebase/firestore';
-import { DATETIME_INPUT_CONFIG } from 'src/app/global';
+import { DATETIME_INPUT_CONFIG, SUCCESS } from 'src/app/global';
+import { ToastService } from 'src/app/services/toast.service';
 
 @Component({
   selector: 'app-note-form',
@@ -19,7 +20,7 @@ export class NoteFormComponent implements OnInit {
 
   @Input() note?: ProgressNote;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private toastService: ToastService) {}
 
   ngOnInit(): void {
     this.prefillForm();
@@ -82,6 +83,13 @@ export class NoteFormComponent implements OnInit {
 
     // Emit the new provider order to progress-notes-tab
     this.newNoteEvent.emit(note);
+
+    this.toastService.addOne({
+      severity: SUCCESS,
+      summary: 'Success',
+      detail: 'Progress note added!',
+      life: 2000,
+    });
   }
 
   get isPrefilled() {

@@ -12,10 +12,10 @@ import { PatientService } from 'src/app/services/patient.service';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/component/patient-list-dialog/patient-list-dialog.component';
+import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { arrayUnion } from 'firebase/firestore';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import {
@@ -28,7 +28,7 @@ import {
   ACTION_UPDATE_STUDENT_INFO,
   COLLECTION_USERS,
 } from 'src/app/global';
-import { StudentDialogComponent } from 'src/app/shared/student-dialog/student-dialog.component';
+import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 
 @Component({

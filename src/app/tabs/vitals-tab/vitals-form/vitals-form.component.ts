@@ -1,15 +1,16 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { Timestamp } from 'firebase/firestore';
+import { SUCCESS } from 'src/app/global';
+import { ToastService } from 'src/app/services/toast.service';
 import { Vital } from 'src/app/types/vitals.type';
 
 @Component({
   selector: 'app-vitals-form',
   templateUrl: './vitals-form.component.html',
-  styleUrls: ['./vitals-form.component.scss']
+  styleUrls: ['./vitals-form.component.scss'],
 })
 export class VitalsFormComponent implements OnInit {
-
   vitalsForm = this.fb.group({
     heartRate: [],
     oxySat: [],
@@ -17,22 +18,21 @@ export class VitalsFormComponent implements OnInit {
     respirations: [],
     temperature: [],
     systolic: [],
-    diastolic: []
+    diastolic: [],
   });
 
   @Output() newVitalEvent = new EventEmitter<Vital>();
 
-  constructor(private fb: UntypedFormBuilder) { }
+  constructor(private fb: UntypedFormBuilder, private toastService: ToastService) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   addNewVital(): void {
     // We assume nothing from the vitals array can be truly deleted, so use
     //  array length as vitals ID
     let newVital = new Vital(
-      Timestamp.now(), 
-      this.vitalsForm.value.heartRate, 
+      Timestamp.now(),
+      this.vitalsForm.value.heartRate,
       this.vitalsForm.value.oxySat,
       this.vitalsForm.value.oxygen,
       this.vitalsForm.value.respirations,
@@ -46,6 +46,14 @@ export class VitalsFormComponent implements OnInit {
 
     // Emit the new vital to vitals-tab, which calls addVital(newVital)
     this.newVitalEvent.emit(newVital);
+
+    // Display toast to confirm vital added
+    this.toastService.addOne({
+      severity: SUCCESS,
+      summary: 'Success',
+      detail: 'Vital added!',
+      life: 2000,
+    });
   }
 
   get heartRateFormControl(): UntypedFormControl {
@@ -75,5 +83,4 @@ export class VitalsFormComponent implements OnInit {
   get diastolicFormControl(): UntypedFormControl {
     return this.vitalsForm.controls.diastolic as UntypedFormControl;
   }
-
 }
