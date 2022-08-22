@@ -30,10 +30,7 @@ form {
   flex: 1;
   display: flex;
   flex-direction: column;
-}
-
-:host ::ng-deep .calendar-field > span {
-  width: 100%;
+  row-gap: 1rem;
 }
 
 .submit-btn-container {

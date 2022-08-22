@@ -7,7 +7,7 @@
       <p-editor [formControl]="noteFormControl" [style]="{ height: '10rem' }" placeholder="Enter note here"></p-editor>
     </div>
     <div class="sign-note-container">
-      <emr-input type="date" [control]="dateFormControl" placeholder="Date/Time *"></emr-input>
+      <emr-input class="calendar-field" type="date" [control]="dateFormControl" placeholder="Date/Time *"></emr-input>
       <emr-input type="text" [control]="signatureFormControl" placeholder="Signature *"> </emr-input>
       <div class="submit-btn-container">
         <button pButton *ngIf="!isPrefilled" type="submit" [disabled]="!noteForm.valid">Add Note</button>

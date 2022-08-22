@@ -21,10 +21,7 @@
     >
       <div *ngIf="isAddType">
         <div class="id-container">
-          <mat-form-field appearance="fill">
-            <mat-label for="id">Medication ID</mat-label>
-            <input matInput id="id" name="id" formControlName="id" />
-          </mat-form-field>
+          <emr-input label="Medication ID" [control]="idFormControl"></emr-input>
           <button mat-stroked-button color="primary" type="button" (click)="generateID()">Generate ID</button>
         </div>
 
@@ -39,11 +36,7 @@
 
       <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
       <p *ngIf="isEditType">ID: {{ med.id }}</p>
-
-      <mat-form-field appearance="fill">
-        <mat-label for="name">Medication Name</mat-label>
-        <input matInput id="name" name="name" formControlName="name" />
-      </mat-form-field>
+      <emr-input label="Medication Name" [control]="nameFormControl"></emr-input>
 
       <h3>Administration Routes</h3>
       <ng-container formArrayName="routes">
@@ -61,10 +54,14 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
-            <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+
+            <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
+ -->
+            <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
               <mat-label for="otherName">Enter other route name</mat-label>
               <input matInput id="otherName" name="otherName" formControlName="otherName" />
-            </mat-form-field>
+            </mat-form-field> -->
+
             <button mat-icon-button type="button" (click)="deleteRoute(i)">
               <mat-icon>delete_forever</mat-icon>
             </button>

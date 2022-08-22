@@ -34,7 +34,7 @@ export class EmrInputComponent implements OnInit {
   @Input() hasWNL: boolean = false;
 
   /**
-   * Controls the width of the mat-form-field element that is displayed.
+   * Controls the width of the p-input element that is displayed.
    */
   @Input() width: string = '100%';
 
@@ -54,7 +54,7 @@ export class EmrInputComponent implements OnInit {
   @Input() hint?: string;
 
   /**
-   * Text that appears at the end of the mat-input.
+   * Text that appears at the end of the input field.
    */
   @Input() suffix?: string;
 

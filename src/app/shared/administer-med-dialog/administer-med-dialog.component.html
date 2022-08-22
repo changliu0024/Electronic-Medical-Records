@@ -1,4 +1,7 @@
-<h2 mat-dialog-title class="dialog-title">Administering Medication For: <p>{{patientName}}</p></h2>
+<h2 mat-dialog-title class="dialog-title">
+  Administering Medication For:
+  <p>{{ patientName }}</p>
+</h2>
 <div mat-dialog-content class="dialog-content">
   <div class="med-info">
     <p><b>Medication:</b> {{ med.medName }}</p>
@@ -10,20 +13,19 @@
 
   <div class="administer-container">
     <div class="administer-content">
-      <mat-form-field class="id-input" appearance="fill">
-        <mat-label>Medication ID</mat-label>
-        <input matInput [formControl]="medIdFormControl">
-      </mat-form-field>
+      <emr-input label="Medication ID" [control]="medIdFormControl"></emr-input>
       <button mat-stroked-button color="primary" (click)="onSubmit()">Administer</button>
     </div>
   </div>
 
-  <p><span [ngStyle]="{color: isOverdosed ? 'red' : 'black'}">{{med.quantityGiven}}</span> out of {{med.quantity}} administered.</p>
-  
+  <p>
+    <span [ngStyle]="{ color: isOverdosed ? 'red' : 'black' }">{{ med.quantityGiven }}</span> out of
+    {{ med.quantity }} administered.
+  </p>
 </div>
 
 <div class="error-container">
-  <p *ngIf="submitted" class="error-msg">{{error}}</p>
+  <p *ngIf="submitted" class="error-msg">{{ error }}</p>
 </div>
 
 <div mat-dialog-actions class="dialog-actions" align="end">

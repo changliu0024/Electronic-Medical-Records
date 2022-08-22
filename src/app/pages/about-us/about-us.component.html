@@ -2,73 +2,106 @@
   <div class="about-section">
     <h1>About Us</h1>
     <div id="about-us-description">
-      <p>We are a group of four seniors at Calvin University in the Class of 2022 who started this project for CS-396 & CS-398.</p>
-      <p>The journey to create an Electronic Medical Record (EMR) began in the Fall of 2021 and is wrapping up in April 2022.</p>
+      <p>
+        We are a group of four seniors at Calvin University in the Class of 2022 who started this project for CS-396 &
+        CS-398.
+      </p>
+      <p>
+        The journey to create an Electronic Medical Record (EMR) began in the Fall of 2021 and is wrapping up in April
+        2022.
+      </p>
     </div>
     <p>Click the following to view our:</p>
-    <a mat-raised-button target="_blank"
-      href="https://docs.google.com/presentation/d/191Mw8o8r3RNw1uggdftDC9i4JXY3yhRvOvY3sZSzrTo/edit?usp=sharing">Presentation</a>
-    <a mat-raised-button target="_blank"
-      href="https://docs.google.com/document/d/1iX-2iQIjbwqY-v_al4zF-whOICt0uo3EFHY9Pj13_CE/edit">Project
-      Proposal</a>
+    <a
+      mat-raised-button
+      target="_blank"
+      href="https://docs.google.com/presentation/d/191Mw8o8r3RNw1uggdftDC9i4JXY3yhRvOvY3sZSzrTo/edit?usp=sharing"
+      >Presentation</a
+    >
+    <a
+      mat-raised-button
+      target="_blank"
+      href="https://docs.google.com/document/d/1iX-2iQIjbwqY-v_al4zF-whOICt0uo3EFHY9Pj13_CE/edit"
+      >Project Proposal</a
+    >
     <p>Please sign in with your Calvin login to view our presentation slides and our project proposal</p>
     <h1>Our Sponsor</h1>
-    <a mat-raised-button color="accent" id="cs-dept" href="https://computing.calvin.edu/">Calvin University Department of Computer Science</a>
+    <a mat-raised-button color="accent" id="cs-dept" href="https://computing.calvin.edu/"
+      >Calvin University Department of Computer Science</a
+    >
   </div>
   <div class="wrapper">
     <div class="vision-section">
       <h1>Our Vision</h1>
       <p>By the start of the Fall 2022 semester, we want every nursing student at Calvin using our EMR.</p>
       <h2>Summary of Our Project</h2>
-      <p>This semester we were given the opportunity to build an Electronic Medical Record (EMR) for the Calvin University Department of Nursing. Our project partner, a professor of the nursing department, had specified that we needed to include the ability to request a provider order; have access to a Medical Administration Record; and a number of other smaller, equally important things.
+      <p>
+        This semester we were given the opportunity to build an Electronic Medical Record (EMR) for the Calvin
+        University Department of Nursing. Our project partner, a professor of the nursing department, had specified that
+        we needed to include the ability to request a provider order; have access to a Medical Administration Record;
+        and a number of other smaller, equally important things.
       </p>
-      <p>The project is currently accessible online, hosted by Firebase. We’ve built a working database to store, retrieve, and preserve changes to data submitted from different sources across the webapp. In addition, we’ve successfully implemented a login system and the ability to request a provider order in-app.
+      <p>
+        The project is currently accessible online, hosted by Firebase. We’ve built a working database to store,
+        retrieve, and preserve changes to data submitted from different sources across the webapp. In addition, we’ve
+        successfully implemented a login system and the ability to request a provider order in-app.
       </p>
     </div>
-
-    <h1 style="text-align:center">Our Team</h1>
   </div>
-  <div class="flex-container">
-        <mat-card class="flex-item" *ngFor="let dev of developers">
-          <img class="profile-picture" [src]="dev.imageURL">
-          <mat-card-header>
-            <mat-card-title>
-              {{dev.firstName}} {{dev.lastName}}
-            </mat-card-title>
-            <mat-card-subtitle *ngIf="dev.isStudent; else notStudentMajor">
-              {{dev.degreeFirst}} in {{dev.majorFirst}}
-              <div *ngIf="(dev.degreeSecond!='')">{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
-              <div *ngIf="dev.minors != ''">
-                <div *ngIf="dev.minors.split(' ').length == 1">
-                  with a minor in {{dev.minors}}
-                </div>
-                <div *ngIf="dev.minors.split(' ').length > 2">
-                  with minors in {{dev.minors}}
-                </div>
-              </div>
-            </mat-card-subtitle>
-            <ng-template #notStudentMajor>
-              <mat-card-subtitle>
-                {{dev.degreeFirst}}
-                <div>{{dev.degreeSecond}} in {{dev.majorSecond}}</div>
-              </mat-card-subtitle>
-            </ng-template>
-          </mat-card-header>
-          <mat-card-content>
-            <b>Hobbies:</b> {{dev.hobby}}
-            <div *ngIf="dev.isStudent">
-              <b>Graduating on:</b> {{dev.graduation.toDate().toDateString()}}
-            </div>
-          </mat-card-content>
-          <div class="li-button" *ngIf="dev.isStudent; else notStudentLinkedIn">
-            <a [href]="dev.linkedIn" mat-flat-button color="primary">Add Me on LinkedIn</a>
-          </div>
-          <ng-template #notStudentLinkedIn>
-            <div class="li-button">
-              <a [href]="dev.linkedIn" mat-flat-button color="primary">Calvin Directory</a>
-            </div>
-          </ng-template>
-        </mat-card>
 
+  <div class="team-container">
+    <div class="team-title">
+      <h1 style="text-align: center">Our Team</h1>
+    </div>
+    <div class="team-content">
+      <p-card
+        *ngFor="let dev of developers"
+        header="{{ dev.firstName }} {{ dev.lastName }}"
+        [subheader]="getDevDegreeInfo(dev)"
+      >
+        <ng-template pTemplate="header">
+          <img class="profile-picture" [src]="dev.imageUrl" />
+        </ng-template>
+        <b>Hobbies:</b> {{ dev.hobby }}
+        <ng-template pTemplate="footer">
+          <button pButton type="button" [label]="dev.hasLinkedIn ? 'Add Me on LinkedIn' : 'Calvin Directory'"></button>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="flex-container">
+    <!-- <mat-card class="flex-item" *ngFor="let dev of developers">
+      <img class="profile-picture" [src]="dev.imageURL" />
+      <mat-card-header>
+        <mat-card-title> {{ dev.firstName }} {{ dev.lastName }} </mat-card-title>
+        <mat-card-subtitle *ngIf="dev.isStudent; else notStudentMajor">
+          {{ dev.degreeFirst }} in {{ dev.majorFirst }}
+          <div *ngIf="dev.degreeSecond != ''">{{ dev.degreeSecond }} in {{ dev.majorSecond }}</div>
+          <div *ngIf="dev.minors != ''">
+            <div *ngIf="dev.minors.split(' ').length == 1">with a minor in {{ dev.minors }}</div>
+            <div *ngIf="dev.minors.split(' ').length > 2">with minors in {{ dev.minors }}</div>
+          </div>
+        </mat-card-subtitle>
+        <ng-template #notStudentMajor>
+          <mat-card-subtitle>
+            {{ dev.degreeFirst }}
+            <div>{{ dev.degreeSecond }} in {{ dev.majorSecond }}</div>
+          </mat-card-subtitle>
+        </ng-template>
+      </mat-card-header>
+      <mat-card-content>
+        <b>Hobbies:</b> {{ dev.hobby }}
+        <div *ngIf="dev.isStudent"><b>Graduating on:</b> {{ dev.graduation.toDate().toDateString() }}</div>
+      </mat-card-content>
+      <div class="li-button" *ngIf="dev.isStudent; else notStudentLinkedIn">
+        <a [href]="dev.linkedIn" mat-flat-button color="primary">Add Me on LinkedIn</a>
+      </div>
+      <ng-template #notStudentLinkedIn>
+        <div class="li-button">
+          <a [href]="dev.linkedIn" mat-flat-button color="primary">Calvin Directory</a>
+        </div>
+      </ng-template>
+    </mat-card> -->
   </div>
 </html>

@@ -8,9 +8,7 @@
  */
 
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { Timestamp } from 'firebase/firestore';
-import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../global';
 import { Update } from '../types/update.type';
 
 @Component({
@@ -21,8 +19,6 @@ import { Update } from '../types/update.type';
 export class TabComponent implements OnInit {
   // For loading
   isLoading = true;
-  mode: ProgressSpinnerMode = 'indeterminate';
-  value = 50;
 
   // Event emitter to tell parent component to update patient.
   @Output() updatePatientEvent = new EventEmitter<Update>();

@@ -2,10 +2,7 @@
   <p-progressSpinner *ngIf="isLoading" class="loading-indicator"> </p-progressSpinner>
 
   <div *ngIf="!isVerified" class="verification-container">
-    <mat-form-field class="mrn-input" appearance="fill" autofocus>
-      <mat-label>Patient MRN</mat-label>
-      <input matInput type="text" [(ngModel)]="wristbandId" name="wristbandId" cdkFocusInitial />
-    </mat-form-field>
+    <emr-input label="Patient MRN" [(ngModel)]="wristbandId"></emr-input>
     <button mat-raised-button color="primary" (click)="verify()">Verify Patient</button>
     <p *ngIf="error && error != ''" class="error-msg">{{ error }}</p>
   </div>
