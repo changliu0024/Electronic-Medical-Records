@@ -113,23 +113,16 @@ export class UserService {
   }
 
   // Returns query snapshot of all "student" role user in the database
-  async getAllUsers() {
+  async getAllStudents() {
     const db = getFirestore();
-
-    // query(collectionReference, condition)
     const q = query(collection(db, COLLECTION_USERS), where('role', '==', ROLE_STUDENT));
-
-    const querySnapshot = await getDocs(q);
-
-    return querySnapshot;
+    return await getDocs(q);
   }
 
   async setPatient(id: string, data: any) {
     const db = getFirestore();
-
     const ref = doc(db, COLLECTION_USERS, id);
-
-    await updateDoc(ref, data);
+    return await updateDoc(ref, data);
   }
 
   /**

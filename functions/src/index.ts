@@ -13,6 +13,40 @@ import * as admin from "firebase-admin";
 admin.initializeApp();
 
 // Creates user account and corresponding document in Firestore
+// exports.createUser = functions.https.onCall((data, context) => {
+//   if (!context.auth) {
+//     throw new functions.https.HttpsError(
+//         "unauthenticated",
+//         "only authenticated users can create users"
+//     );
+//   }
+
+//   // Assume an object of User type was passed as data
+//   if (data.user) {
+//     // Create the user's account
+//     functions.logger.info("Creating account for", data.user);
+//     admin.auth().createUser({
+//       uid: data.user.id,
+//       email: data.user.email,
+//       password: data.user.email.split("@")[0] + data.user.id,
+//       displayName: data.user.firstName + " " + data.user.lastName,
+//       disabled: false,
+//     }).then((userRecord) => {
+//     // Create the user document
+//       functions.logger.info("Creating document for", data.user);
+//       admin.firestore().collection("users").doc(data.user.id).set({
+//         email: data.user.email,
+//         firstName: data.user.firstName,
+//         lastName: data.user.lastName,
+//         patientIds: [],
+//         role: data.user.role,
+//       });
+//     }).catch((error) => {
+//       console.log("Error creating new user:", error);
+//     });
+//   }
+// });
+
 exports.createUser = functions.https.onCall((data, context) => {
   if (!context.auth) {
     throw new functions.https.HttpsError(
@@ -23,6 +57,18 @@ exports.createUser = functions.https.onCall((data, context) => {
 
   // Assume an object of User type was passed as data
   if (data.user) {
+    // Create the user's document
+    functions.logger.info("Creating document for", data.user);
+    admin.firestore().collection("users").doc(data.user.id).set({
+      email: data.user.email,
+      firstName: data.user.firstName,
+      lastName: data.user.lastName,
+      patientIds: [],
+      role: data.user.role,
+    }).catch((error) => {
+      console.error("Error creating new user document:", error);
+    });
+
     // Create the user's account
     functions.logger.info("Creating account for", data.user);
     admin.auth().createUser({
@@ -31,18 +77,8 @@ exports.createUser = functions.https.onCall((data, context) => {
       password: data.user.email.split("@")[0] + data.user.id,
       displayName: data.user.firstName + " " + data.user.lastName,
       disabled: false,
-    }).then((userRecord) => {
-    // Create the user document
-      functions.logger.info("Creating document for", data.user);
-      admin.firestore().collection("users").doc(data.user.id).set({
-        email: data.user.email,
-        firstName: data.user.firstName,
-        lastName: data.user.lastName,
-        patientIds: [],
-        role: data.user.role,
-      });
     }).catch((error) => {
-      console.log("Error creating new user:", error);
+      console.log("Error creating new user account:", error);
     });
   }
 });

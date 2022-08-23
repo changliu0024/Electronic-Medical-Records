@@ -85,6 +85,29 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   /**
+   * Retrieve QuerySnapshot from the firebase backend
+   * that meets the condition of role being a "student"
+   * from the "users" document
+   */
+  getStudents() {
+    this.students = [];
+    this.userService
+      .getAllStudents()
+      .then((res) => {
+        this.students = res.docs.map((doc) => {
+          let user = new User();
+          let obj = { id: doc.id, ...doc.data() };
+          Object.assign(user, obj);
+          return user;
+        });
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => this.stopLoading());
+  }
+
+  /**
    * Filters the data in the table based on the text in the search field
    * HTML input element. The data is filtered based on whether the any
    * of the fields in the globalFilterFields array contain the text.
@@ -225,32 +248,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
         },
         (err) => console.error('Error loading patient data!')
       );
-    });
-  }
-
-  /**
-   * Retrieve QuerySnapshot from the firebase backend
-   * that meets the condition of role being a "student"
-   * from the "users" document
-   */
-  getStudents() {
-    this.students = [];
-    this.runLoadingCheck();
-    this.currentUser.studentIds?.forEach((id) => {
-      this.userService
-        .getStaticUser(id)
-        .then((res: User | null) => {
-          if (res != null) {
-            this.students.push(res);
-          }
-        })
-        .catch((err) => {
-          console.error('Error in getting student:', id, err);
-          this.stopLoading();
-        })
-        .finally(() => {
-          this.runLoadingCheck();
-        });
     });
   }
 
