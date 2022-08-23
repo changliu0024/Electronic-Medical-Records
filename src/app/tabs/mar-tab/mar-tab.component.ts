@@ -8,7 +8,9 @@ import { MAROrder, ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 
 import { UserService } from 'src/app/services/user.service';
-import { HOUR24_TIME_CONFIG, PROVIDER_ORDERS_FIELD } from 'src/app/global';
+import { HOUR24_TIME_CONFIG, PROVIDER_ORDERS_FIELD, WARN } from 'src/app/global';
+import { ToastService } from 'src/app/services/toast.service';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-mar-tab',
@@ -25,12 +27,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
   /**
    * The current patient's MRN.
    */
-  wristbandId: string = '';
-
-  /**
-   * Error message to display if the user scans the incorrect patient's wristband.
-   */
-  error: string = '';
+  wristbandId: UntypedFormControl = new UntypedFormControl('');
 
   // dx-scheduler Configurations
 
@@ -118,9 +115,10 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   @ViewChild(DxSchedulerComponent, { static: false }) scheduler!: DxSchedulerComponent;
 
-  constructor(public dialog: MatDialog, private userSerivce: UserService) {
+  constructor(public dialog: MatDialog, private userSerivce: UserService, private toastService: ToastService) {
     super();
-    this.isVerified = this.userSerivce.isCurrentUserAdmin;
+    // this.isVerified = this.userSerivce.isCurrentUserAdmin;
+    this.isVerified = false;
   }
 
   ngOnInit(): void {
@@ -141,9 +139,14 @@ export class MarTabComponent extends TabComponent implements OnInit {
   }
 
   verify() {
-    this.isVerified = this.patientId == this.wristbandId;
+    this.isVerified = this.patientId == this.wristbandIdFormControl.value;
     if (!this.isVerified) {
-      alert('Wristband ID does not match patient ID!');
+      this.toastService.clear();
+      this.toastService.addOne({
+        severity: WARN,
+        detail: 'Wristband ID does not match patient ID!',
+        life: 3000,
+      });
     }
   }
 
@@ -307,5 +310,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
    */
   get isAdmin(): boolean {
     return this.userSerivce.isCurrentUserAdmin;
+  }
+
+  get wristbandIdFormControl(): UntypedFormControl {
+    return this.wristbandId;
   }
 }

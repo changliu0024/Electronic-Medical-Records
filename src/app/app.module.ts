@@ -150,7 +150,7 @@ import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.c
 import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
 import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
@@ -162,6 +162,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
+import { EmrDialogComponent } from './shared/emr-dialog/emr-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -311,6 +312,7 @@ initializeApp(firebaseConfig);
     HtmlDialogComponent,
     NoteEditDialogComponent,
     PatientFormComponent,
+    EmrDialogComponent,
   ],
   providers: [
     // Services

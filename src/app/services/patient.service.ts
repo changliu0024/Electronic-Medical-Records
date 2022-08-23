@@ -98,11 +98,7 @@ export class PatientService {
    * @param col   Collection name to perform update
    */
   async setPatient(id: string, data: any, col: string) {
-    try {
-      const res = await this.db.collection(col).doc(id).update(data);
-    } catch (e) {
-      console.log(e);
-    }
+    return await this.db.collection(col).doc(id).update(data);
   }
 
   /**

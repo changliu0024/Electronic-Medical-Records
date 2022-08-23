@@ -9,24 +9,17 @@ import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
-import { TableColumn } from 'src/app/types/table-column.type';
 import { Router } from '@angular/router';
-import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
-import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
-import { arrayUnion } from 'firebase/firestore';
+import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import {
   ACTION_ADD_STUDENT,
-  ACTION_EDIT,
   invalidActionErrorSuffix,
-  ACTION_MANAGE_PATIENTS,
   ACTION_REMOVE_STUDENT,
-  ROLE_STUDENT,
   ACTION_UPDATE_STUDENT_INFO,
-  COLLECTION_USERS,
 } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
@@ -59,8 +52,10 @@ export class StudentListComponent extends PageComponent implements OnInit {
   globalFilterFields: string[] = ['id', 'firstName', 'lastName', 'email'];
 
   // Used for importing users
+  file?: Blob;
   importedStudents: string[] = [];
   importErrors: string[] = [];
+  showUploadStudentDialog = false;
 
   constructor(
     private router: Router,
@@ -440,25 +435,22 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * Open dialog box for the importing students.
    */
   openUploadStudentDialog() {
+    this.showUploadStudentDialog = true;
     this.importErrors = [];
-    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-      width: '500px',
-      data: {
-        title: 'Import Students',
-        type: User,
-        valid: (user: User) => {
-          return user.hasValidEmail;
-        },
-      },
-    });
+  }
 
-    // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: User[] | null) => {
-      if (result) {
-        // TODO: upload students to Firebase
-        this.students = this.students.concat(result);
-      }
-    });
+  onCloseUploadStudentDialog(file?: Blob) {
+    if (file) {
+      const fileReader = new FileReader();
+      fileReader.onload = (progressEvent) => {
+        const fileResult = progressEvent.target?.result as string;
+        let studentArray = this.getStudentsFromFile(fileResult);
+        if (studentArray.length > 0) {
+          this.uploadStudents(studentArray);
+        }
+      };
+      fileReader.readAsText(file);
+    }
   }
 
   /**
@@ -514,6 +506,60 @@ export class StudentListComponent extends PageComponent implements OnInit {
     if (this.students.length >= this.numStudents) {
       this.stopLoading();
     }
+  }
+
+  /**
+   *
+   * @param result The string created by the FileReader.
+   */
+  getStudentsFromFile(result: string) {
+    let studentArray: User[] = [];
+
+    // Clear any previous import errors
+    this.importErrors = [];
+
+    // Ignore first row, since first row is column headers
+    let newStudents = result.split('\r').slice(1);
+
+    newStudents.forEach((studentInfoString) => {
+      // Try to add data; if data is not valid, add to errors array
+      try {
+        let params = studentInfoString
+          .split(',')
+          .filter((x) => x != '')
+          .map((x) => x.trim());
+        let student = new User(...params);
+        if (!this.isValidUser(student)) {
+          throw new Error();
+        }
+        studentArray.push(student);
+      } catch (e) {
+        this.importErrors.push(studentInfoString);
+      }
+    });
+
+    // Display errors, if any
+    if (this.importErrors.length > 0) {
+      let errorString = this.importErrors.join('\n');
+      console.error(
+        'Could not import the following data:',
+        errorString,
+        '\nVerify that your file is correctly formatted and that no data is missing.'
+      );
+      // TODO: make this a dialog box
+    }
+
+    return studentArray;
+  }
+
+  uploadStudents(studentArray: User[]) {
+    studentArray.forEach((student: User) => {
+      this.userService.createUser(student);
+    });
+  }
+
+  isValidUser(student: User) {
+    return student.hasValidEmail;
   }
 
   get numStudents() {

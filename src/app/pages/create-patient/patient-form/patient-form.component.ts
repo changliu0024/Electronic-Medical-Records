@@ -320,7 +320,7 @@ export class PatientFormComponent implements OnInit {
   /**
    * Get the image selected as a File object, and store the object and its name.
    *
-   * @param event
+   * @param event Object passed from p-fileUpload containing file information.
    */
   onFileChange(event: any) {
     let files = event.currentFiles as File[];

@@ -1,11 +1,14 @@
 <div class="wrapper">
-  <p-progressSpinner *ngIf="isLoading" class="loading-indicator"> </p-progressSpinner>
-
   <div class="emr-page-container" *ngIf="!isLoading">
     <div class="emr-page-title">{{ currentUser.firstName }}'s Student List</div>
     <div class="btn-container">
       <div *ngIf="isAdmin">
         <p-button label="Upload Students" icon="pi pi-upload" (click)="openUploadStudentDialog()"></p-button>
+        <emr-file-upload-dialog
+          title="Upload Students"
+          [(display)]="showUploadStudentDialog"
+          (onClose)="onCloseUploadStudentDialog($event)"
+        ></emr-file-upload-dialog>
       </div>
     </div>
 

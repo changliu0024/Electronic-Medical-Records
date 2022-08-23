@@ -1,8 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { Timestamp } from 'firebase/firestore';
-import { SUCCESS } from 'src/app/global';
-import { ToastService } from 'src/app/services/toast.service';
 import { Vital } from 'src/app/types/vitals.type';
 
 @Component({
@@ -23,7 +21,7 @@ export class VitalsFormComponent implements OnInit {
 
   @Output() newVitalEvent = new EventEmitter<Vital>();
 
-  constructor(private fb: UntypedFormBuilder, private toastService: ToastService) {}
+  constructor(private fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {}
 
@@ -46,14 +44,6 @@ export class VitalsFormComponent implements OnInit {
 
     // Emit the new vital to vitals-tab, which calls addVital(newVital)
     this.newVitalEvent.emit(newVital);
-
-    // Display toast to confirm vital added
-    this.toastService.addOne({
-      severity: SUCCESS,
-      summary: 'Success',
-      detail: 'Vital added!',
-      life: 2000,
-    });
   }
 
   get heartRateFormControl(): UntypedFormControl {

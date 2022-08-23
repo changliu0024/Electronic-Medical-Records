@@ -12,9 +12,10 @@ import { trigger, state, style, animate, transition, query, stagger, sequence, g
 import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
-import { ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX } from 'src/app/global';
+import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
+import { ToastService } from 'src/app/services/toast.service';
 
 @Component({
   selector: 'app-patient-dashboard',
@@ -61,7 +62,8 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private patientService: PatientService,
-    userService: UserService
+    userService: UserService,
+    private toastService: ToastService
   ) {
     super(userService);
   }
@@ -129,7 +131,26 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * current patient. Assumes update is pre-formatted for Firebase.
    */
   updateCurrentPatient(update: Update) {
-    this.patientService.setPatient(this.patientId, { [update.field]: update.data }, this.collection);
+    this.patientService
+      .setPatient(this.patientId, { [update.field]: update.data }, this.collection)
+      .catch((err) => {
+        this.toastService.clear();
+        this.toastService.addOne({
+          severity: ERROR,
+          summary: 'Error',
+          detail: `Failed to update patient ${update.field}: ${err}`,
+          life: 3000,
+        });
+      })
+      .finally(() => {
+        this.toastService.clear();
+        this.toastService.addOne({
+          severity: SUCCESS,
+          summary: 'Success',
+          detail: `${update.field} updated!`,
+          life: 2000,
+        });
+      });
   }
 
   /**

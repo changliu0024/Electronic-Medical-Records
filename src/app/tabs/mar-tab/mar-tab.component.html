@@ -2,9 +2,9 @@
   <p-progressSpinner *ngIf="isLoading" class="loading-indicator"> </p-progressSpinner>
 
   <div *ngIf="!isVerified" class="verification-container">
-    <emr-input label="Patient MRN" [(ngModel)]="wristbandId"></emr-input>
+    <h3>Please verify the patient's MRN by scanning the wristband.</h3>
+    <emr-input type="text" label="Patient MRN" [control]="wristbandIdFormControl"></emr-input>
     <button mat-raised-button color="primary" (click)="verify()">Verify Patient</button>
-    <p *ngIf="error && error != ''" class="error-msg">{{ error }}</p>
   </div>
   <dx-scheduler
     *ngIf="isVerified && !isLoading"

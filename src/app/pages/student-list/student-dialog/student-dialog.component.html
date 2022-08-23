@@ -1,9 +1,10 @@
-<div class="dialog-container">
+<emr-dialog [title]="title" [display]="true"> Student Dialog </emr-dialog>
+<!-- <div class="dialog-container">
   <h1 mat-dialog-title>{{ title }}</h1>
 
-  <div mat-dialog-content>
-    <!-- Add/edit student -->
-    <form
+  <div mat-dialog-content> -->
+<!-- Add/edit student -->
+<!-- <form
       *ngIf="isAddType || isEditType; else deleteStudent"
       [formGroup]="form"
       (ngSubmit)="onSubmit()"
@@ -18,17 +19,17 @@
       <span *ngIf="hasIdError">
         <span *ngIf="hasIdRequiredError" class="error-msg"> ID is required. </span>
         <span *ngIf="hasIdUniqueEntryError" class="error-msg"> This ID is already in use by another Student! </span>
-      </span>
+      </span> -->
 
-      <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
-      <p *ngIf="isEditType">ID: {{ student.id }}</p>
+<!-- If editing, make ID uneditable since ID is used to specify the document to change -->
+<!-- <p *ngIf="isEditType">ID: {{ student.id }}</p>
       <emr-input *ngIf="isAddType" label="First Name" [control]="firstNameFormControl"></emr-input>
       <emr-input *ngIf="isAddType" label="Last Name" [control]="lastNameFormControl"></emr-input>
       <emr-input *ngIf="isAddType" label="Email" [control]="emailFormControl"></emr-input>
-    </form>
+    </form> -->
 
-    <!-- Delete student -->
-    <ng-template #deleteStudent>
+<!-- Delete student -->
+<!-- <ng-template #deleteStudent>
       <p>Are you sure you would like to remove the following student?</p>
       <p>
         ID: <b>{{ student.getId() }}</b>
@@ -44,12 +45,12 @@
     <div class="spacer"></div>
 
     <div mat-dialog-actions>
-      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+      <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button> -->
 
-      <!-- Add/edit student -->
-      <button mat-button type="submit" color="accent" (click)="onSubmit()" [disabled]="isSubmitDisabled">
+<!-- Add/edit student -->
+<!-- <button mat-button type="submit" color="accent" (click)="onSubmit()" [disabled]="isSubmitDisabled">
         {{ btnLabel }} Student
       </button>
     </div>
   </div>
-</div>
+</div> -->
