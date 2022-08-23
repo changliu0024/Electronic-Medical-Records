@@ -12,42 +12,7 @@ import * as admin from "firebase-admin";
 
 admin.initializeApp();
 
-// Creates user account and corresponding document in Firestore
-// exports.createUser = functions.https.onCall((data, context) => {
-//   if (!context.auth) {
-//     throw new functions.https.HttpsError(
-//         "unauthenticated",
-//         "only authenticated users can create users"
-//     );
-//   }
-
-//   // Assume an object of User type was passed as data
-//   if (data.user) {
-//     // Create the user's account
-//     functions.logger.info("Creating account for", data.user);
-//     admin.auth().createUser({
-//       uid: data.user.id,
-//       email: data.user.email,
-//       password: data.user.email.split("@")[0] + data.user.id,
-//       displayName: data.user.firstName + " " + data.user.lastName,
-//       disabled: false,
-//     }).then((userRecord) => {
-//     // Create the user document
-//       functions.logger.info("Creating document for", data.user);
-//       admin.firestore().collection("users").doc(data.user.id).set({
-//         email: data.user.email,
-//         firstName: data.user.firstName,
-//         lastName: data.user.lastName,
-//         patientIds: [],
-//         role: data.user.role,
-//       });
-//     }).catch((error) => {
-//       console.log("Error creating new user:", error);
-//     });
-//   }
-// });
-
-exports.createUser = functions.https.onCall((data, context) => {
+exports.createUserAccount = functions.https.onCall((data, context) => {
   if (!context.auth) {
     throw new functions.https.HttpsError(
         "unauthenticated",
@@ -57,19 +22,6 @@ exports.createUser = functions.https.onCall((data, context) => {
 
   // Assume an object of User type was passed as data
   if (data.user) {
-    // Create the user's document
-    functions.logger.info("Creating document for", data.user);
-    admin.firestore().collection("users").doc(data.user.id).set({
-      email: data.user.email,
-      firstName: data.user.firstName,
-      lastName: data.user.lastName,
-      patientIds: [],
-      role: data.user.role,
-    }).catch((error) => {
-      console.error("Error creating new user document:", error);
-    });
-
-    // Create the user's account
     functions.logger.info("Creating account for", data.user);
     admin.auth().createUser({
       uid: data.user.id,
@@ -79,6 +31,30 @@ exports.createUser = functions.https.onCall((data, context) => {
       disabled: false,
     }).catch((error) => {
       console.log("Error creating new user account:", error);
+    });
+  }
+});
+
+
+exports.createUserDoc = functions.https.onCall((data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError(
+        "unauthenticated",
+        "only authenticated users can create users"
+    );
+  }
+
+  // Assume an object of User type was passed as data
+  if (data.user) {
+    functions.logger.info("Creating document for", data.user);
+    admin.firestore().collection("users").doc(data.user.id).set({
+      email: data.user.email,
+      firstName: data.user.firstName,
+      lastName: data.user.lastName,
+      patientIds: [],
+      role: data.user.role,
+    }).catch((error) => {
+      console.error("Error creating new user document:", error);
     });
   }
 });
@@ -110,3 +86,29 @@ exports.userDeleted = functions.auth.user().onDelete((user) => {
   functions.logger.info("Deleting document for", user);
   return admin.firestore().collection("users").doc(user.uid).delete();
 });
+
+// Trigger for patient document deletion - delete's the patient's ID in all user documents that have the patient
+exports.patientDeleted = functions.firestore.document('patients/{docId}').onDelete((patient) => {
+  functions.logger.info(`Deleting patient ID ${patient.id} in user patientIds`);
+  admin.firestore()
+      .collection("users")
+      .where('patientIds', 'array-contains', patient.id)
+      .get()
+      .then((snapshot) => {
+        const promises: Promise<any>[] = [];
+        snapshot.forEach((userDoc) => {
+          const ids = userDoc.data().patientIds
+              .filter((id: string) => id === patient.id)
+          promises.push(
+            userDoc.ref.update({
+              patientIds: ids
+            })
+          )
+        })
+        return Promise.all(promises);
+      })
+      .catch((error) => {
+        console.log(error);
+
+      })
+})

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, Type, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FileUpload } from 'primeng/fileupload';
 import { EmrDialogComponent } from '../emr-dialog/emr-dialog.component';
 
@@ -10,7 +10,6 @@ import { EmrDialogComponent } from '../emr-dialog/emr-dialog.component';
 export class FileUploadDialogComponent extends EmrDialogComponent implements OnInit {
   file?: Blob;
   @Output() onClose = new EventEmitter<Blob>();
-
   @ViewChild('fileUploader') fileUploader?: FileUpload;
 
   constructor() {

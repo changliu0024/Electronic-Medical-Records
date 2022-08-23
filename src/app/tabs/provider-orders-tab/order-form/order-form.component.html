@@ -90,7 +90,14 @@
     <h2>Signature</h2>
     <emr-input type="text" width="25%" [control]="signatureFormControl" placeholder="Signature *"> </emr-input>
     <div class="submit-btn-container">
-      <p-button *ngIf="!isPrefilled" type="submit" label="Add Order" [disabled]="!providerOrderForm.valid"></p-button>
+      <button
+        pButton
+        pRipple
+        *ngIf="!isPrefilled"
+        type="submit"
+        label="Add Order"
+        [disabled]="!providerOrderForm.valid"
+      ></button>
     </div>
   </div>
 </form>

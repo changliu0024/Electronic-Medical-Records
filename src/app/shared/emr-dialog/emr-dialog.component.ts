@@ -18,7 +18,7 @@ export class EmrDialogComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  closeDialog() {
+  closeDialog(valToReturn?: any) {
     this.displayChange.emit(false);
   }
 }

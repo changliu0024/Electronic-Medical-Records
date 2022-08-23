@@ -23,7 +23,14 @@
     </ng-template>
 
     <ng-template pTemplate="content">
-      <p-button [style]="{ width: '100%', 'text-align': 'center' }" label="Login" (click)="login()"></p-button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [style]="{ width: '100%', 'text-align': 'center' }"
+        label="Login"
+        (click)="login()"
+      ></button>
     </ng-template>
 
     <ng-template pTemplate="footer">

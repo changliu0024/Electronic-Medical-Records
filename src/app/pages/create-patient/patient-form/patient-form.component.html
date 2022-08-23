@@ -1,7 +1,9 @@
 <form class="patient-form" [formGroup]="patientForm" autocomplete="off">
   <h1>{{ pageTitle }}</h1>
   <p>* = required</p>
-
+  <div class="fieldset-container">
+    <button pButton pRipple type="button" label="Randomize" (click)="randomizeForm()"></button>
+  </div>
   <div class="fieldset-container">
     <p-fieldset legend="Identification" [toggleable]="true">
       <div class="form-container">
@@ -10,7 +12,12 @@
         <emr-input type="text" label="Last Name *" [control]="lastNameFormControl"></emr-input>
       </div>
       <div class="form-container">
-        <emr-input type="text" label="Medical Record Number *" [control]="idFormControl"></emr-input>
+        <emr-input
+          type="text"
+          label="Medical Record Number *"
+          [control]="idFormControl"
+          [bottomSpace]="true"
+        ></emr-input>
         <button
           *ngIf="isCreateType"
           pButton
@@ -35,7 +42,7 @@
   <div class="fieldset-container" formGroupName="generalInfo">
     <p-fieldset legend="General Information" [toggleable]="true">
       <div class="form-container">
-        <emr-input type="date" label="Date of Birth *" [control]="dobFormControl"></emr-input>
+        <emr-input type="date" label="Date of Birth *" [control]="dobFormControl" [bottomSpace]="true"></emr-input>
         <emr-input
           type="number"
           label="Age *"
@@ -44,7 +51,13 @@
           [min]="minMeasurement"
           [max]="maxAge"
         ></emr-input>
-        <emr-input type="select" label="Sex *" [control]="sexFormControl" [options]="sexOptions"></emr-input>
+        <emr-input
+          type="select"
+          label="Sex *"
+          [control]="sexFormControl"
+          [options]="sexOptions"
+          [bottomSpace]="true"
+        ></emr-input>
       </div>
       <div class="form-container">
         <emr-input

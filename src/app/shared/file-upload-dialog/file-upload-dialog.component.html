@@ -19,8 +19,15 @@
   </div>
   <ng-template pTemplate="footer">
     <div class="footer-container">
-      <p-button label="Cancel" (click)="closeDialog()"></p-button>
-      <p-button label="Import File" [disabled]="!didUploadFile" (click)="onUpload()"></p-button>
+      <button pButton pRipple type="button" label="Cancel" (click)="closeDialog()"></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Import File"
+        [disabled]="!didUploadFile"
+        (click)="onUpload()"
+      ></button>
     </div>
   </ng-template>
 </p-dialog>

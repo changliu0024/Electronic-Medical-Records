@@ -107,13 +107,7 @@ export class PatientService {
    * @param id  Patient unique document id value
    */
   async deletePatient(id: string) {
-    this.db
-      .collection(COLLECTION_PATIENTS)
-      .doc(id)
-      .delete()
-      .catch((err) => {
-        console.log('Error deleting patient:', err);
-      });
+    return await this.db.collection(COLLECTION_PATIENTS).doc(id).delete();
   }
 
   /**

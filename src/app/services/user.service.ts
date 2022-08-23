@@ -65,14 +65,6 @@ export class UserService {
     this.currentUserSub?.unsubscribe();
   }
 
-  // Temporary function until Won-Seok understands how addPatientId() works
-  tempAddPatientId(id: string, userId: string) {
-    const updateRef = this.db.collection(COLLECTION_USERS).doc(userId);
-    updateRef.update({
-      patientIds: arrayUnion(id),
-    });
-  }
-
   addPatientId(id: string) {
     const updateRef = this.db.collection(COLLECTION_USERS).doc(this.currentUser?.getId());
     updateRef.update({
@@ -80,11 +72,25 @@ export class UserService {
     });
   }
 
-  deletePatientId(id: string) {
-    const updateRef = this.db.collection(COLLECTION_USERS).doc(this.currentUser?.getId());
-    updateRef.update({
-      patientIds: arrayRemove(id),
-    });
+  /**
+   * Iterates through all user documents that contain the patient ID
+   * and deletes the patient ID from the document's 'patientIds' field.
+   *
+   * @param id The patient ID to remove from all user documents.
+   * @returns Promise
+   */
+  async deletePatientId(id: string) {
+    return await this.db
+      .collection(COLLECTION_USERS)
+      .ref.where('patientIds', 'array-contains', id)
+      .get()
+      .then((snapshot) => {
+        snapshot.docs.forEach((doc) => {
+          doc.ref.update({
+            patientIds: arrayRemove(id),
+          });
+        });
+      });
   }
 
   /**
@@ -112,17 +118,15 @@ export class UserService {
     }
   }
 
+  public getAllUsers() {
+    return this.db.collection(COLLECTION_USERS).get();
+  }
+
   // Returns query snapshot of all "student" role user in the database
   async getAllStudents() {
     const db = getFirestore();
     const q = query(collection(db, COLLECTION_USERS), where('role', '==', ROLE_STUDENT));
     return await getDocs(q);
-  }
-
-  async setPatient(id: string, data: any) {
-    const db = getFirestore();
-    const ref = doc(db, COLLECTION_USERS, id);
-    return await updateDoc(ref, data);
   }
 
   /**
@@ -154,10 +158,10 @@ export class UserService {
    * @param user The user to create in Firestore.
    */
   createUser(user: User) {
-    const createUser = firebase.functions().httpsCallable('createUser');
-    createUser({
-      user: user,
-    });
+    const createUserDoc = firebase.functions().httpsCallable('createUserDoc');
+    const createUserAccount = firebase.functions().httpsCallable('createUserAccount');
+
+    return Promise.all([createUserDoc({ user: user }), createUserAccount({ user: user })]);
   }
 
   /**
@@ -169,12 +173,7 @@ export class UserService {
   updateUser(user: User) {
     this.cleanUserData(user);
     let obj = this.extractUserData(user);
-
-    try {
-      this.db.collection(COLLECTION_USERS).doc(user.id).set(obj);
-    } catch (e) {
-      console.log(e);
-    }
+    return this.db.collection(COLLECTION_USERS).doc(user.id).set(obj);
   }
 
   /**
@@ -182,7 +181,7 @@ export class UserService {
    */
   deleteUser(id: string) {
     const deleteUser = firebase.functions().httpsCallable('deleteUser');
-    deleteUser({
+    return deleteUser({
       id: id,
     });
   }

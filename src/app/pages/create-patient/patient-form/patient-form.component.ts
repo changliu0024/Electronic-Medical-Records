@@ -147,6 +147,26 @@ export class PatientFormComponent implements OnInit {
     this.mrnsSub?.unsubscribe();
   }
 
+  randomizeForm() {
+    this.patientForm.patchValue({
+      firstName: 'Testfirstname',
+      lastName: 'Testlastname',
+      id: 'deletethis' + Date.now(),
+
+      // General info
+      generalInfo: {
+        codeStatus: 'Full',
+        dob: new Date(),
+        age: Math.random() * 100,
+        sex: Math.round(Math.random()) ? 'Male' : 'Female',
+        weight: Math.random() * 300,
+        heightFeet: Math.random() * 10,
+        heightInches: Math.random() * 11,
+        isolation: 'none',
+      },
+    });
+  }
+
   prefillForm() {
     if (this.prefill) {
       const pid = this.route.snapshot.paramMap.get('id');

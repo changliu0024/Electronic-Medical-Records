@@ -8,11 +8,12 @@
   display: flex;
   justify-content: flex-end;
 
-  p-button {
+  p-button,
+  button {
     margin-bottom: 1rem;
   }
 
-  p-button:not(:last-child) {
+  :not(:last-child) {
     margin-right: 1rem;
   }
 }

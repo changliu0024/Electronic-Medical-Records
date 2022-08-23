@@ -3,14 +3,56 @@
     <div class="emr-page-title">{{ currentUser.firstName }}'s Patient List</div>
     <div class="patient-list-header">
       <div *ngIf="isAdmin" class="btn-container">
-        <p-button label="New Patient" icon="pi pi-plus" iconPos="right" [routerLink]="createPatientPath"></p-button>
-        <p-button label="Import CSV" icon="pi pi-upload" iconPos="right" [disabled]="true"></p-button>
-        <!-- <button mat-raised-button (click)="openDeletePatientsDialog()" aria-label="Edit list of patients" >
-          Edit Patient List
-        </button> -->
-        <!-- <button mat-raised-button (click)="openUploadPatientHistoryDialog()" aria-label="Upload History and Physical">
-          Upload History and Physical<span class="material-icons">file_upload</span>
-        </button> -->
+        <button
+          pButton
+          pRipple
+          type="button"
+          label="New Patient"
+          icon="pi pi-plus"
+          iconPos="right"
+          [routerLink]="createPatientPath"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          label="Import CSV"
+          icon="pi pi-upload"
+          iconPos="right"
+          [disabled]="true"
+          (click)="openImportPatientsDialog()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          label="Delete Patients"
+          class="p-button-danger"
+          icon="pi pi-trash"
+          iconPos="right"
+          [disabled]="!didSelectPatients"
+          (click)="openDeletePatientsDialog()"
+        ></button>
+      </div>
+      <div class="dialog-container">
+        <emr-confirmation-dialog
+          title="Delete Patients"
+          [(display)]="showDeletePatientsDialog"
+          (onClose)="onCloseDeletePatientsDialog($event)"
+          [confirmDisabled]="!confirmDeletePatients"
+        >
+          <p>You are about to delete the following patients:</p>
+          <ul>
+            <li *ngFor="let patient of selectedPatients">{{ patient.getNameFirstMiddleLast() }} ({{ patient.id }})</li>
+          </ul>
+          <p>This will also delete these patients for all users they are assigned to.</p>
+          <p>Are you sure you would like to continue?</p>
+          <p-checkbox
+            [binary]="true"
+            label="I want to delete the above patients."
+            [(ngModel)]="confirmDeletePatients"
+          ></p-checkbox>
+        </emr-confirmation-dialog>
       </div>
     </div>
 
@@ -30,6 +72,8 @@
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
         [filterDelay]="0"
         [globalFilterFields]="globalFilterFields"
+        selectionMode="multiple"
+        [(selection)]="selectedPatients"
       >
         <ng-template pTemplate="caption">
           <div class="table-header">

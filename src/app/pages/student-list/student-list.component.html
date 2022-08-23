@@ -3,7 +3,14 @@
     <div class="emr-page-title">{{ currentUser.firstName }}'s Student List</div>
     <div class="btn-container">
       <div *ngIf="isAdmin">
-        <p-button label="Upload Students" icon="pi pi-upload" (click)="openUploadStudentDialog()"></p-button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          label="Upload Students"
+          icon="pi pi-upload"
+          (click)="openUploadStudentDialog()"
+        ></button>
         <emr-file-upload-dialog
           title="Upload Students"
           [(display)]="showUploadStudentDialog"

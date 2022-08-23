@@ -20,9 +20,11 @@ import {
   invalidActionErrorSuffix,
   ACTION_REMOVE_STUDENT,
   ACTION_UPDATE_STUDENT_INFO,
+  ERROR,
 } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
+import { ToastService } from 'src/app/services/toast.service';
 
 @Component({
   selector: 'app-student-list',
@@ -61,7 +63,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
     private router: Router,
     userService: UserService,
     private patientService: PatientService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private toastService: ToastService
   ) {
     super(userService);
 
@@ -118,31 +121,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     if (target) {
       this.studentTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
     }
-  }
-
-  /**
-   * Interprets the event passed by the user clicking a button in the table.
-   * Essentially, it calls a specific function based on the button pressed.
-   *
-   * @param event Specifies the action to carry out and the Medication object to act upon.
-   */
-  handleAction(event?: TableEvent) {
-    // If event was not specified, assume action is an "Add Student"
-    if (!event) {
-      // Create new TableEvent for "Add Student" operation
-      // Pass a new student and the list of student IDs for validation
-      event = new TableEvent(new TableAction(ActionName.Add, 'add'), { student: new User(), ids: this.ids });
-    }
-    // If the event is specified (edit or delete), don't pass any IDs since
-    // they are not needed
-    else {
-      // Translate button labels into ActionName enumeration and update the action name
-      //  in the TableEvent to pass to the dialog
-      const action = this.getActionName(event.action.name);
-      event = new TableEvent(new TableAction(action, ''), { student: event.data, ids: [] });
-    }
-
-    this.openStudentDialog(event);
   }
 
   /**
@@ -356,7 +334,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       if (!res.empty) {
         res.forEach((docs) => {
           // TODO: figure out how to use addPatientId() method to replace this function
-          this.userService.tempAddPatientId(docs.id, studentId);
+          // this.userService.tempAddPatientId(docs.id, studentId);
         });
       }
     });
@@ -486,25 +464,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
     return changes(newObj, origObj);
   }
 
-  getActionName(action: string) {
-    switch (action) {
-      case ACTION_ADD_STUDENT:
-        return ActionName.Add;
-      case ACTION_UPDATE_STUDENT_INFO:
-        return ActionName.Edit;
-      case ACTION_REMOVE_STUDENT:
-        return ActionName.Delete;
-      default:
-        return 'Error';
-    }
-  }
-
-  runLoadingCheck() {
-    if (this.students.length >= this.numStudents) {
-      this.stopLoading();
-    }
-  }
-
   /**
    *
    * @param result The string created by the FileReader.
@@ -550,8 +509,16 @@ export class StudentListComponent extends PageComponent implements OnInit {
   }
 
   uploadStudents(studentArray: User[]) {
+    this.toastService.clear();
     studentArray.forEach((student: User) => {
-      this.userService.createUser(student);
+      this.userService.createUser(student).catch((error) => {
+        this.toastService.addOne({
+          severity: ERROR,
+          summary: 'Error',
+          detail: `Could not import student ${student.id}: ${student.firstNameLastName}!`,
+          life: 5000,
+        });
+      });
     });
   }
 
