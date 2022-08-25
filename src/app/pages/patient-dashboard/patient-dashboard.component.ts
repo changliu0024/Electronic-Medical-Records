@@ -145,11 +145,11 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * in the MAR so that it loads normally. Without this, appointments do
    * not load on first opening the MAR.
    */
-  // tabClick(event: MatTabChangeEvent) {
-  //   if (event.tab.textLabel == 'MAR') {
-  //     this.mar.refresh();
-  //   }
-  // }
+  onTabChange(event: any) {
+    if (event.index === 3) {
+      this.mar.refresh();
+    }
+  }
 
   /**
    * Navigates user to the Edit Patient page.
