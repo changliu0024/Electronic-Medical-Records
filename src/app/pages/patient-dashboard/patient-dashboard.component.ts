@@ -7,8 +7,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
-
-import { trigger, state, style, animate, transition, query, stagger, sequence, group } from '@angular/animations';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
@@ -139,9 +137,9 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   /**
    * tabClick
    *
-   * @param event MatTabChange event containing the tab clicked
+   * @param event event containing the index of the tab clicked
    *
-   * Runs when the user first clicks the MAR tab; repaints the scheduler
+   * Runs whenever the user clicks the MAR tab; repaints the scheduler
    * in the MAR so that it loads normally. Without this, appointments do
    * not load on first opening the MAR.
    */
