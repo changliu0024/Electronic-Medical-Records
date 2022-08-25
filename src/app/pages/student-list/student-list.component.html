@@ -7,14 +7,14 @@
           pButton
           pRipple
           type="button"
-          label="Upload Students"
+          label="Import Students"
           icon="pi pi-upload"
-          (click)="openUploadStudentDialog()"
+          (click)="openImportStudentsDialog()"
         ></button>
         <emr-file-upload-dialog
-          title="Upload Students"
-          [(display)]="showUploadStudentDialog"
-          (onClose)="onCloseUploadStudentDialog($event)"
+          title="Import Students"
+          [(display)]="showImportStudentsDialog"
+          (onClose)="onCloseImportStudentsDialog($event)"
         ></emr-file-upload-dialog>
       </div>
     </div>

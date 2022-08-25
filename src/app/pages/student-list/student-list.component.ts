@@ -12,16 +12,10 @@ import { PatientService } from 'src/app/services/patient.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
+import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import {
-  ACTION_ADD_STUDENT,
-  invalidActionErrorSuffix,
-  ACTION_REMOVE_STUDENT,
-  ACTION_UPDATE_STUDENT_INFO,
-  ERROR,
-} from 'src/app/global';
+import { invalidActionErrorSuffix, ERROR } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
@@ -57,10 +51,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
   file?: Blob;
   importedStudents: string[] = [];
   importErrors: string[] = [];
-  showUploadStudentDialog = false;
+  showImportStudentsDialog = false;
 
   constructor(
-    private router: Router,
     userService: UserService,
     private patientService: PatientService,
     private dialog: MatDialog,
@@ -409,19 +402,19 @@ export class StudentListComponent extends PageComponent implements OnInit {
   /**
    * Open dialog box for the importing students.
    */
-  openUploadStudentDialog() {
-    this.showUploadStudentDialog = true;
+  openImportStudentsDialog() {
+    this.showImportStudentsDialog = true;
     this.importErrors = [];
   }
 
-  onCloseUploadStudentDialog(file?: Blob) {
+  onCloseImportStudentsDialog(file?: Blob) {
     if (file) {
       const fileReader = new FileReader();
       fileReader.onload = (progressEvent) => {
         const fileResult = progressEvent.target?.result as string;
         let studentArray = this.getStudentsFromFile(fileResult);
         if (studentArray.length > 0) {
-          this.uploadStudents(studentArray);
+          this.importStudents(studentArray);
         }
       };
       fileReader.readAsText(file);
@@ -508,14 +501,14 @@ export class StudentListComponent extends PageComponent implements OnInit {
     return studentArray;
   }
 
-  uploadStudents(studentArray: User[]) {
+  importStudents(studentArray: User[]) {
     this.toastService.clear();
     studentArray.forEach((student: User) => {
       this.userService.createUser(student).catch((error) => {
         this.toastService.addOne({
           severity: ERROR,
           summary: 'Error',
-          detail: `Could not import student ${student.id}: ${student.firstNameLastName}!`,
+          detail: `Unable to import student ${student.id}: ${student.firstNameLastName}!`,
           life: 5000,
         });
       });

@@ -19,12 +19,11 @@ import {
   BARCODE_ERROR_DOWNLOAD,
   BARCODE_PDF_NAME,
   BARCODE_SUFFIX,
-  ACTION_DELETE,
-  ACTION_DOWNLOAD_BARCODE,
-  ACTION_EDIT,
+  ERROR,
   invalidActionErrorSuffix,
 } from 'src/app/global';
 import { Table } from 'primeng/table';
+import { ToastService } from 'src/app/services/toast.service';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -65,30 +64,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   private importErrors: string[] = [];
 
   /**
-   * Local variable representation of ActionName enumeration.
-   * Allows us to use the enumeration in the template file.
-   * */
-  action = ActionName;
-
-  /**
-   * Columns to show up in the Medication table.
-   */
-  columns: TableColumn[] = [
-    new TableColumn('Name', 'name', (element: Medication) => element.getName()),
-    new TableColumn('ID', 'id', (element: Medication) => element.getId()),
-    new TableColumn('Routes', 'routes', (element: Medication) => element.getRoutesAsCSV()),
-  ];
-
-  /**
-   * Actions to show up in the Medication table's row buttons.
-   */
-  actions: TableAction[] = [
-    new TableAction(ACTION_DOWNLOAD_BARCODE, 'get_app'),
-    new TableAction(ACTION_EDIT, 'edit'),
-    new TableAction(ACTION_DELETE, 'delete'),
-  ];
-
-  /**
    * The PrimeNG table HTML element.
    */
   @ViewChild('medTable') medTable: Table | undefined;
@@ -97,8 +72,15 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * The fields to filter the table by when using the search bar.
    */
   globalFilterFields: string[] = ['name', 'id', 'routes'];
+  selectedMeds: Medication[] = [];
+  showImportMedicationsDialog: boolean = false;
 
-  constructor(private medService: MedicationService, userService: UserService, public dialog: MatDialog) {
+  constructor(
+    private medService: MedicationService,
+    userService: UserService,
+    public dialog: MatDialog,
+    private toastService: ToastService
+  ) {
     super(userService);
   }
 
@@ -123,6 +105,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * 'ids' property an array of medication ids (for use in the dialog form validation).
    */
   getMedications(): void {
+    this.startLoading();
     this.medicationsSub = this.medService.getMedications().subscribe((actionArray) => {
       this.medications = actionArray.map((item) => {
         let med = new Medication();
@@ -149,20 +132,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   applyGlobalFilter(target: EventTarget | null) {
     if (target) {
       this.medTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
-    }
-  }
-
-  /**
-   * Interprets the event passed by the user clicking a button in the table.
-   * Essentially, it calls a specific function based on the button pressed.
-   *
-   * @param event Specifies the action to carry out and the Medication object to act upon.
-   */
-  handleAction(event?: TableEvent) {
-    if (event?.action.name == ACTION_DOWNLOAD_BARCODE) {
-      this.downloadBarcode(event.data as Medication);
-    } else {
-      this.openMedDialog(event);
     }
   }
 
@@ -200,15 +169,15 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Downloads all barcodes in the medication list into a PDF.
+   * Downloads barcodes for all selected medications into a PDF.
    * Reference: https://github.com/parallax/jsPDF.
    */
-  public downloadAllBarcodes() {
+  public downloadBarcodes() {
     const pdf = new jsPDF(); // create PDF object
     let pageHeight = pdf.internal.pageSize.height; // get default page height (in mm)
     let x = 10; // barcodes will all be 10mm to the right of the page
     let y = 10; // starting point of page will be 10mm from the top edge
-    this.medications.forEach((med) => {
+    this.selectedMeds.forEach((med) => {
       let barcode = this.generateHTMLCanvasElement(med); // generate barcode for each medication
       let w = barcode.width / 4; // since barcodes tend to be large, scale by
       let h = barcode.height / 4; //  1/4 of original size
@@ -287,17 +256,64 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Opens a FileUploadDialogComponent for the user to upload a CSV.
    */
   openImportMedDialog() {
+    this.showImportMedicationsDialog = true;
+  }
+
+  onCloseImportMedicationsDialog(file?: Blob) {
+    if (file) {
+      const fileReader = new FileReader();
+      fileReader.onload = (progressEvent) => {
+        const fileResult = progressEvent.target?.result as string;
+        let medArray = this.getMedsFromFile(fileResult);
+        if (medArray.length > 0) {
+          this.createMeds(medArray);
+        }
+      };
+      fileReader.readAsText(file);
+    }
+  }
+
+  getMedsFromFile(result: string) {
+    let medArray: Medication[] = [];
+
+    // Clear any previous import errors
     this.importErrors = [];
-    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-      height: '40%',
-      width: '60%',
-      data: { title: 'Import Medications', fileResult: this.importedMeds },
+
+    // Ignore first row, since first row is column headers
+    let newMeds = result.split('\r').slice(1);
+
+    newMeds.forEach((medString) => {
+      // Try to add data; if data is not valid, add to errors array
+      try {
+        let params = medString
+          .split(',')
+          .filter((x) => x != '')
+          .map((x) => x.trim());
+        let routes = params[1].split('/').sort((a, b) => a.localeCompare(b));
+
+        // Parameter order: id, name, route
+        let med = new Medication(params[2], params[0], routes);
+        if (!this.isValidMedication(med)) {
+          throw new Error();
+        }
+        medArray.push(med);
+      } catch (e) {
+        this.importErrors.push(medString);
+      }
     });
 
-    // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: string) => {
-      this.createMeds(result);
-    });
+    // Display errors, if any
+    if (this.importErrors.length > 0) {
+      let errorString = this.importErrors.join('\n');
+      console.error(
+        'Could not import the following data:',
+        errorString,
+        '\nVerify that your file is correctly formatted and that no data is missing.'
+      );
+      // TODO: make this a dialog box
+    }
+
+    return medArray;
   }
 
   /**
@@ -305,47 +321,32 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Cleans and creates new medications based on the data.
    * Errors are put into the "importErrors" array.
    *
-   * @param medListString string of the list of medications imported from a CSV
+   * @param medArray list of medications imported from a CSV
    */
-  createMeds(medListString: string) {
-    // Ignore first row, since first row is column headers
-    let newMeds = medListString.split('\r').slice(1);
-    this.isLoading = true;
-    newMeds.forEach((medString) => {
-      // Try to add data; if data is not valid, add to errors array
-      try {
-        let medParams = medString
-          .split(',')
-          .filter((x) => x != '')
-          .map((x) => x.trim());
-        let routes = medParams[1].split('/').sort((a, b) => a.localeCompare(b));
-
-        // Parameter order: id, name, route
-        let med = new Medication(medParams[2], medParams[0], routes);
-        this.medService.createMedication(med);
-      } catch (e) {
-        this.importErrors.push(medString);
-      }
+  createMeds(medArray: Medication[]) {
+    this.startLoading();
+    this.toastService.clear();
+    medArray.forEach((medication: Medication) => {
+      this.medService
+        .createMedication(medication)
+        .catch((error) => {
+          this.toastService.addOne({
+            severity: ERROR,
+            summary: 'Error',
+            detail: `Unable to import medication ${medication.id}: ${medication.name}!`,
+            life: 5000,
+          });
+        })
+        .finally(() => {
+          this.stopLoading();
+        });
     });
-
-    this.stopLoading();
-
-    // Display errors, if any
-    if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join('\n');
-      console.error(
-        'Could not import the following data:\n',
-        errorString,
-        '\nVerify that your file is correctly formatted and that no data is missing.'
-      );
-      // TODO: make this a dialog box
-    }
   }
 
   /**
    * Deletes all medications within the medication list from the backend.
    */
-  deleteAllMeds() {
+  deleteMeds() {
     const dialogRef = this.dialog.open(LoginDialogComponent, {
       data: {
         title: 'Delete All Medications',
@@ -366,5 +367,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         this.stopLoading();
       }
     });
+  }
+
+  isValidMedication(med: Medication): boolean {
+    return true;
+  }
+
+  get didSelectMeds(): boolean {
+    return this.selectedMeds.length > 0;
   }
 }

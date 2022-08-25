@@ -22,20 +22,30 @@
         pButton
         pRipple
         type="button"
-        label="Download All Barcodes"
+        label="Download Barcodes"
         icon="pi pi-download"
-        (click)="downloadAllBarcodes()"
+        [disabled]="!didSelectMeds"
+        (click)="downloadBarcodes()"
       ></button>
       <button
         pButton
         pRipple
         type="button"
         class="p-button-danger"
-        label="Delete All Medications"
+        label="Delete Medications"
         icon="pi pi-trash"
-        (click)="deleteAllMeds()"
+        [disabled]="!didSelectMeds"
+        (click)="deleteMeds()"
       ></button>
     </div>
+    <div class="dialog-container">
+      <emr-file-upload-dialog
+        title="Import Medications"
+        [(display)]="showImportMedicationsDialog"
+        (onClose)="onCloseImportMedicationsDialog($event)"
+      ></emr-file-upload-dialog>
+    </div>
+
     <p-table
       #medTable
       [value]="medications"
@@ -51,6 +61,8 @@
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} medications"
       [filterDelay]="0"
       [globalFilterFields]="globalFilterFields"
+      selectionMode="multiple"
+      [(selection)]="selectedMeds"
     >
       <ng-template pTemplate="caption">
         <div class="table-header">
