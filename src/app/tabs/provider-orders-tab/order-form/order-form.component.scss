@@ -1,0 +1,61 @@
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.order-container {
+  display: flex;
+  flex-direction: row;
+  column-gap: 3rem;
+  justify-content: space-between;
+}
+
+.order-subcontainer {
+  flex: 1;
+}
+
+.order-section {
+  margin-bottom: 1rem;
+}
+
+.med-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+:host ::ng-deep .dropdown-field > div {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.dosage-container {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.type-container {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.signature-container {
+  flex: 1;
+}
+
+.submit-btn-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-field {
+  flex: 2;
+}

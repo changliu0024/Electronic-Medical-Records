@@ -4,40 +4,20 @@
   justify-content: center;
 }
 
-.patient-list-container {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 75%;
+.btn-container {
+  display: flex;
+  justify-content: flex-end;
+
+  p-button,
+  button {
+    margin-bottom: 1rem;
+  }
+
+  :not(:last-child) {
+    margin-right: 1rem;
+  }
 }
 
 .mat-raised-button {
   margin: 1rem 1rem 1rem 0rem;
-}
-
-.patient-list-header {
-  padding-top: 65px;
-  display: flex;
-  flex-direction: row;
-}
-
-table {
-  width: 75vw;
-}
-
-.mat-header-cell {
-  padding: 0 1rem 0 1rem;
-}
-
-.mat-row {
-  height: auto;
-}
-
-.mat-cell {
-  padding: 0 1rem 0 1rem;
-}
-
-ol {
-  list-style-position: inside;
-  padding-left: 0;
 }

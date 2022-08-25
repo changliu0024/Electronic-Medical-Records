@@ -1,5 +1,5 @@
-import { Timestamp } from "firebase/firestore";
-import { hour24DateOptions, hour24TimeConfig } from "../global";
+import { Timestamp } from 'firebase/firestore';
+import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../global';
 
 /**
  * The base class for provider orders.
@@ -47,6 +47,11 @@ class Order {
   quantityGiven: number;
 
   /**
+   * Specifies the type of order: scheduled or PRN.
+   */
+  type: string;
+
+  /**
    * Additional notes or instructions about the order.
    */
   order: string;
@@ -57,7 +62,7 @@ class Order {
   signature: string;
 
   // givenDate?: Date;            // date/time when the med was given to the patient
-  
+
   // recurrence?: string;
 
   /**
@@ -65,17 +70,29 @@ class Order {
    */
   dateCreated: Timestamp;
 
-  constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, dateCreated?: Timestamp) {
+  constructor(
+    id?: string,
+    medId?: string,
+    medName?: string,
+    route?: string,
+    dosage?: string,
+    quantity?: number,
+    quantityGiven?: number,
+    type?: string,
+    order?: string,
+    signature?: string,
+    dateCreated?: Timestamp
+  ) {
     this.id = id ? id : '' + Date.now(); // Set order ID to be the date in milliseconds
-    this.medId = medId ? medId : "";
-    this.medName = medName ? medName : "";
-    this.route = route ? route : "";
-    this.dosage = dosage ? dosage : "";
+    this.medId = medId ? medId : '';
+    this.medName = medName ? medName : '';
+    this.route = route ? route : '';
+    this.dosage = dosage ? dosage : '';
     this.quantity = quantity ? quantity : 0;
     this.quantityGiven = quantityGiven ? quantityGiven : 0;
-    this.order = order ? order : "";
-    this.signature = signature ? signature : "";
+    this.type = type ? type : '';
+    this.order = order ? order : '';
+    this.signature = signature ? signature : '';
     this.dateCreated = dateCreated ? dateCreated : Timestamp.now();
     // this.givenDate = givenDate ? givenDate : new Date(); // might not need this
   }
@@ -94,14 +111,30 @@ class Order {
     return this.quantityGiven >= this.quantity;
   }
 
+  get isPRN() {
+    return this.type == 'PRN';
+  }
+
   getAdministeredString() {
-    if(this.quantityGiven > this.quantity) { return 'Overdosed'; }
-    else if(this.quantityGiven == this.quantity) { return 'Yes'; }
-    else if(this.quantityGiven > 0 && this.quantityGiven < this.quantity) { return 'Partial'; }
-    else { return 'No'; }
+    if (this.quantityGiven > this.quantity) {
+      return 'Overdosed';
+    } else if (this.quantityGiven == this.quantity) {
+      return 'Yes';
+    } else if (this.quantityGiven > 0 && this.quantityGiven < this.quantity) {
+      return 'Partial';
+    } else {
+      return 'No';
+    }
+  }
+
+  /**
+   * @returns The end date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  getDateCreatedString(separator?: string) {
+    separator = separator ? separator : '@';
+    return this.dateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
   }
 }
-
 
 /**
  * Order class used to represent provider orders everywhere throughout the app,
@@ -118,37 +151,57 @@ export class ProviderOrder extends Order {
    */
   endDate: Timestamp;
 
-  constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, startDate?: Timestamp, endDate?: Timestamp,
-    dateCreated?: Timestamp) {
-    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+  constructor(
+    id?: string,
+    medId?: string,
+    medName?: string,
+    route?: string,
+    dosage?: string,
+    quantity?: number,
+    quantityGiven?: number,
+    type?: string,
+    order?: string,
+    signature?: string,
+    startDate?: Timestamp,
+    endDate?: Timestamp,
+    dateCreated?: Timestamp
+  ) {
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, type, order, signature, dateCreated);
     this.startDate = startDate ? startDate : Timestamp.now();
     this.endDate = endDate ? endDate : Timestamp.now();
   }
 
   /**
-   * Prepares the Order's format for Firebase by converting the order to a JSON object, 
+   * Prepares the Order's format for Firebase by converting the order to a JSON object,
    * with the JSON object's dates being Timestamps.
-   * 
+   *
    * @returns an Order represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
     obj.startDate = this.startDate;
     obj.endDate = this.endDate;
     obj.dateCreated = this.dateCreated;
-    
+
     return obj;
   }
 
   /**
-   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   * @returns The start date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-  getDateString(separator: string) {
-    return this.startDate.toDate().toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+  getStartDateString(separator?: string) {
+    separator = separator ? separator : '@';
+    return this.startDate.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
+  }
+
+  /**
+   * @returns The end date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  getEndDateString(separator?: string) {
+    separator = separator ? separator : '@';
+    return this.endDate.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
   }
 }
-
 
 /**
  * Specialized Order class to handle provider orders passed to the MAR scheduler.
@@ -166,23 +219,35 @@ export class MAROrder extends Order {
    */
   endDate: Date;
 
-  constructor(id?: string, medId?: string, medName?: string, route?: string, dosage?: string, quantity?: number, 
-    quantityGiven?: number, order?: string, signature?: string, startDate?: Date, endDate?: Date,
-    dateCreated?: Timestamp) {
-    super(id, medId, medName, route, dosage, quantity, quantityGiven, order, signature, dateCreated);
+  constructor(
+    id?: string,
+    medId?: string,
+    medName?: string,
+    route?: string,
+    dosage?: string,
+    quantity?: number,
+    quantityGiven?: number,
+    type?: string,
+    order?: string,
+    signature?: string,
+    startDate?: Date,
+    endDate?: Date,
+    dateCreated?: Timestamp
+  ) {
+    super(id, medId, medName, route, dosage, quantity, quantityGiven, type, order, signature, dateCreated);
     this.startDate = startDate ? startDate : new Date();
     this.endDate = endDate ? endDate : new Date();
   }
 
   /**
-   * Prepares the Order's format for Firebase by converting the order to a JSON object, 
+   * Prepares the Order's format for Firebase by converting the order to a JSON object,
    * with the JSON object's dates being Timestamps. Converts startDate and endDate from
    * Date to Timestamp objects.
-   * 
+   *
    * @returns an Order represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)))
+    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
     obj.startDate = Timestamp.fromDate(this.startDate);
     obj.endDate = Timestamp.fromDate(this.endDate);
     obj.dateCreated = this.dateCreated;
@@ -194,16 +259,14 @@ export class MAROrder extends Order {
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
   getDateString(separator: string) {
-    return this.startDate.toLocaleString([], hour24DateOptions).replace(',', ' ' + separator);
+    return this.startDate.toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
   }
 
   get startTimeString(): string {
-    return this.startDate.toLocaleString([], hour24TimeConfig);
+    return this.startDate.toLocaleString([], HOUR24_TIME_CONFIG);
   }
 
   get endTimeString(): string {
-    return this.endDate.toLocaleString([], hour24TimeConfig);
+    return this.endDate.toLocaleString([], HOUR24_TIME_CONFIG);
   }
-
-
 }

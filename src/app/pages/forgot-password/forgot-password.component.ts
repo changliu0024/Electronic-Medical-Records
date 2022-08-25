@@ -8,7 +8,7 @@
  */
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { ActionCodeSettings, getAuth, sendPasswordResetEmail } from "firebase/auth";
 
 @Component({
@@ -18,7 +18,7 @@ import { ActionCodeSettings, getAuth, sendPasswordResetEmail } from "firebase/au
 })
 export class ForgotPasswordComponent implements OnInit {
 
-  email = new FormControl('', [Validators.required, Validators.email]);
+  email = new UntypedFormControl('', [Validators.required, Validators.email]);
 
   // Boolean for error messages
   invalidEmail = false;

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-respiratory-form',
@@ -80,12 +80,12 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
     return this.controlList[this.qualityIndex].default;
   }
 
-  get rhythmFormControl(): FormControl {
-    return this.formGroup.get("respiratoryPattern.irregularRhythm") as FormControl;
+  get rhythmFormControl(): UntypedFormControl {
+    return this.formGroup.get("respiratoryPattern.irregularRhythm") as UntypedFormControl;
   }
 
-  get qualityFormControl(): FormControl {
-    return this.formGroup.get("respiratoryPattern.quality") as FormControl;
+  get qualityFormControl(): UntypedFormControl {
+    return this.formGroup.get("respiratoryPattern.quality") as UntypedFormControl;
   }
 
   /**
@@ -111,60 +111,60 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
     return this.controlList[1].default;
   }
 
-  get rulFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.rul") as FormControl;
+  get rulFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.rul") as UntypedFormControl;
   }
 
-  get otherRULFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.otherRul") as FormControl;
+  get otherRULFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.otherRul") as UntypedFormControl;
   }
 
   get isOtherRUL() {
     return this.rulFormControl.value == "Other";
   }
 
-  get rllFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.rll") as FormControl;
+  get rllFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.rll") as UntypedFormControl;
   }
 
-  get otherRLLFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.otherRll") as FormControl;
+  get otherRLLFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.otherRll") as UntypedFormControl;
   }
 
   get isOtherRLL() {
     return this.rllFormControl.value == "Other";
   }
 
-  get rmlFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.rml") as FormControl;
+  get rmlFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.rml") as UntypedFormControl;
   }
 
-  get otherRMLFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.otherRml") as FormControl;
+  get otherRMLFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.otherRml") as UntypedFormControl;
   }
 
   get isOtherRML() {
     return this.rmlFormControl.value == "Other";
   }
 
-  get lulFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.lul") as FormControl;
+  get lulFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.lul") as UntypedFormControl;
   }
 
-  get otherLULFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.otherLul") as FormControl;
+  get otherLULFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.otherLul") as UntypedFormControl;
   }
 
   get isOtherLUL() {
     return this.lulFormControl.value == "Other";
   }
 
-  get lllFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.lll") as FormControl;
+  get lllFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.lll") as UntypedFormControl;
   }
 
-  get otherLLLFormControl(): FormControl {
-    return this.formGroup.get("lungSounds.otherLll") as FormControl;
+  get otherLLLFormControl(): UntypedFormControl {
+    return this.formGroup.get("lungSounds.otherLll") as UntypedFormControl;
   }
 
   get isOtherLLL() {
@@ -195,16 +195,16 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
     new FormOption("Tenacious", "tenacious"),
   ]
 
-  get coughFormControl(): FormControl {
-    return this.formGroup.controls.cough as FormControl;
+  get coughFormControl(): UntypedFormControl {
+    return this.formGroup.controls.cough as UntypedFormControl;
   }
 
-  get coughDescriptionFormControl(): FormControl {
-    return this.formGroup.controls.coughDescription as FormControl;
+  get coughDescriptionFormControl(): UntypedFormControl {
+    return this.formGroup.controls.coughDescription as UntypedFormControl;
   }
 
-  get productiveDescriptionFormGroup(): FormGroup {
-    return this.formGroup.controls.productiveDescription as FormGroup;
+  get productiveDescriptionFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.productiveDescription as UntypedFormGroup;
   }
 
   get isCoughPresent(): boolean {

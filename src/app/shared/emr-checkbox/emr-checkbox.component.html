@@ -1,4 +1,3 @@
 <div class="container">
-  <h4 class="title" *ngIf="title && title != '' ">{{title}}</h4>
-  <mat-checkbox class="checkbox" [formControl]="control">{{label}}</mat-checkbox>
+  <p-checkbox inputId="checkbox" [binary]="true" [label]="label" [formControl]="control"> </p-checkbox>
 </div>

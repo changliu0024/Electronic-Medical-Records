@@ -1,17 +1,16 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { medicationsCollectionName } from '../global';
+import { COLLECTION_MEDICATIONS } from '../global';
 import { Medication } from '../types/medication.type';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MedicationService {
-
-  constructor(private db: AngularFirestore) { }
+  constructor(private db: AngularFirestore) {}
 
   /**
-   * 
+   *
    * @param med The Medication object to remove the ID from.
    * @returns A copy of the Medication object with the ID parameter removed.
    */
@@ -27,37 +26,37 @@ export class MedicationService {
   /**
    * Cleans the Medication object by ensuring no whitespaces are on either end
    * of the properties, and that there are no spaces in the ID.
-   * 
+   *
    * @param med The Medication object to clean the data for.
    */
   cleanMedData(med: Medication) {
-    med.id = med.id.replace(/\s/g, "");
+    med.id = med.id.replace(/\s/g, '');
     med.name = med.name.trim();
     med.routes.forEach((route) => route.trim());
   }
 
   /**
    * Gets a medication snapshot for a single med.
-   * 
+   *
    * @param id The id of the medication to get.
    * @returns A snapshot of the medication.
    */
   getMedication(id: string) {
-    return this.db.collection(medicationsCollectionName).doc(id).get()
+    return this.db.collection(COLLECTION_MEDICATIONS).doc(id).get();
   }
 
   /**
-   * 
+   *
    * @returns A snapshot of the entire Medications collection.
    */
   getMedications() {
-    return this.db.collection(medicationsCollectionName).snapshotChanges()
+    return this.db.collection(COLLECTION_MEDICATIONS).snapshotChanges();
   }
 
   /**
    * Prepares the Medication object for Firestore before creating it
    * in the backend.
-   * 
+   *
    * @param med Medication to create in Firestore.
    */
   createMedication(med: Medication) {
@@ -66,18 +65,13 @@ export class MedicationService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    this.db.collection(medicationsCollectionName)
-      .doc(med.id)
-      .set(obj)
-      .catch(e => {
-          console.log(e);
-      });
+    return this.db.collection(COLLECTION_MEDICATIONS).doc(med.id).set(obj);
   }
 
   /**
    * Prepares the Medication object for Firestore before updating it
    * in the backend.
-   * 
+   *
    * @param med The Medication object to update in Firestore.
    */
   updateMedication(med: Medication) {
@@ -85,23 +79,19 @@ export class MedicationService {
     let obj = this.extractMedData(med);
 
     try {
-      this.db.collection(medicationsCollectionName)
-        .doc(med.id)
-        .set(obj);
+      this.db.collection(COLLECTION_MEDICATIONS).doc(med.id).set(obj);
     } catch (e) {
       console.log(e);
     }
   }
 
   /**
-   * 
+   *
    * @param id The ID of the medication to delete from Firestore.
    */
   deleteMedication(id: string) {
     try {
-      this.db.collection(medicationsCollectionName)
-        .doc(id)
-        .delete();
+      this.db.collection(COLLECTION_MEDICATIONS).doc(id).delete();
     } catch (e) {
       console.log(e);
     }

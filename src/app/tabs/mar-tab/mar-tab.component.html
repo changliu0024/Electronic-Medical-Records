@@ -1,24 +1,15 @@
 <div class="mar-wrapper">
-
-  <mat-progress-spinner
-    *ngIf="isLoading"
-    class="loading-indicator"
-    [mode]="mode"
-    [value]="value">
-  </mat-progress-spinner>
+  <p-progressSpinner *ngIf="isLoading" class="loading-indicator"> </p-progressSpinner>
 
   <div *ngIf="!isVerified" class="verification-container">
-    <mat-form-field class="mrn-input" appearance="fill" autofocus>
-      <mat-label>Patient MRN</mat-label>
-      <input matInput type="text" [(ngModel)]="wristbandId" name="wristbandId" cdkFocusInitial>
-    </mat-form-field>
-    <button mat-raised-button color="primary" (click)="verify()">
-      Verify Patient
-    </button>
-    <p *ngIf="error && (error != '')" class="error-msg">{{error}}</p>
+    <h3>Please verify the patient's MRN by scanning the wristband.</h3>
+    <emr-input type="text" label="Patient MRN" [control]="wristbandIdFormControl"></emr-input>
+    <button mat-raised-button color="primary" (click)="verify()">Verify Patient</button>
   </div>
-  <dx-scheduler *ngIf="isVerified && !isLoading" id="scheduler"
-    [dataSource]="aptsCopy" 
+  <dx-scheduler
+    *ngIf="isVerified && !isLoading"
+    id="scheduler"
+    [dataSource]="aptsCopy"
     [allDayExpr]="allDayExpr"
     [startDateExpr]="startDateExpr"
     [endDateExpr]="endDateExpr"
@@ -49,7 +40,7 @@
     <div *dxTemplate="let model of 'appointmentTemplate'">
       <div class="order-preview">
         <div class="medication-name">
-          <strong>{{model.appointmentData.medName}}</strong>
+          <strong>{{ model.appointmentData.medName }}</strong>
         </div>
         <div class="time-range">
           {{ model.appointmentData.startTimeString }} - {{ model.appointmentData.endTimeString }}
@@ -61,13 +52,13 @@
     <div *dxTemplate="let model of 'tooltipTemplate'">
       <div class="order-preview">
         <div class="medication-name">
-          <strong>{{model.appointmentData.medName}}</strong>
+          <strong>{{ model.appointmentData.medName }}</strong>
         </div>
         <div>
-          {{model.appointmentData.route}}
+          {{ model.appointmentData.route }}
         </div>
         <div class="quantity-given">
-          {{model.appointmentData.quantityGiven}} / {{model.appointmentData.quantity}} given
+          {{ model.appointmentData.quantityGiven }} / {{ model.appointmentData.quantity }} given
         </div>
         <div class="time-range">
           {{ model.appointmentData.startTimeString }} - {{ model.appointmentData.endTimeString }}

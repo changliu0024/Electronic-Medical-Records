@@ -1,0 +1,42 @@
+<div class="menu-bar-container">
+  <p-menubar class="menu-bar">
+    <ng-template pTemplate="start">
+      <a id="emr-nav-text" [routerLink]="loginPath">
+        <img src="../assets/logos/calvin-university-1876-inverse.png" height="40" />
+      </a>
+    </ng-template>
+    <ng-template pTemplate="end">
+      <button
+        pButton
+        class="p-button-text"
+        label="Patients"
+        [routerLink]="patientsPath"
+        *ngIf="loggedIn | async"
+      ></button>
+      <button
+        pButton
+        class="p-button-text"
+        label="Students"
+        [routerLink]="studentsPath"
+        *ngIf="(loggedIn | async) && isAdmin"
+      ></button>
+      <button
+        pButton
+        class="p-button-text"
+        label="Medications"
+        [routerLink]="medicationsPath"
+        *ngIf="(loggedIn | async) && isAdmin"
+      ></button>
+      <button pButton class="p-button-text" label="About" [routerLink]="aboutUsPath"></button>
+      <p-splitButton
+        styleClass="p-button-text mr-2 mb-2"
+        label="Profile"
+        icon="pi pi-user"
+        (onClick)="navigateToSettings()"
+        [model]="profileItems"
+        *ngIf="loggedIn | async"
+      ></p-splitButton>
+    </ng-template>
+  </p-menubar>
+  <router-outlet></router-outlet>
+</div>

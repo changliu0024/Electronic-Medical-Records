@@ -3,15 +3,15 @@
  */
 export class FormOption {
   /**
-   * The value that is displayed on the client end.
+   * The label that is displayed on the client end.
    */
-  viewValue: string;
-    
+  label: string;
+
   /**
-   * The key that is used by Angular to add the option to the list of valid options.
-   * Defaults to the passed viewValue if no key is provided in the constructor.
+   * The value of the option.
+   * Defaults to the passed label if no key is provided in the constructor.
    */
-  key: string;
+  value: string;
 
   /**
    * The name of the FormControl that the option refers to, if any.
@@ -19,9 +19,9 @@ export class FormOption {
    */
   controlName?: string;
 
-  constructor(viewValue: string, controlName?: string, key?: string) {
-    this.key = key ? key : viewValue;  // key defaults to viewValue if no key is provided
-    this.viewValue = viewValue;
+  constructor(label: string, controlName?: string, value?: string) {
+    this.label = label;
+    this.value = value ? value : label; // key defaults to label if no key is provided
     this.controlName = controlName;
   }
 }

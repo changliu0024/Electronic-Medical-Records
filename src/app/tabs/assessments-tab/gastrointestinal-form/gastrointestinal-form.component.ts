@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-gastrointestinal-form',
@@ -57,20 +57,20 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.controlList[0].default;
   }
 
-  get ruqFormControl(): FormControl {
-    return this.formGroup.get('bowelSounds.ruq') as FormControl;
+  get ruqFormControl(): UntypedFormControl {
+    return this.formGroup.get('bowelSounds.ruq') as UntypedFormControl;
   }
 
-  get rlqFormControl(): FormControl {
-    return this.formGroup.get('bowelSounds.rlq') as FormControl;
+  get rlqFormControl(): UntypedFormControl {
+    return this.formGroup.get('bowelSounds.rlq') as UntypedFormControl;
   }
 
-  get luqFormControl(): FormControl {
-    return this.formGroup.get('bowelSounds.luq') as FormControl;
+  get luqFormControl(): UntypedFormControl {
+    return this.formGroup.get('bowelSounds.luq') as UntypedFormControl;
   }
 
-  get llqFormControl(): FormControl {
-    return this.formGroup.get('bowelSounds.llq') as FormControl;
+  get llqFormControl(): UntypedFormControl {
+    return this.formGroup.get('bowelSounds.llq') as UntypedFormControl;
   }
 
 
@@ -101,24 +101,24 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.controlList[this.bowelControlIndex].default;
   }
 
-  get dateLastBMFormControl(): FormControl {
-    return this.formGroup.controls.dateLastBM as FormControl;
+  get dateLastBMFormControl(): UntypedFormControl {
+    return this.formGroup.controls.dateLastBM as UntypedFormControl;
   }
 
-  get nauseaFormControl(): FormControl {
-    return this.formGroup.controls.nausea as FormControl;
+  get nauseaFormControl(): UntypedFormControl {
+    return this.formGroup.controls.nausea as UntypedFormControl;
   }
 
-  get emesisFormControl(): FormControl {
-    return this.formGroup.controls.emesis as FormControl;
+  get emesisFormControl(): UntypedFormControl {
+    return this.formGroup.controls.emesis as UntypedFormControl;
   }
 
-  get incontinenceFormControl(): FormControl {
-    return this.formGroup.controls.incontinence as FormControl;
+  get incontinenceFormControl(): UntypedFormControl {
+    return this.formGroup.controls.incontinence as UntypedFormControl;
   }
 
-  get hemorrhoidsFormControl(): FormControl {
-    return this.formGroup.controls.hemorrhoids as FormControl;
+  get hemorrhoidsFormControl(): UntypedFormControl {
+    return this.formGroup.controls.hemorrhoids as UntypedFormControl;
   }
 
 
@@ -151,11 +151,11 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.controlList[this.outputIndex].default;
   }
 
-  get stomaSiteFormControl(): FormControl {
-    return this.formGroup.get('ostomy.stomaSite') as FormControl;
+  get stomaSiteFormControl(): UntypedFormControl {
+    return this.formGroup.get('ostomy.stomaSite') as UntypedFormControl;
   }
 
-  get outputFormControl(): FormControl {
-    return this.formGroup.get('ostomy.output') as FormControl;
+  get outputFormControl(): UntypedFormControl {
+    return this.formGroup.get('ostomy.output') as UntypedFormControl;
   }
 }

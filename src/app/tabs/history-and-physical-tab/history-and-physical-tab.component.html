@@ -1,0 +1,95 @@
+<div *ngIf="isAdmin" class="info-row">
+  <button
+    pButton
+    id="hap-button"
+    label="Upload History and Physical"
+    (click)="openUploadPatientHistoryDialog()"
+    aria-label="Upload History and Physical"
+    icon="pi pi-upload"
+    iconPos="right"
+  ></button>
+</div>
+
+<p-accordion>
+  <p-accordionTab header="Patient Info (Chief Informant, Chief Complaint, etc.)">
+    <div class="info-row">
+      <div class="info-col">
+        <p><b>CHIEF INFORMANT: </b>{{ currentPatient.getInformant() }}</p>
+        <p><b>CHIEF COMPLAINT: </b>{{ currentPatient.getChiefComplaint() }}</p>
+        <p><b>HISTORY OF CURRENT PROBLEM: </b>{{ currentPatient.getHistOfCurrProb() }}</p>
+      </div>
+
+      <div class="info-col">
+        <p><b>ALLERGIES: </b>{{ currentPatient.getAllergies() }}</p>
+        <p><b>FAMILY HISTORY: </b>{{ currentPatient.getFamilyHistory() }}</p>
+        <p><b>SOCIAL HISTORY: </b>{{ currentPatient.getSocialHistory() }}</p>
+      </div>
+    </div>
+  </p-accordionTab>
+  <p-accordionTab header="Past Medical History (Previous Illnesses, Injuries, Trauma, etc.)">
+    <div class="info-row">
+      <div class="info-col">
+        <p><b>PREVIOUS ILLNESSES: </b>{{ currentPatient.getPreviousIllnesses() }}</p>
+        <p><b>INJURIES OR TRAUMA: </b>{{ currentPatient.getInjuries() }}</p>
+        <p><b>DIETARY HISTORY: </b>{{ currentPatient.getDietHistory() }}</p>
+        <p><b>CURRENT MEDICATIONS: </b>{{ currentPatient.getCurrentMeds() }}</p>
+      </div>
+      <div class="info-col">
+        <p><b>CONTAGIOUS DISEASES: </b>{{ currentPatient.getContagiousDiseases() }}</p>
+        <p><b>SURGICAL HISTORY: </b>{{ currentPatient.getSurgicalHistory() }}</p>
+        <p><b>OTHER: </b>{{ currentPatient.getOtherPastMedHist() }}</p>
+      </div>
+    </div>
+  </p-accordionTab>
+  <p-accordionTab header="Review of Systems (Integument, Cardiovascular, Gastrointestinal, etc.)">
+    <div class="info-row">
+      <div class="info-col">
+        <p><b>H.E.E.N.T.: </b>{{ currentPatient.getHEENT() }}</p>
+        <p><b>LYMPHATIC: </b>{{ currentPatient.getLymphatic() }}</p>
+        <p><b>INTEGUMENT: </b>{{ currentPatient.getIntegument() }}</p>
+        <p><b>RESPIRATORY: </b>{{ currentPatient.getRespiratory() }}</p>
+        <p><b>CARDIOVASCULAR: </b>{{ currentPatient.getCardiovascular() }}</p>
+        <p><b>MUSCULOSKELETAL: </b>{{ currentPatient.getMusculoskeletal() }}</p>
+      </div>
+      <div class="info-col">
+        <p><b>GASTROINTESTINAL: </b>{{ currentPatient.getGastrointestinal() }}</p>
+        <p><b>DEVELOPMENTAL: </b>{{ currentPatient.getDevelopmental() }}</p>
+        <p><b>NEUROLOGIC: </b>{{ currentPatient.getNeurologic() }}</p>
+        <p><b>ENDOCRINE: </b>{{ currentPatient.getEndocrine() }}</p>
+        <p><b>GENITOURINARY (G/U): </b>{{ currentPatient.getGenitoUrinary() }}</p>
+      </div>
+    </div>
+  </p-accordionTab>
+  <p-accordionTab header="Physical Examination (General, Vital Signs, Integument, etc.)">
+    <!-- TODO: PHYSICAL EXAM SECTION IS STILL A WIP. NEED TO WORK ON FIREBASE TOO -->
+    <div class="info-row">
+      <div class="info-col">
+        <p><b>GENERAL: </b>{{ currentPatient.getPEGeneral() }}</p>
+        <p><b>VITAL SIGNS: </b>{{ currentPatient.getPEVitalSigns() }}</p>
+        <p><b>SKIN: </b>{{ currentPatient.getPESkin() }}</p>
+        <p><b>H.E.E.N.T.: </b>{{ currentPatient.getPEHEENT() }}</p>
+        <p><b>CARDIOVASCULAR: </b>{{ currentPatient.getPECardiovascular() }}</p>
+        <p><b>RESPIRATORY </b>{{ currentPatient.getPERespiratory() }}</p>
+        <p><b>GASTROINTESTINAL: </b>{{ currentPatient.getPEGastrointestinal() }}</p>
+      </div>
+      <div class="info-col">
+        <p><b>GENITOURINARY: </b>{{ currentPatient.getPEGenitourinary() }}</p>
+        <p><b>MUSCULOSKELETAL: </b>{{ currentPatient.getPEMusculoskeletal() }}</p>
+        <p><b>NEUROLOGIC: </b>{{ currentPatient.getPENeurologic() }}</p>
+        <p><b>DEVELOPMENTAL: </b>{{ currentPatient.getPEDevelopmental() }}</p>
+        <p><b>ENDOCRINE: </b>{{ currentPatient.getPEEndocrine() }}</p>
+        <p><b>LYMPHATIC: </b>{{ currentPatient.getPELymphatic() }}</p>
+      </div>
+    </div>
+  </p-accordionTab>
+  <p-accordionTab header="Impressions (Plan, Provider Signature, Day)">
+    <div class="info-row">
+      <div class="info-col">
+        <p><b>IMPRESSIONS: </b>{{ currentPatient.getImpressions() }}</p>
+        <p><b>PLAN: </b>{{ currentPatient.getPlan() }}</p>
+        <p><b>PROVIDER SIGNATURE: </b>{{ currentPatient.getProvSignature() }}</p>
+        <p><b>DAY: </b>{{ currentPatient.getImpressionsDay() }}</p>
+      </div>
+    </div>
+  </p-accordionTab>
+</p-accordion>

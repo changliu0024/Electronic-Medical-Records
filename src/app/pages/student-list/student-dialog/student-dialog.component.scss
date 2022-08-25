@@ -1,0 +1,38 @@
+.dialog-container {
+  height: auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.id-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  button {
+    flex: 1;
+    height: 25%;
+  }
+}
+
+.error-msg {
+  color: red;
+}
+
+.warn-msg {
+  color: #666;
+}
+
+.route-form-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.spacer {
+  flex-grow: 1;
+}

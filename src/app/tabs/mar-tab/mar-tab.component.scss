@@ -4,7 +4,7 @@
   justify-content: center;
   flex: 1;
   height: 75vh;
-  width: auto;
+  padding-bottom: 2rem;
 }
 
 .verification-container {
@@ -12,6 +12,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  row-gap: 1rem;
 }
 
 .mrn-input {

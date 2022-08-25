@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AuthCredential, getAuth, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { Subscription } from 'rxjs';
-import { passwordInvalidLengthError, passwordLengthHint, passwordMatchError, passwordMiscError, patientsPath, returnKeyCode, settingsProfilePath } from 'src/app/global';
+import { ERROR_PASSWORD_INVALID_LENGTH, HINT_PASSWORD_LENGTH, ERROR_PASSWORD_MATCH, ERROR_PASSWORD_MISC, PATH_PATIENTS, KEY_CODE_RETURN, PATH_SETTINGS_PROFILE } from 'src/app/global';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 
 @Component({
@@ -17,7 +17,7 @@ export class ChangePasswordComponent implements OnInit {
   /**
    * Local constant to store the value of global variable 'passwordLengthHint'.
    */
-  passwordLengthHint = passwordLengthHint;
+  passwordLengthHint = HINT_PASSWORD_LENGTH;
 
   /**
    * 
@@ -59,7 +59,7 @@ export class ChangePasswordComponent implements OnInit {
    * @param fb FormBuilder class.
    * @param router Router to use when routing user after password has been changed.
    */
-  constructor(private fb: FormBuilder, private router: Router, public dialog: MatDialog) { 
+  constructor(private fb: UntypedFormBuilder, private router: Router, public dialog: MatDialog) { 
     this.passwordSub = this.passwordForm.valueChanges.subscribe(() => {
       this.error = '';
     })
@@ -73,7 +73,7 @@ export class ChangePasswordComponent implements OnInit {
     const dialogRef = this.dialog.open(LoginDialogComponent);
     dialogRef.afterClosed().subscribe((authenticated: boolean) => {
       if(!authenticated) {
-        this.router.navigateByUrl(settingsProfilePath);
+        this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
       }
     })
   }
@@ -91,7 +91,7 @@ export class ChangePasswordComponent implements OnInit {
    * @param event Object passed by (keyup) property of input tag.
    */
    handleKeyUp(event: any) {
-    if(event.keyCode == returnKeyCode) {
+    if(event.keyCode == KEY_CODE_RETURN) {
       this.onSubmit();
     }
   }
@@ -111,7 +111,7 @@ export class ChangePasswordComponent implements OnInit {
       if(user) {
         updatePassword(user, this.password.value).then(() => {
           // Update successful
-          this.router.navigateByUrl(patientsPath);
+          this.router.navigateByUrl(PATH_PATIENTS);
         }).catch((error) => {
           this.error = error.message;
         });
@@ -129,20 +129,20 @@ export class ChangePasswordComponent implements OnInit {
    */
   getError(): string {
     if(!this.isValidLength) {
-      return passwordInvalidLengthError;
+      return ERROR_PASSWORD_INVALID_LENGTH;
     }
     if(!this.passwordsMatch) {
-      return passwordMatchError;
+      return ERROR_PASSWORD_MATCH;
     }
-    return passwordMiscError;
+    return ERROR_PASSWORD_MISC;
   }
 
-  get password(): FormControl {
-    return this.passwordForm.controls.password as FormControl;
+  get password(): UntypedFormControl {
+    return this.passwordForm.controls.password as UntypedFormControl;
   }
 
-  get retypedPassword(): FormControl {
-    return this.passwordForm.controls.retypedPassword as FormControl;
+  get retypedPassword(): UntypedFormControl {
+    return this.passwordForm.controls.retypedPassword as UntypedFormControl;
   }
   
   get passwordsMatch() {

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/types/form-option.type';
 
 /**
@@ -51,7 +51,7 @@ export class EmrCheckboxGroupComponent implements OnInit {
    * The FormGroup to render as checkboxes. To use this properly, the FormGroup should
    * contain one or more FormControls, each initialized to a boolean value (true or false).
    */
-  @Input() group: FormGroup = new FormGroup({});
+  @Input() group: UntypedFormGroup = new UntypedFormGroup({});
 
   /**
    * The label to display next to the checkbox representing the default option.

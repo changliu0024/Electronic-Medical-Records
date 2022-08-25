@@ -1,6 +1,6 @@
 /**
  * assessments-tab.component.ts
- * 
+ *
  * The nursing assessments tab contains several child components, each
  * which handle the form for each assessment category. The assessment
  * tab and the child components communicate via two-way data binding:
@@ -10,31 +10,30 @@
  */
 
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { nursingAssessmentsField } from 'src/app/global';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
 
 export interface FormControlData {
-  control: FormControl, 
-  default: string, 
-  wnl: any
+  control: UntypedFormControl;
+  default: string;
+  wnl: any;
 }
 
 @Component({
   selector: 'app-assessments-tab',
   templateUrl: './assessments-tab.component.html',
-  styleUrls: ['./assessments-tab.component.scss']
+  styleUrls: ['./assessments-tab.component.scss'],
 })
 export class AssessmentsTabComponent extends TabComponent implements OnInit {
-
   @Input() assessments: Assessment[] = [];
 
   /**
    * Overarching nursing assessment form
-   * 
+   *
    * Notes:
    *  o emr-checkbox-group elements should not include a "WNL" option; the "WNL" option will be
    *    implemented on its own in the component.
@@ -49,26 +48,26 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         pulsePattern: false, // is pulse pattern irregular?
         heartTones: [''], // murmur, gallup
         rhythm: [''], // NSR, atrial fibrillation, PVC's, PAC's, SVT, Atrial flutter, other
-        otherRhythm: [''],  // for nurse to fill out if rhythm is "Other"
+        otherRhythm: [''], // for nurse to fill out if rhythm is "Other"
       }),
       edema: this.fb.group({
-        jvd: false,  // presence of JVD
+        jvd: false, // presence of JVD
         gnpe: false, // generalized non-pitting edema
         pittingEdema: this.fb.group({
           rightHand: [''],
           rightFoot: [''],
           leftFoot: [''],
           leftHand: [''],
-        })
+        }),
       }),
       generalizedPerfusion: [''], // cold, pale, cyanotic, palpitations
       capRefill: false, // is cap refill > 3 seconds?
       pulses: this.fb.group({
-        rue: [''],  // +3 strong, +2 normal, +1 weak, thready, 0 absent
+        rue: [''], // +3 strong, +2 normal, +1 weak, thready, 0 absent
         rle: [''],
         lue: [''],
         lle: [''],
-      })
+      }),
     }),
 
     // Respiratory
@@ -78,7 +77,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         quality: [''],
       }),
       lungSounds: this.fb.group({
-        rul: [''],  // wnl, coarse rhonchi, crackles/rales, wheezes expiratory, wheezes inspiratory, other
+        rul: [''], // wnl, coarse rhonchi, crackles/rales, wheezes expiratory, wheezes inspiratory, other
         otherRul: [''], // for nurse to fill out if lung sound is "Other"
         rll: [''],
         otherRll: [''],
@@ -90,7 +89,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         otherLll: [''],
       }),
       cough: false,
-      coughDescription: [''],  // productive, nonproductive, dry
+      coughDescription: [''], // productive, nonproductive, dry
       productiveDescription: this.fb.group({
         scant: false,
         moderate: false,
@@ -108,33 +107,35 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
 
     // Neurological
     neurological: this.fb.group({
-      loc: [''],  // lethargic, somnolent
-      orientation: this.fb.group({  // Not to person/place/time/situation
+      loc: [''], // lethargic, somnolent
+      orientation: this.fb.group({
+        // Not to person/place/time/situation
         person: false,
         place: false,
         time: false,
         situation: false,
       }),
       extremityMovement: [''],
-      handGrips: [''],  // moderate, weak
+      handGrips: [''], // moderate, weak
       lePushPull: [''], // moderate, weak
-      pupillaryResponse: [''],  // sluggish, absent
+      pupillaryResponse: [''], // sluggish, absent
       pupillaryDilation: this.fb.group({
-        left: [''],  // 2mm, 4mm, 6mm, 8mm
+        left: [''], // 2mm, 4mm, 6mm, 8mm
         right: [''],
       }),
-      gcss: [''],  // AKA Glasgow Coma Scale score
+      gcss: [''], // AKA Glasgow Coma Scale score
       sensation: this.fb.group({
-        rue: [''],  // numbness, tingling, full sensation
+        rue: [''], // numbness, tingling, full sensation
         rle: [''],
         lle: [''],
         lue: [''],
       }),
-      tremors: this.fb.group({  // RUE, RLE, LLE, LUE
+      tremors: this.fb.group({
+        // RUE, RLE, LLE, LUE
         rue: false,
         rle: false,
         lle: false,
-        lue: false
+        lue: false,
       }),
     }),
 
@@ -148,11 +149,11 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         ebu: [''],
         medications: [''],
         // pce = patient care equipment
-        pce: [''],  // one present, two present, or 3 or more present
+        pce: [''], // one present, two present, or 3 or more present
         mobility: this.fb.group({
-          assistance: false,  // "requires assistance..."
-          gait: false,  // "unsteady gait"
-          impairment: false,  // "visual or auditory impairment affecting mobility"
+          assistance: false, // "requires assistance..."
+          gait: false, // "unsteady gait"
+          impairment: false, // "visual or auditory impairment affecting mobility"
         }),
         cognition: this.fb.group({
           awareness: false, // "altered awareness of immediate physical environment"
@@ -166,8 +167,8 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         gaitBelt: false,
         walker: false,
         cane: false,
-        trapeze: false
-      })
+        trapeze: false,
+      }),
     }),
 
     // Gastrointestinal
@@ -179,23 +180,23 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         llq: [''],
       }),
       dateLastBM: [''],
-      nausea: false,  // yes (true), no (false)
-      emesis: [''],  // small, medium, large
+      nausea: false, // yes (true), no (false)
+      emesis: [''], // small, medium, large
       incontinence: false,
       ostomy: this.fb.group({
-        stomaSite: [''],  // pink, beefy red, pale, purple
-        output: [''],  // loose, watery, formed
+        stomaSite: [''], // pink, beefy red, pale, purple
+        output: [''], // loose, watery, formed
       }),
       hemorrhoids: false, // present (true), absent (false)
     }),
-    
+
     // Genitourinary
     genitourinary: this.fb.group({
       urineColor: [''],
       urineCharacteristics: this.fb.group({
         cloudy: false,
         sediment: false,
-        odor: false
+        odor: false,
       }),
       urinaryPattern: this.fb.group({
         frequency: false,
@@ -207,7 +208,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
       foley: this.fb.group({
         justification: [''],
         securement: [''],
-      })
+      }),
     }),
 
     // Psychosocial
@@ -221,7 +222,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
         withdrawn: false,
         flat: false,
       }),
-      suicidal: false, 
+      suicidal: false,
     }),
 
     // Integumentary (wounds)
@@ -247,28 +248,26 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
           wellApproximated: false,
           dehiscence: false,
         }),
-      })
+      }),
     }),
-  })
+  });
 
-  constructor(private fb: FormBuilder, private userService: UserService) { 
+  constructor(private fb: UntypedFormBuilder, private userService: UserService) {
     super();
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   onSubmit(): void {
     this.form.enable();
 
-    let assessment = formToAssessment(this.form)
+    let assessment = formToAssessment(this.form);
     this.assessments.push(assessment);
-  
+
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient(nursingAssessmentsField, this.assessments)
+    this.updatePatient(NURSING_ASSESSMENTS_FIELD, this.assessments);
 
     this.form.reset();
-    alert("Assessment submitted!")
   }
 
   /**
@@ -278,44 +277,43 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     return this.userService.isCurrentUserAdmin;
   }
 
-  get dateFormControl(): FormControl {
-    return this.form.controls.date as FormControl;
+  get dateFormControl(): UntypedFormControl {
+    return this.form.controls.date as UntypedFormControl;
   }
 
-  get cardiovascularFormGroup(): FormGroup {
-    return this.form.controls.cardiovascular as FormGroup;
+  get cardiovascularFormGroup(): UntypedFormGroup {
+    return this.form.controls.cardiovascular as UntypedFormGroup;
   }
 
-  get respiratoryFormGroup(): FormGroup {
-    return this.form.controls.respiratory as FormGroup;
+  get respiratoryFormGroup(): UntypedFormGroup {
+    return this.form.controls.respiratory as UntypedFormGroup;
   }
 
-  get neurologicalFormGroup(): FormGroup {
-    return this.form.controls.neurological as FormGroup;
+  get neurologicalFormGroup(): UntypedFormGroup {
+    return this.form.controls.neurological as UntypedFormGroup;
   }
 
-  get musculoskeletalFormGroup(): FormGroup {
-    return this.form.controls.musculoskeletal as FormGroup;
+  get musculoskeletalFormGroup(): UntypedFormGroup {
+    return this.form.controls.musculoskeletal as UntypedFormGroup;
   }
 
-  get gastrointestinalFormGroup(): FormGroup {
-    return this.form.controls.gastrointestinal as FormGroup;
-  }
-  
-  get genitourinaryFormGroup(): FormGroup {
-    return this.form.controls.genitourinary as FormGroup;
+  get gastrointestinalFormGroup(): UntypedFormGroup {
+    return this.form.controls.gastrointestinal as UntypedFormGroup;
   }
 
-  get psychosocialFormGroup(): FormGroup {
-    return this.form.controls.psychosocial as FormGroup;
+  get genitourinaryFormGroup(): UntypedFormGroup {
+    return this.form.controls.genitourinary as UntypedFormGroup;
   }
 
-  get integumentaryFormGroup(): FormGroup {
-    return this.form.controls.integumentary as FormGroup;
+  get psychosocialFormGroup(): UntypedFormGroup {
+    return this.form.controls.psychosocial as UntypedFormGroup;
   }
 
-  get drainsAndTubesFormGroup(): FormGroup {
-    return this.form.controls.drainsAndTubes as FormGroup;
+  get integumentaryFormGroup(): UntypedFormGroup {
+    return this.form.controls.integumentary as UntypedFormGroup;
   }
 
+  get drainsAndTubesFormGroup(): UntypedFormGroup {
+    return this.form.controls.drainsAndTubes as UntypedFormGroup;
+  }
 }

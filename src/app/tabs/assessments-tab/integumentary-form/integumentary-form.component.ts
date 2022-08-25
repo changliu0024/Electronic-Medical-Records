@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/types/form-option.type';
 
@@ -52,20 +52,20 @@ export class IntegumentaryFormComponent extends AssessmentForm implements OnInit
     return this.controlList[0].default;
   }
 
-  get skinAppearanceFormGroup(): FormGroup {
-    return this.formGroup.controls.skinAppearance as FormGroup;
+  get skinAppearanceFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.skinAppearance as UntypedFormGroup;
   }
 
-  get locationFormControl(): FormControl {
-    return this.formGroup.get('wounds.location') as FormControl;
+  get locationFormControl(): UntypedFormControl {
+    return this.formGroup.get('wounds.location') as UntypedFormControl;
   }
 
-  get stagingFormControl(): FormControl {
-    return this.formGroup.get('wounds.staging') as FormControl;
+  get stagingFormControl(): UntypedFormControl {
+    return this.formGroup.get('wounds.staging') as UntypedFormControl;
   }
 
-  get careFormGroup(): FormGroup {
-    return this.formGroup.get('wounds.care') as FormGroup;
+  get careFormGroup(): UntypedFormGroup {
+    return this.formGroup.get('wounds.care') as UntypedFormGroup;
   }
 
 }

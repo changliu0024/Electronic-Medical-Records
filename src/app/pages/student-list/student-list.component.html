@@ -1,29 +1,129 @@
 <div class="wrapper">
-    <!-- Loading indicator -->
-    <mat-progress-spinner *ngIf="isLoading" class="loading-indicator" [mode]="mode" [value]="value">
-    </mat-progress-spinner>
-
-    <div class="student-list-container" *ngIf="! isLoading">
-      <h1>{{currentUser.firstName}}'s Student List</h1>
-      <div class="student-list-header">
-        <div *ngIf="isAdmin">
-          <button mat-raised-button (click)="openUploadStudentDialog()"
-          aria-label="Upload students">
-          Upload students
-          </button>
-        </div>
-      </div>
-
-      <div class="table-container">
-        <app-emr-table *ngIf="numStudents > 0; else noStudents" [tableData]="students"
-          [tableColumns]="columns" [tableActions]="actions"
-          (rowAction)="handleAction($event)"
-          [numbered]="true"
-        >  
-        </app-emr-table>
-        <ng-template #noStudents>
-          <h3>You currently have no students.</h3>
-        </ng-template>
+  <div class="emr-page-container" *ngIf="!isLoading">
+    <div class="emr-page-title">{{ currentUser.firstName }}'s Student List</div>
+    <div class="btn-container">
+      <div *ngIf="isAdmin">
+        <button
+          pButton
+          pRipple
+          type="button"
+          label="Import Students"
+          icon="pi pi-upload"
+          (click)="openImportStudentsDialog()"
+        ></button>
+        <emr-file-upload-dialog
+          title="Import Students"
+          [(display)]="showImportStudentsDialog"
+          (onClose)="onCloseImportStudentsDialog($event)"
+        ></emr-file-upload-dialog>
       </div>
     </div>
+
+    <div class="table-container">
+      <p-table
+        #studentTable
+        [value]="students"
+        class="emr-table"
+        styleClass="data-table"
+        [loading]="isLoading"
+        [rowHover]="true"
+        [rows]="25"
+        [showCurrentPageReport]="true"
+        [rowsPerPageOptions]="[25, 50, 100]"
+        responsiveLayout="scroll"
+        [paginator]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} students"
+        [filterDelay]="0"
+        [globalFilterFields]="globalFilterFields"
+      >
+        <ng-template pTemplate="caption">
+          <div class="table-header">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search students" />
+            </span>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3rem">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th pSortableColumn="id">
+              <div class="flex justify-content-between align-items-center">
+                ID
+                <p-sortIcon field="id"></p-sortIcon>
+                <p-columnFilter type="text" field="id" display="menu" class="ml-auto"></p-columnFilter>
+              </div>
+            </th>
+            <th pSortableColumn="firstName">
+              <div class="flex justify-content-between align-items-center">
+                First Name
+                <p-sortIcon field="firstName"></p-sortIcon>
+                <p-columnFilter type="text" field="firstName" display="menu" class="ml-auto"></p-columnFilter>
+              </div>
+            </th>
+            <th pSortableColumn="lastName">
+              <div class="flex justify-content-between align-items-center">
+                Last Name
+                <p-sortIcon field="lastName"></p-sortIcon>
+                <p-columnFilter type="text" field="lastName" display="menu" class="ml-auto"></p-columnFilter>
+              </div>
+            </th>
+            <th pSortableColumn="email">
+              <div class="flex justify-content-between align-items-center">
+                Email
+                <p-sortIcon field="email"></p-sortIcon>
+                <p-columnFilter type="text" field="email" display="menu" class="ml-auto"></p-columnFilter>
+              </div>
+            </th>
+            <th>
+              <div class="flex justify-content-between align-items-center">Actions</div>
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-student>
+          <tr class="p-selectable-row">
+            <td>
+              <p-tableCheckbox [value]="student"></p-tableCheckbox>
+            </td>
+            <td>
+              <span class="p-column-title">ID</span>
+              {{ student.id }}
+            </td>
+            <td>
+              <span class="p-column-title">First Name</span>
+              {{ student.firstName }}
+            </td>
+            <td>
+              <span class="p-column-title">Last Name</span>
+              {{ student.lastName }}
+            </td>
+            <td>
+              <span class="p-column-title">Email</span>
+              {{ student.email }}
+            </td>
+            <td style="text-align: center">
+              <button
+                pButton
+                type="button"
+                class="p-button-success"
+                icon="pi pi-arrow-right"
+                pTooltip="View student"
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 3rem">
+              You currently have no students. Click the "Upload Students" button to enter student data!
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
 </div>

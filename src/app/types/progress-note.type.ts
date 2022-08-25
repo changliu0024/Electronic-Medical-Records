@@ -1,5 +1,5 @@
 import { Timestamp } from "@firebase/firestore"
-import { hour24DateOptions } from "../global";
+import { HOUR24_DATE_CONFIG } from "../global";
 
 /**
  * Holds information about a progress note.
@@ -61,7 +61,14 @@ export class ProgressNote {
   /**
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-   get dateString() {
-    return this.simDateCreated.toDate().toLocaleString([], hour24DateOptions).replace(',', ' at');
+  get dateString() {
+    return this.simDateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
+  }
+
+  /**
+   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+   get dateCreatedString() {
+    return this.dateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 }

@@ -1,49 +1,33 @@
-<div *ngIf="!isLoading">
-  <h1 mat-dialog-title>{{data.title}}</h1>
-  <div mat-dialog-content>
-    <div class="center">
-      <label for="file-upload" class="custom-file-upload">
-        <span>Browse Files</span>
-        <mat-icon>upload</mat-icon>
-        <input id="file-upload" type="file" accept=".csv" (change)="onFileChange($event)" />
-      </label>
-    </div>
-    <div>
-      <p><b>File Name:</b> {{fileName}}</p>
-      <p><b>Last Modified Date:</b> {{lastModifiedDate}} {{lastModifiedTime}}</p>
-      <p><b>File Size:</b> {{fileSize}} KB</p>
-    </div>
+<p-dialog
+  [style]="{ width: '50vw' }"
+  [breakpoints]="{ '960px': '75vw', '640px': '100vw' }"
+  [header]="title"
+  [modal]="isModal"
+  [draggable]="isDraggable"
+  [resizable]="isResizable"
+  [(visible)]="display"
+  (onHide)="closeDialog()"
+>
+  <div class="content-container">
+    <p-fileUpload
+      #fileUploader
+      accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+      chooseLabel="Browse Files"
+      [showUploadButton]="false"
+      [showCancelButton]="false"
+    ></p-fileUpload>
   </div>
-  <div mat-dialog-actions>
-    <button mat-button (click)="onCancel()">Cancel</button>
-    <button mat-button (click)="onUpload()" [disabled]="!fileSelected">Upload</button>
-  </div>
-</div>
-
-<div *ngIf="isLoading">
-  <mat-progress-spinner class="loading-indicator" [mode]="mode" [value]="value">
-  </mat-progress-spinner>
-</div>
-
-<!-- <div class="widget-container">
-  <dx-file-uploader #fileUploader [multiple]="false" accept=".csv,.xlsx" [allowedFileExtensions]="['.csv', '.xlsx']"
-    [(value)]="value" uploadMode="instantly" [maxFileSize]="10500000">
-  </dx-file-uploader>
-  <span class="note">Allowed file extensions: <span>.csv, .xlsx</span>.</span>
-  <span class="note">Maximum file size: <span>1.5 MB</span>.</span>
-  <div class="content">
-    <div *ngIf="value.length > 0">
-      <h4>Selected Files</h4>
+  <ng-template pTemplate="footer">
+    <div class="footer-container">
+      <button pButton pRipple type="button" label="Cancel" (click)="closeDialog()"></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Import File"
+        [disabled]="!didUploadFile"
+        (click)="onUpload()"
+      ></button>
     </div>
-    <div *ngFor="let file of value">
-      <div class="selected-item">
-        Name:
-        <span>{{ file.name }}</span><br />
-        Size: <span>{{ file.size }}</span>bytes<br />
-        Type: <span>{{ file.type }}</span><br />
-        Last Modified Date:
-        <span>{{ file.lastModifiedDate }}</span>
-      </div>
-    </div>
-  </div>
-</div> -->
+  </ng-template>
+</p-dialog>

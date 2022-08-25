@@ -1,17 +1,20 @@
-<h1 mat-dialog-title>{{title}}</h1>
-
-<div mat-dialog-content>
-  {{body}}
-  <div *ngIf="list">
-    <ul>
-      <li *ngFor="let item of list">
-        {{item}}
-      </li>
-    </ul>
+<p-dialog
+  [style]="{ width: '50vw' }"
+  [breakpoints]="{ '960px': '75vw', '640px': '100vw' }"
+  [header]="title"
+  [modal]="isModal"
+  [draggable]="isDraggable"
+  [resizable]="isResizable"
+  [(visible)]="display"
+  (onHide)="closeDialog(false)"
+>
+  <div class="content-container">
+    <ng-content></ng-content>
   </div>
-</div>
-
-<div mat-dialog-actions>
-  <button mat-button [mat-dialog-close]="true">Yes</button>
-  <button mat-button [mat-dialog-close]="false" cdkFocusInitial>No</button>
-</div>
+  <ng-template pTemplate="footer">
+    <div class="footer-container">
+      <button pButton type="button" label="No" (click)="closeDialog(false)"></button>
+      <button pButton type="button" label="Yes" [disabled]="confirmDisabled" (click)="closeDialog(true)"></button>
+    </div>
+  </ng-template>
+</p-dialog>

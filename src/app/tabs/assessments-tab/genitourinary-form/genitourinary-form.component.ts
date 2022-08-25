@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { FormOption } from 'src/app/types/form-option.type';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 
@@ -60,27 +60,27 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     return this.controlList[this.patternIndex].default;
   }
 
-  get urineColorFormControl(): FormControl {
-    return this.formGroup.controls.urineColor as FormControl;
+  get urineColorFormControl(): UntypedFormControl {
+    return this.formGroup.controls.urineColor as UntypedFormControl;
   }
 
-  get urineCharacteristicsFormGroup(): FormGroup {
-    return this.formGroup.controls.urineCharacteristics as FormGroup;
+  get urineCharacteristicsFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.urineCharacteristics as UntypedFormGroup;
   }
 
-  get urinaryPatternFormGroup(): FormGroup {
-    return this.formGroup.controls.urinaryPattern as FormGroup;
+  get urinaryPatternFormGroup(): UntypedFormGroup {
+    return this.formGroup.controls.urinaryPattern as UntypedFormGroup;
   }
 
   /**
    * Foley
    */
 
-  get foleyJustificationFormControl(): FormControl {
-    return this.formGroup.get('foley.justification') as FormControl;
+  get foleyJustificationFormControl(): UntypedFormControl {
+    return this.formGroup.get('foley.justification') as UntypedFormControl;
   }
 
-  get foleySecurementFormControl(): FormControl {
-    return this.formGroup.get('foley.securement') as FormControl;
+  get foleySecurementFormControl(): UntypedFormControl {
+    return this.formGroup.get('foley.securement') as UntypedFormControl;
   }
 }

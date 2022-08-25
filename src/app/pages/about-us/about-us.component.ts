@@ -1,28 +1,32 @@
 import { Component, OnInit } from '@angular/core';
 import { AboutService } from 'src/app/services/about.service';
-import { DeveloperProfile } from 'src/app/types/dev-profile.type';
+import { Developer } from 'src/app/types/developer.type';
 
 @Component({
   selector: 'app-about-us',
   templateUrl: './about-us.component.html',
-  styleUrls: ['./about-us.component.scss']
+  styleUrls: ['./about-us.component.scss'],
 })
 export class AboutUsComponent implements OnInit {
-  developers: DeveloperProfile[] = [];
-  bannerImageName: string = "../../../assets/images/EHR_students_photo_2022-04-06.jpg";
+  developers: Developer[] = [];
+  bannerImageName: string = '../../../assets/images/EHR_students_photo_2022-04-06.jpg';
 
   /**
    * Get all the developers one time from the "developers" Firestore collection.
-   * 
+   *
    * @param aboutService The service used to get developer information.
    */
-  constructor(private aboutService: AboutService) { 
-    aboutService.getDevelopers().then((devs: DeveloperProfile[]) => {
-      this.developers = devs;
-    })
+  constructor(private aboutService: AboutService) {
+    this.aboutService.getDevelopers().then((devs: Developer[]) => {
+      this.developers = devs.sort((a, b) => a.lastName.localeCompare(b.lastName));
+    });
   }
-  
+
   gridColumns = 3;
-  
-  ngOnInit(): void { }
+
+  ngOnInit(): void {}
+
+  getDevDegreeInfo(dev: Developer): string[] {
+    return dev.getDegreeInfoArray();
+  }
 }

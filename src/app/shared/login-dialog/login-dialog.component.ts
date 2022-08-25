@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EmailAuthProvider, getAuth, reauthenticateWithCredential } from 'firebase/auth';
 import { Subscription } from 'rxjs';
-import { cancelButtonLabel, invalidPasswordError, notLoggedInError, returnKeyCode, verifyButtonLabel, verifyPrompt, verifyTitle } from 'src/app/global';
+import { BUTTON_LABEL_CANCEL, ERROR_INVALID_PASSWORD, ERROR_NOT_LOGGED_IN, KEY_CODE_RETURN, BUTTON_LABEL_VERIFY, verifyPrompt, verifyTitle } from 'src/app/global';
 
 export interface LoginDialogData {
   title: string;
@@ -21,11 +21,11 @@ export class LoginDialogComponent implements OnInit {
 
   title: string = verifyTitle;
   prompt: string = verifyPrompt;
-  cancelButtonLabel: string = cancelButtonLabel;
-  verifyButtonLabel: string = verifyButtonLabel;
+  cancelButtonLabel: string = BUTTON_LABEL_CANCEL;
+  verifyButtonLabel: string = BUTTON_LABEL_VERIFY;
 
   label: string = 'Enter your current password';
-  password: FormControl = new FormControl('', [Validators.required]);
+  password: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   passwordSub: Subscription;
   error: string = '';
 
@@ -58,7 +58,7 @@ export class LoginDialogComponent implements OnInit {
    * @param event Object passed by (keyup) property of input tag.
    */
    handleKeyUp(event: any) {
-    if(event.keyCode == returnKeyCode) {
+    if(event.keyCode == KEY_CODE_RETURN) {
       this.onVerify();
     }
   }
@@ -76,11 +76,11 @@ export class LoginDialogComponent implements OnInit {
       reauthenticateWithCredential(user, credential).then(() => {
         this.dialogRef.close(true)
       }).catch(() => {
-        this.error = invalidPasswordError;
+        this.error = ERROR_INVALID_PASSWORD;
       })
     }
     else {
-      this.error = notLoggedInError;
+      this.error = ERROR_NOT_LOGGED_IN;
     }
   }
 

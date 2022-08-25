@@ -7,39 +7,63 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 
 // Angular Material
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatTabsModule } from '@angular/material/tabs';
 import { MatTableModule } from '@angular/material/table';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
-import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import {MatDialogModule} from '@angular/material/dialog';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import {MatDividerModule} from '@angular/material/divider';
-import { MatGridListModule } from '@angular/material/grid-list';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatPaginatorModule } from '@angular/material/paginator';
 
+// PrimeNG
+import { MenubarModule } from 'primeng/menubar';
+import { SidebarModule } from 'primeng/sidebar';
+import { MenuModule } from 'primeng/menu';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { PasswordModule } from 'primeng/password';
+import { DropdownModule } from 'primeng/dropdown';
+import { CheckboxModule } from 'primeng/checkbox';
+import { ButtonModule } from 'primeng/button';
+import { SplitButtonModule } from 'primeng/splitbutton';
+import { SpeedDialModule } from 'primeng/speeddial';
+import { TooltipModule } from 'primeng/tooltip';
+import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
+import { TabViewModule } from 'primeng/tabview';
+import { PanelModule } from 'primeng/panel';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { EditorModule } from 'primeng/editor';
+import { CalendarModule } from 'primeng/calendar';
+import { ChartModule } from 'primeng/chart';
+import { AccordionModule } from 'primeng/accordion';
+import { FieldsetModule } from 'primeng/fieldset';
+import { FileUploadModule } from 'primeng/fileupload';
+import { DividerModule } from 'primeng/divider';
+import { ToastModule } from 'primeng/toast';
+
+// PrimeNG Services
+import { MessageService } from 'primeng/api';
+
 // Firebase
-import { AngularFireModule } from "@angular/fire/compat";
-import { AngularFireAuthModule } from "@angular/fire/compat/auth";
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
-import { initializeApp } from "firebase/app";
+import { initializeApp } from 'firebase/app';
 
 // Application stuff
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { MainNavComponent } from './main-nav/main-nav.component';
+import { NavBarComponent } from './nav-bar/nav-bar.component';
 
 // Assessments
 import { AssessmentsTabComponent } from './tabs/assessments-tab/assessments-tab.component';
@@ -95,9 +119,10 @@ import { AuthService } from './services/auth.service';
 import { MedicationService } from './services/medication.service';
 import { PatientService } from './services/patient.service';
 import { UserService } from './services/user.service';
+import { ToastService } from './services/toast.service';
 
 // Shared
-import { AdministerMedDialogComponent } from './shared/administer-med-dialog/administer-med-dialog.component';
+import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dialog/administer-med-dialog.component';
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
 import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
@@ -107,12 +132,12 @@ import { EmrTableComponent } from './shared/emr-table/emr-table.component';
 import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-panel.component';
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
-import { MedDialogComponent } from './shared/med-dialog/med-dialog.component';
-import { OrderEditDialogComponent } from './shared/order-edit-dialog/order-edit-dialog.component';
-import { OrderFormComponent } from './shared/order-form/order-form.component';
+import { MedDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
+import { OrderEditDialogComponent } from './tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
+import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
 import { PageComponent } from './shared/page.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
-import { StudentDialogComponent } from './shared/student-dialog/student-dialog.component';
+import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
 import { TabComponent } from './shared/tab.component';
 
 // Tabs
@@ -121,34 +146,34 @@ import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
 import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
 
 // Other components
-import { VitalsFormComponent } from './component/vitals-form/vitals-form.component';
-import { VitalsChartComponent } from './component/vitals-chart/vitals-chart.component';
-import { NoteFormComponent } from './shared/note-form/note-form.component';
-import { PatientListDialogComponent } from './component/patient-list-dialog/patient-list-dialog.component';
+import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.component';
+import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
+import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
+import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
-import { PatientHistoryFormComponent } from './component/patient-history-form/patient-history-form.component';
+import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
 import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
-import { AngularEditorModule } from '@kolkov/angular-editor'; // for ProgressNotes editor
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
-import { NoteEditDialogComponent } from './shared/note-edit-dialog/note-edit-dialog.component';
-
+import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
+import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
+import { EmrDialogComponent } from './shared/emr-dialog/emr-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
 const firebaseConfig = {
-  apiKey: "AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw",
-  authDomain: "calvin-emr.firebaseapp.com",
-  projectId: "calvin-emr",
-  storageBucket: "calvin-emr.appspot.com",
-  messagingSenderId: "796970903777",
-  appId: "1:796970903777:web:c5b2fbea226435a5f0afa0",
-  measurementId: "G-RKYF0QG1YN"
+  apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
+  authDomain: 'calvin-emr.firebaseapp.com',
+  projectId: 'calvin-emr',
+  storageBucket: 'calvin-emr.appspot.com',
+  messagingSenderId: '796970903777',
+  appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
+  measurementId: 'G-RKYF0QG1YN',
 };
 
 // Initialize firebase
@@ -162,42 +187,63 @@ initializeApp(firebaseConfig);
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
-    MatToolbarModule,
-    MatSidenavModule,
     BrowserAnimationsModule,
     MatIconModule,
-    MatListModule,
     MatCardModule,
-    MatTabsModule,
     FormsModule,
     MatTableModule,
     MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
     MatCheckboxModule,
+
+    // PrimeNG
+    MenubarModule,
+    SidebarModule,
+    MenuModule,
+    ProgressBarModule,
+    ProgressSpinnerModule,
+    DialogModule,
+    InputTextModule,
+    InputTextareaModule,
+    InputNumberModule,
+    PasswordModule,
+    DropdownModule,
+    CheckboxModule,
+    ButtonModule,
+    SplitButtonModule,
+    SpeedDialModule,
+    TooltipModule,
+    CardModule,
+    TableModule,
+    TabViewModule,
+    PanelModule,
+    OverlayPanelModule,
+    EditorModule,
+    CalendarModule,
+    ChartModule,
+    AccordionModule,
+    FieldsetModule,
+    FileUploadModule,
+    DividerModule,
+    ToastModule,
+
     NgxEchartsModule.forRoot({
-      echarts: () => import('echarts')
+      echarts: () => import('echarts'),
     }),
     MatSelectModule,
-    MatExpansionModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatDialogModule,
     MatPaginatorModule,
-    MatAutocompleteModule,
     DxSchedulerModule,
     DxFileUploaderModule,
     DragDropModule,
-    MatDividerModule,
-    MatGridListModule,
-    AngularEditorModule,
-    HttpClientModule
+    HttpClientModule,
   ],
   declarations: [
     AppComponent,
-    MainNavComponent,
+    NavBarComponent,
     LoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
@@ -265,6 +311,8 @@ initializeApp(firebaseConfig);
     ProgressNotesTabComponent,
     HtmlDialogComponent,
     NoteEditDialogComponent,
+    PatientFormComponent,
+    EmrDialogComponent,
   ],
   providers: [
     // Services
@@ -273,12 +321,14 @@ initializeApp(firebaseConfig);
     MedicationService,
     PatientService,
     UserService,
+    MessageService,
+    ToastService,
 
     // Guards
     AdminGuard,
     AuthGuard,
     LoginGuard,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
