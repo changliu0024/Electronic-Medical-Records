@@ -5,11 +5,9 @@ import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { Table } from 'primeng/table';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { COLLECTION_PATIENTS, ERROR, PATH_CREATE_PATIENT, SUCCESS } from 'src/app/global';
 import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-patient-list',
@@ -50,15 +48,16 @@ export class PatientListComponent extends PageComponent implements OnInit {
   createPatientPath: string = `/${PATH_CREATE_PATIENT}`;
 
   constructor(
+    authService: AuthService,
     private router: Router,
-    userService: UserService,
+    private userService: UserService,
     private patientService: PatientService,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
 
     // Get the user's patients each time the user's data changes.
-    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+    this.currentUserSub = this.authService.currentUser$.subscribe(() => {
       this.startLoading();
       this.getPatients();
     });
@@ -151,7 +150,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.startLoading();
     this.toastService.clear();
     this.selectedPatients.forEach((patient) => {
-      this.userService.deletePatientId(patient.id);
+      this.userService.deletePatientIdFromAllUsers(patient.id);
 
       this.patientService
         .deletePatient(patient.id)

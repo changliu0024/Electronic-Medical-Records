@@ -6,11 +6,10 @@ import { AdministerMedDialogComponent } from 'src/app/tabs/mar-tab/administer-me
 import { TabComponent } from 'src/app/shared/tab.component';
 import { MAROrder, ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
-
-import { UserService } from 'src/app/services/user.service';
 import { HOUR24_TIME_CONFIG, PROVIDER_ORDERS_FIELD, WARN } from 'src/app/global';
 import { ToastService } from 'src/app/services/toast.service';
 import { UntypedFormControl } from '@angular/forms';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-mar-tab',
@@ -115,9 +114,9 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   @ViewChild(DxSchedulerComponent, { static: false }) scheduler!: DxSchedulerComponent;
 
-  constructor(public dialog: MatDialog, private userSerivce: UserService, private toastService: ToastService) {
+  constructor(public dialog: MatDialog, private authService: AuthService, private toastService: ToastService) {
     super();
-    this.isVerified = this.userSerivce.isCurrentUserAdmin;
+    this.isVerified = this.authService.isCurrentUserAdmin;
   }
 
   ngOnInit(): void {
@@ -308,7 +307,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
    * @returns whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userSerivce.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 
   get wristbandIdFormControl(): UntypedFormControl {

@@ -14,7 +14,6 @@ import {
   PATH_SETTINGS_HELP,
 } from '../global';
 import { AuthService } from '../services/auth.service';
-import { UserService } from '../services/user.service';
 
 @Component({
   selector: 'app-nav-bar',
@@ -64,7 +63,7 @@ export class NavBarComponent implements OnInit {
    */
   loggedIn: Observable<boolean>;
 
-  constructor(private router: Router, private authService: AuthService, private userService: UserService) {
+  constructor(private router: Router, private authService: AuthService) {
     this.loggedIn = authService.loggedIn$;
   }
 
@@ -99,6 +98,6 @@ export class NavBarComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 }

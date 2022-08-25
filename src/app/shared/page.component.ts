@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { UserService } from '../services/user.service';
+import { AuthService } from '../services/auth.service';
 import { User } from '../types/user.type';
 
 /**
@@ -28,11 +28,11 @@ export class PageComponent implements OnInit {
    * rendered until isLoading is set to false (in the subclass),
    * which tells the progress spinner to disappear.
    *
-   * @param userService The service used to retrieve user data.
+   * @param authService The service used to retrieve user data.
    */
-  constructor(public userService: UserService) {
+  constructor(public authService: AuthService) {
     this.startLoading();
-    this.currentUserSub = userService.currentUser$.subscribe((user: User) => {
+    this.currentUserSub = authService.currentUser$.subscribe((user: User) => {
       this.currentUser = user;
     });
   }
@@ -61,6 +61,6 @@ export class PageComponent implements OnInit {
    * @returns whether the user has the admin role or not.
    */
   get isAdmin(): boolean {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 }

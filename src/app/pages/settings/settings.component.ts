@@ -2,16 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { Subscription } from 'rxjs';
 import { PATH_CHANGE_PASSWORD, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP, PATH_SETTINGS_PROFILE } from 'src/app/global';
-import { UserService } from 'src/app/services/user.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { User } from 'src/app/types/user.type';
 
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss']
+  styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent implements OnInit {
-
   // Local constants
   changePasswordPath = '/' + PATH_CHANGE_PASSWORD;
 
@@ -19,23 +18,21 @@ export class SettingsComponent implements OnInit {
   currentUser?: User;
 
   menuItems: MenuItem[] = [
-    {label: 'My Profile', icon: 'pi pi-fw pi-user', routerLink: PATH_SETTINGS_PROFILE},
-    {label: 'General', icon: 'pi pi-fw pi-cog', routerLink: PATH_SETTINGS_GENERAL},
-    {separator: true},
-    {label: 'Help', icon: 'pi pi-fw pi-question-circle', routerLink: PATH_SETTINGS_HELP}
+    { label: 'My Profile', icon: 'pi pi-fw pi-user', routerLink: PATH_SETTINGS_PROFILE },
+    { label: 'General', icon: 'pi pi-fw pi-cog', routerLink: PATH_SETTINGS_GENERAL },
+    { separator: true },
+    { label: 'Help', icon: 'pi pi-fw pi-question-circle', routerLink: PATH_SETTINGS_HELP },
   ];
 
-  constructor(private userService: UserService) { 
-    this.currentUserSub = userService.currentUser$.subscribe((user: User) => {
+  constructor(private authService: AuthService) {
+    this.currentUserSub = this.authService.currentUser$.subscribe((user: User) => {
       this.currentUser = user;
-    })
+    });
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   ngOnDestroy(): void {
     this.currentUserSub.unsubscribe();
   }
-
 }

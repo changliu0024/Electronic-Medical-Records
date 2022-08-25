@@ -24,6 +24,7 @@ import {
 } from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -76,12 +77,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   showImportMedicationsDialog: boolean = false;
 
   constructor(
+    authService: AuthService,
     private medService: MedicationService,
-    userService: UserService,
     public dialog: MatDialog,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
   }
 
   /**
@@ -106,7 +107,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   getMedications(): void {
     this.startLoading();
-    this.medicationsSub = this.medService.getMedications().subscribe((actionArray) => {
+    this.medicationsSub = this.medService.getAllMedications().subscribe((actionArray) => {
       this.medications = actionArray.map((item) => {
         let med = new Medication();
         let obj = { id: item.payload.doc.id, ...(item.payload.doc.data() as object) };
@@ -232,12 +233,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
       if (med) {
         switch (event?.action.name) {
           case ActionName.Add: {
-            this.medService.createMedication(med);
+            this.medService.upsertMedication(med);
             this.downloadBarcode(med);
             break;
           }
           case ActionName.Edit: {
-            this.medService.updateMedication(med);
+            this.medService.upsertMedication(med);
             break;
           }
           case ActionName.Delete: {
@@ -328,7 +329,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     this.toastService.clear();
     medArray.forEach((medication: Medication) => {
       this.medService
-        .createMedication(medication)
+        .upsertMedication(medication)
         .catch((error) => {
           this.toastService.addOne({
             severity: ERROR,

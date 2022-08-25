@@ -19,6 +19,7 @@ import { invalidActionErrorSuffix, ERROR } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-student-list',
@@ -54,15 +55,16 @@ export class StudentListComponent extends PageComponent implements OnInit {
   showImportStudentsDialog = false;
 
   constructor(
-    userService: UserService,
+    authService: AuthService,
+    private userService: UserService,
     private patientService: PatientService,
     private dialog: MatDialog,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
 
     // Get the user's students each time the user's data changes.
-    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+    this.currentUserSub = this.authService.currentUser$.subscribe(() => {
       this.startLoading();
       this.getStudents();
     });
@@ -139,7 +141,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
       if (student) {
         switch (event.action.name) {
           case ActionName.Add: {
-            this.userService.createUser(student);
+            // this.userService.createUser(student);
             break;
           }
           case ActionName.Edit: {
@@ -504,14 +506,19 @@ export class StudentListComponent extends PageComponent implements OnInit {
   importStudents(studentArray: User[]) {
     this.toastService.clear();
     studentArray.forEach((student: User) => {
-      this.userService.createUser(student).catch((error) => {
-        this.toastService.addOne({
-          severity: ERROR,
-          summary: 'Error',
-          detail: `Unable to import student ${student.id}: ${student.firstNameLastName}!`,
-          life: 5000,
+      this.userService
+        .createUserAccount(student)
+        .catch((error) => {
+          this.toastService.addOne({
+            severity: ERROR,
+            summary: 'Error',
+            detail: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
+            life: 5000,
+          });
+        })
+        .then(() => {
+          this.userService.createUserDocument(student);
         });
-      });
     });
   }
 

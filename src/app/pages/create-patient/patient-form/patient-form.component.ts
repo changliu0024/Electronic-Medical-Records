@@ -12,6 +12,7 @@ import { Patient } from 'src/app/types/patient.type';
 import { SimPerson } from 'src/app/types/sim-person.type';
 import { MedicalCondition } from 'src/app/types/medical-condition.type';
 import { FormOption } from 'src/app/types/form-option.type';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-patient-form',
@@ -118,7 +119,8 @@ export class PatientFormComponent implements OnInit {
     private route: ActivatedRoute,
     private fb: UntypedFormBuilder,
     private patientService: PatientService,
-    private userService: UserService
+    private userService: UserService,
+    private authService: AuthService
   ) {}
 
   /**
@@ -387,7 +389,7 @@ export class PatientFormComponent implements OnInit {
 
     if (!this.patientId) {
       // Add patient to user's patient list
-      this.userService.addPatientId(this.patient.getId());
+      this.userService.addPatientIdToUser(this.patient.getId(), this.authService.currentUser.id);
     }
 
     // Send formatted patient to PatientService

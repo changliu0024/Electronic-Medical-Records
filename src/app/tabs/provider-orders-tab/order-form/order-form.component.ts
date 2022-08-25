@@ -66,7 +66,7 @@ export class OrderFormComponent implements OnInit {
    */
   constructor(private fb: UntypedFormBuilder, private medService: MedicationService) {
     // Get all medications from backend
-    this.medicationSubscription = this.medService.getMedications().subscribe((res) => {
+    this.medicationSubscription = this.medService.getAllMedications().subscribe((res) => {
       this.medications = res.map((item) => {
         let med = new Medication();
         let obj = { id: item.payload.doc.id, ...(item.payload.doc.data() as object) };

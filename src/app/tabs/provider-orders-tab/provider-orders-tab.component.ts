@@ -1,14 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
-import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROVIDER_ORDERS_FIELD } from 'src/app/global';
-import { UserService } from 'src/app/services/user.service';
+import { PROVIDER_ORDERS_FIELD } from 'src/app/global';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProviderOrder } from 'src/app/types/order.type';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
-import { TableColumn } from 'src/app/types/table-column.type';
 import { Update } from 'src/app/types/update.type';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-provider-orders-tab',
@@ -18,7 +16,7 @@ import { Update } from 'src/app/types/update.type';
 export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
   @Input() providerOrders: ProviderOrder[] = [];
 
-  constructor(private userService: UserService, public dialog: MatDialog) {
+  constructor(private authService: AuthService, public dialog: MatDialog) {
     super();
   }
 
@@ -77,6 +75,6 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 }
