@@ -30,7 +30,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   /**
    * The fields to filter the table by when using the search bar.
    */
-  globalFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName'];
+  tableFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName'];
 
   // Variable used for accepting return value from modal
   selectedPatients: Patient[] = [];
@@ -112,11 +112,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   /**
    * Filters the data in the table based on the text in the search field
    * HTML input element. The data is filtered based on whether the any
-   * of the fields in the globalFilterFields array contain the text.
+   * of the fields in the tableFilterFields array contain the text.
    *
    * @param target The search field HTML input element.
    */
-  applyGlobalFilter(target: EventTarget | null) {
+  filterTable(target: EventTarget | null) {
     if (target) {
       this.patientTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
     }

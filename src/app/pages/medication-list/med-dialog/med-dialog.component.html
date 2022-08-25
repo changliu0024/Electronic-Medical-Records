@@ -1,73 +1,76 @@
-<div class="dialog-container">
-  <h1 mat-dialog-title>{{ title }}</h1>
-
-  <p *ngIf="isAddType">
-    <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
-  </p>
-  <p *ngIf="isEditType">
-    <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
-    medication.
-  </p>
-
-  <div mat-dialog-content>
-    <!-- Add/edit medication -->
-    <form
-      *ngIf="isAddType || isEditType; else deleteMed"
-      [formGroup]="form"
-      (ngSubmit)="onSubmit()"
-      id="form"
-      #documentEditForm="ngForm"
-      autocomplete="off"
-    >
-      <div *ngIf="isAddType">
-        <div class="content-section">
-          <div class="id-container">
-            <emr-input type="text" label="Medication ID" [control]="idFormControl" [bottomSpace]="true"></emr-input>
-            <button
-              pButton
-              pRipple
-              type="button"
-              class="p-button-outlined"
-              label="Generate ID"
-              (click)="generateID()"
-            ></button>
+<p-dialog
+  [style]="{ width: '50vw' }"
+  [breakpoints]="{ '960px': '75vw', '640px': '100vw' }"
+  [header]="title"
+  [modal]="isModal"
+  [draggable]="isDraggable"
+  [resizable]="isResizable"
+  [(visible)]="display"
+  (onShow)="onShow()"
+  (onHide)="closeDialog()"
+>
+  <div class="content-container">
+    <div *ngIf="isLoading" class="loading-container">
+      <p-progressSpinner></p-progressSpinner>
+    </div>
+    <div *ngIf="!isLoading" class="form-container">
+      <p *ngIf="isCreateType">
+        <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
+      </p>
+      <p *ngIf="isEditType">
+        <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
+        medication.
+      </p>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" id="form" #documentEditForm="ngForm" autocomplete="off">
+        <div *ngIf="isCreateType">
+          <div class="content-section">
+            <div class="id-container">
+              <emr-input type="text" label="Medication ID" [control]="idFormControl" [bottomSpace]="true"></emr-input>
+              <button
+                pButton
+                pRipple
+                type="button"
+                class="p-button-outlined"
+                label="Generate ID"
+                (click)="generateID()"
+              ></button>
+            </div>
           </div>
+
+          <span *ngIf="hasIdError">
+            <span *ngIf="hasIdRequiredError" class="error-msg"> ID is required. </span>
+            <span *ngIf="hasIdMinLengthError" class="warn-msg"> ID must be at least 4 characters. </span>
+            <span *ngIf="hasIdUniqueEntryError" class="error-msg">
+              This ID is already in use by another medication!
+            </span>
+          </span>
         </div>
 
-        <span *ngIf="hasIdError">
-          <span *ngIf="hasIdRequiredError" class="error-msg"> ID is required. </span>
-          <span *ngIf="hasIdMinLengthError" class="warn-msg"> ID must be at least 4 characters. </span>
-          <span *ngIf="hasIdUniqueEntryError" class="error-msg">
-            This ID is already in use by another medication!
-          </span>
-        </span>
-      </div>
+        <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
+        <p *ngIf="isEditType">ID: {{ med.id }}</p>
 
-      <!-- If editing, make ID uneditable since ID is used to specify the document to change -->
-      <p *ngIf="isEditType">ID: {{ med.id }}</p>
+        <div class="content-section">
+          <emr-input type="text" label="Medication Name" [control]="nameFormControl"></emr-input>
+        </div>
 
-      <div class="content-section">
-        <emr-input type="text" label="Medication Name" [control]="nameFormControl"></emr-input>
-      </div>
+        <div class="content-section">
+          <h3>Administration Routes</h3>
+          <ng-container formArrayName="routes">
+            <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+              <div class="route-form-row">
+                <p-dropdown
+                  id="routeInput"
+                  class="input-field dropdown-field"
+                  aria-describedby="input-hint"
+                  placeholder="Route {{ i + 1 }}"
+                  emptyMessage="No routes found."
+                  [autoDisplayFirst]="false"
+                  [options]="routes"
+                  formControlName="routeName"
+                >
+                </p-dropdown>
 
-      <div class="content-section">
-        <h3>Administration Routes</h3>
-        <ng-container formArrayName="routes">
-          <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
-            <div class="route-form-row">
-              <p-dropdown
-                id="routeInput"
-                class="input-field dropdown-field"
-                aria-describedby="input-hint"
-                placeholder="Route {{ i + 1 }}"
-                emptyMessage="No routes found."
-                [autoDisplayFirst]="false"
-                [options]="routes"
-                formControlName="routeName"
-              >
-              </p-dropdown>
-
-              <!-- <mat-form-field appearance="fill">
+                <!-- <mat-form-field appearance="fill">
                 <mat-label for="route">Route {{ i + 1 }}</mat-label>
                 <mat-select
                   class="route-select"
@@ -80,58 +83,47 @@
                 </mat-select>
               </mat-form-field> -->
 
-              <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
- -->
-              <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
+                <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
+  -->
+                <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
               <mat-label for="otherName">Enter other route name</mat-label>
               <input matInput id="otherName" name="otherName" formControlName="otherName" />
             </mat-form-field> -->
-              <button
-                pButton
-                pRipple
-                type="button"
-                icon="pi pi-trash"
-                class="p-button-rounded p-button-secondary p-button-text"
-                (click)="deleteRoute(i)"
-              ></button>
-            </div>
+                <button
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-trash"
+                  class="p-button-rounded p-button-secondary p-button-text"
+                  (click)="deleteRoute(i)"
+                ></button>
+              </div>
+            </ng-container>
+            <button
+              pButton
+              pRipple
+              type="button"
+              class="p-button-outlined"
+              label="Add Route"
+              icon="pi pi-plus"
+              (click)="addRoute()"
+            ></button>
           </ng-container>
-          <button
-            pButton
-            pRipple
-            type="button"
-            class="p-button-outlined"
-            label="Add Route"
-            icon="pi pi-plus"
-            (click)="addRoute()"
-          ></button>
-        </ng-container>
-      </div>
-    </form>
-
-    <!-- Delete medication -->
-    <ng-template #deleteMed>
-      <p>Are you sure you would like to delete the following medication?</p>
-      <p>
-        ID: <b>{{ med.getId() }}</b>
-      </p>
-      <p>
-        Name: <b>{{ med.getName() }}</b>
-      </p>
-      <p>
-        Adminstration routes: <b>{{ med.getRoutesAsCSV() }}</b>
-      </p>
-    </ng-template>
-
-    <div class="spacer"></div>
+        </div>
+      </form>
+    </div>
   </div>
-
-  <div mat-dialog-actions>
-    <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
-
-    <!-- Add/edit medication -->
-    <button mat-button type="submit" color="accent" (click)="onSubmit()" [disabled]="isSubmitDisabled">
-      {{ btnLabel }} Medication
-    </button>
-  </div>
-</div>
+  <ng-template pTemplate="footer">
+    <div class="footer-container">
+      <button pButton type="button" label="Cancel" (click)="closeDialog()"></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="{{ action }} Medication"
+        [disabled]="isSubmitDisabled"
+        (click)="onSubmit()"
+      ></button>
+    </div>
+  </ng-template>
+</p-dialog>

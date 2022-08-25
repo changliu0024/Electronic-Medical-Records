@@ -9,10 +9,9 @@ import { User } from 'src/app/types/user.type';
 @Component({
   selector: 'app-student-dialog',
   templateUrl: './student-dialog.component.html',
-  styleUrls: ['./student-dialog.component.scss']
+  styleUrls: ['./student-dialog.component.scss'],
 })
 export class StudentDialogComponent implements OnInit {
-
   /**
    * Form group for the dialog's form for student info.
    */
@@ -27,17 +26,17 @@ export class StudentDialogComponent implements OnInit {
    * Determines what text to display on the dialog.
    * Options: "Add", "Edit", "Remove"
    */
-  type: string = "";
+  type: string = '';
 
   /**
    * Title to display at the top of the dialog box.
    */
-  title: string = "";
+  title: string = '';
 
   /**
    * The text label of the form's submit button.
    */
-  btnLabel: string = "";
+  btnLabel: string = '';
 
   /**
    * The student object being examined in the dialog.
@@ -55,69 +54,65 @@ export class StudentDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<StudentDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: UntypedFormBuilder) {
+    private fb: UntypedFormBuilder
+  ) {
+    // Get the User object passed into the dialog
+    let obj = data.data as { student: User; ids: string[] };
+    Object.assign(this.student, obj.student);
 
-      // Get the User object passed into the dialog
-      let obj = data.data as {student: User, ids: string[]}
-      Object.assign(this.student, obj.student);
+    switch (data.action.name) {
+      // Create
+      case ActionName.Create: {
+        this.type = ActionName.Create;
+        this.title = 'New Student';
+        this.btnLabel = 'Add';
+        this.ids = obj.ids;
 
-      switch(data.action.name) {
-        // Create
-        case ActionName.Add: {
-          this.type = ActionName.Add;
-          this.title = "New Student";
-          this.btnLabel = "Add";
-          this.ids = obj.ids;
+        // Add validator to student ID to ensure it is unique
+        this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
+        break;
+      }
+      // Edit
+      case ActionName.Update: {
+        this.type = ActionName.Update;
+        this.title = 'Edit Student Information';
+        this.btnLabel = 'Update';
 
-          // Add validator to student ID to ensure it is unique
-          this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
-          break;
-        }
-        // Edit
-        case ActionName.Edit: {
-          this.type = ActionName.Edit;
-          this.title = "Edit Student Information";
-          this.btnLabel = "Update";
+        // Fill the form fields
+        this.idFormControl.setValue(this.student.id);
+        this.firstNameFormControl.setValue(this.student.firstName);
+        this.lastNameFormControl.setValue(this.student.lastName);
+        this.emailFormControl.setValue(this.student.email);
 
-          // Fill the form fields
-          this.idFormControl.setValue(this.student.id);
-          this.firstNameFormControl.setValue(this.student.firstName);
-          this.lastNameFormControl.setValue(this.student.lastName);
-          this.emailFormControl.setValue(this.student.email);
-  
-          break;
-        }
-        // Delete
-        case ActionName.Delete: {
-          this.type = ActionName.Delete;
-          this.title = "Remove Student from Class";
-          this.btnLabel = "Remove";
-          break;
-        }
-        default: {
-          this.title = "Error";
-        }
+        break;
+      }
+      // Delete
+      case ActionName.Delete: {
+        this.type = ActionName.Delete;
+        this.title = 'Remove Student from Class';
+        this.btnLabel = 'Remove';
+        break;
+      }
+      default: {
+        this.title = 'Error';
+      }
     }
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
-  onSubmit() {
+  onSubmit() {}
 
-  }
-
-  get isAddType(): boolean {
-    return this.type == ActionName.Add;
+  get isCreateType(): boolean {
+    return this.type == ActionName.Create;
   }
 
   get isEditType(): boolean {
-    return this.type == ActionName.Edit;
+    return this.type == ActionName.Update;
   }
 
   get hasIdError(): boolean {
-    return this.idFormControl.invalid && 
-          (this.idFormControl.dirty || this.idFormControl.touched);
+    return this.idFormControl.invalid && (this.idFormControl.dirty || this.idFormControl.touched);
   }
 
   get hasIdRequiredError(): boolean {
@@ -147,5 +142,4 @@ export class StudentDialogComponent implements OnInit {
   get lastNameFormControl(): UntypedFormControl {
     return this.form.controls.lastName as UntypedFormControl;
   }
-
 }

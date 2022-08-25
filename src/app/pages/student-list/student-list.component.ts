@@ -46,7 +46,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
   /**
    * The fields to filter the table by when using the search bar.
    */
-  globalFilterFields: string[] = ['id', 'firstName', 'lastName', 'email'];
+  tableFilterFields: string[] = ['id', 'firstName', 'lastName', 'email'];
 
   // Used for importing users
   file?: Blob;
@@ -108,11 +108,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
   /**
    * Filters the data in the table based on the text in the search field
    * HTML input element. The data is filtered based on whether the any
-   * of the fields in the globalFilterFields array contain the text.
+   * of the fields in the tableFilterFields array contain the text.
    *
    * @param target The search field HTML input element.
    */
-  applyGlobalFilter(target: EventTarget | null) {
+  filterTable(target: EventTarget | null) {
     if (target) {
       this.studentTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
     }
@@ -140,11 +140,11 @@ export class StudentListComponent extends PageComponent implements OnInit {
     dialogRef.afterClosed().subscribe((student: User) => {
       if (student) {
         switch (event.action.name) {
-          case ActionName.Add: {
+          case ActionName.Create: {
             // this.userService.createUser(student);
             break;
           }
-          case ActionName.Edit: {
+          case ActionName.Update: {
             this.userService.updateUser(student);
             break;
           }

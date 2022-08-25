@@ -34,13 +34,13 @@
         [paginator]="true"
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} students"
         [filterDelay]="0"
-        [globalFilterFields]="globalFilterFields"
+        [globalFilterFields]="tableFilterFields"
       >
         <ng-template pTemplate="caption">
           <div class="table-header">
             <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
-              <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search students" />
+              <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search students" />
             </span>
           </div>
         </ng-template>

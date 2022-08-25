@@ -1,18 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/shared/page.component';
-import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { MedDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
+import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/types/medication.type';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
-import { TableColumn } from 'src/app/types/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
-
-// To download barcodes
-import * as JsBarcode from 'jsbarcode';
-import { saveAs } from 'file-saver';
-import { jsPDF } from 'jspdf';
-import { UserService } from 'src/app/services/user.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 import {
@@ -25,6 +17,11 @@ import {
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
 import { AuthService } from 'src/app/services/auth.service';
+
+// To download barcodes
+import * as JsBarcode from 'jsbarcode';
+import { saveAs } from 'file-saver';
+import { jsPDF } from 'jspdf';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -53,13 +50,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   medicationsSub?: Subscription;
 
   /**
-   * String that stores the Medication information of a parsed CSV file.
-   * The string is parsed line-by-line to create put each medication's
-   * information in a Medication object.
-   */
-  private importedMeds: string = '';
-
-  /**
    * Columns to show up in the Medication table.
    */
   private importErrors: string[] = [];
@@ -72,8 +62,13 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   /**
    * The fields to filter the table by when using the search bar.
    */
-  globalFilterFields: string[] = ['name', 'id', 'routes'];
+  tableFilterFields: string[] = ['name', 'id', 'routes'];
   selectedMeds: Medication[] = [];
+  medicationDialogAction: string = '';
+  medicationToEdit: Medication = new Medication();
+
+  // Dialog flags
+  showMedicationDialog: boolean = false;
   showImportMedicationsDialog: boolean = false;
 
   constructor(
@@ -124,15 +119,23 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Filters the data in the table based on the text in the search field
-   * HTML input element. The data is filtered based on whether the any
-   * of the fields in the globalFilterFields array contain the text.
-   *
-   * @param target The search field HTML input element.
+   * Opens a MedicationDialogComponent for the user to create/edit a medication.
    */
-  applyGlobalFilter(target: EventTarget | null) {
-    if (target) {
-      this.medTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
+  openMedicationDialog(med?: any) {
+    if (med) {
+      this.medicationDialogAction = 'Edit';
+      this.medicationToEdit = med;
+    } else {
+      this.medicationDialogAction = 'Create';
+      this.medicationToEdit = new Medication();
+    }
+
+    this.showMedicationDialog = true;
+  }
+
+  onCloseMedicationDialog(med?: Medication) {
+    if (med) {
+      this.medService.upsertMedication(med);
     }
   }
 
@@ -224,7 +227,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     }
 
     // Open dialog
-    const dialogRef = this.dialog.open(MedDialogComponent, {
+    const dialogRef = this.dialog.open(MedicationDialogComponent, {
       data: event,
     });
 
@@ -232,12 +235,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     dialogRef.afterClosed().subscribe((med: Medication) => {
       if (med) {
         switch (event?.action.name) {
-          case ActionName.Add: {
+          case ActionName.Create: {
             this.medService.upsertMedication(med);
             this.downloadBarcode(med);
             break;
           }
-          case ActionName.Edit: {
+          case ActionName.Update: {
             this.medService.upsertMedication(med);
             break;
           }
@@ -368,6 +371,19 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         this.stopLoading();
       }
     });
+  }
+
+  /**
+   * Filters the data in the table based on the text in the search field
+   * HTML input element. The data is filtered based on whether the any
+   * of the fields in the tableFilterFields array contain the text.
+   *
+   * @param target The search field HTML input element.
+   */
+  filterTable(target: EventTarget | null) {
+    if (target) {
+      this.medTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
+    }
   }
 
   isValidMedication(med: Medication): boolean {

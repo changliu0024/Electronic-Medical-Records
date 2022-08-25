@@ -9,7 +9,14 @@
       <canvas id="barcode"></canvas>
     </div>
     <div class="btn-container">
-      <button pButton pRipple type="button" label="New Medication" icon="pi pi-plus" (click)="openMedDialog()"></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="New Medication"
+        icon="pi pi-plus"
+        (click)="openMedicationDialog()"
+      ></button>
       <button
         pButton
         pRipple
@@ -39,6 +46,15 @@
       ></button>
     </div>
     <div class="dialog-container">
+      <emr-med-dialog
+        [title]="medicationDialogAction"
+        [action]="medicationDialogAction"
+        [ids]="ids"
+        [med]="medicationToEdit"
+        [(display)]="showMedicationDialog"
+        (onClose)="onCloseMedicationDialog($event)"
+      >
+      </emr-med-dialog>
       <emr-file-upload-dialog
         title="Import Medications"
         [(display)]="showImportMedicationsDialog"
@@ -60,7 +76,7 @@
       [paginator]="true"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} medications"
       [filterDelay]="0"
-      [globalFilterFields]="globalFilterFields"
+      [globalFilterFields]="tableFilterFields"
       selectionMode="multiple"
       [(selection)]="selectedMeds"
     >
@@ -68,7 +84,7 @@
         <div class="table-header">
           <span class="p-input-icon-left">
             <i class="pi pi-search"></i>
-            <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search medications" />
+            <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search medications" />
           </span>
         </div>
       </ng-template>
@@ -126,8 +142,9 @@
               pButton
               type="button"
               class="p-button-success"
-              icon="pi pi-arrow-right"
-              pTooltip="View patient"
+              icon="pi pi-pencil"
+              pTooltip="Edit Medication"
+              (click)="openMedicationDialog(med)"
             ></button>
           </td>
         </tr>

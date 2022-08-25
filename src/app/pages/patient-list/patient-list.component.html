@@ -71,7 +71,7 @@
         [paginator]="true"
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
         [filterDelay]="0"
-        [globalFilterFields]="globalFilterFields"
+        [globalFilterFields]="tableFilterFields"
         selectionMode="multiple"
         [(selection)]="selectedPatients"
       >
@@ -79,7 +79,7 @@
           <div class="table-header">
             <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
-              <input pInputText type="text" (input)="applyGlobalFilter($event.target)" placeholder="Search patients" />
+              <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search patients" />
             </span>
           </div>
         </ng-template>
