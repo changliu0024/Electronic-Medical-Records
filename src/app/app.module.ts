@@ -44,7 +44,6 @@ import { PanelModule } from 'primeng/panel';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
-import { ChartModule } from 'primeng/chart';
 import { AccordionModule } from 'primeng/accordion';
 import { FieldsetModule } from 'primeng/fieldset';
 import { FileUploadModule } from 'primeng/fileupload';
@@ -221,7 +220,6 @@ initializeApp(firebaseConfig);
     OverlayPanelModule,
     EditorModule,
     CalendarModule,
-    ChartModule,
     AccordionModule,
     FieldsetModule,
     FileUploadModule,
