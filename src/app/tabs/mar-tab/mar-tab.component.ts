@@ -117,8 +117,7 @@ export class MarTabComponent extends TabComponent implements OnInit {
 
   constructor(public dialog: MatDialog, private userSerivce: UserService, private toastService: ToastService) {
     super();
-    // this.isVerified = this.userSerivce.isCurrentUserAdmin;
-    this.isVerified = false;
+    this.isVerified = this.userSerivce.isCurrentUserAdmin;
   }
 
   ngOnInit(): void {

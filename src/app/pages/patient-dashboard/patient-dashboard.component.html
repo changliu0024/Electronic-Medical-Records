@@ -59,7 +59,7 @@
   </div>
 
   <div *ngIf="!isLoading" class="other-info-container">
-    <p-tabView class="primary-tabs">
+    <p-tabView class="primary-tabs" (onChange)="onTabChange($event)">
       <p-tabPanel header="Patient Charting">
         <p-tabView class="secondary-tabs">
           <p-tabPanel header="Nursing Assessment">

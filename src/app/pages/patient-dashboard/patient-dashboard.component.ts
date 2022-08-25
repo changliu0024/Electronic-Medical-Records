@@ -9,7 +9,6 @@ import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
 
 import { trigger, state, style, animate, transition, query, stagger, sequence, group } from '@angular/animations';
-import { MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { UserService } from 'src/app/services/user.service';
 import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
@@ -21,18 +20,6 @@ import { ToastService } from 'src/app/services/toast.service';
   selector: 'app-patient-dashboard',
   templateUrl: './patient-dashboard.component.html',
   styleUrls: ['./patient-dashboard.component.scss'],
-  animations: [
-    trigger('openCloseSnapshot', [
-      transition(':enter', [style({ transform: 'translateX(-100%)' }), animate('1s ease-in-out')]),
-      transition(':leave', [animate('1s ease-in-out', style({ transform: 'translateX(-150%)' }))]),
-    ]),
-
-    trigger('expandMainDiv', [
-      state('open', style({ flex: '3', backgroundColor: 'white' })),
-      state('closed', style({ flex: '10', backgroundColor: 'white' })),
-      transition('open <=> closed', [animate('1s ease-in-out')]),
-    ]),
-  ],
 })
 export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Stores current patient information
@@ -41,9 +28,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   collection = '';
   profilePicSrc = '';
 
-  // Styles for the snapshot (general info) container
-  isSnapshotOpen = true;
-
   patientSub?: Subscription;
 
   menuItems: MenuItem[] = [
@@ -51,8 +35,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     { label: 'Download QR Code', icon: 'pi pi-qrcode', command: () => this.downloadQR() },
   ];
 
-  // Needed to realign tab ink bar when patient snapshot opens and closes
-  @ViewChild('tabs', { static: false }) tabs!: MatTabGroup;
+  tabsUrls = ['patient-charting', 'vital-signs', 'provider-charts', 'mar'];
 
   // Needed to repaint the MAR scheduler so that it loads correctly on the first open
   // and reloads each time thereafter
@@ -162,12 +145,15 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * in the MAR so that it loads normally. Without this, appointments do
    * not load on first opening the MAR.
    */
-  tabClick(event: MatTabChangeEvent) {
-    if (event.tab.textLabel == 'MAR') {
-      this.mar.refresh();
-    }
-  }
+  // tabClick(event: MatTabChangeEvent) {
+  //   if (event.tab.textLabel == 'MAR') {
+  //     this.mar.refresh();
+  //   }
+  // }
 
+  /**
+   * Navigates user to the Edit Patient page.
+   */
   navigateToEditPatientPage() {
     this.router.navigate(['edit-patient', this.currentPatient.id]);
   }

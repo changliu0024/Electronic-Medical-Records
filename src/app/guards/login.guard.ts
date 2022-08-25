@@ -6,16 +6,12 @@ import { AuthService } from 'src/app/services/auth.service';
 import { PATH_PATIENTS } from '../global';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoginGuard implements CanActivate {
-
   loggedIn$: Observable<boolean>;
 
-  constructor(
-    public authService: AuthService,
-    public router: Router
-  ) { 
+  constructor(public authService: AuthService, public router: Router) {
     this.loggedIn$ = authService.loggedIn$;
   }
 
@@ -25,29 +21,28 @@ export class LoginGuard implements CanActivate {
    * route can be accessed. If the user is logged in, they are redirected to the '/patients'
    * route. They are also unable to access the '/login' route, and will continue to be redirected
    * to '/patients' so long as they are logged in.
-   * 
-   * @param route 
-   * @param state 
+   *
+   * @param route
+   * @param state
    * @returns The loggedIn$ Observable from AuthService.
    */
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+    state: RouterStateSnapshot
+  ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     const url: string = state.url;
 
     return this.loggedIn$.pipe(
       take(1),
-      map(auth => {
-        const authenticated = !!auth
-        if(authenticated) {
+      map((auth) => {
+        const authenticated = !!auth;
+        if (authenticated) {
           this.router.navigateByUrl(PATH_PATIENTS);
           return false;
-        }
-        else {
+        } else {
           return true;
         }
-      }),
-    )
+      })
+    );
   }
-
 }
