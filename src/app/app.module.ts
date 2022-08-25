@@ -4,21 +4,14 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
-import { DragDropModule } from '@angular/cdk/drag-drop';
 
 // Angular Material
-import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
-import { MatMenuModule } from '@angular/material/menu';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatPaginatorModule } from '@angular/material/paginator';
 
 // PrimeNG
 import { MenubarModule } from 'primeng/menubar';
@@ -44,7 +37,6 @@ import { PanelModule } from 'primeng/panel';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { EditorModule } from 'primeng/editor';
 import { CalendarModule } from 'primeng/calendar';
-import { ChartModule } from 'primeng/chart';
 import { AccordionModule } from 'primeng/accordion';
 import { FieldsetModule } from 'primeng/fieldset';
 import { FileUploadModule } from 'primeng/fileupload';
@@ -126,9 +118,9 @@ import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dial
 import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
 import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
 import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
+import { EmrDialogComponent } from './shared/emr-dialog/emr-dialog.component';
 import { EmrInputComponent } from './shared/emr-input/emr-input.component';
 import { EmrListComponent } from './shared/emr-list/emr-list.component';
-import { EmrTableComponent } from './shared/emr-table/emr-table.component';
 import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-panel.component';
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
@@ -162,7 +154,6 @@ import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
-import { EmrDialogComponent } from './shared/emr-dialog/emr-dialog.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -181,18 +172,18 @@ initializeApp(firebaseConfig);
 
 @NgModule({
   imports: [
+    // Firebase
     AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
     AngularFirestoreModule, // imports firebase/firestore, only needed for database features
     AngularFireAuthModule, // imports firebase/auth, only needed for auth features
+
+    // Angular
     BrowserModule,
     AppRoutingModule,
     MatButtonModule,
     BrowserAnimationsModule,
-    MatIconModule,
-    MatCardModule,
     FormsModule,
     MatTableModule,
-    MatMenuModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatCheckboxModule,
@@ -221,7 +212,6 @@ initializeApp(firebaseConfig);
     OverlayPanelModule,
     EditorModule,
     CalendarModule,
-    ChartModule,
     AccordionModule,
     FieldsetModule,
     FileUploadModule,
@@ -232,13 +222,9 @@ initializeApp(firebaseConfig);
       echarts: () => import('echarts'),
     }),
     MatSelectModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
     MatDialogModule,
-    MatPaginatorModule,
     DxSchedulerModule,
     DxFileUploaderModule,
-    DragDropModule,
     HttpClientModule,
   ],
   declarations: [
@@ -251,7 +237,6 @@ initializeApp(firebaseConfig);
     ProviderChartsTabComponent,
     MarTabComponent,
     OrderFormComponent,
-    EmrTableComponent,
     ProviderChartsTabComponent,
     OrderFormComponent,
     PatientListComponent,
