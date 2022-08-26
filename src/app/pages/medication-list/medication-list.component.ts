@@ -57,13 +57,12 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * The fields to filter the table by when using the search bar.
    */
   tableFilterFields: string[] = ['name', 'id', 'routes'];
-  selectedMeds: Medication[] = [];
-  medicationDialogAction: string = '';
-  medicationToEdit: Medication = new Medication();
+  selectedMedications: Medication[] = [];
 
   // Dialog flags
-  showMedicationDialog: boolean = false;
   showImportMedicationsDialog: boolean = false;
+  showDeleteMedicationsDialog: boolean = false;
+  confirmDeleteMedications: boolean = false;
 
   constructor(
     authService: AuthService,
@@ -195,7 +194,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     let pageHeight = pdf.internal.pageSize.height; // get default page height (in mm)
     let x = 10; // barcodes will all be 10mm to the right of the page
     let y = 10; // starting point of page will be 10mm from the top edge
-    this.selectedMeds.forEach((med) => {
+    this.selectedMedications.forEach((med) => {
       let barcode = this.generateHTMLCanvasElement(med); // generate barcode for each medication
       let w = barcode.width / 4; // since barcodes tend to be large, scale by
       let h = barcode.height / 4; //  1/4 of original size
@@ -232,6 +231,36 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         }
       };
       fileReader.readAsText(file);
+    }
+  }
+
+  openDeleteMedicationsDialog() {
+    this.showDeleteMedicationsDialog = true;
+  }
+
+  onCloseDeleteMedicationsDialog(didConfirmDelete: boolean) {
+    if (didConfirmDelete) {
+      this.toastService.clear();
+      this.selectedMedications.forEach((med: Medication) => {
+        this.medService
+          .deleteMedication(med.id)
+          .catch((error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to delete medication ${med.id}: ${med.name}`,
+            });
+          })
+          .finally(() => {
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: `Deleted ${med.name}!`,
+            });
+          });
+      });
+    } else {
+      this.confirmDeleteMedications = false;
     }
   }
 
@@ -306,31 +335,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Deletes all medications within the medication list from the backend.
-   */
-  deleteMeds() {
-    // const dialogRef = this.dialog.open(LoginDialogComponent, {
-    //   data: {
-    //     title: 'Delete All Medications',
-    //     prompt:
-    //       'Are you sure you want to delete all medications? Enter your password to verify you would like to do so.',
-    //     verifyButtonLabel: 'Delete All Medications',
-    //   },
-    // });
-    // // result is string, since fileReader returns string after parsing file
-    // dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
-    //   if (deleteMeds && this.medications.length > 0) {
-    //     console.log('Deleting meds!');
-    //     this.startLoading();
-    //     this.medications.forEach((med) => {
-    //       this.medService.deleteMedication(med.id);
-    //     });
-    //     this.stopLoading();
-    //   }
-    // });
-  }
-
-  /**
    * Filters the data in the table based on the text in the search field
    * HTML input element. The data is filtered based on whether the any
    * of the fields in the tableFilterFields array contain the text.
@@ -348,6 +352,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   get didSelectMeds(): boolean {
-    return this.selectedMeds.length > 0;
+    return this.selectedMedications.length > 0;
   }
 }

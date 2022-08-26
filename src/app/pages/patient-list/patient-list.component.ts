@@ -143,6 +143,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
   onCloseDeletePatientsDialog(didConfirm: boolean) {
     if (didConfirm) {
       this.deletePatients();
+    } else {
+      this.confirmDeletePatients = false;
     }
   }
 
