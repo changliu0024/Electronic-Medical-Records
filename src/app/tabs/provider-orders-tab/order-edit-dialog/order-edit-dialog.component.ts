@@ -1,6 +1,5 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { OrderFormComponent } from 'src/app/tabs/provider-orders-tab/order-form/order-form.component';
 import { ProviderOrder } from 'src/app/types/order.type';
 
@@ -10,22 +9,25 @@ import { ProviderOrder } from 'src/app/types/order.type';
   styleUrls: ['./order-edit-dialog.component.scss'],
 })
 export class OrderEditDialogComponent implements OnInit {
-  title = 'Update Order';
-
   @ViewChild('orderForm') providerOrderForm!: OrderFormComponent;
 
-  constructor(
-    public dialogRef: MatDialogRef<OrderEditDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public order: ProviderOrder
-  ) {}
+  order!: ProviderOrder;
+
+  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
+    this.order = config.data;
+  }
 
   ngOnInit(): void {}
+
+  closeDialog(): void {
+    this.ref.close();
+  }
 
   /**
    *  Submit the order form and send the order data to the patient component
    */
   onSubmit() {
     this.order = this.providerOrderForm.getOrderFromForm();
-    this.dialogRef.close(this.order);
+    this.ref.close(this.order);
   }
 }

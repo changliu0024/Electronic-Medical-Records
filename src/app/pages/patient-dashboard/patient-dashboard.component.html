@@ -2,7 +2,7 @@
 
 <div class="wrapper" *ngIf="!isLoading">
   <div class="snapshot-container">
-    <p-panel styleClass="snapshot-panel" [toggleable]="true">
+    <p-panel styleClass="snapshot-panel" [toggleable]="true" [collapsed]="true">
       <ng-template pTemplate="header">
         <div class="snapshot-header">
           <img class="patient-headshot" [src]="profilePicSrc" id="profile" />

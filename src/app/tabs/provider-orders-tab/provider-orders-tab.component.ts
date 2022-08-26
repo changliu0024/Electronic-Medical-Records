@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { Timestamp } from 'firebase/firestore';
 import { PROVIDER_ORDERS_FIELD } from 'src/app/global';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
@@ -7,16 +6,18 @@ import { TabComponent } from 'src/app/shared/tab.component';
 import { ProviderOrder } from 'src/app/types/order.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-provider-orders-tab',
   templateUrl: './provider-orders-tab.component.html',
   styleUrls: ['./provider-orders-tab.component.scss'],
+  providers: [DialogService],
 })
 export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
   @Input() providerOrders: ProviderOrder[] = [];
 
-  constructor(private authService: AuthService, public dialog: MatDialog) {
+  constructor(private authService: AuthService, public dialogService: DialogService) {
     super();
   }
 
@@ -28,12 +29,12 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
   }
 
   editOrder(order: ProviderOrder) {
-    const dialogRef = this.dialog.open(OrderEditDialogComponent, {
+    const dialogRef = this.dialogService.open(OrderEditDialogComponent, {
+      header: 'Edit Order',
       data: order,
-      disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((newOrder: ProviderOrder) => {
+    dialogRef.onClose.subscribe((newOrder: ProviderOrder) => {
       if (newOrder) {
         let indexToRemove = this.providerOrders.findIndex((o) => o.id == order.id);
         this.providerOrders.splice(indexToRemove, 1, newOrder);

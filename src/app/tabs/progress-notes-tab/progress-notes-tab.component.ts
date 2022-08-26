@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { PROGRESS_NOTES_FIELD } from 'src/app/global';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
@@ -7,11 +6,13 @@ import { TabComponent } from 'src/app/shared/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-progress-notes-tab',
   templateUrl: './progress-notes-tab.component.html',
   styleUrls: ['./progress-notes-tab.component.scss'],
+  providers: [DialogService],
 })
 export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   /**
@@ -40,7 +41,7 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
 
   @Input() progressNotes: ProgressNote[] = [];
 
-  constructor(private authService: AuthService, public dialog: MatDialog) {
+  constructor(private authService: AuthService, public dialogService: DialogService) {
     super();
   }
 
@@ -49,8 +50,10 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   }
 
   viewNote(note: ProgressNote) {
-    const dialogRef = this.dialog.open(HtmlDialogComponent, {
+    const dialogRef = this.dialogService.open(HtmlDialogComponent, {
+      header: note.title,
       data: note,
+      width: '50%',
     });
   }
 
@@ -60,12 +63,12 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   }
 
   editNote(note: ProgressNote) {
-    const dialogRef = this.dialog.open(NoteEditDialogComponent, {
+    const dialogRef = this.dialogService.open(NoteEditDialogComponent, {
+      header: 'Edit Note',
       data: note,
-      disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe((note: ProgressNote) => {
+    dialogRef.onClose.subscribe((note: ProgressNote) => {
       if (note) {
         let indexToRemove = this.progressNotes.findIndex((n) => n.id == note.id);
         this.progressNotes.splice(indexToRemove, 1, note);
