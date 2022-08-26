@@ -91,7 +91,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
           }
         })
         .catch((err) => {
-          console.error('Error in getting patient:', id, err);
+          this.toastService.addOne({
+            severity: ERROR,
+            summary: 'Error',
+            detail: `Unable to retrieve patient: ${id}!`,
+          });
           this.stopLoading();
         })
         .finally(() => {
