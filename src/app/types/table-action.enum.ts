@@ -2,8 +2,8 @@
  * Provides a enumerations for common actions used in the emr-table component.
  */
 export enum ActionName {
-  Add = 'Add',
-  Edit = 'Edit',
+  Create = 'Create',
+  Update = 'Edit',
   Delete = 'Delete',
   Navigate = 'Navigate',
 }

@@ -5,11 +5,9 @@ import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/services/patient.service';
 import { Table } from 'primeng/table';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { COLLECTION_PATIENTS, ERROR, PATH_CREATE_PATIENT, SUCCESS } from 'src/app/global';
 import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-patient-list',
@@ -32,7 +30,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
   /**
    * The fields to filter the table by when using the search bar.
    */
-  globalFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName'];
+  tableFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName'];
 
   // Variable used for accepting return value from modal
   selectedPatients: Patient[] = [];
@@ -50,15 +48,16 @@ export class PatientListComponent extends PageComponent implements OnInit {
   createPatientPath: string = `/${PATH_CREATE_PATIENT}`;
 
   constructor(
+    authService: AuthService,
     private router: Router,
-    userService: UserService,
+    private userService: UserService,
     private patientService: PatientService,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
 
     // Get the user's patients each time the user's data changes.
-    this.currentUserSub = this.userService.currentUser$.subscribe(() => {
+    this.currentUserSub = this.authService.currentUser$.subscribe(() => {
       this.startLoading();
       this.getPatients();
     });
@@ -92,7 +91,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
           }
         })
         .catch((err) => {
-          console.error('Error in getting patient:', id, err);
+          this.toastService.addOne({
+            severity: ERROR,
+            summary: 'Error',
+            detail: `Unable to retrieve patient: ${id}!`,
+          });
           this.stopLoading();
         })
         .finally(() => {
@@ -113,11 +116,11 @@ export class PatientListComponent extends PageComponent implements OnInit {
   /**
    * Filters the data in the table based on the text in the search field
    * HTML input element. The data is filtered based on whether the any
-   * of the fields in the globalFilterFields array contain the text.
+   * of the fields in the tableFilterFields array contain the text.
    *
    * @param target The search field HTML input element.
    */
-  applyGlobalFilter(target: EventTarget | null) {
+  filterTable(target: EventTarget | null) {
     if (target) {
       this.patientTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
     }
@@ -144,6 +147,8 @@ export class PatientListComponent extends PageComponent implements OnInit {
   onCloseDeletePatientsDialog(didConfirm: boolean) {
     if (didConfirm) {
       this.deletePatients();
+    } else {
+      this.confirmDeletePatients = false;
     }
   }
 
@@ -151,7 +156,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
     this.startLoading();
     this.toastService.clear();
     this.selectedPatients.forEach((patient) => {
-      this.userService.deletePatientId(patient.id);
+      this.userService.deletePatientIdFromAllUsers(patient.id);
 
       this.patientService
         .deletePatient(patient.id)

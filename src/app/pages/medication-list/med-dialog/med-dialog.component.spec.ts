@@ -1,20 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MedDialogComponent } from './med-dialog.component';
+import { MedicationDialogComponent } from './med-dialog.component';
 
 describe('MedDialogComponent', () => {
-  let component: MedDialogComponent;
-  let fixture: ComponentFixture<MedDialogComponent>;
+  let component: MedicationDialogComponent;
+  let fixture: ComponentFixture<MedicationDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MedDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [MedicationDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(MedDialogComponent);
+    fixture = TestBed.createComponent(MedicationDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

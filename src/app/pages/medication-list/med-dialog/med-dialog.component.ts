@@ -6,20 +6,20 @@
  * Depending on the dialog type, carry out different actions as well.
  */
 
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import {
-  AbstractControl,
-  UntypedFormArray,
-  UntypedFormBuilder,
-  UntypedFormControl,
-  FormGroupDirective,
-  Validators,
-} from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { FormOption } from 'src/app/types/form-option.type';
 import { Medication } from 'src/app/types/medication.type';
-import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
+import { ActionName } from 'src/app/types/table-action.enum';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
+import { EmrDialogComponent } from 'src/app/shared/emr-dialog/emr-dialog.component';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
+
+export interface MedicationDialogData {
+  action: string;
+  medication: Medication;
+  ids: string[];
+}
 
 export interface RouteForm {
   routeName: string;
@@ -27,17 +27,25 @@ export interface RouteForm {
 }
 
 @Component({
-  selector: 'app-med-dialog',
+  selector: 'emr-med-dialog',
   templateUrl: './med-dialog.component.html',
   styleUrls: ['./med-dialog.component.scss'],
 })
-export class MedDialogComponent implements OnInit {
-  @ViewChild('documentEditForm') documentEditForm!: FormGroupDirective;
+export class MedicationDialogComponent implements OnInit {
+  /**
+   * The action which specifies what to display in the dialog.
+   */
+  action!: string;
 
   /**
    * List of medication ids passed from parent (medication-list) to validate id input.
    */
-  ids: string[] = [];
+  ids!: string[];
+
+  /**
+   * Medication that is being added/edited/deleted.
+   */
+  med!: Medication;
 
   /**
    * Form group for the dialog's form.
@@ -65,54 +73,30 @@ export class MedDialogComponent implements OnInit {
   ];
 
   /**
-   * Specifies the content to render within the dialog. Three types:
-   * Add, Edit, and Delete.
-   */
-
-  type: string = '';
-
-  /**
-   * The title text to display at the top of the dialog box.
-   */
-  title: string = '';
-
-  /**
-   * The text label of the form's submit button.
+   * Text to be displayed in the submit button.
    */
   btnLabel: string = '';
 
   /**
-   * Medication that is being added/edited/deleted.
-   */
-  med: Medication = new Medication();
-
-  /**
    * Assigns the dialog's properties values based on the action passed to it.
    */
-  constructor(
-    public dialogRef: MatDialogRef<MedDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: UntypedFormBuilder
-  ) {
-    // Split the passed data into the medication and the list of medication IDs
-    let obj = data.data as { medication: Medication; ids: string[] };
-    Object.assign(this.med, obj.medication);
+  constructor(private fb: UntypedFormBuilder, public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
+    this.action = config.data.action;
+    this.med = config.data.medication;
+    this.ids = config.data.ids;
+  }
 
-    switch (data.action.name) {
-      case ActionName.Add: {
-        this.type = ActionName.Add;
-        this.title = 'New Medication';
-        this.btnLabel = 'Add';
-        this.ids = obj.ids;
+  ngOnInit(): void {
+    switch (this.action) {
+      case ActionName.Create: {
+        this.btnLabel = 'Create';
         this.addRoute(); // Add a route to routes FormArray
 
         // Add validator to medication id to ensure it is unique
         this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
         break;
       }
-      case ActionName.Edit: {
-        this.type = ActionName.Edit;
-        this.title = 'Edit Medication';
+      case ActionName.Update: {
         this.btnLabel = 'Update';
         this.idFormControl.setValue(this.med.id);
         this.nameFormControl.setValue(this.med.name);
@@ -124,19 +108,11 @@ export class MedDialogComponent implements OnInit {
 
         break;
       }
-      case ActionName.Delete: {
-        this.type = ActionName.Delete;
-        this.title = 'Delete Medication';
-        this.btnLabel = 'Delete';
-        break;
-      }
       default: {
-        this.title = 'Error';
+        this.btnLabel = 'Error';
       }
     }
   }
-
-  ngOnInit(): void {}
 
   /**
    * Generates a random ID for a new medication and fills the ID form
@@ -197,7 +173,7 @@ export class MedDialogComponent implements OnInit {
    * @param fg FormGroup passed from template (assumed to be the FormGroups added to routes FormArray)
    */
   routeChanged(fg: AbstractControl) {
-    if (this.isOther(fg)) {
+    if (this.isOtherRoute(fg)) {
       fg.get('otherName')?.enable();
     } else {
       fg.get('otherName')?.disable();
@@ -211,22 +187,8 @@ export class MedDialogComponent implements OnInit {
    * @param fg FormGroup (assumed to be the FormGroups added to routes FormArray)
    * @returns boolean value
    */
-  isOther(fg: AbstractControl) {
-    return fg.get('routeName')?.value == 'Other';
-  }
-
-  /**
-   * Sets values of medication to pass back to caller based on the type of dialog that is open.
-   */
-  onSubmit(): void {
-    // Set medication values based on form
-    if (this.type == ActionName.Add || this.type == ActionName.Edit) {
-      this.med.id = this.form.get('id')?.value;
-      this.med.name = this.form.get('name')?.value;
-      this.med.routes = this.getRoutes();
-    }
-
-    this.dialogRef.close(this.med);
+  isOtherRoute(fg: AbstractControl) {
+    return fg.get('routeName')?.value === 'Other';
   }
 
   /**
@@ -259,22 +221,36 @@ export class MedDialogComponent implements OnInit {
   }
 
   /**
-   * Sets the (nonempty) Medication object's properties to the current values
-   * in the form group and passes the updated object to the MedicationService.
-   * The ID is not changed, since we want to update and not create a new object.
-   * Closes the dialog.
+   * Resets the dialog form.
    */
-  updateMedication(): void {
-    this.med.name = this.form.get('name')?.value;
-    this.med.routes = this.getRoutes();
+  resetDialog() {
+    this.routesFormArray.clear();
+    this.form.reset();
   }
 
-  get isAddType(): boolean {
-    return this.type == ActionName.Add;
+  onCancel(): void {
+    this.resetDialog();
+    this.ref.close();
+  }
+
+  /**
+   * Sets values of medication to pass back to caller based on the type of dialog that is open.
+   */
+  onSubmit(): void {
+    // Set medication values based on form
+    this.med.id = this.form.get('id')?.value;
+    this.med.name = this.form.get('name')?.value;
+    this.med.routes = this.getRoutes();
+    this.resetDialog();
+    this.ref.close(this.med);
+  }
+
+  get isCreateType(): boolean {
+    return this.action == ActionName.Create;
   }
 
   get isEditType(): boolean {
-    return this.type == ActionName.Edit;
+    return this.action == ActionName.Update;
   }
 
   get hasIdError(): boolean {
@@ -294,11 +270,11 @@ export class MedDialogComponent implements OnInit {
   }
 
   get isSubmitDisabled(): boolean {
-    return !this.form.valid && this.type != ActionName.Delete;
+    return !this.form.valid;
   }
 
   get routesFormArray(): UntypedFormArray {
-    return this.form.controls['routes'] as UntypedFormArray;
+    return this.form.controls.routes as UntypedFormArray;
   }
 
   get idFormControl(): UntypedFormControl {

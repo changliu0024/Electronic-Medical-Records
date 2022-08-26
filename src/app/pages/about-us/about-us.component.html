@@ -89,15 +89,16 @@
               <span *ngFor="let infoLine of getDevDegreeInfo(dev)">{{ infoLine }}</span>
             </div>
           </ng-template>
-          <b>Hobbies:</b> {{ dev.hobby }}
+          <div class="card-content-container"><b>Hobbies:</b> {{ dev.hobby }}</div>
           <ng-template pTemplate="footer">
             <div class="team-card-footer">
-              <button
+              <a
                 pButton
                 class="filled-btn"
-                type="button"
                 [label]="dev.hasLinkedIn ? 'Add Me on LinkedIn' : 'Calvin Directory'"
-              ></button>
+                target="_blank"
+                [href]="dev.contactLink"
+              ></a>
             </div>
           </ng-template>
         </p-card>

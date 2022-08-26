@@ -12,7 +12,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
-import { UserService } from 'src/app/services/user.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
@@ -252,7 +252,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
     }),
   });
 
-  constructor(private fb: UntypedFormBuilder, private userService: UserService) {
+  constructor(private fb: UntypedFormBuilder, private authService: AuthService) {
     super();
   }
 
@@ -274,7 +274,7 @@ export class AssessmentsTabComponent extends TabComponent implements OnInit {
    * @returns Whether or not current user has admin role.
    */
   get isAdmin(): boolean {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 
   get dateFormControl(): UntypedFormControl {

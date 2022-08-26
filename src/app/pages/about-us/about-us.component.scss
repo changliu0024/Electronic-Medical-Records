@@ -71,6 +71,11 @@ html {
   }
 }
 
+.outlined-btn,
+.filled-btn {
+  text-decoration: none;
+}
+
 .outlined-btn:hover {
   color: var(--primary-color-text);
   background: var(--primary-color);
@@ -88,6 +93,7 @@ html {
 .subtitle-container {
   display: flex;
   flex-direction: column;
+  height: 4rem;
 }
 
 .team-content {
@@ -110,6 +116,10 @@ p-card {
 
 .profile-picture {
   display: block;
+}
+
+.card-content-container {
+  height: 4rem;
 }
 
 .team-card-footer {

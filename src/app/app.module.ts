@@ -20,6 +20,7 @@ import { MenuModule } from 'primeng/menu';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DialogModule } from 'primeng/dialog';
+import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -124,7 +125,7 @@ import { EmrListComponent } from './shared/emr-list/emr-list.component';
 import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-panel.component';
 import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
 import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
-import { MedDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
+import { MedicationDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
 import { OrderEditDialogComponent } from './tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
 import { PageComponent } from './shared/page.component';
@@ -195,6 +196,7 @@ initializeApp(firebaseConfig);
     ProgressBarModule,
     ProgressSpinnerModule,
     DialogModule,
+    DynamicDialogModule,
     InputTextModule,
     InputTextareaModule,
     InputNumberModule,
@@ -254,7 +256,7 @@ initializeApp(firebaseConfig);
     GastrointestinalFormComponent,
     RespiratoryFormComponent,
     MedicationListComponent,
-    MedDialogComponent,
+    MedicationDialogComponent,
     UniqueEntryValidatorDirective,
     PatientListDialogComponent,
     FileUploadDialogComponent,

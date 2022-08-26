@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { VITALS_FIELD } from 'src/app/global';
+import { AuthService } from 'src/app/services/auth.service';
 import { UserService } from 'src/app/services/user.service';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
@@ -26,7 +27,7 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
 
   @Input() vitals: Vital[] = [];
 
-  constructor(private userService: UserService) {
+  constructor(private authService: AuthService) {
     super();
   }
 
@@ -76,6 +77,6 @@ export class VitalsTabComponent extends TabComponent implements OnInit {
    * @returns Whether or not current user has admin role
    */
   get isAdmin(): boolean {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 }

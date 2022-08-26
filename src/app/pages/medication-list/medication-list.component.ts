@@ -1,29 +1,20 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/shared/page.component';
-import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
-import { MedDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
+import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/types/medication.type';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
-import { TableColumn } from 'src/app/types/table-column.type';
 import { MedicationService } from 'src/app/services/medication.service';
+import { Subscription } from 'rxjs';
+import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
+import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';
+import { Table } from 'primeng/table';
+import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 // To download barcodes
 import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
-import { UserService } from 'src/app/services/user.service';
-import { Subscription } from 'rxjs';
-import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
-import {
-  BARCODE_ERROR_DOWNLOAD,
-  BARCODE_PDF_NAME,
-  BARCODE_SUFFIX,
-  ERROR,
-  invalidActionErrorSuffix,
-} from 'src/app/global';
-import { Table } from 'primeng/table';
-import { ToastService } from 'src/app/services/toast.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -34,6 +25,7 @@ import { ToastService } from 'src/app/services/toast.service';
   selector: 'app-medication-list',
   templateUrl: './medication-list.component.html',
   styleUrls: ['./medication-list.component.scss'],
+  providers: [DialogService],
 })
 export class MedicationListComponent extends PageComponent implements OnInit {
   /**
@@ -52,13 +44,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   medicationsSub?: Subscription;
 
   /**
-   * String that stores the Medication information of a parsed CSV file.
-   * The string is parsed line-by-line to create put each medication's
-   * information in a Medication object.
-   */
-  private importedMeds: string = '';
-
-  /**
    * Columns to show up in the Medication table.
    */
   private importErrors: string[] = [];
@@ -71,17 +56,21 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   /**
    * The fields to filter the table by when using the search bar.
    */
-  globalFilterFields: string[] = ['name', 'id', 'routes'];
-  selectedMeds: Medication[] = [];
+  tableFilterFields: string[] = ['name', 'id', 'routes'];
+  selectedMedications: Medication[] = [];
+
+  // Dialog flags
   showImportMedicationsDialog: boolean = false;
+  showDeleteMedicationsDialog: boolean = false;
+  confirmDeleteMedications: boolean = false;
 
   constructor(
+    authService: AuthService,
     private medService: MedicationService,
-    userService: UserService,
-    public dialog: MatDialog,
+    public dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
   }
 
   /**
@@ -106,7 +95,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    */
   getMedications(): void {
     this.startLoading();
-    this.medicationsSub = this.medService.getMedications().subscribe((actionArray) => {
+    this.medicationsSub = this.medService.getAllMedications().subscribe((actionArray) => {
       this.medications = actionArray.map((item) => {
         let med = new Medication();
         let obj = { id: item.payload.doc.id, ...(item.payload.doc.data() as object) };
@@ -123,16 +112,44 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Filters the data in the table based on the text in the search field
-   * HTML input element. The data is filtered based on whether the any
-   * of the fields in the globalFilterFields array contain the text.
-   *
-   * @param target The search field HTML input element.
+   * Opens a MedicationDialogComponent for the user to create/edit a medication.
    */
-  applyGlobalFilter(target: EventTarget | null) {
-    if (target) {
-      this.medTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
-    }
+  openMedicationDialog(med?: any) {
+    let medication = med ? med : new Medication();
+    let action = med ? 'Edit' : 'Create';
+
+    const dialogRef = this.dialogService.open(MedicationDialogComponent, {
+      header: `${action} Medication`,
+      data: {
+        action: action,
+        medication: medication,
+        ids: this.ids,
+      },
+      width: '50%',
+    });
+
+    // med will not be defined if user clicks "Cancel" in dialog
+    dialogRef.onClose.subscribe((med?: Medication) => {
+      if (med) {
+        this.toastService.clear();
+        this.medService
+          .upsertMedication(med)
+          .catch((error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to ${action.toLocaleLowerCase()} medication ${med.name}!`,
+            });
+          })
+          .finally(() => {
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: `${action === 'Create' ? 'Created' : 'Updated'} medication ${med.id}: ${med.name}!`,
+            });
+          });
+      }
+    });
   }
 
   /**
@@ -177,7 +194,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     let pageHeight = pdf.internal.pageSize.height; // get default page height (in mm)
     let x = 10; // barcodes will all be 10mm to the right of the page
     let y = 10; // starting point of page will be 10mm from the top edge
-    this.selectedMeds.forEach((med) => {
+    this.selectedMedications.forEach((med) => {
       let barcode = this.generateHTMLCanvasElement(med); // generate barcode for each medication
       let w = barcode.width / 4; // since barcodes tend to be large, scale by
       let h = barcode.height / 4; //  1/4 of original size
@@ -194,62 +211,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
     // Save the PDF to the user's downloads folder.
     pdf.save(BARCODE_PDF_NAME);
-  }
-
-  /**
-   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
-   * The TableEvent object contains:
-   *    (1) a TableAction object, and
-   *    (2) an object containing a Medication object and an array of all existing medication IDs.
-   * The array of IDs is used in the "Add" action to check an inputted medication ID
-   * against currently existing medication IDs. This is to ensure the admin does not
-   * enter an aleady-existing medication ID.
-   * After the dialog is closed, executes a REST operation on the current medication
-   * based on what action was selected.
-   *
-   * @param event Specifies the action to carry out and the Medication object to act upon.
-   */
-  public openMedDialog(event?: TableEvent) {
-    // If event was not specified, assume action is an "Add medication"
-    if (!event) {
-      // Create new TableEvent for "Add medication" operation
-      // Pass a new medication and the list of IDs for validation
-      event = new TableEvent(new TableAction('Add', 'add'), { medication: new Medication(), ids: this.ids });
-    }
-    // If the event is specified (edit or delete), don't pass any ids since
-    // they are not needed
-    else {
-      event.data = { medication: event.data, ids: [] };
-    }
-
-    // Open dialog
-    const dialogRef = this.dialog.open(MedDialogComponent, {
-      data: event,
-    });
-
-    // Execute REST operations based on action
-    dialogRef.afterClosed().subscribe((med: Medication) => {
-      if (med) {
-        switch (event?.action.name) {
-          case ActionName.Add: {
-            this.medService.createMedication(med);
-            this.downloadBarcode(med);
-            break;
-          }
-          case ActionName.Edit: {
-            this.medService.updateMedication(med);
-            break;
-          }
-          case ActionName.Delete: {
-            this.medService.deleteMedication(med.getId());
-            break;
-          }
-          default: {
-            console.log(event?.action.name, invalidActionErrorSuffix);
-          }
-        }
-      }
-    });
   }
 
   /**
@@ -270,6 +231,36 @@ export class MedicationListComponent extends PageComponent implements OnInit {
         }
       };
       fileReader.readAsText(file);
+    }
+  }
+
+  openDeleteMedicationsDialog() {
+    this.showDeleteMedicationsDialog = true;
+  }
+
+  onCloseDeleteMedicationsDialog(didConfirmDelete: boolean) {
+    if (didConfirmDelete) {
+      this.toastService.clear();
+      this.selectedMedications.forEach((med: Medication) => {
+        this.medService
+          .deleteMedication(med.id)
+          .catch((error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to delete medication ${med.id}: ${med.name}`,
+            });
+          })
+          .finally(() => {
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: `Deleted ${med.name}!`,
+            });
+          });
+      });
+    } else {
+      this.confirmDeleteMedications = false;
     }
   }
 
@@ -328,7 +319,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
     this.toastService.clear();
     medArray.forEach((medication: Medication) => {
       this.medService
-        .createMedication(medication)
+        .upsertMedication(medication)
         .catch((error) => {
           this.toastService.addOne({
             severity: ERROR,
@@ -344,29 +335,16 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   /**
-   * Deletes all medications within the medication list from the backend.
+   * Filters the data in the table based on the text in the search field
+   * HTML input element. The data is filtered based on whether the any
+   * of the fields in the tableFilterFields array contain the text.
+   *
+   * @param target The search field HTML input element.
    */
-  deleteMeds() {
-    const dialogRef = this.dialog.open(LoginDialogComponent, {
-      data: {
-        title: 'Delete All Medications',
-        prompt:
-          'Are you sure you want to delete all medications? Enter your password to verify you would like to do so.',
-        verifyButtonLabel: 'Delete All Medications',
-      },
-    });
-
-    // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
-      if (deleteMeds && this.medications.length > 0) {
-        console.log('Deleting meds!');
-        this.startLoading();
-        this.medications.forEach((med) => {
-          this.medService.deleteMedication(med.id);
-        });
-        this.stopLoading();
-      }
-    });
+  filterTable(target: EventTarget | null) {
+    if (target) {
+      this.medTable?.filterGlobal((target as HTMLInputElement).value, 'contains');
+    }
   }
 
   isValidMedication(med: Medication): boolean {
@@ -374,6 +352,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   }
 
   get didSelectMeds(): boolean {
-    return this.selectedMeds.length > 0;
+    return this.selectedMedications.length > 0;
   }
 }

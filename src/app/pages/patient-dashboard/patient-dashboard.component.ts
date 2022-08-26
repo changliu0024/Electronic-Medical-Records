@@ -8,11 +8,11 @@ import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
-import { UserService } from 'src/app/services/user.service';
 import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { ToastService } from 'src/app/services/toast.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-patient-dashboard',
@@ -40,13 +40,13 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   @ViewChild(MarTabComponent, { static: false }) mar!: MarTabComponent;
 
   constructor(
+    authService: AuthService,
     private router: Router,
     private route: ActivatedRoute,
     private patientService: PatientService,
-    userService: UserService,
     private toastService: ToastService
   ) {
-    super(userService);
+    super(authService);
   }
 
   ngOnInit(): void {

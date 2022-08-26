@@ -1,4 +1,8 @@
-.dialog-container {
+p-dialog {
+  margin-top: 1rem;
+}
+
+.content-container {
   height: auto;
 }
 
@@ -12,9 +16,14 @@ form {
   margin-bottom: 1rem;
 }
 
-.id-container {
+.id-container,
+.route-form-row,
+.footer-container {
   display: flex;
   flex-direction: row;
+}
+
+.id-container {
   justify-content: center;
   align-items: center;
   column-gap: 1rem;
@@ -36,12 +45,22 @@ form {
   color: #666;
 }
 
-.route-form-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.routes-container {
+  margin-bottom: 5rem;
 }
 
-.spacer {
-  flex-grow: 1;
+.route-form-row {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.route-field-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-container {
+  justify-content: flex-end;
+  column-gap: 1rem;
 }

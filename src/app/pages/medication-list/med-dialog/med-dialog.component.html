@@ -1,25 +1,14 @@
-<div class="dialog-container">
-  <h1 mat-dialog-title>{{ title }}</h1>
-
-  <p *ngIf="isAddType">
-    <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
-  </p>
-  <p *ngIf="isEditType">
-    <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
-    medication.
-  </p>
-
-  <div mat-dialog-content>
-    <!-- Add/edit medication -->
-    <form
-      *ngIf="isAddType || isEditType; else deleteMed"
-      [formGroup]="form"
-      (ngSubmit)="onSubmit()"
-      id="form"
-      #documentEditForm="ngForm"
-      autocomplete="off"
-    >
-      <div *ngIf="isAddType">
+<div class="content-container">
+  <div class="form-container">
+    <p *ngIf="isCreateType">
+      <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
+    </p>
+    <p *ngIf="isEditType">
+      <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
+      medication.
+    </p>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="form" #documentEditForm="ngForm" autocomplete="off">
+      <div *ngIf="isCreateType">
         <div class="content-section">
           <div class="id-container">
             <emr-input type="text" label="Medication ID" [control]="idFormControl" [bottomSpace]="true"></emr-input>
@@ -50,42 +39,37 @@
         <emr-input type="text" label="Medication Name" [control]="nameFormControl"></emr-input>
       </div>
 
-      <div class="content-section">
+      <div class="content-section routes-container">
         <h3>Administration Routes</h3>
         <ng-container formArrayName="routes">
           <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
             <div class="route-form-row">
-              <p-dropdown
-                id="routeInput"
-                class="input-field dropdown-field"
-                aria-describedby="input-hint"
-                placeholder="Route {{ i + 1 }}"
-                emptyMessage="No routes found."
-                [autoDisplayFirst]="false"
-                [options]="routes"
-                formControlName="routeName"
-              >
-              </p-dropdown>
-
-              <!-- <mat-form-field appearance="fill">
-                <mat-label for="route">Route {{ i + 1 }}</mat-label>
-                <mat-select
-                  class="route-select"
+              <span class="route-field-container">
+                <label for="route-name">Route {{ i + 1 }}</label>
+                <p-dropdown
+                  id="route-name"
+                  class="input-field dropdown-field"
+                  placeholder="Select route name"
+                  emptyMessage="No routes found."
+                  [autoDisplayFirst]="false"
+                  [options]="routes"
                   formControlName="routeName"
-                  (selectionChange)="routeChanged(routeFormGroup)"
+                  (onChange)="routeChanged(routeFormGroup)"
                 >
-                  <mat-option *ngFor="let route of routes" [value]="route.label">
-                    {{ route.label }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field> -->
-
-              <!-- TODO:             <emr-input *ngIf="isOther(routeFormGroup)" label="Enter other route name" [control]="otherNameFormControl"></emr-input>
- -->
-              <!-- <mat-form-field appearance="fill" *ngIf="isOther(routeFormGroup)">
-              <mat-label for="otherName">Enter other route name</mat-label>
-              <input matInput id="otherName" name="otherName" formControlName="otherName" />
-            </mat-form-field> -->
+                </p-dropdown>
+                <span style="font-size: 0.8em">&nbsp;</span>
+              </span>
+              <span class="route-field-container" *ngIf="isOtherRoute(routeFormGroup)">
+                <label for="other-name">Other Route Name</label>
+                <input
+                  pInputText
+                  id="other-name"
+                  class="input-field"
+                  placeholder="Enter other name"
+                  formControlName="otherName"
+                />
+                <span style="font-size: 0.8em">&nbsp;</span>
+              </span>
               <button
                 pButton
                 pRipple
@@ -108,30 +92,16 @@
         </ng-container>
       </div>
     </form>
-
-    <!-- Delete medication -->
-    <ng-template #deleteMed>
-      <p>Are you sure you would like to delete the following medication?</p>
-      <p>
-        ID: <b>{{ med.getId() }}</b>
-      </p>
-      <p>
-        Name: <b>{{ med.getName() }}</b>
-      </p>
-      <p>
-        Adminstration routes: <b>{{ med.getRoutesAsCSV() }}</b>
-      </p>
-    </ng-template>
-
-    <div class="spacer"></div>
   </div>
-
-  <div mat-dialog-actions>
-    <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
-
-    <!-- Add/edit medication -->
-    <button mat-button type="submit" color="accent" (click)="onSubmit()" [disabled]="isSubmitDisabled">
-      {{ btnLabel }} Medication
-    </button>
-  </div>
+</div>
+<div class="footer-container">
+  <button pButton type="button" label="Cancel" (click)="onCancel()"></button>
+  <button
+    pButton
+    pRipple
+    type="button"
+    label="{{ btnLabel }} Medication"
+    [disabled]="isSubmitDisabled"
+    (click)="onSubmit()"
+  ></button>
 </div>

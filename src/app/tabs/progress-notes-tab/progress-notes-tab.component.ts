@@ -1,15 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Timestamp } from 'firebase/firestore';
-import { ACTION_EDIT, ACTION_DELETE, ACTION_UNDO_DELETE, PROGRESS_NOTES_FIELD, ACTION_VIEW_NOTE } from 'src/app/global';
-import { UserService } from 'src/app/services/user.service';
+import { PROGRESS_NOTES_FIELD } from 'src/app/global';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
-import { TableColumn } from 'src/app/types/table-column.type';
 import { Update } from 'src/app/types/update.type';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-progress-notes-tab',
@@ -43,7 +40,7 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
 
   @Input() progressNotes: ProgressNote[] = [];
 
-  constructor(private userService: UserService, public dialog: MatDialog) {
+  constructor(private authService: AuthService, public dialog: MatDialog) {
     super();
   }
 
@@ -103,6 +100,6 @@ export class ProgressNotesTabComponent extends TabComponent implements OnInit {
   }
 
   get isAdmin() {
-    return this.userService.isCurrentUserAdmin;
+    return this.authService.isCurrentUserAdmin;
   }
 }
