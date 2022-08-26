@@ -188,7 +188,7 @@ export class MedicationDialogComponent implements OnInit {
    * @returns boolean value
    */
   isOtherRoute(fg: AbstractControl) {
-    return fg.get('routeName')?.value == 'Other';
+    return fg.get('routeName')?.value === 'Other';
   }
 
   /**

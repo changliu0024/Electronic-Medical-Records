@@ -1,20 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { PageComponent } from 'src/app/shared/page.component';
 import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/types/medication.type';
-import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { MedicationService } from 'src/app/services/medication.service';
 import { Subscription } from 'rxjs';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
-import {
-  BARCODE_ERROR_DOWNLOAD,
-  BARCODE_PDF_NAME,
-  BARCODE_SUFFIX,
-  ERROR,
-  invalidActionErrorSuffix,
-  SUCCESS,
-} from 'src/app/global';
+import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -155,7 +146,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
             this.toastService.addOne({
               severity: SUCCESS,
               summary: 'Success',
-              detail: `Created medication ${med.id}: ${med.name}!`,
+              detail: `${action === 'Create' ? 'Created' : 'Updated'} medication ${med.id}: ${med.name}!`,
             });
           });
       }
