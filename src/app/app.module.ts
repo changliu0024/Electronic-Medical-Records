@@ -20,6 +20,7 @@ import { MenuModule } from 'primeng/menu';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DialogModule } from 'primeng/dialog';
+import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -195,6 +196,7 @@ initializeApp(firebaseConfig);
     ProgressBarModule,
     ProgressSpinnerModule,
     DialogModule,
+    DynamicDialogModule,
     InputTextModule,
     InputTextareaModule,
     InputNumberModule,

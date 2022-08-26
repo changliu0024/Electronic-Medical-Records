@@ -13,6 +13,13 @@ import { Medication } from 'src/app/types/medication.type';
 import { ActionName } from 'src/app/types/table-action.enum';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
 import { EmrDialogComponent } from 'src/app/shared/emr-dialog/emr-dialog.component';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
+
+export interface MedicationDialogData {
+  action: string;
+  medication: Medication;
+  ids: string[];
+}
 
 export interface RouteForm {
   routeName: string;
@@ -24,23 +31,21 @@ export interface RouteForm {
   templateUrl: './med-dialog.component.html',
   styleUrls: ['./med-dialog.component.scss'],
 })
-export class MedicationDialogComponent extends EmrDialogComponent implements OnInit {
+export class MedicationDialogComponent implements OnInit {
   /**
    * The action which specifies what to display in the dialog.
    */
-  @Input() action: string = '';
+  action!: string;
 
   /**
    * List of medication ids passed from parent (medication-list) to validate id input.
    */
-  @Input() ids: string[] = [];
+  ids!: string[];
 
   /**
    * Medication that is being added/edited/deleted.
    */
-  @Input() med: Medication = new Medication();
-
-  @Output() onClose = new EventEmitter<Medication>();
+  med!: Medication;
 
   /**
    * Form group for the dialog's form.
@@ -67,34 +72,46 @@ export class MedicationDialogComponent extends EmrDialogComponent implements OnI
     new FormOption('Other'),
   ];
 
-  isLoading: boolean = true;
+  /**
+   * Text to be displayed in the submit button.
+   */
+  btnLabel: string = '';
 
   /**
    * Assigns the dialog's properties values based on the action passed to it.
    */
-  constructor(private fb: UntypedFormBuilder) {
-    super();
+  constructor(private fb: UntypedFormBuilder, public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
+    this.action = config.data.action;
+    this.med = config.data.medication;
+    this.ids = config.data.ids;
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    switch (this.action) {
+      case ActionName.Create: {
+        this.btnLabel = 'Create';
+        this.addRoute(); // Add a route to routes FormArray
 
-  onShow(): void {
-    this.startLoading();
-    if (this.isCreateType) {
-      this.addRoute(); // Add a route to routes FormArray
-      this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
-    } else if (this.isEditType) {
-      this.idFormControl.setValue(this.med.id);
-      this.nameFormControl.setValue(this.med.name);
+        // Add validator to medication id to ensure it is unique
+        this.idFormControl.addValidators([uniqueEntryValidator(this.ids)]);
+        break;
+      }
+      case ActionName.Update: {
+        this.btnLabel = 'Update';
+        this.idFormControl.setValue(this.med.id);
+        this.nameFormControl.setValue(this.med.name);
 
-      // Set route controls
-      this.med.getRoutes().forEach((route) => {
-        this.addRoute(route);
-      });
+        // Set route controls
+        this.med.getRoutes().forEach((route) => {
+          this.addRoute(route);
+        });
+
+        break;
+      }
+      default: {
+        this.btnLabel = 'Error';
+      }
     }
-    setTimeout(() => {
-      this.stopLoading();
-    }, 1000);
   }
 
   /**
@@ -203,22 +220,17 @@ export class MedicationDialogComponent extends EmrDialogComponent implements OnI
     return routes;
   }
 
-  startLoading() {
-    this.isLoading = true;
-  }
-
-  stopLoading() {
-    this.isLoading = false;
-  }
-
   /**
-   * Needed to reset the dialog, since the same instance is shown
-   * each time the user opens it.
+   * Resets the dialog form.
    */
   resetDialog() {
-    this.startLoading();
     this.routesFormArray.clear();
     this.form.reset();
+  }
+
+  onCancel(): void {
+    this.resetDialog();
+    this.ref.close();
   }
 
   /**
@@ -229,13 +241,8 @@ export class MedicationDialogComponent extends EmrDialogComponent implements OnI
     this.med.id = this.form.get('id')?.value;
     this.med.name = this.form.get('name')?.value;
     this.med.routes = this.getRoutes();
-    this.onClose.emit(this.med);
-    this.closeDialog();
-  }
-
-  closeDialog(): void {
     this.resetDialog();
-    super.closeDialog();
+    this.ref.close(this.med);
   }
 
   get isCreateType(): boolean {

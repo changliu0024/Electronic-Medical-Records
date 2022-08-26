@@ -13,6 +13,7 @@ import {
   BARCODE_SUFFIX,
   ERROR,
   invalidActionErrorSuffix,
+  SUCCESS,
 } from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';
@@ -22,6 +23,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
+import { DialogService } from 'primeng/dynamicdialog';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -32,6 +34,7 @@ import { jsPDF } from 'jspdf';
   selector: 'app-medication-list',
   templateUrl: './medication-list.component.html',
   styleUrls: ['./medication-list.component.scss'],
+  providers: [DialogService],
 })
 export class MedicationListComponent extends PageComponent implements OnInit {
   /**
@@ -74,7 +77,7 @@ export class MedicationListComponent extends PageComponent implements OnInit {
   constructor(
     authService: AuthService,
     private medService: MedicationService,
-    public dialog: MatDialog,
+    public dialogService: DialogService,
     private toastService: ToastService
   ) {
     super(authService);
@@ -122,21 +125,41 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Opens a MedicationDialogComponent for the user to create/edit a medication.
    */
   openMedicationDialog(med?: any) {
-    if (med) {
-      this.medicationDialogAction = 'Edit';
-      this.medicationToEdit = med;
-    } else {
-      this.medicationDialogAction = 'Create';
-      this.medicationToEdit = new Medication();
-    }
+    let medication = med ? med : new Medication();
+    let action = med ? 'Edit' : 'Create';
 
-    this.showMedicationDialog = true;
-  }
+    const dialogRef = this.dialogService.open(MedicationDialogComponent, {
+      header: `${action} Medication`,
+      data: {
+        action: action,
+        medication: medication,
+        ids: this.ids,
+      },
+      width: '50%',
+    });
 
-  onCloseMedicationDialog(med?: Medication) {
-    if (med) {
-      this.medService.upsertMedication(med);
-    }
+    // med will not be defined if user clicks "Cancel" in dialog
+    dialogRef.onClose.subscribe((med?: Medication) => {
+      if (med) {
+        this.toastService.clear();
+        this.medService
+          .upsertMedication(med)
+          .catch((error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to ${action.toLocaleLowerCase()} medication ${med.name}!`,
+            });
+          })
+          .finally(() => {
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: `Created medication ${med.id}: ${med.name}!`,
+            });
+          });
+      }
+    });
   }
 
   /**
@@ -198,62 +221,6 @@ export class MedicationListComponent extends PageComponent implements OnInit {
 
     // Save the PDF to the user's downloads folder.
     pdf.save(BARCODE_PDF_NAME);
-  }
-
-  /**
-   * Opens a MedDialogComponent. Passes a TableEvent object as data to the dialog.
-   * The TableEvent object contains:
-   *    (1) a TableAction object, and
-   *    (2) an object containing a Medication object and an array of all existing medication IDs.
-   * The array of IDs is used in the "Add" action to check an inputted medication ID
-   * against currently existing medication IDs. This is to ensure the admin does not
-   * enter an aleady-existing medication ID.
-   * After the dialog is closed, executes a REST operation on the current medication
-   * based on what action was selected.
-   *
-   * @param event Specifies the action to carry out and the Medication object to act upon.
-   */
-  public openMedDialog(event?: TableEvent) {
-    // If event was not specified, assume action is an "Add medication"
-    if (!event) {
-      // Create new TableEvent for "Add medication" operation
-      // Pass a new medication and the list of IDs for validation
-      event = new TableEvent(new TableAction('Add', 'add'), { medication: new Medication(), ids: this.ids });
-    }
-    // If the event is specified (edit or delete), don't pass any ids since
-    // they are not needed
-    else {
-      event.data = { medication: event.data, ids: [] };
-    }
-
-    // Open dialog
-    const dialogRef = this.dialog.open(MedicationDialogComponent, {
-      data: event,
-    });
-
-    // Execute REST operations based on action
-    dialogRef.afterClosed().subscribe((med: Medication) => {
-      if (med) {
-        switch (event?.action.name) {
-          case ActionName.Create: {
-            this.medService.upsertMedication(med);
-            this.downloadBarcode(med);
-            break;
-          }
-          case ActionName.Update: {
-            this.medService.upsertMedication(med);
-            break;
-          }
-          case ActionName.Delete: {
-            this.medService.deleteMedication(med.getId());
-            break;
-          }
-          default: {
-            console.log(event?.action.name, invalidActionErrorSuffix);
-          }
-        }
-      }
-    });
   }
 
   /**
@@ -351,26 +318,25 @@ export class MedicationListComponent extends PageComponent implements OnInit {
    * Deletes all medications within the medication list from the backend.
    */
   deleteMeds() {
-    const dialogRef = this.dialog.open(LoginDialogComponent, {
-      data: {
-        title: 'Delete All Medications',
-        prompt:
-          'Are you sure you want to delete all medications? Enter your password to verify you would like to do so.',
-        verifyButtonLabel: 'Delete All Medications',
-      },
-    });
-
-    // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
-      if (deleteMeds && this.medications.length > 0) {
-        console.log('Deleting meds!');
-        this.startLoading();
-        this.medications.forEach((med) => {
-          this.medService.deleteMedication(med.id);
-        });
-        this.stopLoading();
-      }
-    });
+    // const dialogRef = this.dialog.open(LoginDialogComponent, {
+    //   data: {
+    //     title: 'Delete All Medications',
+    //     prompt:
+    //       'Are you sure you want to delete all medications? Enter your password to verify you would like to do so.',
+    //     verifyButtonLabel: 'Delete All Medications',
+    //   },
+    // });
+    // // result is string, since fileReader returns string after parsing file
+    // dialogRef.afterClosed().subscribe((deleteMeds: boolean) => {
+    //   if (deleteMeds && this.medications.length > 0) {
+    //     console.log('Deleting meds!');
+    //     this.startLoading();
+    //     this.medications.forEach((med) => {
+    //       this.medService.deleteMedication(med.id);
+    //     });
+    //     this.stopLoading();
+    //   }
+    // });
   }
 
   /**

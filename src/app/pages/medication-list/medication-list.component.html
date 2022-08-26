@@ -46,15 +46,6 @@
       ></button>
     </div>
     <div class="dialog-container">
-      <emr-med-dialog
-        [title]="medicationDialogAction"
-        [action]="medicationDialogAction"
-        [ids]="ids"
-        [med]="medicationToEdit"
-        [(display)]="showMedicationDialog"
-        (onClose)="onCloseMedicationDialog($event)"
-      >
-      </emr-med-dialog>
       <emr-file-upload-dialog
         title="Import Medications"
         [(display)]="showImportMedicationsDialog"
