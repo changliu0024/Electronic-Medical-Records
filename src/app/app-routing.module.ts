@@ -43,7 +43,7 @@ const appRoutes: Routes = [
   { path: PATH_CHANGE_PASSWORD, component: ChangePasswordComponent, canActivate: [AuthGuard] },
   { path: PATH_PATIENTS, component: PatientListComponent, canActivate: [AuthGuard] },
   { path: PATH_STUDENTS, component: StudentListComponent, canActivate: [AuthGuard] },
-  { path: 'patient/:collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
+  { path: ':collection/:id', component: PatientDashboardComponent, canActivate: [AuthGuard] },
   { path: PATH_CREATE_PATIENT, component: CreatePatientComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: 'edit-patient/:id', component: CreatePatientComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: PATH_MEDICATIONS, component: MedicationListComponent, canActivate: [AuthGuard, AdminGuard] },

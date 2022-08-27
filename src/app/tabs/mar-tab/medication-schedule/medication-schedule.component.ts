@@ -6,6 +6,8 @@ import { AdministerMedDialogComponent } from '../administer-med-dialog/administe
 import { Timestamp } from 'firebase/firestore';
 import { Update } from 'src/app/types/update.type';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PatientService } from 'src/app/services/patient.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-medication-schedule',
@@ -87,8 +89,16 @@ export class MedicationScheduleComponent implements OnInit {
   @Input() orders: ScheduledOrder[] = [];
   @Input() patientName: string = '';
   @Input() patientId: string = '';
+  collection: string = '';
 
-  constructor(public dialogService: DialogService) {}
+  constructor(
+    private route: ActivatedRoute,
+    public dialogService: DialogService,
+    private patientService: PatientService
+  ) {
+    const col = this.route.snapshot.paramMap.get('collection');
+    this.collection = col ? col : '';
+  }
 
   ngOnInit(): void {}
 
@@ -193,22 +203,19 @@ export class MedicationScheduleComponent implements OnInit {
   updateMar(): void {
     // Reformat dates in data to Timestamp; create a copy to work separately
     // from the dx-scheduler
-    let updateOrders = this.orders.map((x) => Object.assign(new ScheduledOrder(), x));
-
-    // Create new update object
-    let update = new Update(SCHEDULED_ORDERS_FIELD, updateOrders);
+    let updatedOrders = this.orders.map((x) => Object.assign(new ScheduledOrder(), x));
 
     // Reformat update to JSON
-    update = JSON.parse(JSON.stringify(update));
+    updatedOrders = JSON.parse(JSON.stringify(updatedOrders));
 
     // Convert dates in JSON to Timestamps
-    update.data.forEach((order: any) => {
+    updatedOrders.forEach((order: any) => {
       order.dateCreated = Timestamp.fromMillis(order.dateCreated.seconds * 1000);
       order.startDate = Timestamp.fromMillis(order.startDate.seconds * 1000);
       order.endDate = Timestamp.fromMillis(order.endDate.seconds * 1000);
     });
 
-    this.updatePatientEvent.emit(update);
+    this.patientService.updateField(this.patientId, SCHEDULED_ORDERS_FIELD, updatedOrders, this.collection);
   }
 
   /**

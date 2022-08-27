@@ -228,7 +228,6 @@ initializeApp(firebaseConfig);
     MatSelectModule,
     MatDialogModule,
     DxSchedulerModule,
-    DxFileUploaderModule,
     HttpClientModule,
   ],
   declarations: [

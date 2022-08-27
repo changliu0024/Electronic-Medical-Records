@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
-import { PrnOrder } from 'src/app/types/provider-order.type';
+import { PrnOrder, ScheduledOrder } from 'src/app/types/provider-order.type';
 import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/types/medication.type';
@@ -18,7 +18,7 @@ export class OrderFormComponent implements OnInit {
    * A ProviderOrder used to prefill the form. For example,
    * if an order is being edited by the user.
    */
-  @Input() order?: PrnOrder;
+  @Input() order?: ScheduledOrder | PrnOrder;
 
   /**
    * The list of all medications.
@@ -94,8 +94,8 @@ export class OrderFormComponent implements OnInit {
     // For pre-filling form in OrderEditDialogComponent:
     //  If an order is provided, fill the form fields with their respective values
     if (this.isPrefilled && this.order) {
-      if (this.order.isScheduled) {
-        const date = this.order.startDate?.toDate();
+      if (this.order instanceof ScheduledOrder) {
+        const date = this.order.startDate;
         this.startDateFormControl.setValue(date);
       }
 
@@ -127,17 +127,6 @@ export class OrderFormComponent implements OnInit {
     const order = this.providerOrderForm.value.order.trim();
     const signature = this.providerOrderForm.value.signature.trim();
 
-    // Get times for start date and end date
-    const start = new Date(this.startDateFormControl.value);
-    let startDate = new Date();
-    let endDate = new Date();
-    if (this.isScheduled && start) {
-      startDate = start;
-      endDate = new Date(this.startDateFormControl.value);
-      // Set end date time to be 1 hour after start date time
-      endDate.setTime(endDate.getTime() + 60 * 60 * 1000);
-    }
-
     // Create variables to use to store pre-filled or default data
     let id, quantityGiven, dateCreated;
     // Set variable values based on whether form is pre-filled or not
@@ -152,6 +141,30 @@ export class OrderFormComponent implements OnInit {
       dateCreated = Timestamp.now();
     }
 
+    // Get times for start date and end date
+    if (this.isScheduled) {
+      const startDate = new Date(this.startDateFormControl.value);
+      let endDate = new Date(this.startDateFormControl.value);
+      // Set end date time to be 1 hour after start date time
+      endDate.setTime(endDate.getTime() + 60 * 60 * 1000);
+
+      return new ScheduledOrder(
+        id,
+        medId,
+        medName,
+        this.routeFormControl.value,
+        dosage,
+        this.quantityFormControl.value,
+        quantityGiven,
+        this.orderTypeFormControl.value,
+        order,
+        signature,
+        startDate,
+        endDate,
+        dateCreated
+      );
+    }
+
     return new PrnOrder(
       id,
       medId,
@@ -163,8 +176,6 @@ export class OrderFormComponent implements OnInit {
       this.orderTypeFormControl.value,
       order,
       signature,
-      Timestamp.fromDate(startDate),
-      Timestamp.fromDate(endDate),
       dateCreated
     );
   }

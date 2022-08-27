@@ -144,9 +144,9 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * not load on first opening the MAR.
    */
   onTabChange(event: any) {
-    if (event.index === 3) {
-      this.mar.refresh();
-    }
+    //   if (event.index === 3) {
+    //     this.mar.refresh();
+    //   }
   }
 
   /**

@@ -110,7 +110,7 @@ export class PatientListComponent extends PageComponent implements OnInit {
    * @param {TableEvent} id
    */
   goToPatient(id: string) {
-    this.router.navigate(['/patient', 'patients', id]);
+    this.router.navigate(['patients', id]);
   }
 
   /**

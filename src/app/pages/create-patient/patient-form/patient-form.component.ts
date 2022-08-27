@@ -400,7 +400,7 @@ export class PatientFormComponent implements OnInit {
       })
       .finally(() => {
         // Navigate to newly-created patient dashboard
-        this.router.navigate(['/patient', 'patients', this.patient.id]);
+        this.router.navigate(['patients', this.patient.id]);
 
         // Reset form
         this.patientForm.reset();

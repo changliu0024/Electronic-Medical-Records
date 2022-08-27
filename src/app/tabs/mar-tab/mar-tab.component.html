@@ -9,9 +9,9 @@
   <div *ngIf="isVerified" class="content-container">
     <app-medication-schedule
       [orders]="currentPatient.scheduledOrders"
-      [patientName]="currentPatient.name"
+      [patientName]="currentPatient.getLastFirstMiddleName()"
       [patientId]="currentPatient.mrn"
     ></app-medication-schedule>
-    <app-prn-schedule [orders]="currentPatient.prnOrders"></app-prn-schedule>
+    <!-- <app-prn-schedule [orders]="currentPatient.prnOrders"></app-prn-schedule> -->
   </div>
 </div>
