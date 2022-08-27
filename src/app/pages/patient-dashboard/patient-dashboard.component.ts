@@ -13,6 +13,7 @@ import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { ToastService } from 'src/app/services/toast.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { ProviderOrder } from 'src/app/types/provider-order.type';
 
 @Component({
   selector: 'app-patient-dashboard',
@@ -25,6 +26,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   patientId = '';
   collection = '';
   profilePicSrc = '';
+  providerOrders: ProviderOrder[] = [];
 
   patientSub?: Subscription;
 
@@ -89,6 +91,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
         Object.assign(patient, obj);
         this.currentPatient = patient;
         this.currentPatient.toJSObject();
+        this.providerOrders = [...this.currentPatient.scheduledOrders, ...this.currentPatient.prnOrders];
 
         // Get profile picture
         const storage = getStorage();

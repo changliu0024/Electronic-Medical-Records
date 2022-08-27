@@ -3,7 +3,7 @@ import { Timestamp } from 'firebase/firestore';
 import { PRN_ORDERS_FIELD } from 'src/app/global';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { PrnOrder } from 'src/app/types/provider-order.type';
+import { PrnOrder, ProviderOrder } from 'src/app/types/provider-order.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -15,13 +15,15 @@ import { DialogService } from 'primeng/dynamicdialog';
   providers: [DialogService],
 })
 export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
-  @Input() providerOrders: PrnOrder[] = [];
+  @Input() providerOrders: ProviderOrder[] = [];
 
   constructor(private authService: AuthService, public dialogService: DialogService) {
     super();
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(this.providerOrders);
+  }
 
   addOrder(order: PrnOrder) {
     this.providerOrders.push(order);

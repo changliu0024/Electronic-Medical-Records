@@ -87,7 +87,7 @@
       </p-tabPanel>
       <p-tabPanel header="Provider Charts">
         <app-provider-charts-tab
-          [providerOrders]="currentPatient.scheduledOrders"
+          [providerOrders]="providerOrders"
           [historyAndPhysical]="currentPatient"
           [progressNotes]="currentPatient.progressNotes"
           (updatePatientEvent)="updateCurrentPatient($event)"

@@ -104,6 +104,8 @@ export class ProviderOrder {
     return this.medId;
   }
 
+  toFirebase() {}
+
   /**
    * @returns Whether the medication has been fully/excessively administered or not.
    */

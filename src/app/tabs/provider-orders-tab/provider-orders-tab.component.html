@@ -27,48 +27,13 @@
           <p-sortIcon field="dosage"></p-sortIcon>
         </div>
       </th>
-      <th pSortableColumn="quantityGiven">
-        <div class="flex justify-content-between align-items-center">
-          Quantity Given
-          <p-sortIcon field="quantityGiven"></p-sortIcon>
-        </div>
-      </th>
-      <th pSortableColumn="quantity">
-        <div class="flex justify-content-between align-items-center">
-          Quantity
-          <p-sortIcon field="quantity"></p-sortIcon>
-        </div>
-      </th>
       <th pSortableColumn="route">
         <div class="flex justify-content-between align-items-center">
           Route
           <p-sortIcon field="route"></p-sortIcon>
         </div>
       </th>
-      <th pSortableColumn="order">
-        <div class="flex justify-content-between align-items-center">
-          Order
-          <p-sortIcon field="order"></p-sortIcon>
-        </div>
-      </th>
-      <th pSortableColumn="whenToGive">
-        <div class="flex justify-content-between align-items-center">
-          When to Give
-          <p-sortIcon field="whenToGive"></p-sortIcon>
-        </div>
-      </th>
-      <th pSortableColumn="latestToGive">
-        <div class="flex justify-content-between align-items-center">
-          Latest to Give
-          <p-sortIcon field="latestToGive"></p-sortIcon>
-        </div>
-      </th>
-      <th pSortableColumn="signature">
-        <div class="flex justify-content-between align-items-center">
-          Signature
-          <p-sortIcon field="signature"></p-sortIcon>
-        </div>
-      </th>
+
       <th pSortableColumn="administered">
         <div class="flex justify-content-between align-items-center">
           Administered
@@ -100,32 +65,8 @@
         {{ order.dosage }}
       </td>
       <td>
-        <span class="p-column-title">Quantity Given</span>
-        {{ order.quantityGiven }}
-      </td>
-      <td>
-        <span class="p-column-title">Quantity</span>
-        {{ order.quantity }}
-      </td>
-      <td>
         <span class="p-column-title">Route</span>
         {{ order.route }}
-      </td>
-      <td>
-        <span class="p-column-title">Order</span>
-        {{ order.order }}
-      </td>
-      <td>
-        <span class="p-column-title">When to Give</span>
-        {{ order.getStartDateString() }}
-      </td>
-      <td>
-        <span class="p-column-title">Lastest to Give</span>
-        {{ order.getEndDateString() }}
-      </td>
-      <td>
-        <span class="p-column-title">Signature</span>
-        {{ order.signature }}
       </td>
       <td>
         <span class="p-column-title">Administered</span>
@@ -166,7 +107,9 @@
 
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="8">No notes found.</td>
+      <td colspan="8">No orders found.</td>
     </tr>
   </ng-template>
 </p-table>
+
+<!-- quantity given, quantity, Order, when to give, latest to give, signature -->
