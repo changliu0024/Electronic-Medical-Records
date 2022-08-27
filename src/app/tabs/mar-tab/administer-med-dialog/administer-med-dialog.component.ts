@@ -2,53 +2,52 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
-import { HOUR24_DATE_CONFIG } from 'src/app/global';
-import { MAROrder } from 'src/app/types/order.type';
+import { ScheduledOrder } from 'src/app/types/provider-order.type';
 
 export interface AdministerMedDialogData {
   patientName: string;
   patientId: string;
-  med: MAROrder; 
+  med: ScheduledOrder;
 }
 
 @Component({
   selector: 'app-administer-med-dialog',
   templateUrl: './administer-med-dialog.component.html',
-  styleUrls: ['./administer-med-dialog.component.scss']
+  styleUrls: ['./administer-med-dialog.component.scss'],
 })
 export class AdministerMedDialogComponent implements OnInit {
-
   // Variables to store data
-  patientName: string = "";
-  patientId: string = "";
-  med!: MAROrder;
+  patientName: string = '';
+  patientId: string = '';
+  med!: ScheduledOrder;
 
   form = this.fb.group({
     medId: [''],
-  })
+  });
 
   formSub: Subscription;
 
   // Variables to handle error messages
   submitted: boolean = false;
-  error: string = "";
+  error: string = '';
 
-  constructor(public dialogRef: MatDialogRef<AdministerMedDialogComponent>,
+  constructor(
+    public dialogRef: MatDialogRef<AdministerMedDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: AdministerMedDialogData,
-    private fb: UntypedFormBuilder) { 
-
+    private fb: UntypedFormBuilder
+  ) {
     // Set submitted to false whenever the form's value changes;
     // this gets rid of any error messages when the user starts typing
     this.formSub = this.form.valueChanges.subscribe(() => {
       this.submitted = false;
-    })
+    });
 
     this.patientName = data.patientName;
     this.patientId = data.patientId;
     this.med = data.med;
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   /**
    * Closes the dialog and sends medication data to the parent component.
@@ -62,11 +61,10 @@ export class AdministerMedDialogComponent implements OnInit {
    * Submit the form and checks to see correct medication is administered
    */
   onSubmit(): void {
-    if(this.correctMedId) {
+    if (this.correctMedId) {
       this.med.quantityGiven += 1;
       this.form.reset();
-    }
-    else {
+    } else {
       this.submitted = true;
       this.error = this.getError();
     }
@@ -76,11 +74,11 @@ export class AdministerMedDialogComponent implements OnInit {
    * Returns various error messages to be displayed on client side.
    * The error messages are checked below in descending precedence.
    */
-   getError(): string {
-    if(!this.correctMedId) {
-      return "This is the incorrect medication to administer!"
+  getError(): string {
+    if (!this.correctMedId) {
+      return 'This is the incorrect medication to administer!';
     }
-    return "Something went wrong - try again."
+    return 'Something went wrong - try again.';
   }
 
   get medIdFormControl(): UntypedFormControl {
@@ -93,11 +91,10 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   /**
-   * Returns whether the administered quantity is greater than the 
+   * Returns whether the administered quantity is greater than the
    * provider order quantity.
    */
   get isOverdosed(): boolean {
-    return this.med.quantityGiven > this.med.quantity
+    return this.med.quantityGiven > this.med.quantity;
   }
-
 }

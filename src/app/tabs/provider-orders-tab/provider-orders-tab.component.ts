@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
-import { PROVIDER_ORDERS_FIELD } from 'src/app/global';
+import { PRN_ORDERS_FIELD } from 'src/app/global';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { TabComponent } from 'src/app/shared/tab.component';
-import { ProviderOrder } from 'src/app/types/order.type';
+import { PrnOrder } from 'src/app/types/provider-order.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -15,7 +15,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   providers: [DialogService],
 })
 export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
-  @Input() providerOrders: ProviderOrder[] = [];
+  @Input() providerOrders: PrnOrder[] = [];
 
   constructor(private authService: AuthService, public dialogService: DialogService) {
     super();
@@ -23,18 +23,19 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  addOrder(order: ProviderOrder) {
+  addOrder(order: PrnOrder) {
     this.providerOrders.push(order);
     this.updateProviderOrders();
   }
 
-  editOrder(order: ProviderOrder) {
+  editOrder(order: PrnOrder) {
     const dialogRef = this.dialogService.open(OrderEditDialogComponent, {
       header: 'Edit Order',
       data: order,
+      width: '75%',
     });
 
-    dialogRef.onClose.subscribe((newOrder: ProviderOrder) => {
+    dialogRef.onClose.subscribe((newOrder: PrnOrder) => {
       if (newOrder) {
         let indexToRemove = this.providerOrders.findIndex((o) => o.id == order.id);
         this.providerOrders.splice(indexToRemove, 1, newOrder);
@@ -43,7 +44,7 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
     });
   }
 
-  deleteOrder(order: ProviderOrder) {
+  deleteOrder(order: PrnOrder) {
     this.providerOrders = this.providerOrders.filter((o) => {
       return o != order;
     });
@@ -55,7 +56,7 @@ export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
     //  ngOnChanges() in the emr-table component, since pushing to an
     //  array is not seen as a change by onChanges()
     this.providerOrders = ([] as any[]).concat(this.providerOrders);
-    this.updatePatient(PROVIDER_ORDERS_FIELD, this.providerOrders);
+    this.updatePatient(PRN_ORDERS_FIELD, this.providerOrders);
   }
 
   updatePatient(field: string, data: any[]): void {

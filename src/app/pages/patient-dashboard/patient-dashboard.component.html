@@ -87,7 +87,7 @@
       </p-tabPanel>
       <p-tabPanel header="Provider Charts">
         <app-provider-charts-tab
-          [providerOrders]="currentPatient.providerOrders"
+          [providerOrders]="currentPatient.scheduledOrders"
           [historyAndPhysical]="currentPatient"
           [progressNotes]="currentPatient.progressNotes"
           (updatePatientEvent)="updateCurrentPatient($event)"
@@ -97,10 +97,7 @@
         <ng-template pTemplate="content">
           <app-mar-tab
             class="tab-content"
-            [currentDate]="currentPatient.getCurrentDateAsDate()"
-            [apts]="currentPatient.providerOrders"
-            [patientName]="currentPatient.getLastFirstMiddleName()"
-            [patientId]="currentPatient.id"
+            [currentPatient]="currentPatient"
             (updatePatientEvent)="updateCurrentPatient($event)"
           ></app-mar-tab>
         </ng-template>

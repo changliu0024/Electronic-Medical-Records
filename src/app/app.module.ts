@@ -148,13 +148,15 @@ import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/his
 
 // Other libraries
 import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
-import { DxFileUploaderModule, DxSchedulerModule } from 'devextreme-angular';
+import { DxSchedulerModule, DxTemplateModule, DxAutocompleteModule } from 'devextreme-angular';
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
 import { HttpClientModule } from '@angular/common/http';
 import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
+import { MedicationScheduleComponent } from './tabs/mar-tab/medication-schedule/medication-schedule.component';
+import { PrnScheduleComponent } from './tabs/mar-tab/prn-schedule/prn-schedule.component';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -300,6 +302,8 @@ initializeApp(firebaseConfig);
     NoteEditDialogComponent,
     PatientFormComponent,
     EmrDialogComponent,
+    MedicationScheduleComponent,
+    PrnScheduleComponent,
   ],
   providers: [
     // Services

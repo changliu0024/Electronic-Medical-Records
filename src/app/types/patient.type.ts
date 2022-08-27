@@ -13,7 +13,7 @@ import { Timestamp } from 'firebase/firestore';
 import { Vital } from './vitals.type';
 import { ProgressNote } from './progress-note.type';
 import { Assessment } from './assessment.type';
-import { ProviderOrder } from './order.type';
+import { PrnOrder, ProviderOrder, ScheduledOrder } from './provider-order.type';
 
 export class Patient {
   id: string; // ID is the unique identifier for patient
@@ -36,8 +36,12 @@ export class Patient {
 
   // History and Physical Information
   historyAndPhysical: HistoryAndPhysical;
+
   // Provider orders
-  providerOrders: ProviderOrder[];
+  prnOrders: PrnOrder[];
+  scheduledOrders: ScheduledOrder[];
+
+  // Progress Notes
   progressNotes: ProgressNote[];
 
   // Nursing Assessment
@@ -63,7 +67,8 @@ export class Patient {
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
     this.allergies = [];
-    this.providerOrders = [];
+    this.prnOrders = [];
+    this.scheduledOrders = [];
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
@@ -351,21 +356,37 @@ export class Patient {
   }
 
   toJSObject(): void {
-    this.providerOrders = this.providerOrders.map((providerOrder) => {
-      return new ProviderOrder(
-        providerOrder.id,
-        providerOrder.medId,
-        providerOrder.medName,
-        providerOrder.route,
-        providerOrder.dosage,
-        providerOrder.quantity,
-        providerOrder.quantityGiven,
-        providerOrder.type,
-        providerOrder.order,
-        providerOrder.signature,
-        providerOrder.startDate,
-        providerOrder.endDate,
-        providerOrder.dateCreated
+    this.prnOrders = this.prnOrders.map((order: PrnOrder) => {
+      return new PrnOrder(
+        order.id,
+        order.medId,
+        order.medName,
+        order.route,
+        order.dosage,
+        order.quantity,
+        order.quantityGiven,
+        order.type,
+        order.order,
+        order.signature,
+        order.dateCreated
+      );
+    });
+
+    this.scheduledOrders = this.scheduledOrders.map((order: ScheduledOrder) => {
+      return new ScheduledOrder(
+        order.id,
+        order.medId,
+        order.medName,
+        order.route,
+        order.dosage,
+        order.quantity,
+        order.quantityGiven,
+        order.type,
+        order.order,
+        order.signature,
+        order.startDate,
+        order.endDate,
+        order.dateCreated
       );
     });
 

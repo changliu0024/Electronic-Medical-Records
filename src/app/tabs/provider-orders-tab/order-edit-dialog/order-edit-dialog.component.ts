@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { OrderFormComponent } from 'src/app/tabs/provider-orders-tab/order-form/order-form.component';
-import { ProviderOrder } from 'src/app/types/order.type';
+import { PrnOrder } from 'src/app/types/provider-order.type';
 
 @Component({
   selector: 'app-order-edit-dialog',
@@ -11,7 +11,7 @@ import { ProviderOrder } from 'src/app/types/order.type';
 export class OrderEditDialogComponent implements OnInit {
   @ViewChild('orderForm') providerOrderForm!: OrderFormComponent;
 
-  order!: ProviderOrder;
+  order!: PrnOrder;
 
   constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
     this.order = config.data;

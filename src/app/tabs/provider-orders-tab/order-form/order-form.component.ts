@@ -1,13 +1,11 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
-import { ProviderOrder } from 'src/app/types/order.type';
+import { PrnOrder } from 'src/app/types/provider-order.type';
 import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
-
-import { map, startWith } from 'rxjs/operators';
-import { DATETIME_INPUT_CONFIG, prnOption, scheduledOption } from 'src/app/global';
+import { prnOption, scheduledOption } from 'src/app/global';
 import { FormOption } from 'src/app/types/form-option.type';
 
 @Component({
@@ -20,7 +18,7 @@ export class OrderFormComponent implements OnInit {
    * A ProviderOrder used to prefill the form. For example,
    * if an order is being edited by the user.
    */
-  @Input() order?: ProviderOrder;
+  @Input() order?: PrnOrder;
 
   /**
    * The list of all medications.
@@ -48,14 +46,12 @@ export class OrderFormComponent implements OnInit {
 
   orderTypeOptions: FormOption[] = [new FormOption(scheduledOption), new FormOption(prnOption)];
 
-  medicationSubscription: Subscription;
-
-  medicationInputSubscription: Subscription;
+  medicationSubscription!: Subscription;
 
   /**
    * Used to emit new order objects up to the parent component.
    */
-  @Output() newOrderEvent = new EventEmitter<ProviderOrder>();
+  @Output() newOrderEvent = new EventEmitter<PrnOrder>();
 
   /**
    * Gets all medications from Firestore and initializes the filter for the
@@ -64,7 +60,9 @@ export class OrderFormComponent implements OnInit {
    * @param fb FormBuilder used to create the providerOrderForm.
    * @param medService Service used to retrieve medications from Firestore.
    */
-  constructor(private fb: UntypedFormBuilder, private medService: MedicationService) {
+  constructor(private fb: UntypedFormBuilder, private medService: MedicationService) {}
+
+  ngOnInit(): void {
     // Get all medications from backend
     this.medicationSubscription = this.medService.getAllMedications().subscribe((res) => {
       this.medications = res.map((item) => {
@@ -77,21 +75,13 @@ export class OrderFormComponent implements OnInit {
       this.medicationOptions = this.medications.map((med) => {
         return `${med.name} (${med.id})`;
       });
-    });
 
-    this.toggleRouteFormControlEnable();
-    this.medicationInputSubscription = this.medicationFormControl.valueChanges.subscribe(() => {
-      this.toggleRouteFormControlEnable();
+      this.prefillForm();
     });
-  }
-
-  ngOnInit(): void {
-    this.prefillForm();
   }
 
   ngOnDestroy(): void {
     this.medicationSubscription.unsubscribe();
-    this.medicationInputSubscription.unsubscribe();
   }
 
   /**
@@ -104,19 +94,16 @@ export class OrderFormComponent implements OnInit {
     // For pre-filling form in OrderEditDialogComponent:
     //  If an order is provided, fill the form fields with their respective values
     if (this.isPrefilled && this.order) {
-      const start = this.order.startDate
-        .toDate()
-        .toLocaleDateString('en-CA', DATETIME_INPUT_CONFIG) // "Saturday, 2022-02-26, 19:23"
-        .split(', ') // ["Saturday", "2022-02-26", "19:23"]
-        .slice(1) // ["2022-02-26", "19:23"]
-        .join('T'); // "2022-02-26T19:23"
+      if (this.order.isScheduled) {
+        const date = this.order.startDate?.toDate();
+        this.startDateFormControl.setValue(date);
+      }
 
-      this.providerOrderForm.setValue({
-        medication: this.order?.medName + ' (' + this.order?.medId + ')',
-        route: this.order?.route,
+      this.providerOrderForm.patchValue({
+        medication: this.medications.find((med) => med.id === this.order?.medId),
+        route: this.order.route,
         dosage: this.order?.dosage,
         type: this.order.type,
-        startDate: start,
         order: this.order?.order,
         quantity: this.order?.quantity,
         signature: this.order?.signature,
@@ -165,7 +152,7 @@ export class OrderFormComponent implements OnInit {
       dateCreated = Timestamp.now();
     }
 
-    return new ProviderOrder(
+    return new PrnOrder(
       id,
       medId,
       medName,
@@ -180,14 +167,6 @@ export class OrderFormComponent implements OnInit {
       Timestamp.fromDate(endDate),
       dateCreated
     );
-  }
-
-  toggleRouteFormControlEnable() {
-    if (!this.didSelectMedication) {
-      this.routeFormControl.disable();
-    } else {
-      this.routeFormControl.enable();
-    }
   }
 
   /**

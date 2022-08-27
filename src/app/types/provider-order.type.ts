@@ -4,7 +4,7 @@ import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../global';
 /**
  * The base class for provider orders.
  */
-class Order {
+export class ProviderOrder {
   /**
    * The order's unique identifier.
    */
@@ -111,6 +111,10 @@ class Order {
     return this.quantityGiven >= this.quantity;
   }
 
+  get isScheduled() {
+    return this.type == 'Scheduled';
+  }
+
   get isPRN() {
     return this.type == 'PRN';
   }
@@ -137,20 +141,10 @@ class Order {
 }
 
 /**
- * Order class used to represent provider orders everywhere throughout the app,
- * except for the MAR tab. See the MAROrder class for more details.
+ * ProviderOrder class used to represent provider orders that are unscheduled,
+ * or can be given 'as needed.'
  */
-export class ProviderOrder extends Order {
-  /**
-   * The scheduled date and time on when to administer the medication.
-   */
-  startDate: Timestamp;
-
-  /**
-   * The last date and time on when to administer the medication.
-   */
-  endDate: Timestamp;
-
+export class PrnOrder extends ProviderOrder {
   constructor(
     id?: string,
     medId?: string,
@@ -162,13 +156,9 @@ export class ProviderOrder extends Order {
     type?: string,
     order?: string,
     signature?: string,
-    startDate?: Timestamp,
-    endDate?: Timestamp,
     dateCreated?: Timestamp
   ) {
     super(id, medId, medName, route, dosage, quantity, quantityGiven, type, order, signature, dateCreated);
-    this.startDate = startDate ? startDate : Timestamp.now();
-    this.endDate = endDate ? endDate : Timestamp.now();
   }
 
   /**
@@ -179,36 +169,18 @@ export class ProviderOrder extends Order {
    */
   toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
-    obj.startDate = this.startDate;
-    obj.endDate = this.endDate;
     obj.dateCreated = this.dateCreated;
 
     return obj;
   }
-
-  /**
-   * @returns The start date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
-   */
-  getStartDateString(separator?: string) {
-    separator = separator ? separator : '@';
-    return this.startDate.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
-  }
-
-  /**
-   * @returns The end date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
-   */
-  getEndDateString(separator?: string) {
-    separator = separator ? separator : '@';
-    return this.endDate.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
-  }
 }
 
 /**
- * Specialized Order class to handle provider orders passed to the MAR scheduler.
- * Since the MAR scheduler cannot take Timestamps, MAROrder objects store the
+ * Specialized ProviderOrder class to handle provider orders passed to the MAR scheduler.
+ * Since the MAR scheduler cannot take Timestamps, ScheduledOrder objects store the
  * startDate and endDate properties as Date objects.
  */
-export class MAROrder extends Order {
+export class ScheduledOrder extends ProviderOrder {
   /**
    * The scheduled date and time on when to administer the medication.
    */
