@@ -7,6 +7,7 @@ import { PrnOrder, ProviderOrder } from 'src/app/types/provider-order.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 @Component({
   selector: 'app-provider-orders-tab',
@@ -17,8 +18,12 @@ import { DialogService } from 'primeng/dynamicdialog';
 export class ProviderOrdersTabComponent extends PatientDashboardTabComponent implements OnInit {
   @Input() providerOrders: ProviderOrder[] = [];
 
-  constructor(private authService: AuthService, public dialogService: DialogService) {
-    super();
+  constructor(
+    private patientStore: PatientDashboardStore,
+    private authService: AuthService,
+    public dialogService: DialogService
+  ) {
+    super(patientStore);
   }
 
   ngOnInit(): void {

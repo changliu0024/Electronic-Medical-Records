@@ -424,31 +424,23 @@ export class Patient {
     obj.generalInfo.dob = Timestamp.fromMillis(obj.generalInfo.dob.seconds * 1000);
 
     // Call toFirebase() in contained classes
-    this.datesToFirebase(obj.assessments);
-    this.ordersToFirebase(obj.providerOrders);
-    this.datesToFirebase(obj.progressNotes);
-    this.datesToFirebase(obj.vitals);
+    this.datesToFirebase(obj.assessments, ['date']);
+    this.datesToFirebase(obj.scheduledOrders, ['startDate', 'endDate', 'dateCreated']);
+    this.datesToFirebase(obj.progressNotes, ['simDateCreated', 'dateCreated']);
+    this.datesToFirebase(obj.vitals, ['date']);
 
     return obj;
   }
 
   // add assessmentsToFirebase to handle gastrointestinal dates
 
-  datesToFirebase(objs: any[]) {
-    objs = objs.map((obj) => {
-      if (obj.date) {
-        obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
-      }
-    });
-  }
-
-  ordersToFirebase(orders: any[]) {
+  datesToFirebase(orders: any[], dateFields: string[]) {
     orders = orders.map((order) => {
-      if (order.startDate && order.endDate && order.dateCreated) {
-        order.startDate = Timestamp.fromMillis(order.startDate.seconds * 1000);
-        order.endDate = Timestamp.fromMillis(order.endDate.seconds * 1000);
-        order.dateCreated = Timestamp.fromMillis(order.dateCreated.seconds * 1000);
-      }
+      dateFields.forEach((field) => {
+        if (field in order) {
+          order[field] = Timestamp.fromMillis(order[field].seconds * 1000);
+        }
+      });
     });
   }
 }

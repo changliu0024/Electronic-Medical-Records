@@ -215,7 +215,7 @@ export class MedicationScheduleComponent implements OnInit {
       order.endDate = Timestamp.fromMillis(order.endDate.seconds * 1000);
     });
 
-    this.patientService.updateField(this.patientId, SCHEDULED_ORDERS_FIELD, updatedOrders, this.collection);
+    // this.patientService.updateField(this.patientId, SCHEDULED_ORDERS_FIELD, updatedOrders, this.collection);
   }
 
   /**

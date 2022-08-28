@@ -78,11 +78,7 @@
       </p-tabPanel>
       <p-tabPanel header="Vital Signs">
         <ng-template pTemplate="content">
-          <app-vitals-tab
-            class="tab-content"
-            [vitals]="currentPatient.vitals"
-            (updatePatientEvent)="updateCurrentPatient($event)"
-          ></app-vitals-tab>
+          <app-vitals-tab class="tab-content"></app-vitals-tab>
         </ng-template>
       </p-tabPanel>
       <p-tabPanel header="Provider Charts">

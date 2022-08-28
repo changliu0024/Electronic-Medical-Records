@@ -5,6 +5,7 @@ import { Patient } from '../types/patient.type';
 import { getStorage, ref, uploadBytes } from 'firebase/storage';
 import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
 import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../global';
+import { from } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -62,7 +63,7 @@ export class PatientService {
    * @param patient Patient object that contains all the necessary data
    * @param img     Image of the patient (optional)
    */
-  async upsertPatient(patient: Patient, img?: File) {
+  upsertPatient(patient: Patient, collection: string, img?: File) {
     // Convert Patient object to a JSON object
     let obj = patient.toFirebase();
     if (img) {
@@ -81,13 +82,15 @@ export class PatientService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    return await this.db
-      .collection(COLLECTION_PATIENTS)
-      .doc(patient.getId())
-      .set(obj)
-      .catch((e) => {
-        console.error(e);
-      });
+    return from(
+      this.db
+        .collection(collection)
+        .doc(patient.getId())
+        .set(obj)
+        .catch((e) => {
+          console.error(e);
+        })
+    );
   }
 
   /**
@@ -132,6 +135,15 @@ export class PatientService {
       });
   }
 
+  // updateField(field: string, data: any, id: string, col: string) {
+  //   const updateRef = this.db.collection(col).doc(id);
+  //   return from(
+  //     updateRef.update({
+  //       [field]: data,
+  //     })
+  //   );
+  // }
+
   /**
    * Update the specific field value of the firebase document. Only different value
    * will be added at the end of the field
@@ -141,12 +153,12 @@ export class PatientService {
    * @param data  Data used to update the document
    * @param col   Collection name to perform update
    */
-  updateField(id: string, field: string, data: any, col: string) {
-    const updateRef = this.db.collection(col).doc(id);
-    updateRef.update({
-      [field]: arrayUnion(data),
-    });
-  }
+  // updateField(id: string, field: string, data: any, col: string) {
+  //   const updateRef = this.db.collection(col).doc(id);
+  //   updateRef.update({
+  //     [field]: arrayUnion(data),
+  //   });
+  // }
 
   /**
    *  Check both student id and patient id and returns querySnapshot of

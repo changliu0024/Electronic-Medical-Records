@@ -5,7 +5,7 @@ import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
-import { FEMALE, MALE } from 'src/app/global';
+import { COLLECTION_PATIENTS, FEMALE, MALE } from 'src/app/global';
 import { PatientService } from 'src/app/services/patient.service';
 import { UserService } from 'src/app/services/user.service';
 import { Patient } from 'src/app/types/patient.type';
@@ -393,18 +393,10 @@ export class PatientFormComponent implements OnInit {
     }
 
     // Send formatted patient to PatientService
-    this.patientService
-      .upsertPatient(this.patient, this.profilePic)
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {
-        // Navigate to newly-created patient dashboard
-        this.router.navigate(['patients', this.patient.id]);
-
-        // Reset form
-        this.patientForm.reset();
-      });
+    this.patientService.upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic).subscribe(() => {
+      this.router.navigate(['patients', this.patient.id]);
+      this.patientForm.reset();
+    });
   }
 
   /**

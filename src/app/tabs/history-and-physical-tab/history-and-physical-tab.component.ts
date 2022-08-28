@@ -10,6 +10,7 @@ import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 @Component({
   selector: 'app-history-and-physical-tab',
@@ -25,8 +26,12 @@ export class PatientHistoryFormComponent extends PatientDashboardTabComponent im
 
   @Input() currentPatient = new Patient();
 
-  constructor(private patientService: PatientService, private dialog: MatDialog) {
-    super();
+  constructor(
+    private patientStore: PatientDashboardStore,
+    private patientService: PatientService,
+    private dialog: MatDialog
+  ) {
+    super(patientStore);
   }
 
   ngOnInit(): void {

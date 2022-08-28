@@ -5,6 +5,7 @@ import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Patient } from 'src/app/types/patient.type';
 import { MatDialog } from '@angular/material/dialog';
 import { Update } from 'src/app/types/update.type';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -16,8 +17,8 @@ export class ProviderChartsTabComponent extends PatientDashboardTabComponent imp
   @Input() progressNotes: ProgressNote[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
-  constructor(public dialog: MatDialog) {
-    super();
+  constructor(private patientStore: PatientDashboardStore, public dialog: MatDialog) {
+    super(patientStore);
   }
 
   emitUpdateToParent(update: Update) {

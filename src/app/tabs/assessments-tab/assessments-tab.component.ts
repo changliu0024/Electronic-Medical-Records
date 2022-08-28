@@ -16,6 +16,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 export interface FormControlData {
   control: UntypedFormControl;
@@ -252,8 +253,12 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     }),
   });
 
-  constructor(private fb: UntypedFormBuilder, private authService: AuthService) {
-    super();
+  constructor(
+    private patientStore: PatientDashboardStore,
+    private fb: UntypedFormBuilder,
+    private authService: AuthService
+  ) {
+    super(patientStore);
   }
 
   ngOnInit(): void {}

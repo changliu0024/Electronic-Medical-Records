@@ -9,7 +9,11 @@
 
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
+import { Observable, Subscription } from 'rxjs';
+import { map, skip, takeUntil } from 'rxjs/operators';
+import { Patient } from 'src/app/types/patient.type';
 import { Update } from '../../types/update.type';
+import { PatientDashboardStore } from './state/patient-dashboard.store';
 
 @Component({
   selector: 'app-base',
@@ -20,10 +24,14 @@ export class PatientDashboardTabComponent implements OnInit {
   // For loading
   isLoading = true;
 
+  patient$: Observable<Patient>;
+
   // Event emitter to tell parent component to update patient.
   @Output() updatePatientEvent = new EventEmitter<Update>();
 
-  constructor() {}
+  constructor(patientStore: PatientDashboardStore) {
+    this.patient$ = patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
+  }
 
   ngOnInit(): void {}
 

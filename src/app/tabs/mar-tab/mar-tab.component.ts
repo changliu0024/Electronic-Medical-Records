@@ -6,6 +6,7 @@ import { ToastService } from 'src/app/services/toast.service';
 import { UntypedFormControl } from '@angular/forms';
 import { AuthService } from 'src/app/services/auth.service';
 import { Patient } from 'src/app/types/patient.type';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 @Component({
   selector: 'app-mar-tab',
@@ -26,8 +27,13 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
 
   @Input() currentPatient!: Patient;
 
-  constructor(public dialog: MatDialog, private authService: AuthService, private toastService: ToastService) {
-    super();
+  constructor(
+    private patientStore: PatientDashboardStore,
+    public dialog: MatDialog,
+    private authService: AuthService,
+    private toastService: ToastService
+  ) {
+    super(patientStore);
     // Skip verifying patient if current user is admin
     this.isVerified = this.authService.isCurrentUserAdmin;
   }

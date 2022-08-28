@@ -7,6 +7,7 @@ import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 
 @Component({
   selector: 'app-progress-notes-tab',
@@ -41,8 +42,12 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
   @Input() progressNotes: ProgressNote[] = [];
 
-  constructor(private authService: AuthService, public dialogService: DialogService) {
-    super();
+  constructor(
+    private patientStore: PatientDashboardStore,
+    private authService: AuthService,
+    public dialogService: DialogService
+  ) {
+    super(patientStore);
   }
 
   ngOnInit(): void {

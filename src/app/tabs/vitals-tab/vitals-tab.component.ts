@@ -6,6 +6,8 @@ import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/ta
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Vital } from 'src/app/types/vitals.type';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { Patient } from 'src/app/types/patient.type';
 
 @Component({
   selector: 'app-vitals-tab',
@@ -25,10 +27,13 @@ export class VitalsTabComponent extends PatientDashboardTabComponent implements 
     'Diastolic BP',
   ];
 
-  @Input() vitals: Vital[] = [];
+  vitals: Vital[] = [];
 
-  constructor(private authService: AuthService) {
-    super();
+  constructor(private patientStore: PatientDashboardStore, private authService: AuthService) {
+    super(patientStore);
+    this.patient$.subscribe((patient: Patient) => {
+      this.vitals = patient.vitals;
+    });
   }
 
   ngOnInit(): void {}
@@ -39,7 +44,7 @@ export class VitalsTabComponent extends PatientDashboardTabComponent implements 
    */
   addVital(vital: Vital) {
     this.vitals.push(vital);
-    this.updateVitals();
+    this.patientStore.setField({ field: 'vitals', data: this.vitals });
   }
 
   editVital(vital: Vital) {
@@ -60,7 +65,7 @@ export class VitalsTabComponent extends PatientDashboardTabComponent implements 
     } else {
       this.toggleDelete(vital);
     }
-    this.updateVitals();
+    this.patientStore.setField({ field: 'vitals', data: this.vitals });
   }
 
   /**

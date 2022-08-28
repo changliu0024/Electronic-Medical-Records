@@ -98,7 +98,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   getProfilePicture() {
-    console.log(this.currentPatient);
     // Get profile picture
     const storage = getStorage();
     getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
