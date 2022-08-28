@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
 import { PRN_ORDERS_FIELD } from 'src/app/global';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { PrnOrder, ProviderOrder } from 'src/app/types/provider-order.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
@@ -14,7 +14,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   styleUrls: ['./provider-orders-tab.component.scss'],
   providers: [DialogService],
 })
-export class ProviderOrdersTabComponent extends TabComponent implements OnInit {
+export class ProviderOrdersTabComponent extends PatientDashboardTabComponent implements OnInit {
   @Input() providerOrders: ProviderOrder[] = [];
 
   constructor(private authService: AuthService, public dialogService: DialogService) {

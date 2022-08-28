@@ -13,7 +13,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/services/auth.service';
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';
 
@@ -28,7 +28,7 @@ export interface FormControlData {
   templateUrl: './assessments-tab.component.html',
   styleUrls: ['./assessments-tab.component.scss'],
 })
-export class AssessmentsTabComponent extends TabComponent implements OnInit {
+export class AssessmentsTabComponent extends PatientDashboardTabComponent implements OnInit {
   @Input() assessments: Assessment[] = [];
 
   /**

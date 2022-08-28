@@ -131,7 +131,7 @@ import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-
 import { PageComponent } from './shared/page.component';
 import { PasswordInputComponent } from './shared/password-input/password-input.component';
 import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
-import { TabComponent } from './shared/tab.component';
+import { PatientDashboardTabComponent } from './pages/patient-dashboard/tab.component';
 
 // Tabs
 import { MarTabComponent } from './tabs/mar-tab/mar-tab.component';
@@ -246,7 +246,7 @@ initializeApp(firebaseConfig);
     CreatePatientComponent,
     VitalsTabComponent,
     PageComponent,
-    TabComponent,
+    PatientDashboardTabComponent,
     VitalsFormComponent,
     VitalsChartComponent,
     NoteFormComponent,

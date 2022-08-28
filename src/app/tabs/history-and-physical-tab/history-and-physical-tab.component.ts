@@ -4,7 +4,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Patient } from '../../types/patient.type';
 import { PatientService } from 'src/app/services/patient.service';
 
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
@@ -16,7 +16,7 @@ import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/
   templateUrl: './history-and-physical-tab.component.html',
   styleUrls: ['./history-and-physical-tab.component.scss'],
 })
-export class PatientHistoryFormComponent extends TabComponent implements OnInit {
+export class PatientHistoryFormComponent extends PatientDashboardTabComponent implements OnInit {
   panelOpenState = false;
   histAndPhysForm = new HistoryAndPhysical();
   // Used for importing history and physical form

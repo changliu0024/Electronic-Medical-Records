@@ -14,11 +14,14 @@ import { MenuItem } from 'primeng/api';
 import { ToastService } from 'src/app/services/toast.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { PatientDashboardStore } from './state/patient-dashboard.store';
+import { map, skip, takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-patient-dashboard',
   templateUrl: './patient-dashboard.component.html',
   styleUrls: ['./patient-dashboard.component.scss'],
+  providers: [PatientDashboardStore],
 })
 export class PatientDashboardComponent extends PageComponent implements OnInit {
   // Stores current patient information
@@ -45,10 +48,29 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     authService: AuthService,
     private router: Router,
     private route: ActivatedRoute,
+    private readonly patientStore: PatientDashboardStore,
     private patientService: PatientService,
     private toastService: ToastService
   ) {
     super(authService);
+    this.patientSub = patientStore.patient$
+      .pipe(
+        takeUntil(patientStore.destroy$),
+        // Skip the first patient emitted, since it is empty
+        skip(1),
+        map((patient, index) => [patient, index])
+      )
+      .subscribe((res) => {
+        const patient = res[0] as Patient;
+        const index = res[1] as number;
+
+        this.currentPatient = patient;
+
+        // Only load the profile picture on the first non-empty patient emitted
+        if (index === 0) {
+          this.getProfilePicture();
+        }
+      });
   }
 
   ngOnInit(): void {
@@ -64,7 +86,7 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     } else {
       this.patientId = pId;
       this.collection = col;
-      this.getCurrentPatient(this.patientId, this.collection);
+      this.patientStore.getPatient({ patientId: pId, collection: col });
     }
   }
 
@@ -72,40 +94,21 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
    * Unsubscribes from the patientSub subscription.
    */
   ngOnDestroy(): void {
-    this.patientSub?.unsubscribe();
+    super.ngOnDestroy();
   }
 
-  /**
-   *
-   * @param patientId The ID of the patient to retrieve from Firebase.
-   * @param collection The collection to get the patient from.
-   *  Subscribes to specified patient object in Firebase; converts any data
-   * coming through to a Patient object for use within the app. Gets the patient's profile
-   * picture from Firebase Storage.
-   */
-  getCurrentPatient(patientId: string, collection: string) {
-    this.patientSub = this.patientService.getPatient(patientId, collection).subscribe(
-      (action) => {
-        let patient = new Patient();
-        let obj = { id: action.payload.id, ...(action.payload.data() as object) };
-        Object.assign(patient, obj);
-        this.currentPatient = patient;
-        this.currentPatient.toJSObject();
-        this.providerOrders = [...this.currentPatient.scheduledOrders, ...this.currentPatient.prnOrders];
-
-        // Get profile picture
-        const storage = getStorage();
-        getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
-          .then((url) => {
-            this.profilePicSrc = url;
-            this.stopLoading();
-          })
-          .catch((error) => {
-            console.error(ERROR_PROFILE_PIC_LOADING, error);
-          });
-      },
-      (err) => console.error('Error loading patient data!')
-    );
+  getProfilePicture() {
+    console.log(this.currentPatient);
+    // Get profile picture
+    const storage = getStorage();
+    getDownloadURL(ref(storage, this.currentPatient.getProfilePicURL()))
+      .then((url) => {
+        this.profilePicSrc = url;
+        this.stopLoading();
+      })
+      .catch((error) => {
+        console.error(ERROR_PROFILE_PIC_LOADING, error);
+      });
   }
 
   /**

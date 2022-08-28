@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PROGRESS_NOTES_FIELD } from 'src/app/global';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Update } from 'src/app/types/update.type';
 import { AuthService } from 'src/app/services/auth.service';
@@ -14,7 +14,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   styleUrls: ['./progress-notes-tab.component.scss'],
   providers: [DialogService],
 })
-export class ProgressNotesTabComponent extends TabComponent implements OnInit {
+export class ProgressNotesTabComponent extends PatientDashboardTabComponent implements OnInit {
   /**
    * Columns passed into the table used to display progress notes.
    */

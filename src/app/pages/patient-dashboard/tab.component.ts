@@ -9,14 +9,14 @@
 
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
-import { Update } from '../types/update.type';
+import { Update } from '../../types/update.type';
 
 @Component({
   selector: 'app-base',
   template: ` <p>tab works!</p> `,
   styles: [],
 })
-export class TabComponent implements OnInit {
+export class PatientDashboardTabComponent implements OnInit {
   // For loading
   isLoading = true;
 

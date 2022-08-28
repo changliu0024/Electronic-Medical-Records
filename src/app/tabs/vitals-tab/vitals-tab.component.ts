@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { VITALS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/services/auth.service';
 import { UserService } from 'src/app/services/user.service';
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { ActionName, TableAction, TableEvent } from 'src/app/types/table-action.enum';
 import { TableColumn } from 'src/app/types/table-column.type';
 import { Vital } from 'src/app/types/vitals.type';
@@ -12,7 +12,7 @@ import { Vital } from 'src/app/types/vitals.type';
   templateUrl: './vitals-tab.component.html',
   styleUrls: ['./vitals-tab.component.scss'],
 })
-export class VitalsTabComponent extends TabComponent implements OnInit {
+export class VitalsTabComponent extends PatientDashboardTabComponent implements OnInit {
   /**
    * Vitals that can be viewed in the Vitals chart.
    */

@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { TabComponent } from 'src/app/shared/tab.component';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { WARN } from 'src/app/global';
 import { ToastService } from 'src/app/services/toast.service';
 import { UntypedFormControl } from '@angular/forms';
@@ -12,7 +12,7 @@ import { Patient } from 'src/app/types/patient.type';
   templateUrl: './mar-tab.component.html',
   styleUrls: ['./mar-tab.component.scss'],
 })
-export class MarTabComponent extends TabComponent implements OnInit {
+export class MarTabComponent extends PatientDashboardTabComponent implements OnInit {
   /**
    * Flag indicating if the user has scanned the barcode of the patient.
    * This is set to true if the user is an admin.
