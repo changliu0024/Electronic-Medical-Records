@@ -13,7 +13,7 @@ import { Timestamp } from 'firebase/firestore';
 import { Vital } from './vitals.type';
 import { ProgressNote } from './progress-note.type';
 import { Assessment } from './assessment.type';
-import { PrnOrder, ProviderOrder, ScheduledOrder } from './provider-order.type';
+import { ProviderOrder } from './provider-order.type';
 
 export class Patient {
   id: string; // ID is the unique identifier for patient
@@ -38,8 +38,7 @@ export class Patient {
   historyAndPhysical: HistoryAndPhysical;
 
   // Provider orders
-  prnOrders: PrnOrder[];
-  scheduledOrders: ScheduledOrder[];
+  providerOrders: ProviderOrder[];
 
   // Progress Notes
   progressNotes: ProgressNote[];
@@ -67,8 +66,7 @@ export class Patient {
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
     this.allergies = [];
-    this.prnOrders = [];
-    this.scheduledOrders = [];
+    this.providerOrders = [];
     this.progressNotes = [];
     this.assessments = [];
     this.vitals = [];
@@ -356,8 +354,8 @@ export class Patient {
   }
 
   toJSObject(): void {
-    this.prnOrders = this.prnOrders.map((order: PrnOrder) => {
-      return new PrnOrder(
+    this.providerOrders = this.providerOrders.map((order: ProviderOrder) => {
+      return new ProviderOrder(
         order.id,
         order.medId,
         order.medName,
@@ -368,25 +366,9 @@ export class Patient {
         order.type,
         order.order,
         order.signature,
-        order.dateCreated
-      );
-    });
-
-    this.scheduledOrders = this.scheduledOrders.map((order: ScheduledOrder) => {
-      return new ScheduledOrder(
-        order.id,
-        order.medId,
-        order.medName,
-        order.route,
-        order.dosage,
-        order.quantity,
-        order.quantityGiven,
-        order.type,
-        order.order,
-        order.signature,
+        order.dateCreated,
         order.startDate,
-        order.endDate,
-        order.dateCreated
+        order.endDate
       );
     });
 
@@ -425,7 +407,7 @@ export class Patient {
 
     // Call toFirebase() in contained classes
     this.datesToFirebase(obj.assessments, ['date']);
-    this.datesToFirebase(obj.scheduledOrders, ['startDate', 'endDate', 'dateCreated']);
+    this.datesToFirebase(obj.providerOrders, ['startDate', 'endDate', 'dateCreated']);
     this.datesToFirebase(obj.progressNotes, ['simDateCreated', 'dateCreated']);
     this.datesToFirebase(obj.vitals, ['date']);
 

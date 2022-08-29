@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { WARN } from 'src/app/global';
@@ -7,6 +7,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { AuthService } from 'src/app/services/auth.service';
 import { Patient } from 'src/app/types/patient.type';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { ProviderOrder } from 'src/app/types/provider-order.type';
 
 @Component({
   selector: 'app-mar-tab',
@@ -26,6 +27,8 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
   wristbandId: UntypedFormControl = new UntypedFormControl('');
 
   patient: Patient = new Patient();
+  scheduledOrders: ProviderOrder[] = [];
+  prnOrders: ProviderOrder[] = [];
 
   constructor(
     patientStore: PatientDashboardStore,
@@ -37,6 +40,8 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
 
     this.patient$.subscribe((patient: Patient) => {
       this.patient = patient;
+      this.scheduledOrders = this.patient.providerOrders.filter((order) => order.isScheduled);
+      this.prnOrders = this.patient.providerOrders.filter((order) => order.isPRN);
     });
 
     // Skip verifying patient if current user is admin
