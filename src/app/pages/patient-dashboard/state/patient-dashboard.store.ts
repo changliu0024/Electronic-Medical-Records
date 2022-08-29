@@ -66,6 +66,7 @@ export class PatientDashboardStore extends ComponentStore<PatientDashboardState>
                 severity: SUCCESS,
                 summary: 'Success',
                 detail: `Updated patient ${params.patient.getLastFirstMiddleName()}!`,
+                life: 2000,
               }),
             (error) =>
               this.toastService.addOne({

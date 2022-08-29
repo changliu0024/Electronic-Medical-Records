@@ -14,6 +14,7 @@ import { Vital } from './vitals.type';
 import { ProgressNote } from './progress-note.type';
 import { Assessment } from './assessment.type';
 import { ProviderOrder } from './provider-order.type';
+import { number } from 'echarts';
 
 export class Patient {
   id: string; // ID is the unique identifier for patient
@@ -416,11 +417,11 @@ export class Patient {
 
   // add assessmentsToFirebase to handle gastrointestinal dates
 
-  datesToFirebase(orders: any[], dateFields: string[]) {
-    orders = orders.map((order) => {
+  datesToFirebase(objArray: any[], dateFields: string[]) {
+    objArray = objArray.map((obj) => {
       dateFields.forEach((field) => {
-        if (field in order) {
-          order[field] = Timestamp.fromMillis(order[field].seconds * 1000);
+        if (field in obj && obj[field] !== null) {
+          obj[field] = Timestamp.fromMillis(obj[field].seconds * 1000);
         }
       });
     });

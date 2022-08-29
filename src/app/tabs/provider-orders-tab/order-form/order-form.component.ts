@@ -95,7 +95,7 @@ export class OrderFormComponent implements OnInit {
     //  If an order is provided, fill the form fields with their respective values
     if (this.isPrefilled && this.order) {
       if (this.order.isScheduled) {
-        const date = this.order.startDate;
+        const date = this.order.startDate?.toDate();
         this.startDateFormControl.setValue(date);
       }
 

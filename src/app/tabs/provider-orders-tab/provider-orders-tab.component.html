@@ -33,7 +33,12 @@
           <p-sortIcon field="route"></p-sortIcon>
         </div>
       </th>
-
+      <th pSortableColumn="type">
+        <div class="flex justify-content-between align-items-center">
+          Type
+          <p-sortIcon field="type"></p-sortIcon>
+        </div>
+      </th>
       <th pSortableColumn="administered">
         <div class="flex justify-content-between align-items-center">
           Administered
@@ -67,6 +72,10 @@
       <td>
         <span class="p-column-title">Route</span>
         {{ order.route }}
+      </td>
+      <td>
+        <span class="p-column-title">Type</span>
+        {{ order.type }}
       </td>
       <td>
         <span class="p-column-title">Administered</span>
