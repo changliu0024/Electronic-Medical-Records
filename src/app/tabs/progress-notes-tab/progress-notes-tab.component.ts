@@ -42,12 +42,8 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
   @Input() progressNotes: ProgressNote[] = [];
 
-  constructor(
-    private patientStore: PatientDashboardStore,
-    private authService: AuthService,
-    public dialogService: DialogService
-  ) {
-    super(patientStore);
+  constructor(patientStore: PatientDashboardStore, authService: AuthService, public dialogService: DialogService) {
+    super(patientStore, authService);
   }
 
   ngOnInit(): void {
@@ -64,7 +60,7 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
   addNote(note: ProgressNote) {
     this.progressNotes.push(note);
-    this.updateProgressNotes();
+    this.updatePatientField(PROGRESS_NOTES_FIELD, this.progressNotes);
   }
 
   editNote(note: ProgressNote) {
@@ -77,7 +73,7 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
       if (note) {
         let indexToRemove = this.progressNotes.findIndex((n) => n.id == note.id);
         this.progressNotes.splice(indexToRemove, 1, note);
-        this.updateProgressNotes();
+        this.updatePatientField(PROGRESS_NOTES_FIELD, this.progressNotes);
       }
     });
   }
@@ -86,28 +82,6 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
     this.progressNotes = this.progressNotes.filter((note) => {
       return note.id !== id;
     });
-    this.updateProgressNotes();
-  }
-
-  updateProgressNotes(): void {
-    // Merge progressNotes array with empty array - this triggers the
-    //  change event in the p-table component, since changing the array
-    //  itself is not seen as a change.
-    this.progressNotes = ([] as any[]).concat(this.progressNotes);
-    this.updatePatient();
-  }
-
-  updatePatient(): void {
-    // Prepare data for Firestore
-    const data = this.progressNotes.map((note: ProgressNote) => {
-      return note.toFirebase();
-    });
-    let update = new Update(PROGRESS_NOTES_FIELD, data);
-
-    this.updatePatientEvent.emit(update);
-  }
-
-  get isAdmin() {
-    return this.authService.isCurrentUserAdmin;
+    this.updatePatientField(PROGRESS_NOTES_FIELD, this.progressNotes);
   }
 }

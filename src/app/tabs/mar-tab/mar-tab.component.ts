@@ -25,17 +25,22 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
    */
   wristbandId: UntypedFormControl = new UntypedFormControl('');
 
-  @Input() currentPatient!: Patient;
+  patient: Patient = new Patient();
 
   constructor(
-    private patientStore: PatientDashboardStore,
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
     public dialog: MatDialog,
-    private authService: AuthService,
     private toastService: ToastService
   ) {
-    super(patientStore);
+    super(patientStore, authService);
+
+    this.patient$.subscribe((patient: Patient) => {
+      this.patient = patient;
+    });
+
     // Skip verifying patient if current user is admin
-    this.isVerified = this.authService.isCurrentUserAdmin;
+    this.isVerified = this.isAdmin;
   }
 
   ngOnInit(): void {
@@ -43,7 +48,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
   }
 
   verify() {
-    this.isVerified = this.currentPatient.mrn == this.wristbandIdFormControl.value;
+    this.isVerified = this.patient.mrn == this.wristbandIdFormControl.value;
     if (!this.isVerified) {
       this.toastService.clear();
       this.toastService.addOne({
@@ -52,13 +57,6 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
         life: 3000,
       });
     }
-  }
-
-  /**
-   * @returns whether or not current user has admin role
-   */
-  get isAdmin(): boolean {
-    return this.authService.isCurrentUserAdmin;
   }
 
   get wristbandIdFormControl(): UntypedFormControl {

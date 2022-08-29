@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-history-and-physical-tab',
@@ -20,18 +21,23 @@ import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/pat
 export class PatientHistoryFormComponent extends PatientDashboardTabComponent implements OnInit {
   panelOpenState = false;
   histAndPhysForm = new HistoryAndPhysical();
+
   // Used for importing history and physical form
   importedPatientHistory: string[] = [];
   importErrors: string[] = [];
 
-  @Input() currentPatient = new Patient();
+  patient: Patient = new Patient();
 
   constructor(
-    private patientStore: PatientDashboardStore,
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
     private patientService: PatientService,
     private dialog: MatDialog
   ) {
-    super(patientStore);
+    super(patientStore, authService);
+    this.patient$.subscribe((patient: Patient) => {
+      this.patient = patient;
+    });
   }
 
   ngOnInit(): void {
@@ -50,7 +56,7 @@ export class PatientHistoryFormComponent extends PatientDashboardTabComponent im
       .split(',')
       .filter((x) => x != '')
       .map((x) => x.trim())[1]; // the 0th element is key "mrn" and element 1 is the value to "mrn"
-    if (mrn == this.currentPatient.id) {
+    if (mrn == this.patient.id) {
       this.isLoading = true;
       console.log('Create Patient History Test 2 - Assign MRN and remove date...Passed!');
 
@@ -105,10 +111,5 @@ export class PatientHistoryFormComponent extends PatientDashboardTabComponent im
     dialogRef.afterClosed().subscribe((result: string) => {
       this.createPatientHistory(result);
     });
-  }
-
-  // TODO: add observable
-  get isAdmin() {
-    return true;
   }
 }

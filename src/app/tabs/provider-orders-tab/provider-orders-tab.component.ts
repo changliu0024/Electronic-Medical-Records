@@ -1,13 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Timestamp } from 'firebase/firestore';
-import { PRN_ORDERS_FIELD } from 'src/app/global';
+import { Component, OnInit, Provider } from '@angular/core';
 import { OrderEditDialogComponent } from 'src/app/tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
-import { PrnOrder, ProviderOrder } from 'src/app/types/provider-order.type';
-import { Update } from 'src/app/types/update.type';
+import { PrnOrder, ProviderOrder, ScheduledOrder } from 'src/app/types/provider-order.type';
 import { AuthService } from 'src/app/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { Patient } from 'src/app/types/patient.type';
 
 @Component({
   selector: 'app-provider-orders-tab',
@@ -16,74 +14,64 @@ import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/pat
   providers: [DialogService],
 })
 export class ProviderOrdersTabComponent extends PatientDashboardTabComponent implements OnInit {
-  @Input() providerOrders: ProviderOrder[] = [];
+  scheduledOrders: ScheduledOrder[] = [];
+  prnOrders: PrnOrder[] = [];
+  providerOrders: ProviderOrder[] = [];
 
-  constructor(
-    private patientStore: PatientDashboardStore,
-    private authService: AuthService,
-    public dialogService: DialogService
-  ) {
-    super(patientStore);
+  constructor(patientStore: PatientDashboardStore, authService: AuthService, public dialogService: DialogService) {
+    super(patientStore, authService);
+    this.patient$.subscribe((patient: Patient) => {
+      this.scheduledOrders = patient.scheduledOrders;
+      this.prnOrders = patient.prnOrders;
+      this.providerOrders = [...this.scheduledOrders, ...this.prnOrders];
+    });
   }
 
-  ngOnInit(): void {
-    console.log(this.providerOrders);
+  ngOnInit(): void {}
+
+  addOrder(order: ProviderOrder) {
+    if (order.isScheduled) {
+      this.prnOrders.push(order);
+      this.updatePatientField('scheduledOrders', this.scheduledOrders);
+    } else if (order.isPRN) {
+      this.prnOrders.push(order);
+      this.updatePatientField('prnOrders', this.prnOrders);
+    }
   }
 
-  addOrder(order: PrnOrder) {
-    this.providerOrders.push(order);
-    this.updateProviderOrders();
-  }
-
-  editOrder(order: PrnOrder) {
+  editOrder(order: ProviderOrder) {
     const dialogRef = this.dialogService.open(OrderEditDialogComponent, {
       header: 'Edit Order',
       data: order,
       width: '75%',
     });
 
-    dialogRef.onClose.subscribe((newOrder: PrnOrder) => {
+    dialogRef.onClose.subscribe((newOrder: ProviderOrder) => {
       if (newOrder) {
-        let indexToRemove = this.providerOrders.findIndex((o) => o.id == order.id);
-        this.providerOrders.splice(indexToRemove, 1, newOrder);
-        this.updateProviderOrders();
+        if (order.isScheduled && newOrder instanceof ScheduledOrder) {
+          const indexToRemove = this.scheduledOrders.findIndex((o) => o.id == order.id);
+          this.scheduledOrders.splice(indexToRemove, 1, newOrder);
+          this.updatePatientField('scheduledOrders', this.scheduledOrders);
+        } else if (order.isPRN && newOrder instanceof PrnOrder) {
+          const indexToRemove = this.prnOrders.findIndex((o) => o.id == order.id);
+          this.prnOrders.splice(indexToRemove, 1, newOrder);
+          this.updatePatientField('prnOrders', this.prnOrders);
+        }
       }
     });
   }
 
-  deleteOrder(order: PrnOrder) {
-    this.providerOrders = this.providerOrders.filter((o) => {
-      return o != order;
-    });
-    this.updateProviderOrders();
-  }
-
-  updateProviderOrders(): void {
-    // Merge providerOrders array with empty array - this triggers the
-    //  ngOnChanges() in the emr-table component, since pushing to an
-    //  array is not seen as a change by onChanges()
-    this.providerOrders = ([] as any[]).concat(this.providerOrders);
-    this.updatePatient(PRN_ORDERS_FIELD, this.providerOrders);
-  }
-
-  updatePatient(field: string, data: any[]): void {
-    // Create new update object
-    let update = new Update(field, data);
-
-    // Reformat update to JSON
-    update = JSON.parse(JSON.stringify(update));
-
-    // Reformat datestrings in data to Timestamp
-    update.data.forEach((obj: any) => {
-      obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
-      obj.startDate = Timestamp.fromMillis(obj.startDate.seconds * 1000);
-      obj.endDate = Timestamp.fromMillis(obj.endDate.seconds * 1000);
-    });
-
-    this.updatePatientEvent.emit(update);
-  }
-
-  get isAdmin() {
-    return this.authService.isCurrentUserAdmin;
+  deleteOrder(order: ProviderOrder) {
+    if (order.isScheduled) {
+      this.prnOrders = this.prnOrders.filter((o) => {
+        return o != order;
+      });
+      this.updatePatientField('scheduledOrders', this.scheduledOrders);
+    } else if (order.isPRN) {
+      this.scheduledOrders = this.scheduledOrders.filter((o) => {
+        return o != order;
+      });
+      this.updatePatientField('prnOrders', this.prnOrders);
+    }
   }
 }

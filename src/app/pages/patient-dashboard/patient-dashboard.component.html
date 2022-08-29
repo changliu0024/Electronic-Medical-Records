@@ -63,16 +63,10 @@
       <p-tabPanel header="Patient Charting">
         <p-tabView class="secondary-tabs">
           <p-tabPanel header="Nursing Assessment">
-            <app-assessments-tab
-              class="tab-content"
-              [assessments]="currentPatient.assessments"
-              (updatePatientEvent)="updateCurrentPatient($event)"
-            >
-            </app-assessments-tab>
+            <app-assessments-tab class="tab-content"> </app-assessments-tab>
           </p-tabPanel>
           <p-tabPanel header="Assessment History">
-            <app-assessments-history-tab class="tab-content" [assessments]="currentPatient.assessments">
-            </app-assessments-history-tab>
+            <app-assessments-history-tab class="tab-content"> </app-assessments-history-tab>
           </p-tabPanel>
         </p-tabView>
       </p-tabPanel>
@@ -82,20 +76,11 @@
         </ng-template>
       </p-tabPanel>
       <p-tabPanel header="Provider Charts">
-        <app-provider-charts-tab
-          [providerOrders]="providerOrders"
-          [historyAndPhysical]="currentPatient"
-          [progressNotes]="currentPatient.progressNotes"
-          (updatePatientEvent)="updateCurrentPatient($event)"
-        ></app-provider-charts-tab>
+        <app-provider-charts-tab></app-provider-charts-tab>
       </p-tabPanel>
       <p-tabPanel header="MAR">
         <ng-template pTemplate="content">
-          <app-mar-tab
-            class="tab-content"
-            [currentPatient]="currentPatient"
-            (updatePatientEvent)="updateCurrentPatient($event)"
-          ></app-mar-tab>
+          <app-mar-tab class="tab-content"></app-mar-tab>
         </ng-template>
       </p-tabPanel>
     </p-tabView>

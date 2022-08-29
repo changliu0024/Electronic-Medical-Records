@@ -1,13 +1,11 @@
 <p-tabView class="secondary-tabs">
   <p-tabPanel header="Provider Orders">
-    <app-provider-orders-tab [providerOrders]="providerOrders" (updatePatientEvent)="emitUpdateToParent($event)">
-    </app-provider-orders-tab>
+    <app-provider-orders-tab> </app-provider-orders-tab>
   </p-tabPanel>
   <p-tabPanel header="History and Physical">
-    <app-history-and-physical-tab [currentPatient]="historyAndPhysical"> </app-history-and-physical-tab>
+    <app-history-and-physical-tab> </app-history-and-physical-tab>
   </p-tabPanel>
   <p-tabPanel header="Progress Notes">
-    <app-progress-notes-tab [progressNotes]="progressNotes" (updatePatientEvent)="emitUpdateToParent($event)">
-    </app-progress-notes-tab>
+    <app-progress-notes-tab> </app-progress-notes-tab>
   </p-tabPanel>
 </p-tabView>

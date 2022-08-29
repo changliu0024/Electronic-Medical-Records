@@ -1,21 +1,28 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { HOUR24_DATE_CONFIG } from 'src/app/global';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
+import { AuthService } from 'src/app/services/auth.service';
 import { Assessment } from 'src/app/types/assessment.type';
+import { Patient } from 'src/app/types/patient.type';
 
 @Component({
   selector: 'app-assessments-history-tab',
   templateUrl: './assessments-history-tab.component.html',
   styleUrls: ['./assessments-history-tab.component.scss'],
 })
-export class AssessmentsHistoryTabComponent implements OnInit {
-  @Input() assessments: Assessment[] = [];
-
+export class AssessmentsHistoryTabComponent extends PatientDashboardTabComponent implements OnInit {
+  assessments: Assessment[] = [];
   menuItems: MenuItem[] = [];
-
   selectedAssessment: Assessment = new Assessment();
 
-  constructor() {}
+  constructor(patientStore: PatientDashboardStore, authService: AuthService) {
+    super(patientStore, authService);
+    this.patient$.subscribe((patient: Patient) => {
+      this.assessments = patient.assessments;
+    });
+  }
 
   ngOnInit(): void {
     if (this.hasAssessments) {

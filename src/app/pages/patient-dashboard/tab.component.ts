@@ -11,6 +11,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
 import { Observable, Subscription } from 'rxjs';
 import { map, skip, takeUntil } from 'rxjs/operators';
+import { AuthService } from 'src/app/services/auth.service';
 import { Patient } from 'src/app/types/patient.type';
 import { Update } from '../../types/update.type';
 import { PatientDashboardStore } from './state/patient-dashboard.store';
@@ -29,8 +30,8 @@ export class PatientDashboardTabComponent implements OnInit {
   // Event emitter to tell parent component to update patient.
   @Output() updatePatientEvent = new EventEmitter<Update>();
 
-  constructor(patientStore: PatientDashboardStore) {
-    this.patient$ = patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
+  constructor(private patientStore: PatientDashboardStore, private authService: AuthService) {
+    this.patient$ = this.patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
   }
 
   ngOnInit(): void {}
@@ -58,30 +59,14 @@ export class PatientDashboardTabComponent implements OnInit {
     }
   }
 
+  updatePatientField(field: string, data: any) {
+    this.patientStore.setField({ field: field, data: data });
+  }
+
   /**
-   * updatePatient
-   *
-   * Emit the update to the parent component (the PatientDashboard component),
-   * indicating that we update the [field] field of current patient
-   *
-   * Assumes that data is in an array object.
-   * Assumes that each data element contains a date property.
-   *
-   * Children of the Tab component should override this function if
-   * objects do not have a "date" property
+   * @returns Whether or not current user has admin role
    */
-  updatePatient(field: string, data: any[], fn?: () => void): void {
-    // Create new update object
-    let update = new Update(field, data);
-
-    // Reformat update to JSON
-    update = JSON.parse(JSON.stringify(update));
-
-    // Reformat datestrings in data to Timestamp
-    update.data.forEach((obj: any) => {
-      obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
-    });
-
-    this.updatePatientEvent.emit(update);
+  get isAdmin(): boolean {
+    return this.authService.isCurrentUserAdmin;
   }
 }

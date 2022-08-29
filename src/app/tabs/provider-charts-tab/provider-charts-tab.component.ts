@@ -3,9 +3,8 @@ import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/ta
 import { PrnOrder } from 'src/app/types/provider-order.type';
 import { ProgressNote } from 'src/app/types/progress-note.type';
 import { Patient } from 'src/app/types/patient.type';
-import { MatDialog } from '@angular/material/dialog';
-import { Update } from 'src/app/types/update.type';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -17,11 +16,7 @@ export class ProviderChartsTabComponent extends PatientDashboardTabComponent imp
   @Input() progressNotes: ProgressNote[] = [];
   @Input() historyAndPhysical: Patient = new Patient();
 
-  constructor(private patientStore: PatientDashboardStore, public dialog: MatDialog) {
-    super(patientStore);
-  }
-
-  emitUpdateToParent(update: Update) {
-    this.updatePatientEvent.emit(update);
+  constructor(patientStore: PatientDashboardStore, authService: AuthService) {
+    super(patientStore, authService);
   }
 }

@@ -111,35 +111,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   /**
-   *
-   * @param update Update passed upwards by one of the child tab components.
-   *  Calls the PatientService to update the specified field of the
-   * current patient. Assumes update is pre-formatted for Firebase.
-   */
-  updateCurrentPatient(update: Update) {
-    this.patientService
-      .setPatient(this.patientId, { [update.field]: update.data }, this.collection)
-      .catch((err) => {
-        this.toastService.clear();
-        this.toastService.addOne({
-          severity: ERROR,
-          summary: 'Error',
-          detail: `Failed to update patient ${update.field}: ${err}`,
-          life: 3000,
-        });
-      })
-      .finally(() => {
-        this.toastService.clear();
-        this.toastService.addOne({
-          severity: SUCCESS,
-          summary: 'Success',
-          detail: `${update.field} updated!`,
-          life: 2000,
-        });
-      });
-  }
-
-  /**
    * tabClick
    *
    * @param event event containing the index of the tab clicked

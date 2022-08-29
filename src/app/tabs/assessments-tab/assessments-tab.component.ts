@@ -253,12 +253,8 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     }),
   });
 
-  constructor(
-    private patientStore: PatientDashboardStore,
-    private fb: UntypedFormBuilder,
-    private authService: AuthService
-  ) {
-    super(patientStore);
+  constructor(patientStore: PatientDashboardStore, authService: AuthService, private fb: UntypedFormBuilder) {
+    super(patientStore, authService);
   }
 
   ngOnInit(): void {}
@@ -270,16 +266,9 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     this.assessments.push(assessment);
 
     this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatient(NURSING_ASSESSMENTS_FIELD, this.assessments);
+    this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
 
     this.form.reset();
-  }
-
-  /**
-   * @returns Whether or not current user has admin role.
-   */
-  get isAdmin(): boolean {
-    return this.authService.isCurrentUserAdmin;
   }
 
   get dateFormControl(): UntypedFormControl {

@@ -5,20 +5,6 @@
 <div class="main-container" *ngIf="hasAssessments">
   <div class="time-bar">
     <p-menu [model]="menuItems"></p-menu>
-
-    <!-- <table mat-table [dataSource]="assessments" class="mat-elevation-z2">
-      <ng-container matColumnDef="date/time">
-        <mat-header-cell *matHeaderCellDef> Date/Time </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{ getAssessmentDateString(element) }} </mat-cell>
-      </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row
-        *matRowDef="let row; columns: displayedColumns; let i = index"
-        (click)="selectRow(row, i)"
-        [ngClass]="{ 'assessment-selected': i === selectedRow }"
-      >
-      </mat-row>
-    </table> -->
   </div>
   <div class="assessment-info">
     <p-panel [header]="'Viewing Assessment from ' + selectedAssessmentDateString">
