@@ -75,19 +75,19 @@ export class ProviderOrder {
   endDate: Timestamp | null;
 
   constructor(
-    id: string,
-    medId: string,
-    medName: string,
-    route: string,
-    dosage: string,
-    quantity: number,
-    quantityGiven: number,
-    type: string,
-    order: string,
-    signature: string,
-    dateCreated: Timestamp,
-    startDate: Timestamp | null,
-    endDate: Timestamp | null
+    id?: string,
+    medId?: string,
+    medName?: string,
+    route?: string,
+    dosage?: string,
+    quantity?: number,
+    quantityGiven?: number,
+    type?: string,
+    order?: string,
+    signature?: string,
+    dateCreated?: Timestamp,
+    startDate?: Timestamp | null,
+    endDate?: Timestamp | null
   ) {
     this.id = id ? id : '' + Date.now(); // Set order ID to be the date in milliseconds
     this.medId = medId ? medId : '';

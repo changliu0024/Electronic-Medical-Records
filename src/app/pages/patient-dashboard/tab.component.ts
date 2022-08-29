@@ -27,9 +27,6 @@ export class PatientDashboardTabComponent implements OnInit {
 
   patient$: Observable<Patient>;
 
-  // Event emitter to tell parent component to update patient.
-  @Output() updatePatientEvent = new EventEmitter<Update>();
-
   constructor(private patientStore: PatientDashboardStore, private authService: AuthService) {
     this.patient$ = this.patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
   }

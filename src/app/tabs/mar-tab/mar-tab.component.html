@@ -7,11 +7,7 @@
     <button mat-raised-button color="primary" (click)="verify()">Verify Patient</button>
   </div>
   <div *ngIf="isVerified" class="content-container">
-    <app-medication-schedule
-      [orders]="scheduledOrders"
-      [patientName]="patient.getLastFirstMiddleName()"
-      [patientId]="patient.mrn"
-    ></app-medication-schedule>
-    <!-- <app-prn-schedule [orders]="patient.prnOrders"></app-prn-schedule> -->
+    <app-medication-schedule></app-medication-schedule>
+    <app-prn-schedule></app-prn-schedule>
   </div>
 </div>

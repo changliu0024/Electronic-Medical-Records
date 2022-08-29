@@ -2,12 +2,12 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
-import { ScheduledOrder } from 'src/app/types/provider-order.type';
+import { ProviderOrder } from 'src/app/types/provider-order.type';
 
 export interface AdministerMedDialogData {
   patientName: string;
   patientId: string;
-  med: ScheduledOrder;
+  med: ProviderOrder;
 }
 
 @Component({
@@ -19,7 +19,7 @@ export class AdministerMedDialogComponent implements OnInit {
   // Variables to store data
   patientName: string = '';
   patientId: string = '';
-  med!: ScheduledOrder;
+  med!: ProviderOrder;
 
   form = this.fb.group({
     medId: [''],

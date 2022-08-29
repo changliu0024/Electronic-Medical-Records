@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { HOUR24_TIME_CONFIG, SCHEDULED_ORDERS_FIELD } from 'src/app/global';
-import { ScheduledOrder } from 'src/app/types/provider-order.type';
+import { HOUR24_TIME_CONFIG, PROVIDER_ORDERS_FIELD } from 'src/app/global';
 import { DxSchedulerComponent } from 'devextreme-angular';
 import { AdministerMedDialogComponent } from '../administer-med-dialog/administer-med-dialog.component';
 import { Timestamp } from 'firebase/firestore';
@@ -8,6 +7,11 @@ import { Update } from 'src/app/types/update.type';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientService } from 'src/app/services/patient.service';
 import { ActivatedRoute } from '@angular/router';
+import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
+import { Observable } from 'rxjs';
+import { Patient } from 'src/app/types/patient.type';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-medication-schedule',
@@ -17,6 +21,10 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class MedicationScheduleComponent implements OnInit {
   @ViewChild(DxSchedulerComponent, { static: false }) scheduler!: DxSchedulerComponent;
+  patient$: Observable<Patient>;
+  orders: ProviderOrder[] = [];
+  patientId: string = '';
+  patientName: string = '';
 
   /**
    * The Medication object property to use in each appointment's subject line.
@@ -80,27 +88,28 @@ export class MedicationScheduleComponent implements OnInit {
 
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
-  @Input() currentDate: string | number | Date = new Date();
+  // @Input() currentDate: string | number | Date = new Date();
+  furrentDate: string | number | Date = new Date();
 
-  /**
-   * ProviderOrder array from the parent component (patient-dashboard) that will be translated
-   * into an array of MAROrders for compatibility with the dx-scheduler.
-   */
-  @Input() orders: ScheduledOrder[] = [];
-  @Input() patientName: string = '';
-  @Input() patientId: string = '';
   collection: string = '';
 
   constructor(
     private route: ActivatedRoute,
+    private patientStore: PatientDashboardStore,
     public dialogService: DialogService,
     private patientService: PatientService
   ) {
     const col = this.route.snapshot.paramMap.get('collection');
     this.collection = col ? col : '';
+
+    this.patient$ = this.patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.patient$.subscribe((patient) => {
+      this.orders = patient.providerOrders;
+    });
+  }
 
   /**
    * repaint
@@ -147,7 +156,7 @@ export class MedicationScheduleComponent implements OnInit {
    * if the appointment has not yet been administered.
    */
   overrideDefaultPopup(orderEvent: any) {
-    let order = orderEvent.appointmentData as ScheduledOrder;
+    let order = orderEvent.appointmentData as ProviderOrder;
 
     if (order) {
       // Cancel the default popup that dx-scheduler creates
@@ -161,7 +170,7 @@ export class MedicationScheduleComponent implements OnInit {
       // }
 
       // Open custom dialog regardless of whether med has/hasn't been administered
-      let med = new ScheduledOrder();
+      let med = new ProviderOrder();
       Object.assign(med, order);
       this.openAdministerMedicationDialog(orderEvent, this.patientName, this.patientId, med);
     }
@@ -174,14 +183,14 @@ export class MedicationScheduleComponent implements OnInit {
    * @param patientId ID of the current patient
    * @param med order object that is to be administered
    */
-  openAdministerMedicationDialog(orderEvent: any, patientName: string, patientId: string, med: ScheduledOrder): void {
+  openAdministerMedicationDialog(orderEvent: any, patientName: string, patientId: string, med: ProviderOrder): void {
     let orderData = orderEvent.appointmentData;
     const dialogRef = this.dialogService.open(AdministerMedDialogComponent, {
       data: { patientName: patientName, patientId: patientId, med: med },
       width: '50%',
     });
 
-    dialogRef.onClose.subscribe((order: ScheduledOrder) => {
+    dialogRef.onClose.subscribe((order: ProviderOrder) => {
       let actualOrder = this.orders.find((order) => order.id == orderData.id);
       // If appointment has been administered, set the actual appointment to be administered
       if (actualOrder) {
@@ -203,7 +212,7 @@ export class MedicationScheduleComponent implements OnInit {
   updateMar(): void {
     // Reformat dates in data to Timestamp; create a copy to work separately
     // from the dx-scheduler
-    let updatedOrders = this.orders.map((x) => Object.assign(new ScheduledOrder(), x));
+    let updatedOrders = this.orders.map((x) => Object.assign(new ProviderOrder(), x));
 
     // Reformat update to JSON
     updatedOrders = JSON.parse(JSON.stringify(updatedOrders));
