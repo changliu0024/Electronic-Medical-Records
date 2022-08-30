@@ -2,25 +2,32 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { AuthCredential, getAuth, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
+import { getAuth, updatePassword } from 'firebase/auth';
 import { Subscription } from 'rxjs';
-import { ERROR_PASSWORD_INVALID_LENGTH, HINT_PASSWORD_LENGTH, ERROR_PASSWORD_MATCH, ERROR_PASSWORD_MISC, PATH_PATIENTS, KEY_CODE_RETURN, PATH_SETTINGS_PROFILE } from 'src/app/global';
+import {
+  ERROR_PASSWORD_INVALID_LENGTH,
+  HINT_PASSWORD_LENGTH,
+  ERROR_PASSWORD_MATCH,
+  ERROR_PASSWORD_MISC,
+  PATH_PATIENTS,
+  KEY_CODE_RETURN,
+} from 'src/app/global';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
+import { PATH_SETTINGS_PROFILE } from '../settings.global';
 
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
-  styleUrls: ['./change-password.component.scss']
+  styleUrls: ['./change-password.component.scss'],
 })
 export class ChangePasswordComponent implements OnInit {
-
   /**
    * Local constant to store the value of global variable 'passwordLengthHint'.
    */
   passwordLengthHint = HINT_PASSWORD_LENGTH;
 
   /**
-   * 
+   *
    */
   // credential?: AuthCredential;
 
@@ -29,8 +36,8 @@ export class ChangePasswordComponent implements OnInit {
    */
   passwordForm = this.fb.group({
     password: [''],
-    retypedPassword: ['']
-  })
+    retypedPassword: [''],
+  });
 
   /**
    * Flag to determine whether to hide the first password input's text.
@@ -55,27 +62,27 @@ export class ChangePasswordComponent implements OnInit {
   /**
    * Subscribes to the form to set error to blank whenever the form's value changes;
    * this gets rid of any error messages when the user starts typing.
-   * 
+   *
    * @param fb FormBuilder class.
    * @param router Router to use when routing user after password has been changed.
    */
-  constructor(private fb: UntypedFormBuilder, private router: Router, public dialog: MatDialog) { 
+  constructor(private fb: UntypedFormBuilder, private router: Router, public dialog: MatDialog) {
     this.passwordSub = this.passwordForm.valueChanges.subscribe(() => {
       this.error = '';
-    })
+    });
   }
 
   /**
    * Subscribes to the dialog close action. If the dialog has returned false,
    * the router navigates back to the 'settings' page.
    */
-  ngOnInit(): void { 
+  ngOnInit(): void {
     const dialogRef = this.dialog.open(LoginDialogComponent);
     dialogRef.afterClosed().subscribe((authenticated: boolean) => {
-      if(!authenticated) {
+      if (!authenticated) {
         this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
       }
-    })
+    });
   }
 
   /**
@@ -87,11 +94,11 @@ export class ChangePasswordComponent implements OnInit {
 
   /**
    * Calls the onSubmit function when the "Enter/Return" key is pressed.
-   * 
+   *
    * @param event Object passed by (keyup) property of input tag.
    */
-   handleKeyUp(event: any) {
-    if(event.keyCode == KEY_CODE_RETURN) {
+  handleKeyUp(event: any) {
+    if (event.keyCode == KEY_CODE_RETURN) {
       this.onSubmit();
     }
   }
@@ -103,18 +110,20 @@ export class ChangePasswordComponent implements OnInit {
    */
   onSubmit() {
     // If password is valid, update it with new value
-    if(this.passwordsMatch && this.isValidLength) {
+    if (this.passwordsMatch && this.isValidLength) {
       // Get current user information
       const auth = getAuth();
       const user = auth.currentUser;
 
-      if(user) {
-        updatePassword(user, this.password.value).then(() => {
-          // Update successful
-          this.router.navigateByUrl(PATH_PATIENTS);
-        }).catch((error) => {
-          this.error = error.message;
-        });
+      if (user) {
+        updatePassword(user, this.password.value)
+          .then(() => {
+            // Update successful
+            this.router.navigateByUrl(PATH_PATIENTS);
+          })
+          .catch((error) => {
+            this.error = error.message;
+          });
       }
     }
     // If password is not valid, display any error messages
@@ -128,10 +137,10 @@ export class ChangePasswordComponent implements OnInit {
    * The error messages are checked below in descending precedence.
    */
   getError(): string {
-    if(!this.isValidLength) {
+    if (!this.isValidLength) {
       return ERROR_PASSWORD_INVALID_LENGTH;
     }
-    if(!this.passwordsMatch) {
+    if (!this.passwordsMatch) {
       return ERROR_PASSWORD_MATCH;
     }
     return ERROR_PASSWORD_MISC;
@@ -144,7 +153,7 @@ export class ChangePasswordComponent implements OnInit {
   get retypedPassword(): UntypedFormControl {
     return this.passwordForm.controls.retypedPassword as UntypedFormControl;
   }
-  
+
   get passwordsMatch() {
     return this.password.value === this.retypedPassword.value;
   }
@@ -160,6 +169,4 @@ export class ChangePasswordComponent implements OnInit {
   get hasError(): boolean {
     return this.error != null && this.error != '';
   }
-
 }
-

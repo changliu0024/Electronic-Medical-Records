@@ -53,9 +53,14 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     private toastService: ToastService
   ) {
     super(authService);
-    this.patientSub = patientStore.patient$
+  }
+
+  ngOnInit(): void {
+    super.ngOnInit();
+
+    this.patientSub = this.patientStore.patient$
       .pipe(
-        takeUntil(patientStore.destroy$),
+        takeUntil(this.patientStore.destroy$),
         // Skip the first patient emitted, since it is empty
         skip(1),
         map((patient, index) => [patient, index])
@@ -71,10 +76,6 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
           this.getProfilePicture();
         }
       });
-  }
-
-  ngOnInit(): void {
-    super.ngOnInit();
 
     // Get id from the router URL, set from PatientList component
     let pId = this.route.snapshot.paramMap.get('id');

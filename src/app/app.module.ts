@@ -98,13 +98,8 @@ import { PatientDashboardComponent } from './pages/patient-dashboard/patient-das
 import { StudentListComponent } from './pages/student-list/student-list.component';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
-import { ChangePasswordComponent } from './pages/change-password/change-password.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
-import { SettingsComponent } from './pages/settings/settings.component';
-import { SettingsProfileComponent } from './pages/settings-profile/settings-profile.component';
-import { SettingsGeneralComponent } from './pages/settings-general/settings-general.component';
-import { SettingsHelpComponent } from './pages/settings-help/settings-help.component';
 
 // Services
 import { AboutService } from './services/about.service';
@@ -116,20 +111,10 @@ import { ToastService } from './services/toast.service';
 
 // Shared
 import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dialog/administer-med-dialog.component';
-import { ConfirmationDialogComponent } from './shared/confirmation-dialog/confirmation-dialog.component';
-import { EmrCheckboxComponent } from './shared/emr-checkbox/emr-checkbox.component';
-import { EmrCheckboxGroupComponent } from './shared/emr-checkbox-group/emr-checkbox-group.component';
-import { EmrDialogComponent } from './shared/emr-dialog/emr-dialog.component';
-import { EmrInputComponent } from './shared/emr-input/emr-input.component';
-import { EmrListComponent } from './shared/emr-list/emr-list.component';
-import { ExpansionPanelComponent } from './shared/expansion-panel/expansion-panel.component';
-import { FileUploadDialogComponent } from './shared/file-upload-dialog/file-upload-dialog.component';
-import { LoginDialogComponent } from './shared/login-dialog/login-dialog.component';
 import { MedicationDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
 import { OrderEditDialogComponent } from './tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
 import { PageComponent } from './shared/page.component';
-import { PasswordInputComponent } from './shared/password-input/password-input.component';
 import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
 import { PatientDashboardTabComponent } from './pages/patient-dashboard/tab.component';
 
@@ -152,11 +137,12 @@ import { DxSchedulerModule, DxTemplateModule, DxAutocompleteModule } from 'devex
 import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
 import { HttpClientModule } from '@angular/common/http';
-import { HtmlDialogComponent } from './shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
 import { MedicationScheduleComponent } from './tabs/mar-tab/medication-schedule/medication-schedule.component';
 import { PrnScheduleComponent } from './tabs/mar-tab/prn-schedule/prn-schedule.component';
+import { SettingsModule } from './settings/settings.module';
+import { SharedModule } from './shared/shared.module';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -179,6 +165,9 @@ initializeApp(firebaseConfig);
     AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
     AngularFirestoreModule, // imports firebase/firestore, only needed for database features
     AngularFireAuthModule, // imports firebase/auth, only needed for auth features
+
+    SharedModule,
+    SettingsModule,
 
     // Angular
     BrowserModule,
@@ -251,7 +240,6 @@ initializeApp(firebaseConfig);
     VitalsChartComponent,
     NoteFormComponent,
     AssessmentsTabComponent,
-    ExpansionPanelComponent,
     GenitourinaryFormComponent,
     MusculoskeletalFormComponent,
     GastrointestinalFormComponent,
@@ -260,22 +248,16 @@ initializeApp(firebaseConfig);
     MedicationDialogComponent,
     UniqueEntryValidatorDirective,
     PatientListDialogComponent,
-    FileUploadDialogComponent,
-    EmrInputComponent,
     CardiovascularFormComponent,
     ForgotPasswordComponent,
-    ChangePasswordComponent,
     StudentPatientSelectDialogComponent,
     StudentListComponent,
     PatientHistoryFormComponent,
     AdministerMedDialogComponent,
     OrderEditDialogComponent,
-    ConfirmationDialogComponent,
     PsychosocialFormComponent,
     IntegumentaryFormComponent,
     AssessmentsHistoryTabComponent,
-    EmrCheckboxComponent,
-    EmrCheckboxGroupComponent,
     AssessmentRowComponent,
     IntegumentaryInfoComponent,
     PsychosocialInfoComponent,
@@ -283,24 +265,15 @@ initializeApp(firebaseConfig);
     GastrointestinalInfoComponent,
     MusculoskeletalInfoComponent,
     RespiratoryInfoComponent,
-    EmrListComponent,
     AssessmentInfoComponent,
     NeurologicalFormComponent,
     CardiovascularInfoComponent,
     NeurologicalInfoComponent,
-    SettingsComponent,
-    SettingsProfileComponent,
-    SettingsGeneralComponent,
-    SettingsHelpComponent,
-    LoginDialogComponent,
-    PasswordInputComponent,
     StudentDialogComponent,
     ProviderOrdersTabComponent,
     ProgressNotesTabComponent,
-    HtmlDialogComponent,
     NoteEditDialogComponent,
     PatientFormComponent,
-    EmrDialogComponent,
     MedicationScheduleComponent,
     PrnScheduleComponent,
   ],

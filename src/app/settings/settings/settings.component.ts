@@ -1,9 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { Subscription } from 'rxjs';
-import { PATH_CHANGE_PASSWORD, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP, PATH_SETTINGS_PROFILE } from 'src/app/global';
 import { AuthService } from 'src/app/services/auth.service';
 import { User } from 'src/app/types/user.type';
+import {
+  PATH_SETTINGS_PROFILE,
+  PATH_SETTINGS_GENERAL,
+  PATH_SETTINGS_HELP,
+  PATH_CHANGE_PASSWORD,
+} from '../settings.global';
 
 @Component({
   selector: 'app-settings',

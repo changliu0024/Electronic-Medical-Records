@@ -4,7 +4,6 @@ import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dia
 import { Medication } from 'src/app/types/medication.type';
 import { MedicationService } from 'src/app/services/medication.service';
 import { Subscription } from 'rxjs';
-import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/services/toast.service';

@@ -39,15 +39,10 @@ export const MALE: string = 'Male';
 export const PATH_HOME: string = '';
 export const PATH_LOGIN: string = 'login';
 export const PATH_FORGOT_PASSWORD: string = 'forgot-password';
-export const PATH_CHANGE_PASSWORD: string = 'change-password';
 export const PATH_PATIENTS: string = 'patients';
 export const PATH_STUDENTS: string = 'students';
 export const PATH_CREATE_PATIENT: string = 'create-patient';
 export const PATH_MEDICATIONS: string = 'medications';
-export const PATH_SETTINGS: string = 'settings';
-export const PATH_SETTINGS_PROFILE: string = '/settings';
-export const PATH_SETTINGS_GENERAL: string = 'general';
-export const PATH_SETTINGS_HELP: string = 'help';
 export const PATH_ABOUT_US: string = 'about-us';
 export const PATH_PAGE_NOT_FOUND: string = 'page-not-found';
 
