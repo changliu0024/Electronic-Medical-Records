@@ -6,12 +6,9 @@ import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 
 // Angular Material
-import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDialogModule } from '@angular/material/dialog';
 
 // PrimeNG
 import { MenubarModule } from 'primeng/menubar';
@@ -82,14 +79,6 @@ import { NeurologicalInfoComponent } from './tabs/assessments-history-tab/neurol
 import { PsychosocialInfoComponent } from './tabs/assessments-history-tab/psychosocial-info/psychosocial-info.component';
 import { RespiratoryInfoComponent } from './tabs/assessments-history-tab/respiratory-info/respiratory-info.component';
 
-// Directives
-import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
-
-// Guards
-import { AuthGuard } from './guards/auth.guard';
-import { LoginGuard } from './guards/login.guard';
-import { AdminGuard } from './guards/admin.guard';
-
 // Pages
 import { LoginComponent } from './pages/login/login.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
@@ -102,12 +91,12 @@ import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
 // Services
-import { AboutService } from './services/about.service';
-import { AuthService } from './services/auth.service';
-import { MedicationService } from './services/medication.service';
-import { PatientService } from './services/patient.service';
-import { UserService } from './services/user.service';
-import { ToastService } from './services/toast.service';
+import { AboutService } from './shared/services/about.service';
+import { AuthService } from './shared/services/auth.service';
+import { MedicationService } from './shared/services/medication.service';
+import { PatientService } from './shared/services/patient.service';
+import { UserService } from './shared/services/user.service';
+import { ToastService } from './shared/services/toast.service';
 
 // Shared
 import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dialog/administer-med-dialog.component';
@@ -128,7 +117,7 @@ import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.c
 import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
 import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
 import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from './component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
 
 // Other libraries
@@ -143,6 +132,9 @@ import { MedicationScheduleComponent } from './tabs/mar-tab/medication-schedule/
 import { PrnScheduleComponent } from './tabs/mar-tab/prn-schedule/prn-schedule.component';
 import { SettingsModule } from './settings/settings.module';
 import { SharedModule } from './shared/shared.module';
+import { AdminGuard } from './shared/guards/admin.guard';
+import { AuthGuard } from './shared/guards/auth.guard';
+import { LoginGuard } from './shared/guards/login.guard';
 
 // Firebase DB configuration
 // TODO: Move config information to a separate configuration file down the line
@@ -172,12 +164,10 @@ initializeApp(firebaseConfig);
     // Angular
     BrowserModule,
     AppRoutingModule,
-    MatButtonModule,
     BrowserAnimationsModule,
     FormsModule,
-    MatTableModule,
     ReactiveFormsModule,
-    MatFormFieldModule,
+    MatTableModule,
     MatCheckboxModule,
 
     // PrimeNG
@@ -215,7 +205,6 @@ initializeApp(firebaseConfig);
       echarts: () => import('echarts'),
     }),
     MatSelectModule,
-    MatDialogModule,
     DxSchedulerModule,
     HttpClientModule,
   ],
@@ -246,7 +235,6 @@ initializeApp(firebaseConfig);
     RespiratoryFormComponent,
     MedicationListComponent,
     MedicationDialogComponent,
-    UniqueEntryValidatorDirective,
     PatientListDialogComponent,
     CardiovascularFormComponent,
     ForgotPasswordComponent,

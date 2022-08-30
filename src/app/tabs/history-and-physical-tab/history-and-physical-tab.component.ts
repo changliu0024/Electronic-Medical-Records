@@ -1,22 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
-
-// code below from patient-dashboard.component.ts
+import { Component, OnInit } from '@angular/core';
 import { Patient } from '../../types/patient.type';
-import { PatientService } from 'src/app/services/patient.service';
-
+import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
 import { MatDialog } from '@angular/material/dialog';
-import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { ConfirmationDialogComponent } from 'src/app/shared/confirmation-dialog/confirmation-dialog.component';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-history-and-physical-tab',
   templateUrl: './history-and-physical-tab.component.html',
   styleUrls: ['./history-and-physical-tab.component.scss'],
+  providers: [DialogService],
 })
 export class PatientHistoryFormComponent extends PatientDashboardTabComponent implements OnInit {
   panelOpenState = false;
@@ -32,7 +29,7 @@ export class PatientHistoryFormComponent extends PatientDashboardTabComponent im
     patientStore: PatientDashboardStore,
     authService: AuthService,
     private patientService: PatientService,
-    private dialog: MatDialog
+    private dialogService: DialogService
   ) {
     super(patientStore, authService);
     this.patient$.subscribe((patient: Patient) => {
@@ -102,13 +99,14 @@ export class PatientHistoryFormComponent extends PatientDashboardTabComponent im
 
   openUploadPatientHistoryDialog() {
     this.importErrors = [];
-    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-      width: '500px',
-      data: { title: 'Import History and Physical', fileResult: this.importedPatientHistory },
+    const dialogRef = this.dialogService.open(FileUploadDialogComponent, {
+      header: 'Import History and Physical',
+      width: '50%',
+      data: this.importedPatientHistory,
     });
 
     // result is string, since fileReader returns string after parsing file
-    dialogRef.afterClosed().subscribe((result: string) => {
+    dialogRef.onClose.subscribe((result: string) => {
       this.createPatientHistory(result);
     });
   }

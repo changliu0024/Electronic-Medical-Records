@@ -11,11 +11,11 @@ import { CreatePatientComponent } from './pages/create-patient/create-patient.co
 import { LoginComponent } from './pages/login/login.component';
 
 // Import canActivate guards
-import { LoginGuard } from './guards/login.guard';
-import { AuthGuard } from './guards/auth.guard';
+import { LoginGuard } from './shared/guards/login.guard';
+import { AuthGuard } from './shared/guards/auth.guard';
 import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
-import { AdminGuard } from './guards/admin.guard';
+import { AdminGuard } from './shared/guards/admin.guard';
 import {
   PATH_LOGIN,
   PATH_FORGOT_PASSWORD,

@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, arrayUnion } from '@angular/fire/firestore';
-import { User } from '../types/user.type';
+import { User } from '../../types/user.type';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
-import { ROLE_STUDENT, COLLECTION_USERS } from '../global';
+import { ROLE_STUDENT, COLLECTION_USERS } from '../../global';
 import { AuthService } from './auth.service';
 
 @Injectable({

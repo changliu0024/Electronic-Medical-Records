@@ -14,6 +14,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
 import { CardModule } from 'primeng/card';
 import { ToastModule } from 'primeng/toast';
+import { AuthGuard } from '../shared/guards/auth.guard';
 
 @NgModule({
   declarations: [
@@ -42,5 +43,6 @@ import { ToastModule } from 'primeng/toast';
     SettingsHelpComponent,
     ChangePasswordComponent,
   ],
+  providers: [AuthGuard],
 })
 export class SettingsModule {}

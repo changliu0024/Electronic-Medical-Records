@@ -4,15 +4,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
+import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
 import { COLLECTION_PATIENTS, FEMALE, MALE } from 'src/app/global';
-import { PatientService } from 'src/app/services/patient.service';
-import { UserService } from 'src/app/services/user.service';
+import { PatientService } from 'src/app/shared/services/patient.service';
+import { UserService } from 'src/app/shared/services/user.service';
 import { Patient } from 'src/app/types/patient.type';
 import { SimPerson } from 'src/app/types/sim-person.type';
 import { MedicalCondition } from 'src/app/types/medical-condition.type';
 import { FormOption } from 'src/app/types/form-option.type';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-patient-form',

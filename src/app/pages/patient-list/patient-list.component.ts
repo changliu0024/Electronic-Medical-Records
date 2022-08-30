@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Patient } from 'src/app/types/patient.type';
-import { UserService } from 'src/app/services/user.service';
+import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
-import { PatientService } from 'src/app/services/patient.service';
+import { PatientService } from 'src/app/shared/services/patient.service';
 import { Table } from 'primeng/table';
 import { Router } from '@angular/router';
 import { COLLECTION_PATIENTS, ERROR, PATH_CREATE_PATIENT, SUCCESS } from 'src/app/global';
-import { ToastService } from 'src/app/services/toast.service';
-import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-patient-list',

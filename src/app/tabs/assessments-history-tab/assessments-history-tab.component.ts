@@ -3,7 +3,7 @@ import { MenuItem } from 'primeng/api';
 import { HOUR24_DATE_CONFIG } from 'src/app/global';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { Assessment } from 'src/app/types/assessment.type';
 import { Patient } from 'src/app/types/patient.type';
 

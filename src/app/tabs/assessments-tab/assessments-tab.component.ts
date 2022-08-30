@@ -12,7 +12,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { Assessment } from 'src/app/types/assessment.type';
 import { formToAssessment } from './assessment-converter.helper';

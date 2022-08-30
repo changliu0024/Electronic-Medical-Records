@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
-import { AuthService } from 'src/app/services/auth.service';
-import { PATH_PATIENTS } from '../global';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { PATH_PATIENTS } from '../../global';
 
 @Injectable({
   providedIn: 'root',

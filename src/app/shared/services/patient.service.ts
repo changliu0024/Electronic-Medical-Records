@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore';
-import { Patient } from '../types/patient.type';
+import { Patient } from '../../types/patient.type';
 import { getStorage, ref, uploadBytes } from 'firebase/storage';
 import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
-import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../global';
+import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../../global';
 import { from } from 'rxjs';
 
 @Injectable({

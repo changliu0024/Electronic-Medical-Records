@@ -4,9 +4,9 @@ import { Router } from '@angular/router';
 // New angular and firebase require compat layer to follow old tutorials
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, UserCredential } from 'firebase/auth';
-import { COLLECTION_USERS, PATH_LOGIN, ROLE_ADMIN } from '../global';
+import { COLLECTION_USERS, PATH_LOGIN, ROLE_ADMIN } from '../../global';
 import { Observable, ReplaySubject, Subscription } from 'rxjs';
-import { User } from '../types/user.type';
+import { User } from '../../types/user.type';
 import { distinctUntilChanged } from 'rxjs/operators';
 
 @Injectable({

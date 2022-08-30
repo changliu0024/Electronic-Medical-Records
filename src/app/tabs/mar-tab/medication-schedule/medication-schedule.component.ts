@@ -5,7 +5,7 @@ import { AdministerMedDialogComponent } from '../administer-med-dialog/administe
 import { Timestamp } from 'firebase/firestore';
 import { Update } from 'src/app/types/update.type';
 import { DialogService } from 'primeng/dynamicdialog';
-import { PatientService } from 'src/app/services/patient.service';
+import { PatientService } from 'src/app/shared/services/patient.service';
 import { ActivatedRoute } from '@angular/router';
 import { ProviderOrder } from 'src/app/types/provider-order.type';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';

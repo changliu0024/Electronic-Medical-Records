@@ -24,3 +24,9 @@
 .error-msg {
   color: red;
 }
+
+.dialog-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+}

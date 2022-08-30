@@ -14,7 +14,7 @@ import {
   KEY_CODE_RETURN,
   SUCCESS,
 } from 'src/app/global';
-import { ToastService } from 'src/app/services/toast.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 import { PATH_SETTINGS_PROFILE } from '../settings.global';
 

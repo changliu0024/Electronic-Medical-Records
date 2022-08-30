@@ -6,20 +6,20 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../types/user.type';
 import { Patient } from 'src/app/types/patient.type';
-import { UserService } from 'src/app/services/user.service';
+import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
-import { PatientService } from 'src/app/services/patient.service';
+import { PatientService } from 'src/app/shared/services/patient.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
-import { StudentPatientSelectDialogComponent } from 'src/app/component/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { invalidActionErrorSuffix, ERROR } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
-import { ToastService } from 'src/app/services/toast.service';
-import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-student-list',

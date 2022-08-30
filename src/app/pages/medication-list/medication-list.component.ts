@@ -2,12 +2,12 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { PageComponent } from 'src/app/shared/page.component';
 import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/types/medication.type';
-import { MedicationService } from 'src/app/services/medication.service';
+import { MedicationService } from 'src/app/shared/services/medication.service';
 import { Subscription } from 'rxjs';
 import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';
 import { Table } from 'primeng/table';
-import { ToastService } from 'src/app/services/toast.service';
-import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 // To download barcodes
 import * as JsBarcode from 'jsbarcode';

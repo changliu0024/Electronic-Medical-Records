@@ -11,7 +11,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Timestamp } from 'firebase/firestore';
 import { Observable, Subscription } from 'rxjs';
 import { map, skip, takeUntil } from 'rxjs/operators';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/types/patient.type';
 import { Update } from '../../types/update.type';
 import { PatientDashboardStore } from './state/patient-dashboard.store';

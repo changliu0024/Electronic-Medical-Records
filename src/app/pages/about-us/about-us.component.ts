@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AboutService } from 'src/app/services/about.service';
+import { AboutService } from 'src/app/shared/services/about.service';
 import { Developer } from 'src/app/types/developer.type';
 
 @Component({

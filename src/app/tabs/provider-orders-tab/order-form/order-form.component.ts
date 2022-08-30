@@ -3,7 +3,7 @@ import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/for
 import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
 import { Medication } from 'src/app/types/medication.type';
-import { MedicationService } from 'src/app/services/medication.service';
+import { MedicationService } from 'src/app/shared/services/medication.service';
 import { prnOption, scheduledOption } from 'src/app/global';
 import { FormOption } from 'src/app/types/form-option.type';
 import { ProviderOrder } from 'src/app/types/provider-order.type';

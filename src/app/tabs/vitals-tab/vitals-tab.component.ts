@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { VITALS_FIELD } from 'src/app/global';
-import { AuthService } from 'src/app/services/auth.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { Vital } from 'src/app/types/vitals.type';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';

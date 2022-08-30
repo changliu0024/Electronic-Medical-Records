@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Patient } from '../../types/patient.type';
-import { PatientService } from '../../services/patient.service';
+import { PatientService } from '../../shared/services/patient.service';
 import { Update } from 'src/app/types/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,8 +11,8 @@ import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
 import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
-import { ToastService } from 'src/app/services/toast.service';
-import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
 import { ProviderOrder } from 'src/app/types/provider-order.type';
 import { PatientDashboardStore } from './state/patient-dashboard.store';
 import { map, skip, takeUntil } from 'rxjs/operators';

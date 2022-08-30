@@ -24,6 +24,10 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { AccordionModule } from 'primeng/accordion';
 import { CalendarModule } from 'primeng/calendar';
 import { DropdownModule } from 'primeng/dropdown';
+import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
+import { AdminGuard } from './guards/admin.guard';
+import { AuthGuard } from './guards/auth.guard';
+import { LoginGuard } from './guards/login.guard';
 
 @NgModule({
   declarations: [
@@ -38,6 +42,7 @@ import { DropdownModule } from 'primeng/dropdown';
     HtmlDialogComponent,
     LoginDialogComponent,
     PasswordInputComponent,
+    UniqueEntryValidatorDirective,
   ],
   imports: [
     CommonModule,
@@ -68,6 +73,7 @@ import { DropdownModule } from 'primeng/dropdown';
     HtmlDialogComponent,
     LoginDialogComponent,
     PasswordInputComponent,
+    UniqueEntryValidatorDirective,
   ],
 })
 export class SharedModule {}
