@@ -26,9 +26,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
    */
   wristbandId: UntypedFormControl = new UntypedFormControl('');
 
-  patient: Patient = new Patient();
-  scheduledOrders: ProviderOrder[] = [];
-  prnOrders: ProviderOrder[] = [];
+  patientMrn: string = '';
 
   constructor(
     patientStore: PatientDashboardStore,
@@ -39,9 +37,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
     super(patientStore, authService);
 
     this.patient$.subscribe((patient: Patient) => {
-      this.patient = patient;
-      this.scheduledOrders = this.patient.providerOrders.filter((order) => order.isScheduled);
-      this.prnOrders = this.patient.providerOrders.filter((order) => order.isPRN);
+      this.patientMrn = patient.mrn;
     });
 
     // Skip verifying patient if current user is admin
@@ -53,7 +49,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
   }
 
   verify() {
-    this.isVerified = this.patient.mrn == this.wristbandIdFormControl.value;
+    this.isVerified = this.patientMrn == this.wristbandIdFormControl.value;
     if (!this.isVerified) {
       this.toastService.clear();
       this.toastService.addOne({

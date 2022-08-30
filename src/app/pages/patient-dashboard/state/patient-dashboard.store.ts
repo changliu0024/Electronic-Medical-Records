@@ -6,6 +6,7 @@ import { ERROR, SUCCESS } from 'src/app/global';
 import { PatientService } from 'src/app/services/patient.service';
 import { ToastService } from 'src/app/services/toast.service';
 import { Patient } from 'src/app/types/patient.type';
+import { ProviderOrder } from 'src/app/types/provider-order.type';
 import { Vital } from 'src/app/types/vitals.type';
 
 export interface PatientDashboardState {
@@ -21,6 +22,7 @@ export class PatientDashboardStore extends ComponentStore<PatientDashboardState>
 
   // Selectors
   readonly patient$: Observable<Patient> = this.select((state) => state.patient);
+  readonly providerOrders$: Observable<ProviderOrder[]> = this.select((state) => state.patient.providerOrders);
   readonly vitals$: Observable<Vital[]> = this.select((state) => state.patient.vitals);
 
   // Reducers
