@@ -1,7 +1,7 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Patient } from 'src/app/types/patient.type';
 import { Router } from '@angular/router';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-student-patient-select-dialog',
@@ -14,14 +14,10 @@ export class StudentPatientSelectDialogComponent implements OnInit {
   selectedPatient: Patient = new Patient();
   selectedRow: number = -1;
 
-  constructor(
-    private router: Router,
-    public dialogRef: MatDialogRef<StudentPatientSelectDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  constructor(private router: Router, public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig) {}
 
   ngOnInit(): void {
-    this.dataSource = this.data;
+    this.dataSource = this.config.data;
   }
 
   /**

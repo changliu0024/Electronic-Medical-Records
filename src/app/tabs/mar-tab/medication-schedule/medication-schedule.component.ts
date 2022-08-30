@@ -1,9 +1,8 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { HOUR24_TIME_CONFIG, PROVIDER_ORDERS_FIELD } from 'src/app/global';
+import { HOUR24_TIME_CONFIG } from 'src/app/global';
 import { DxSchedulerComponent } from 'devextreme-angular';
 import { AdministerMedDialogComponent } from '../administer-med-dialog/administer-med-dialog.component';
 import { Timestamp } from 'firebase/firestore';
-import { Update } from 'src/app/types/update.type';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { ActivatedRoute } from '@angular/router';

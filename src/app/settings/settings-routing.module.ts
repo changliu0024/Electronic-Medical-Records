@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ChangePasswordComponent } from './change-password/change-password.component';
-import { SettingsGeneralComponent } from '../pages/settings-general/settings-general.component';
+import { SettingsGeneralComponent } from './settings-general/settings-general.component';
 import { SettingsHelpComponent } from './settings-help/settings-help.component';
 import { SettingsProfileComponent } from './settings-profile/settings-profile.component';
 import { PATH_CHANGE_PASSWORD, PATH_SETTINGS, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP } from './settings.global';

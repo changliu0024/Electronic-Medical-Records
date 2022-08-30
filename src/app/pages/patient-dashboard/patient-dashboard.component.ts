@@ -1,14 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Patient } from '../../types/patient.type';
 import { PatientService } from '../../shared/services/patient.service';
-import { Update } from 'src/app/types/update.type';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
 import { MarTabComponent } from 'src/app/tabs/mar-tab/mar-tab.component';
-import { ERROR, ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX, SUCCESS } from 'src/app/global';
+import { ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX } from 'src/app/global';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { ToastService } from 'src/app/shared/services/toast.service';

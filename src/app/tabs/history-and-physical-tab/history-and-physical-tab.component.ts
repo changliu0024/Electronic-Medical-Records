@@ -4,7 +4,6 @@ import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/types/hist-and-phys.type';
-import { MatDialog } from '@angular/material/dialog';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';

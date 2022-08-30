@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { getAuth, updatePassword } from 'firebase/auth';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -10,7 +9,6 @@ import {
   HINT_PASSWORD_LENGTH,
   ERROR_PASSWORD_MATCH,
   ERROR_PASSWORD_MISC,
-  PATH_PATIENTS,
   KEY_CODE_RETURN,
   SUCCESS,
 } from 'src/app/global';

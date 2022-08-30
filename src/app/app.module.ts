@@ -2,13 +2,19 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { environment } from 'src/environments/environment';
+
+// Firebase
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
+import { initializeApp } from 'firebase/app';
 
 // Angular Material
-import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatSelectModule } from '@angular/material/select';
 
 // PrimeNG
 import { MenubarModule } from 'primeng/menubar';
@@ -44,16 +50,16 @@ import { ToastModule } from 'primeng/toast';
 // PrimeNG Services
 import { MessageService } from 'primeng/api';
 
-// Firebase
-import { AngularFireModule } from '@angular/fire/compat';
-import { AngularFireAuthModule } from '@angular/fire/compat/auth';
-import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
-import { initializeApp } from 'firebase/app';
-
 // Application stuff
 import { AppRoutingModule } from './app-routing.module';
+import { SettingsModule } from './settings/settings.module';
+import { SharedModule } from './shared/shared.module';
 import { AppComponent } from './app.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
+import { PageComponent } from './shared/page.component';
+import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
+import { MedicationScheduleComponent } from './tabs/mar-tab/medication-schedule/medication-schedule.component';
+import { PrnScheduleComponent } from './tabs/mar-tab/prn-schedule/prn-schedule.component';
 
 // Assessments
 import { AssessmentsTabComponent } from './tabs/assessments-tab/assessments-tab.component';
@@ -98,66 +104,50 @@ import { PatientService } from './shared/services/patient.service';
 import { UserService } from './shared/services/user.service';
 import { ToastService } from './shared/services/toast.service';
 
-// Shared
+// Tabs
+import { PatientDashboardTabComponent } from './pages/patient-dashboard/tab.component';
+import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
+import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
+import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component';
+import { MarTabComponent } from './tabs/mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
+
+// Forms
+import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
+import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
+import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
+import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
+import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.component';
+
+// Dialogs
 import { AdministerMedDialogComponent } from './tabs/mar-tab/administer-med-dialog/administer-med-dialog.component';
 import { MedicationDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
 import { OrderEditDialogComponent } from './tabs/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
-import { OrderFormComponent } from './tabs/provider-orders-tab/order-form/order-form.component';
-import { PageComponent } from './shared/page.component';
-import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
-import { PatientDashboardTabComponent } from './pages/patient-dashboard/tab.component';
-
-// Tabs
-import { MarTabComponent } from './tabs/mar-tab/mar-tab.component';
-import { VitalsTabComponent } from './tabs/vitals-tab/vitals-tab.component';
-import { ProviderChartsTabComponent } from './tabs/provider-charts-tab/provider-charts-tab.component';
-
-// Other components
-import { VitalsFormComponent } from './tabs/vitals-tab/vitals-form/vitals-form.component';
-import { VitalsChartComponent } from './tabs/vitals-tab/vitals-chart/vitals-chart.component';
-import { NoteFormComponent } from './tabs/progress-notes-tab/note-form/note-form.component';
+import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
-import { PatientHistoryFormComponent } from './tabs/history-and-physical-tab/history-and-physical-tab.component';
+import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
 
 // Other libraries
 import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
-import { DxSchedulerModule, DxTemplateModule, DxAutocompleteModule } from 'devextreme-angular';
-import { ProviderOrdersTabComponent } from './tabs/provider-orders-tab/provider-orders-tab.component';
-import { ProgressNotesTabComponent } from './tabs/progress-notes-tab/progress-notes-tab.component'; // for the MAR scheduler
-import { HttpClientModule } from '@angular/common/http';
-import { NoteEditDialogComponent } from './tabs/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
-import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
-import { MedicationScheduleComponent } from './tabs/mar-tab/medication-schedule/medication-schedule.component';
-import { PrnScheduleComponent } from './tabs/mar-tab/prn-schedule/prn-schedule.component';
-import { SettingsModule } from './settings/settings.module';
-import { SharedModule } from './shared/shared.module';
+import { DxSchedulerModule } from 'devextreme-angular'; // for MAR tab
+
+// Guard
 import { AdminGuard } from './shared/guards/admin.guard';
 import { AuthGuard } from './shared/guards/auth.guard';
 import { LoginGuard } from './shared/guards/login.guard';
 
-// Firebase DB configuration
-// TODO: Move config information to a separate configuration file down the line
-const firebaseConfig = {
-  apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
-  authDomain: 'calvin-emr.firebaseapp.com',
-  projectId: 'calvin-emr',
-  storageBucket: 'calvin-emr.appspot.com',
-  messagingSenderId: '796970903777',
-  appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
-  measurementId: 'G-RKYF0QG1YN',
-};
-
 // Initialize firebase
-initializeApp(firebaseConfig);
+initializeApp(environment.firebaseConfig);
 
 @NgModule({
   imports: [
     // Firebase
-    AngularFireModule.initializeApp(firebaseConfig), // Initialize firebase
+    AngularFireModule.initializeApp(environment.firebaseConfig), // Initialize firebase
     AngularFirestoreModule, // imports firebase/firestore, only needed for database features
     AngularFireAuthModule, // imports firebase/auth, only needed for auth features
 
+    // Application modules
     SharedModule,
     SettingsModule,
 
@@ -165,9 +155,9 @@ initializeApp(firebaseConfig);
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    MatTableModule,
     MatCheckboxModule,
 
     // PrimeNG
@@ -201,12 +191,11 @@ initializeApp(firebaseConfig);
     DividerModule,
     ToastModule,
 
+    // Other libraries
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts'),
     }),
-    MatSelectModule,
     DxSchedulerModule,
-    HttpClientModule,
   ],
   declarations: [
     AppComponent,

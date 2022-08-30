@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { PatientDashboardTabComponent } from 'src/app/pages/patient-dashboard/tab.component';
 import { WARN } from 'src/app/global';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -7,7 +6,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/types/patient.type';
 import { PatientDashboardStore } from 'src/app/pages/patient-dashboard/state/patient-dashboard.store';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-mar-tab',
@@ -31,7 +30,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
   constructor(
     patientStore: PatientDashboardStore,
     authService: AuthService,
-    public dialog: MatDialog,
+    public dialogService: DialogService,
     private toastService: ToastService
   ) {
     super(patientStore, authService);

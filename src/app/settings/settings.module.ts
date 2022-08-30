@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { SettingsComponent } from './settings/settings.component';
 import { SettingsHelpComponent } from './settings-help/settings-help.component';
 import { SettingsProfileComponent } from './settings-profile/settings-profile.component';
-import { SettingsGeneralComponent } from '../pages/settings-general/settings-general.component';
+import { SettingsGeneralComponent } from './settings-general/settings-general.component';
 import { PanelModule } from 'primeng/panel';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';

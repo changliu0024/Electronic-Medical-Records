@@ -9,22 +9,21 @@ import { Patient } from 'src/app/types/patient.type';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
 import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { invalidActionErrorSuffix, ERROR } from 'src/app/global';
+import { ERROR } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-student-list',
   templateUrl: './student-list.component.html',
   styleUrls: ['./student-list.component.scss'],
+  providers: [DialogService],
 })
 export class StudentListComponent extends PageComponent implements OnInit {
   patients: Patient[] = [];
@@ -58,7 +57,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
     authService: AuthService,
     private userService: UserService,
     private patientService: PatientService,
-    private dialog: MatDialog,
+    private dialogService: DialogService,
     private toastService: ToastService
   ) {
     super(authService);
@@ -118,46 +117,31 @@ export class StudentListComponent extends PageComponent implements OnInit {
     }
   }
 
-  /**
-   * Opens a StudentDialogComponent. Passes a TableEvent object as data to the dialog.
-   * The TableEvent object contains:
-   *    (1) a TableAction object, and
-   *    (2) an object containing a User object and an array of all existing student IDs.
-   * The array of IDs is used in the "Add" action to check an inputted user's ID
-   * against currently existing user IDs. This is to ensure the admin does not
-   * enter an aleady-existing user ID.
-   * After the dialog is closed, executes a REST operation on the current user
-   * based on what action was selected.
-   *
-   * @param event Specifies the action to carry out and the User object to act upon.
-   */
-  openStudentDialog(event: TableEvent) {
-    const dialogRef = this.dialog.open(StudentDialogComponent, {
-      data: event,
-    });
+  openStudentDialog() {
+    const dialogRef = this.dialogService.open(StudentDialogComponent, {});
 
     // Execute REST operations based on action
-    dialogRef.afterClosed().subscribe((student: User) => {
-      if (student) {
-        switch (event.action.name) {
-          case ActionName.Create: {
-            // this.userService.createUser(student);
-            break;
-          }
-          case ActionName.Update: {
-            this.userService.updateUser(student);
-            break;
-          }
-          case ActionName.Delete: {
-            this.userService.deleteUser(student.id);
-            break;
-          }
-          default: {
-            console.log(event.action.name, invalidActionErrorSuffix);
-          }
-        }
-      }
-    });
+    // dialogRef.onClose.subscribe((student: User) => {
+    //   if (student) {
+    //     switch (event.action.name) {
+    //       case ActionName.Create: {
+    //         // this.userService.createUser(student);
+    //         break;
+    //       }
+    //       case ActionName.Update: {
+    //         this.userService.updateUser(student);
+    //         break;
+    //       }
+    //       case ActionName.Delete: {
+    //         this.userService.deleteUser(student.id);
+    //         break;
+    //       }
+    //       default: {
+    //         console.log(event.action.name, invalidActionErrorSuffix);
+    //       }
+    //     }
+    //   }
+    // });
   }
 
   /**
@@ -177,30 +161,29 @@ export class StudentListComponent extends PageComponent implements OnInit {
    *
    * @param event
    */
-  goToStudentPatient(event: TableEvent) {
-    if (event.action.name == ActionName.Navigate) {
-      let studentId = event.data; // id is passed from emr-table
-      let tempData: any[] = []; // temporarily store patient's full name and uid to be passed down to the dialog
-
-      // Retrieve studentPatient document from firebase linked to the template patient uID
-      this.patientService.getStudentPatientbyId(studentId as any).then(
-        (res) => {
-          res.forEach((doc) => {
-            tempData.push({
-              name: doc.get('firstName') + ' ' + doc.get('middleName') + ' ' + doc.get('lastName'),
-              uid: doc.id,
-            });
-          });
-          // Open dialog to allow admin to select from the list of patients assigned to student
-          this.openStudentPatientSelectDialog(tempData);
-        },
-        (err) => {
-          console.log(err);
-        }
-      );
-    } else {
-      console.error("Error in navigating to patient: event is not category 'Navigate");
-    }
+  goToStudentPatient() {
+    // if (event.action.name == ActionName.Navigate) {
+    //   let studentId = event.data; // id is passed from emr-table
+    //   let tempData: any[] = []; // temporarily store patient's full name and uid to be passed down to the dialog
+    //   // Retrieve studentPatient document from firebase linked to the template patient uID
+    //   this.patientService.getStudentPatientbyId(studentId as any).then(
+    //     (res) => {
+    //       res.forEach((doc) => {
+    //         tempData.push({
+    //           name: doc.get('firstName') + ' ' + doc.get('middleName') + ' ' + doc.get('lastName'),
+    //           uid: doc.id,
+    //         });
+    //       });
+    //       // Open dialog to allow admin to select from the list of patients assigned to student
+    //       this.openStudentPatientSelectDialog(tempData);
+    //     },
+    //     (err) => {
+    //       console.log(err);
+    //     }
+    //   );
+    // } else {
+    //   console.error("Error in navigating to patient: event is not category 'Navigate");
+    // }
   }
 
   /**
@@ -238,8 +221,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
 
   // Open modal dialog
   openDialog(operation: string): void {
-    const dialogRef = this.dialog.open(PatientListDialogComponent, {
-      width: '500px',
+    const dialogRef = this.dialogService.open(PatientListDialogComponent, {
+      width: '50%',
       data: {
         title: 'List of Patients',
         prompt: `Which patients would you like to ${operation}?`,
@@ -256,26 +239,26 @@ export class StudentListComponent extends PageComponent implements OnInit {
     // )
 
     // Ater dialog is closed, perform an appropriate action based on the operation
-    dialogRef.afterClosed().subscribe((results) => {
-      results.forEach((result: Patient) => {
-        if (result) {
-          switch (operation) {
-            case 'assign':
-              this.assignPatient(result, tempStudentList);
-              break;
-            case 'delete':
-              this.deletePatients(result.getId(), tempStudentList, 'studentPatients');
-              break;
-            case 'update':
-              this.updatePatient(result.getId(), result, tempStudentList, 'studentPatients');
-              break;
-            default:
-              alert('Invalid operation');
-          }
-        }
-      });
-      console.log('The dialog was closed');
-    });
+    // dialogRef.afterClosed().subscribe((results) => {
+    //   results.forEach((result: Patient) => {
+    //     if (result) {
+    //       switch (operation) {
+    //         case 'assign':
+    //           this.assignPatient(result, tempStudentList);
+    //           break;
+    //         case 'delete':
+    //           this.deletePatients(result.getId(), tempStudentList, 'studentPatients');
+    //           break;
+    //         case 'update':
+    //           this.updatePatient(result.getId(), result, tempStudentList, 'studentPatients');
+    //           break;
+    //         default:
+    //           alert('Invalid operation');
+    //       }
+    //     }
+    //   });
+    //   console.log('The dialog was closed');
+    // });
   }
 
   /**
@@ -395,8 +378,8 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * @param studentPatients
    */
   openStudentPatientSelectDialog(studentPatients: any[]): void {
-    const dialogRef = this.dialog.open(StudentPatientSelectDialogComponent, {
-      width: '500px',
+    const dialogRef = this.dialogService.open(StudentPatientSelectDialogComponent, {
+      width: '50%',
       data: studentPatients,
     });
   }
