@@ -142,6 +142,10 @@ export class Vital {
     return this.diastolic >= 60 && this.diastolic <= 100;
   }
 
+  toggleDelete(): void {
+    this.deleted = !this.deleted;
+  }
+
   /**
    * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */

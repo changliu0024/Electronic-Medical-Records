@@ -60,7 +60,7 @@ export class VitalsTabComponent extends PatientDashboardTabComponent implements 
     if (this.isAdmin) {
       this.vitals = this.vitals.filter((v) => v != vital);
     } else {
-      this.toggleDelete(vital);
+      vital.toggleDelete();
     }
     this.updatePatientField(VITALS_FIELD, this.vitals);
   }

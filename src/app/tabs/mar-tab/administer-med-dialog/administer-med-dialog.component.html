@@ -10,7 +10,15 @@
   <div class="administer-container">
     <div class="administer-content">
       <emr-input type="text" label="Medication ID" [control]="medicationIdFormControl" [bottomSpace]="true"></emr-input>
-      <button mat-stroked-button color="primary" (click)="onSubmit()">Administer</button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Administer"
+        class="p-button-outlined"
+        color="primary"
+        (click)="onSubmit()"
+      ></button>
     </div>
   </div>
 
@@ -25,5 +33,5 @@
 </div>
 
 <div mat-dialog-actions class="dialog-actions" align="end">
-  <button mat-button (click)="onCloseClick()">Close</button>
+  <button pButton pRipple (click)="onCloseClick()">Close</button>
 </div>

@@ -14,6 +14,7 @@ export class AdministerMedDialogComponent implements OnInit {
   // Variables to store data
   patient!: Patient;
   order!: ProviderOrder;
+  orderAdministered: boolean = false;
 
   medicationIdFormControl: UntypedFormControl = new UntypedFormControl('');
 
@@ -42,7 +43,7 @@ export class AdministerMedDialogComponent implements OnInit {
   onCloseClick(): void {
     // Pass the med back in case the user partially administered the medication
     this.medicationIdFormControl.reset();
-    this.ref.close();
+    this.ref.close({ order: this.order, administered: this.orderAdministered });
   }
 
   /**
@@ -52,6 +53,7 @@ export class AdministerMedDialogComponent implements OnInit {
     if (this.correctMedId) {
       this.order.quantityGiven += 1;
       this.medicationIdFormControl.reset();
+      this.orderAdministered = true;
     } else {
       this.submitted = true;
       this.error = this.getError();

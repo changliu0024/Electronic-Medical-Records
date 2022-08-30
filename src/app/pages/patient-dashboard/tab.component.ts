@@ -41,21 +41,6 @@ export class PatientDashboardTabComponent implements OnInit {
     this.isLoading = false;
   }
 
-  /**
-   * toggleDelete
-   *
-   * @param obj an object containing the property 'deleted' (which must be a boolean value)
-   *
-   * Toggles the 'deleted' property between true and false.
-   */
-  toggleDelete(obj: any) {
-    if (obj.hasOwnProperty('deleted')) {
-      obj.deleted = !obj.deleted;
-    } else {
-      console.error('Object ', obj, " has no 'deleted' property!");
-    }
-  }
-
   updatePatientField(field: string, data: any) {
     this.patientStore.setField({ field: field, data: data });
   }
