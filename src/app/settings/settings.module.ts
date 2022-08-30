@@ -13,6 +13,7 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
 import { CardModule } from 'primeng/card';
+import { ToastModule } from 'primeng/toast';
 
 @NgModule({
   declarations: [
@@ -24,13 +25,14 @@ import { CardModule } from 'primeng/card';
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     SharedModule,
+    ReactiveFormsModule,
     SettingsRoutingModule,
     CardModule,
     PanelModule,
     ButtonModule,
     MenuModule,
+    ToastModule,
   ],
   exports: [
     RouterModule,

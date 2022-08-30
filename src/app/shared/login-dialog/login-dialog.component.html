@@ -1,13 +1,13 @@
-<h1 mat-dialog-title>{{ title }}</h1>
-<div mat-dialog-content>
-  <p class="content-text">{{ prompt }}</p>
-  <app-password-input [label]="label" [formControl]="password" (keyup)="handleKeyUp($event)"> </app-password-input>
+<div class="content-container">
+  <p class="prompt-text">{{ prompt }}</p>
+  <app-password-input [label]="label" [control]="password" placeholder="Enter password" (keyup)="handleKeyUp($event)">
+  </app-password-input>
 
   <div>
     <span *ngIf="hasError" class="error-msg">{{ error }}</span>
   </div>
 </div>
-<div mat-dialog-actions align="end">
-  <button mat-button (click)="onCancel()">{{ cancelButtonLabel }}</button>
-  <button mat-button (click)="onVerify()">{{ verifyButtonLabel }}</button>
+<div class="button-container">
+  <button pButton pRipple (click)="onCancel()">{{ cancelButtonLabel }}</button>
+  <button pButton pRipple (click)="onVerify()">{{ verifyButtonLabel }}</button>
 </div>

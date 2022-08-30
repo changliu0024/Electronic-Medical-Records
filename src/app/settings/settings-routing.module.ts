@@ -19,6 +19,10 @@ const routes: Routes = [
       { path: PATH_CHANGE_PASSWORD, component: ChangePasswordComponent },
     ],
   },
+  {
+    path: PATH_CHANGE_PASSWORD,
+    component: ChangePasswordComponent,
+  },
 ];
 
 @NgModule({

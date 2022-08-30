@@ -3,6 +3,7 @@ import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { getAuth, updatePassword } from 'firebase/auth';
+import { DialogService } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import {
   ERROR_PASSWORD_INVALID_LENGTH,
@@ -11,7 +12,9 @@ import {
   ERROR_PASSWORD_MISC,
   PATH_PATIENTS,
   KEY_CODE_RETURN,
+  SUCCESS,
 } from 'src/app/global';
+import { ToastService } from 'src/app/services/toast.service';
 import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.component';
 import { PATH_SETTINGS_PROFILE } from '../settings.global';
 
@@ -19,6 +22,7 @@ import { PATH_SETTINGS_PROFILE } from '../settings.global';
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
+  providers: [DialogService],
 })
 export class ChangePasswordComponent implements OnInit {
   /**
@@ -66,7 +70,12 @@ export class ChangePasswordComponent implements OnInit {
    * @param fb FormBuilder class.
    * @param router Router to use when routing user after password has been changed.
    */
-  constructor(private fb: UntypedFormBuilder, private router: Router, public dialog: MatDialog) {
+  constructor(
+    private fb: UntypedFormBuilder,
+    private router: Router,
+    public dialogService: DialogService,
+    private toastService: ToastService
+  ) {
     this.passwordSub = this.passwordForm.valueChanges.subscribe(() => {
       this.error = '';
     });
@@ -77,8 +86,11 @@ export class ChangePasswordComponent implements OnInit {
    * the router navigates back to the 'settings' page.
    */
   ngOnInit(): void {
-    const dialogRef = this.dialog.open(LoginDialogComponent);
-    dialogRef.afterClosed().subscribe((authenticated: boolean) => {
+    const dialogRef = this.dialogService.open(LoginDialogComponent, {
+      header: 'Verify Identity',
+    });
+
+    dialogRef.onClose.subscribe((authenticated: boolean) => {
       if (!authenticated) {
         this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
       }
@@ -119,10 +131,18 @@ export class ChangePasswordComponent implements OnInit {
         updatePassword(user, this.password.value)
           .then(() => {
             // Update successful
-            this.router.navigateByUrl(PATH_PATIENTS);
+            this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
           })
           .catch((error) => {
             this.error = error.message;
+          })
+          .finally(() => {
+            this.toastService.clear();
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: 'Updated password!',
+            });
           });
       }
     }

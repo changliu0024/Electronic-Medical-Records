@@ -110,12 +110,6 @@ export const BUTTON_LABEL_CANCEL: string = 'Cancel';
 export const BUTTON_LABEL_VERIFY: string = 'Verify';
 
 /**
- * LoginDialog constants
- */
-export const verifyTitle: string = 'Verify Identity';
-export const verifyPrompt: string = 'Please enter your current password to verify that it is truly you:';
-
-/**
  * Action constants
  */
 export const ACTION_ADD: string = 'Add';
