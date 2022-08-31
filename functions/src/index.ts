@@ -1,14 +1,5 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
-// import {User} from "../../src/app/interface/user.model";
-
-// // Start writing Firebase Functions
-// // https://firebase.google.com/docs/functions/typescript
-//
-// export const helloWorld = functions.https.onRequest((request, response) => {
-//   functions.logger.info("Hello logs!", {structuredData: true});
-//   response.send("Hello from Firebase!");
-// });
 
 admin.initializeApp();
 
@@ -30,7 +21,15 @@ exports.createUserAccount = functions.https.onCall((data, context) => {
       displayName: data.user.firstName + " " + data.user.lastName,
       disabled: false,
     }).catch((error) => {
-      console.log("Error creating new user account:", error);
+      functions.logger.error(
+          "Error creating new user account:", error, "for user:", data.user
+      );
+      throw new functions.https.HttpsError(
+          "unknown",
+          error.message
+      );
+    }).then((user) => {
+      return user;
     });
   }
 });
@@ -49,9 +48,9 @@ exports.deleteUser = functions.https.onCall((data, context) => {
     functions.logger.info("Deleting account for", data.id);
     admin.auth().deleteUser(data.id)
         .then(() => {
-          console.log("Successfully deleted user", data.id);
+          functions.logger.info("Successfully deleted user", data.id);
         }).catch((error) => {
-          console.log("Error deleting user:", error);
+          functions.logger.error("Error deleting user:", error);
         });
   }
 });

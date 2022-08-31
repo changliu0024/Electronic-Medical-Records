@@ -9,6 +9,7 @@ import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { ROLE_STUDENT, COLLECTION_USERS } from '../../global';
 import { AuthService } from './auth.service';
+import { from, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -73,7 +74,7 @@ export class UserService {
    */
   createUserAccount(user: User) {
     const createUserAccount = firebase.functions().httpsCallable('createUserAccount');
-    return createUserAccount({ user: user });
+    return from(createUserAccount({ user: user }));
   }
 
   /**
@@ -85,7 +86,7 @@ export class UserService {
     this.cleanUserData(user);
     let obj = this.extractUserData(user);
 
-    return this.db.collection(COLLECTION_USERS).doc(user.id).set(obj);
+    return from(this.db.collection(COLLECTION_USERS).doc(user.id).set(obj));
   }
 
   /**
