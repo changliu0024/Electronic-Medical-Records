@@ -1,0 +1,157 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SharedModule } from '../shared/shared.module';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
+import { DxSchedulerModule } from 'devextreme-angular'; // for MAR tab
+
+// Tabs
+import { PatientDashboardTabComponent } from './dashboard-tab/dashboard-tab.component';
+import { AssessmentsTabComponent } from './assessments-tab/assessments-tab.component';
+import { AssessmentsHistoryTabComponent } from './assessments-history-tab/assessments-history-tab.component';
+import { ProviderChartsTabComponent } from './provider-charts-tab/provider-charts-tab.component';
+import { ProviderOrdersTabComponent } from './provider-orders-tab/provider-orders-tab.component';
+import { ProgressNotesTabComponent } from './progress-notes-tab/progress-notes-tab.component';
+import { MarTabComponent } from './mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './vitals-tab/vitals-tab.component';
+
+// Other components
+import { VitalsChartComponent } from './vitals-tab/vitals-chart/vitals-chart.component';
+import { MedicationScheduleComponent } from './mar-tab/medication-schedule/medication-schedule.component';
+import { PrnScheduleComponent } from './mar-tab/prn-schedule/prn-schedule.component';
+
+// Services
+import { AuthService } from '../shared/services/auth.service';
+import { MedicationService } from '../shared/services/medication.service';
+import { PatientService } from '../shared/services/patient.service';
+import { UserService } from '../shared/services/user.service';
+import { MessageService } from 'primeng/api';
+import { ToastService } from '../shared/services/toast.service';
+import { PatientDashboardComponent } from './dashboard-page/patient-dashboard.component';
+
+// Assessments
+import { AssessmentRowComponent } from './assessments-tab/assessment-row/assessment-row.component';
+import { CardiovascularFormComponent } from './assessments-tab/cardiovascular-form/cardiovascular-form.component';
+import { GastrointestinalFormComponent } from './assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
+import { GenitourinaryFormComponent } from './assessments-tab/genitourinary-form/genitourinary-form.component';
+import { IntegumentaryFormComponent } from './assessments-tab/integumentary-form/integumentary-form.component';
+import { MusculoskeletalFormComponent } from './assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
+import { NeurologicalFormComponent } from './assessments-tab/neurological-form/neurological-form.component';
+import { PsychosocialFormComponent } from './assessments-tab/psychosocial-form/psychosocial-form.component';
+import { RespiratoryFormComponent } from './assessments-tab/respiratory-form/respiratory-form.component';
+
+// Assessments History
+import { AssessmentInfoComponent } from './assessments-history-tab/assessment-info/assessment-info.component';
+import { CardiovascularInfoComponent } from './assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
+import { GastrointestinalInfoComponent } from './assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
+import { GenitourinaryInfoComponent } from './assessments-history-tab/genitourinary-info/genitourinary-info.component';
+import { IntegumentaryInfoComponent } from './assessments-history-tab/integumentary-info/integumentary-info.component';
+import { MusculoskeletalInfoComponent } from './assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
+import { NeurologicalInfoComponent } from './assessments-history-tab/neurological-info/neurological-info.component';
+import { PsychosocialInfoComponent } from './assessments-history-tab/psychosocial-info/psychosocial-info.component';
+import { RespiratoryInfoComponent } from './assessments-history-tab/respiratory-info/respiratory-info.component';
+
+// Forms
+import { HistoryAndPhysicalTabComponent } from './history-and-physical-tab/history-and-physical-tab.component';
+import { OrderFormComponent } from './provider-orders-tab/order-form/order-form.component';
+import { NoteFormComponent } from './progress-notes-tab/note-form/note-form.component';
+import { VitalsFormComponent } from './vitals-tab/vitals-form/vitals-form.component';
+import { AdministerMedDialogComponent } from './mar-tab/administer-med-dialog/administer-med-dialog.component';
+import { OrderEditDialogComponent } from './provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
+import { NoteEditDialogComponent } from './progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
+
+// PrimeNG
+import { PanelModule } from 'primeng/panel';
+import { TabViewModule } from 'primeng/tabview';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { AccordionModule } from 'primeng/accordion';
+import { MenuModule } from 'primeng/menu';
+import { TableModule } from 'primeng/table';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { DropdownModule } from 'primeng/dropdown';
+import { ButtonModule } from 'primeng/button';
+import { EditorModule } from 'primeng/editor';
+
+@NgModule({
+  declarations: [
+    PatientDashboardComponent,
+
+    // Tabs
+    PatientDashboardTabComponent,
+    AssessmentsTabComponent,
+    AssessmentsHistoryTabComponent,
+    ProviderChartsTabComponent,
+    ProviderOrdersTabComponent,
+    ProgressNotesTabComponent,
+    MarTabComponent,
+    VitalsTabComponent,
+
+    // Assessments
+    AssessmentRowComponent,
+    CardiovascularFormComponent,
+    GastrointestinalFormComponent,
+    GenitourinaryFormComponent,
+    IntegumentaryFormComponent,
+    MusculoskeletalFormComponent,
+    NeurologicalFormComponent,
+    PsychosocialFormComponent,
+    RespiratoryFormComponent,
+
+    // Assessments History
+    AssessmentInfoComponent,
+    CardiovascularInfoComponent,
+    GastrointestinalInfoComponent,
+    GenitourinaryInfoComponent,
+    IntegumentaryInfoComponent,
+    MusculoskeletalInfoComponent,
+    NeurologicalInfoComponent,
+    PsychosocialInfoComponent,
+    RespiratoryInfoComponent,
+
+    // Forms
+    HistoryAndPhysicalTabComponent,
+    OrderFormComponent,
+    NoteFormComponent,
+    VitalsFormComponent,
+
+    // Dialogs
+    AdministerMedDialogComponent,
+    OrderEditDialogComponent,
+    NoteEditDialogComponent,
+
+    VitalsChartComponent,
+    MedicationScheduleComponent,
+    PrnScheduleComponent,
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    SharedModule,
+    MatCheckboxModule,
+
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts'),
+    }),
+    DxSchedulerModule,
+
+    // PrimeNG
+    PanelModule,
+    TabViewModule,
+    ProgressSpinnerModule,
+    ProgressBarModule,
+    AccordionModule,
+    MenuModule,
+    TableModule,
+    InputTextModule,
+    InputNumberModule,
+    DropdownModule,
+    ButtonModule,
+    EditorModule,
+  ],
+  providers: [AuthService, MedicationService, PatientService, UserService, MessageService, ToastService],
+})
+export class PatientDashboardModule {}

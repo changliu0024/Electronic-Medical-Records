@@ -1,0 +1,96 @@
+<p-table
+  #dt
+  [value]="displayedOrders"
+  styleClass="p-datatable"
+  [rowHover]="true"
+  [rows]="5"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[5, 10, 25]"
+  responsiveLayout="scroll"
+  [paginator]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} orders"
+  [filterDelay]="0"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="medication">
+        <div class="flex justify-content-between align-items-center">
+          Medication
+          <p-sortIcon field="medication"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="dosage">
+        <div class="flex justify-content-between align-items-center">
+          Dosage
+          <p-sortIcon field="dosage"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="qtyGiven">
+        <div class="flex justify-content-between align-items-center">
+          Quantity Given
+          <p-sortIcon field="qtyGiven"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="route">
+        <div class="flex justify-content-between align-items-center">
+          Route
+          <p-sortIcon field="route"></p-sortIcon>
+        </div>
+      </th>
+      <th pSortableColumn="administered">
+        <div class="flex justify-content-between align-items-center">
+          Administered
+          <p-sortIcon field="administered"></p-sortIcon>
+        </div>
+      </th>
+      <th>
+        <div class="flex justify-content-between align-items-center">
+          <div class="actions-title-container">Actions</div>
+        </div>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-order>
+    <tr class="p-selectable-row">
+      <td>
+        <span class="p-column-title">Medication</span>
+        {{ order.medName }}
+      </td>
+      <td>
+        <span class="p-column-title">Dosage</span>
+        {{ order.dosage }}
+      </td>
+      <td>
+        <span class="p-column-title">Dosage</span>
+        {{ order.quantityGiven }} / {{ order.quantity }}
+      </td>
+      <td>
+        <span class="p-column-title">Route</span>
+        {{ order.route }}
+      </td>
+      <td>
+        <span class="p-column-title">Administered</span>
+        {{ order.getAdministeredString() }}
+      </td>
+      <td class="actions-container">
+        <button
+          pButton
+          type="button"
+          class="p-button-success"
+          icon="pi pi-arrow-right"
+          pTooltip="Ready to Administer Order"
+          (click)="openAdministerMedDialog(order)"
+        ></button>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="8">No PRN orders found.</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<!-- quantity given, quantity, Order, when to give, latest to give, signature -->

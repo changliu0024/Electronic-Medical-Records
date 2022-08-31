@@ -1,0 +1,8 @@
+<div class="content">
+  <app-note-form #noteForm [note]="note"></app-note-form>
+</div>
+
+<div class="footer">
+  <button pButton (click)="closeDialog()">Cancel</button>
+  <button pButton (click)="onSubmit()">Update Note</button>
+</div>

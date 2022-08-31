@@ -1,10 +1,9 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
-import { ACTION_UPDATE_STUDENT_INFO } from 'src/app/global';
-import { ActionName, TableEvent } from 'src/app/types/table-action.enum';
-import { User } from 'src/app/types/user.type';
+import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
+import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
+import { ActionName, TableEvent } from 'src/app/shared/models/table-action.enum';
+import { User } from 'src/app/shared/models/user.model';
 
 @Component({
   selector: 'app-student-dialog',
@@ -51,16 +50,12 @@ export class StudentDialogComponent implements OnInit {
   /**
    * Assigns the dialog's properties values based on the action passed to it.
    */
-  constructor(
-    public dialogRef: MatDialogRef<StudentDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: TableEvent,
-    private fb: UntypedFormBuilder
-  ) {
+  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, private fb: UntypedFormBuilder) {
     // Get the User object passed into the dialog
-    let obj = data.data as { student: User; ids: string[] };
+    let obj = config.data as { student: User; ids: string[] };
     Object.assign(this.student, obj.student);
 
-    switch (data.action.name) {
+    switch (config.data.action.name) {
       // Create
       case ActionName.Create: {
         this.type = ActionName.Create;

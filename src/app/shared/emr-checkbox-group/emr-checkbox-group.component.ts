@@ -1,26 +1,25 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
-import { FormOption } from 'src/app/types/form-option.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 
 /**
  * Component to help manage multi-select form inputs. It generates a list
  * of checkboxes, with each checkbox associated with an option and a FormControl
  * that takes a boolean value. The component is compatible with "Set All WNL" checkboxes,
- * meaning that if the checkbox group is specified to have a "WNL" option, it will 
+ * meaning that if the checkbox group is specified to have a "WNL" option, it will
  * enable/disable the other checkboxes if the "WNL option is checked."
- * 
+ *
  * To see examples where this component is used, visit some of the classes that extend the
  * AssessmentForm class (e.g. Neurological, Genitourinary, Musculoskeletal).
- * 
+ *
  * Note: WNL = "Within Normal Limits"
  */
 @Component({
   selector: 'emr-checkbox-group',
   templateUrl: './emr-checkbox-group.component.html',
-  styleUrls: ['./emr-checkbox-group.component.scss']
+  styleUrls: ['./emr-checkbox-group.component.scss'],
 })
 export class EmrCheckboxGroupComponent implements OnInit {
-
   // General Inputs
 
   /**
@@ -31,7 +30,7 @@ export class EmrCheckboxGroupComponent implements OnInit {
   /**
    * Label that describes to the user what the input is for.
    */
-  @Input() label: string = "";
+  @Input() label: string = '';
 
   // Form control inputs
 
@@ -40,7 +39,7 @@ export class EmrCheckboxGroupComponent implements OnInit {
    * is checked.
    */
   @Input() default: any;
-  
+
   /**
    * Used to toggle whether the form group is within normal limits or not. If true,
    * all of the FormControls within the FormGroup will be set to false.
@@ -56,7 +55,7 @@ export class EmrCheckboxGroupComponent implements OnInit {
   /**
    * The label to display next to the checkbox representing the default option.
    */
-  @Input() wnlLabel: string = ""; // label for the default option
+  @Input() wnlLabel: string = ''; // label for the default option
 
   /**
    * The options that will be displayed next to the checkboxes.
@@ -68,17 +67,16 @@ export class EmrCheckboxGroupComponent implements OnInit {
    */
   @Output() wnlChange = new EventEmitter<boolean>();
 
-  constructor() { }
+  constructor() {}
 
   /**
    * Sets the components wnl property to true if the "wnl" checkbox defaults to being checked.
    */
   ngOnInit(): void {
-    if(this.default == "true") {
+    if (this.default == 'true') {
       this.wnl = true;
-    }
-    else {
-      this.wnl = false
+    } else {
+      this.wnl = false;
     }
   }
 
@@ -96,20 +94,18 @@ export class EmrCheckboxGroupComponent implements OnInit {
    * the default value depending on the value of the WNL checkbox.
    */
   toggleWNL() {
-    if(this.wnl) {
-      Object.keys(this.group.controls).forEach(key => {
-        this.group.controls[key].setValue(this.default, {onlySelf: true});
-        this.group.controls[key].disable({onlySelf: true});
-      })
-    }
-    else {
-      Object.keys(this.group.controls).forEach(key => {
-        this.group.controls[key].setValue(false, {onlySelf: true});
-        this.group.controls[key].enable({onlySelf: true});
-      })
+    if (this.wnl) {
+      Object.keys(this.group.controls).forEach((key) => {
+        this.group.controls[key].setValue(this.default, { onlySelf: true });
+        this.group.controls[key].disable({ onlySelf: true });
+      });
+    } else {
+      Object.keys(this.group.controls).forEach((key) => {
+        this.group.controls[key].setValue(false, { onlySelf: true });
+        this.group.controls[key].enable({ onlySelf: true });
+      });
     }
 
-    this.wnlChange.emit(this.wnl)
+    this.wnlChange.emit(this.wnl);
   }
-
 }

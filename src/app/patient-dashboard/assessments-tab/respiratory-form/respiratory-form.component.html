@@ -1,0 +1,135 @@
+<div class="wnl-header">
+  <p>
+    WDL: Regular respiratory rate and quality. Lung sounds clear to auscultation. No cough noted. Pulse oximetry greater
+    than 92% on room air.
+  </p>
+
+  <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
+    All Within Normal Limits
+  </mat-checkbox>
+</div>
+
+<div [formGroup]="formGroup">
+  <h2>Respiratory Pattern</h2>
+  <assessment-row title="Rhythm">
+    <emr-checkbox [control]="rhythmFormControl" label="Irregular"></emr-checkbox>
+  </assessment-row>
+
+  <assessment-row title="Quality">
+    <emr-input
+      type="select"
+      [hasWNL]="true"
+      [control]="qualityFormControl"
+      [options]="qualityOptions"
+      [default]="qualityDefault"
+      [(wnl)]="this.controlList[qualityIndex].wnl"
+      (wnlChange)="updateAllWNL()"
+    >
+    </emr-input>
+  </assessment-row>
+
+  <h2>Lung Sounds</h2>
+  <div>
+    <div class="lung-sound">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        label="RUL"
+        [control]="rulFormControl"
+        [options]="lungSoundOptions"
+        [default]="lungSoundDefault"
+        [(wnl)]="controlList[rulIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
+      >
+      </emr-input>
+      <emr-input *ngIf="isOtherRUL" type="text" label="Other" [control]="otherRULFormControl"></emr-input>
+    </div>
+
+    <div class="lung-sound">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        label="RML"
+        [control]="rmlFormControl"
+        [options]="lungSoundOptions"
+        [default]="lungSoundDefault"
+        [(wnl)]="controlList[rmlIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
+      >
+      </emr-input>
+      <emr-input *ngIf="isOtherRML" type="text" label="Other" [control]="otherRMLFormControl"></emr-input>
+    </div>
+
+    <div class="lung-sound">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        label="RLL"
+        [control]="rllFormControl"
+        [options]="lungSoundOptions"
+        [default]="lungSoundDefault"
+        [(wnl)]="controlList[rllIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
+      >
+      </emr-input>
+      <emr-input *ngIf="isOtherRLL" type="text" label="Other" [control]="otherRLLFormControl"></emr-input>
+    </div>
+
+    <div class="lung-sound">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        label="LUL"
+        [control]="lulFormControl"
+        [options]="lungSoundOptions"
+        [default]="lungSoundDefault"
+        [(wnl)]="controlList[lulIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
+      >
+      </emr-input>
+      <emr-input *ngIf="isOtherLUL" type="text" label="Other" [control]="otherLULFormControl"></emr-input>
+    </div>
+
+    <div class="lung-sound">
+      <emr-input
+        type="select"
+        [hasWNL]="true"
+        label="LLL"
+        [control]="lllFormControl"
+        [options]="lungSoundOptions"
+        [default]="lungSoundDefault"
+        [(wnl)]="controlList[lllIndex].wnl"
+        (wnlChange)="updateAllWNL()"
+        [bottomSpace]="true"
+      >
+      </emr-input>
+      <emr-input *ngIf="isOtherLLL" type="text" label="Other" [control]="otherLLLFormControl"></emr-input>
+    </div>
+  </div>
+
+  <h2>Cough</h2>
+  <assessment-row title="Cough present?">
+    <emr-checkbox [control]="coughFormControl" label="Yes"></emr-checkbox>
+  </assessment-row>
+
+  <div *ngIf="isCoughPresent">
+    <assessment-row title="Describe cough">
+      <emr-input
+        type="select"
+        label="Cough Description"
+        [control]="coughDescriptionFormControl"
+        [options]="coughDescriptionOptions"
+      >
+      </emr-input>
+    </assessment-row>
+
+    <assessment-row *ngIf="isCoughProductive" title="Describe productive cough">
+      <!-- <emr-checkbox-group [group]="productiveDescriptionFormGroup" [options]="productiveDescriptionOptions">
+      </emr-checkbox-group> -->
+    </assessment-row>
+  </div>
+</div>

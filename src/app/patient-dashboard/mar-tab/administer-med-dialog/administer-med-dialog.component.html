@@ -1,0 +1,37 @@
+<div class="content-container">
+  <div class="med-info">
+    <p><b>Medication:</b> {{ order.medName }}</p>
+    <p><b>Route:</b> {{ order.route }}</p>
+    <p><b>Dosage:</b> {{ order.dosage }}</p>
+    <p *ngIf="order.isScheduled"><b>Date/Time to Administer:</b> {{ order.getDateString('@') }}</p>
+    <p><b>Order:</b> {{ order.order }}</p>
+  </div>
+
+  <div class="administer-container">
+    <div class="administer-content">
+      <emr-input type="text" label="Medication ID" [control]="medicationIdFormControl" [bottomSpace]="true"></emr-input>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Administer"
+        class="p-button-outlined"
+        color="primary"
+        (click)="onSubmit()"
+      ></button>
+    </div>
+  </div>
+
+  <p>
+    <span [ngStyle]="{ color: isOverdosed ? 'red' : 'black' }">{{ order.quantityGiven }}</span> out of
+    {{ order.quantity }} administered.
+  </p>
+</div>
+
+<div class="error-container">
+  <p *ngIf="submitted" class="error-msg">{{ error }}</p>
+</div>
+
+<div class="dialog-actions">
+  <button pButton pRipple (click)="onCloseClick()">Close</button>
+</div>

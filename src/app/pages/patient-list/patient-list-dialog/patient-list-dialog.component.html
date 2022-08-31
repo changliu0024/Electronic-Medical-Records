@@ -1,34 +1,32 @@
-<h1 mat-dialog-title>{{title}}</h1>
-<div mat-dialog-content>
-  <p>{{prompt}}</p>
+<div class="content-container">
+  <p>{{ prompt }}</p>
 
-    <mat-table #table [dataSource]="dataSource">
-  
-      <!--- Note that these columns can be defined in any order.
+  <!-- <mat-table #table [dataSource]="dataSource"> -->
+  <!--- Note that these columns can be defined in any order.
             The actual rendered columns are set as a property on the row definition" -->
-  
-      <!-- Position Column -->
-      <ng-container matColumnDef="id">
-        <mat-header-cell *matHeaderCellDef> MRN </mat-header-cell>
-        <mat-cell *matCellDef="let patient"> {{patient.id}} </mat-cell>
-      </ng-container>
-  
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
-        <mat-cell *matCellDef="let patient"> {{patient.getLastFirstMiddleName()}} </mat-cell>
-      </ng-container>
-  
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row 
-        *matRowDef="let row; columns: displayedColumns; let i = index" 
-        (click)="selectPatient(row, i)" 
-        [ngClass] = "{'row-selected': isSelected(i)}">
-      </mat-row>
-    </mat-table>
 
+  <!-- Position Column -->
+  <!-- <ng-container matColumnDef="id">
+      <mat-header-cell *matHeaderCellDef> MRN </mat-header-cell>
+      <mat-cell *matCellDef="let patient"> {{ patient.id }} </mat-cell>
+    </ng-container> -->
+
+  <!-- Name Column -->
+  <!-- <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+      <mat-cell *matCellDef="let patient"> {{ patient.getLastFirstMiddleName() }} </mat-cell>
+    </ng-container> -->
+
+  <!-- <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row
+      *matRowDef="let row; columns: displayedColumns; let i = index"
+      (click)="selectPatient(row, i)"
+      [ngClass]="{ 'row-selected': isSelected(i) }"
+    >
+    </mat-row>
+  </mat-table> -->
 </div>
-<div mat-dialog-actions>
-  <button mat-button (click)="onNoClick()">Close</button>
-  <button mat-button [mat-dialog-close]="selectedPatients" cdkFocusInitial>{{buttonLabel}}</button>
+<div class="button-container">
+  <button pButton pRipple (click)="onNoClick()">Close</button>
+  <button pButton pRipple cdkFocusInitial>{{ buttonLabel }}</button>
 </div>

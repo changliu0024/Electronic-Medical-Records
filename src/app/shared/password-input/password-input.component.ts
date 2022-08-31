@@ -4,10 +4,9 @@ import { UntypedFormControl } from '@angular/forms';
 @Component({
   selector: 'app-password-input',
   templateUrl: './password-input.component.html',
-  styleUrls: ['./password-input.component.scss']
+  styleUrls: ['./password-input.component.scss'],
 })
 export class PasswordInputComponent implements OnInit {
-
   /**
    * The control for the password input.
    */
@@ -19,6 +18,11 @@ export class PasswordInputComponent implements OnInit {
   @Input() label: string = '';
 
   /**
+   * The text to show in the form field when no value has been entered.
+   */
+  @Input() placeholder: string = '******';
+
+  /**
    * The text to show below the form field.
    */
   @Input() hint?: string;
@@ -28,13 +32,11 @@ export class PasswordInputComponent implements OnInit {
    */
   @Input() keyupHandler: Function = () => {};
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   get hasHint(): boolean {
     return this.hint != null && this.hint != '';
   }
-
 }

@@ -1,12 +1,10 @@
-.mat-row:hover{
-    background-color: #eee;
-    cursor: pointer;
+.content-container,
+.button-container {
+  display: flex;
 }
 
-.row-selected {
-  background-color: #ccc;
-}
-
-.row-selected:hover {
-  background-color: #bbb;
+.button-container {
+  flex-direction: row;
+  justify-content: end;
+  column-gap: 1rem;
 }

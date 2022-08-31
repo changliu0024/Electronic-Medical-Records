@@ -2,16 +2,23 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { PATH_FORGOT_PASSWORD, ERROR_INVALID_EMAIL, ERROR_NO_EMAIL, ERROR_NO_PASSWORD, ERROR_INVALID_PASSWORD, KEY_CODE_RETURN, PATH_PATIENTS } from 'src/app/global';
-import { AuthService } from 'src/app/services/auth.service';
+import {
+  PATH_FORGOT_PASSWORD,
+  ERROR_INVALID_EMAIL,
+  ERROR_NO_EMAIL,
+  ERROR_NO_PASSWORD,
+  ERROR_INVALID_PASSWORD,
+  KEY_CODE_RETURN,
+  PATH_PATIENTS,
+} from 'src/app/global';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-
   /**
    * Local constant to specify the path to the ForgotPassword page.
    */
@@ -41,21 +48,21 @@ export class LoginComponent implements OnInit {
    * Flag to indicate whether to display error message on screen.
    */
   invalidLogin = false;
-  
+
   /**
    * Subscribe to changes on each FormControl to clear error messages
    * when typing after a failed login attempt.
    */
-  constructor(private auth: AuthService, private router: Router) { 
+  constructor(private auth: AuthService, private router: Router) {
     this.emailSub = this.email.valueChanges.subscribe(() => {
       this.invalidLogin = false;
-    })
+    });
     this.passwordSub = this.password.valueChanges.subscribe(() => {
       this.invalidLogin = false;
-    })
+    });
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   /**
    * Unsubscribes from both FormControl valueChanges.
@@ -67,11 +74,11 @@ export class LoginComponent implements OnInit {
 
   /**
    * Returns appropriate error message for the email form.
-   * 
+   *
    * @returns Error message for the wrong email credential.
    */
   getEmailErrorMessage(): string {
-    if(this.email.hasError('required')) {
+    if (this.email.hasError('required')) {
       return ERROR_NO_EMAIL;
     }
     return this.email.hasError('email') ? ERROR_INVALID_EMAIL : '';
@@ -79,7 +86,7 @@ export class LoginComponent implements OnInit {
 
   /**
    * Returns appropriate error message related to the password form.
-   * 
+   *
    * @returns Error message for the wrong password credential.
    */
   getPasswordErrorMessage(): string {
@@ -91,11 +98,11 @@ export class LoginComponent implements OnInit {
 
   /**
    * Calls the login function when the "Enter/Return" key is pressed.
-   * 
+   *
    * @param event Object passed by (keyup) property of input tag.
    */
   handleKeyUp(event: any) {
-    if(event.keyCode == KEY_CODE_RETURN) {
+    if (event.keyCode == KEY_CODE_RETURN) {
       this.login();
     }
   }
@@ -107,12 +114,13 @@ export class LoginComponent implements OnInit {
    * an error message.
    */
   login() {
-    this.auth.login(this.email.value, this.password.value)
-    .then(() => {
-      this.router.navigateByUrl(PATH_PATIENTS);
-    })
-    .catch(() => {
-      this.invalidLogin = true;
-    })
+    this.auth
+      .login(this.email.value, this.password.value)
+      .then(() => {
+        this.router.navigateByUrl(PATH_PATIENTS);
+      })
+      .catch(() => {
+        this.invalidLogin = true;
+      });
   }
 }

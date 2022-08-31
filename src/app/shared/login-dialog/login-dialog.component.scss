@@ -1,7 +1,24 @@
-.content-text {
+.content-container,
+.button-container {
+  display: flex;
+}
+
+.content-container {
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.prompt-text {
   padding-bottom: 1rem;
 }
 
 .error-msg {
   color: red;
+}
+
+.button-container {
+  flex-direction: row;
+  column-gap: 1rem;
+  align-items: center;
+  justify-content: end;
 }

@@ -4,15 +4,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-import { uniqueEntryValidator } from 'src/app/directives/unique-entry.directive';
-import { FEMALE, MALE } from 'src/app/global';
-import { PatientService } from 'src/app/services/patient.service';
-import { UserService } from 'src/app/services/user.service';
-import { Patient } from 'src/app/types/patient.type';
-import { SimPerson } from 'src/app/types/sim-person.type';
-import { MedicalCondition } from 'src/app/types/medical-condition.type';
-import { FormOption } from 'src/app/types/form-option.type';
-import { AuthService } from 'src/app/services/auth.service';
+import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
+import { COLLECTION_PATIENTS, FEMALE, MALE } from 'src/app/global';
+import { PatientService } from 'src/app/shared/services/patient.service';
+import { UserService } from 'src/app/shared/services/user.service';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { SimPerson } from 'src/app/shared/models/sim-person.model';
+import { MedicalCondition } from 'src/app/shared/models/medical-condition.model';
+import { FormOption } from 'src/app/shared/models/form-option.model';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-patient-form',
@@ -393,18 +393,10 @@ export class PatientFormComponent implements OnInit {
     }
 
     // Send formatted patient to PatientService
-    this.patientService
-      .upsertPatient(this.patient, this.profilePic)
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {
-        // Navigate to newly-created patient dashboard
-        this.router.navigate(['/patient', 'patients', this.patient.id]);
-
-        // Reset form
-        this.patientForm.reset();
-      });
+    this.patientService.upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic).subscribe(() => {
+      this.router.navigate(['patients', this.patient.id]);
+      this.patientForm.reset();
+    });
   }
 
   /**

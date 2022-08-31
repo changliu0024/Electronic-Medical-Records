@@ -2,18 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { Observable } from 'rxjs';
-import {
-  PATH_HOME,
-  PATH_LOGIN,
-  PATH_PATIENTS,
-  PATH_ABOUT_US,
-  PATH_SETTINGS,
-  PATH_STUDENTS,
-  PATH_MEDICATIONS,
-  PATH_SETTINGS_GENERAL,
-  PATH_SETTINGS_HELP,
-} from '../global';
-import { AuthService } from '../services/auth.service';
+import { PATH_HOME, PATH_LOGIN, PATH_PATIENTS, PATH_ABOUT_US, PATH_STUDENTS, PATH_MEDICATIONS } from '../global';
+import { AuthService } from '../shared/services/auth.service';
+import { PATH_SETTINGS, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP } from '../settings/settings.global';
 
 @Component({
   selector: 'app-nav-bar',
