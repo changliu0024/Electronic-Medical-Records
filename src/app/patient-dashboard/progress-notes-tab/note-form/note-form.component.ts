@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { ProgressNote } from '../../../shared/models/progress-note.model';
 import { Timestamp } from '@firebase/firestore';
 
@@ -9,7 +9,7 @@ import { Timestamp } from '@firebase/firestore';
   styleUrls: ['./note-form.component.scss'],
 })
 export class NoteFormComponent implements OnInit {
-  noteForm = this.fb.group({
+  form = this.fb.group({
     title: ['', Validators.required],
     note: ['', Validators.required],
     date: ['', Validators.required],
@@ -18,7 +18,7 @@ export class NoteFormComponent implements OnInit {
 
   @Input() note?: ProgressNote;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: UntypedFormBuilder) {}
 
   ngOnInit(): void {
     this.prefillForm();
@@ -41,7 +41,7 @@ export class NoteFormComponent implements OnInit {
       const date = this.note.simDateCreated.toDate();
       this.dateFormControl.setValue(date);
 
-      this.noteForm.patchValue({
+      this.form.patchValue({
         title: this.note.title,
         note: this.note.content,
         signature: this.note.signature,
@@ -77,7 +77,7 @@ export class NoteFormComponent implements OnInit {
     //  array length as provider order ID
     let note = this.getNoteFromForm();
 
-    this.noteForm.reset();
+    this.form.reset();
 
     // Emit the new provider order to progress-notes-tab
     this.newNoteEvent.emit(note);
@@ -87,19 +87,19 @@ export class NoteFormComponent implements OnInit {
     return this.note !== undefined && this.note !== null;
   }
 
-  get titleFormControl(): FormControl {
-    return this.noteForm.controls.title as FormControl;
+  get titleFormControl(): UntypedFormControl {
+    return this.form.controls.title as UntypedFormControl;
   }
 
-  get noteFormControl(): FormControl {
-    return this.noteForm.controls.note as FormControl;
+  get noteFormControl(): UntypedFormControl {
+    return this.form.controls.note as UntypedFormControl;
   }
 
-  get dateFormControl(): FormControl {
-    return this.noteForm.controls.date as FormControl;
+  get dateFormControl(): UntypedFormControl {
+    return this.form.controls.date as UntypedFormControl;
   }
 
-  get signatureFormControl(): FormControl {
-    return this.noteForm.controls.signature as FormControl;
+  get signatureFormControl(): UntypedFormControl {
+    return this.form.controls.signature as UntypedFormControl;
   }
 }

@@ -73,6 +73,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
+import { EditorModule } from 'primeng/editor';
 
 @NgModule({
   declarations: [
@@ -149,6 +150,7 @@ import { ButtonModule } from 'primeng/button';
     InputNumberModule,
     DropdownModule,
     ButtonModule,
+    EditorModule,
   ],
   providers: [AuthService, MedicationService, PatientService, UserService, MessageService, ToastService],
 })

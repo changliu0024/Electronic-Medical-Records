@@ -12,6 +12,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   selector: 'app-mar-tab',
   templateUrl: './mar-tab.component.html',
   styleUrls: ['./mar-tab.component.scss'],
+  providers: [DialogService],
 })
 export class MarTabComponent extends PatientDashboardTabComponent implements OnInit {
   /**

@@ -16,6 +16,7 @@ import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 import { PanelModule } from 'primeng/panel';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
@@ -25,9 +26,6 @@ import { AccordionModule } from 'primeng/accordion';
 import { CalendarModule } from 'primeng/calendar';
 import { DropdownModule } from 'primeng/dropdown';
 import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
-import { AdminGuard } from './guards/admin.guard';
-import { AuthGuard } from './guards/auth.guard';
-import { LoginGuard } from './guards/login.guard';
 
 @NgModule({
   declarations: [
@@ -54,6 +52,7 @@ import { LoginGuard } from './guards/login.guard';
     CheckboxModule,
     InputTextModule,
     InputNumberModule,
+    InputTextareaModule,
     CalendarModule,
     DropdownModule,
     PasswordModule,

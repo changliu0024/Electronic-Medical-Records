@@ -1,4 +1,4 @@
-<form [formGroup]="noteForm" (ngSubmit)="onSubmit()" autocomplete="off">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off">
   <div class="title-container">
     <emr-input type="text" [control]="titleFormControl" placeholder="Note Title *"></emr-input>
   </div>
@@ -10,7 +10,7 @@
       <emr-input class="calendar-field" type="date" [control]="dateFormControl" placeholder="Date/Time *"></emr-input>
       <emr-input type="text" [control]="signatureFormControl" placeholder="Signature *"> </emr-input>
       <div class="submit-btn-container">
-        <button pButton *ngIf="!isPrefilled" type="submit" [disabled]="!noteForm.valid">Add Note</button>
+        <button pButton *ngIf="!isPrefilled" type="submit" [disabled]="!form.valid">Add Note</button>
       </div>
     </div>
   </div>
