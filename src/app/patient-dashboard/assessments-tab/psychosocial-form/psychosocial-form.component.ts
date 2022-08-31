@@ -32,8 +32,8 @@ export class PsychosocialFormComponent extends AssessmentForm implements OnInit 
     return this.controlList[this.moodIndex].default;
   }
 
-  get moodFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.mood as UntypedFormGroup;
+  get moodFormControl(): UntypedFormControl {
+    return this.formGroup.controls.mood as UntypedFormControl;
   }
 
   get suicidalFormControl(): UntypedFormControl {

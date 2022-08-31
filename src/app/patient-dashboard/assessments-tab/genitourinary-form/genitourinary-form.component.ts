@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { urinaryPatternOptions, urineCharacteristicsOptions, urineColorOptions } from './genitourinary-form.metadata';
 
 @Component({
   selector: 'app-genitourinary-form',
@@ -13,8 +13,8 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     super();
     this.controlList = [
       { control: 'urineColor', default: 'WNL', wnl: false },
-      { control: 'urineCharacteristics', default: false, wnl: false },
-      { control: 'urinaryPattern', default: false, wnl: false },
+      { control: 'urineCharacteristics', default: [], wnl: false },
+      { control: 'urinaryPattern', default: [], wnl: false },
     ];
   }
 
@@ -24,26 +24,9 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
   characteristicsIndex = 1;
   patternIndex = 2;
 
-  urineColorOptions = [
-    new FormOption('Yellow'),
-    new FormOption('Dark Yellow'),
-    new FormOption('Blood Tinged'),
-    new FormOption('WNL'),
-  ];
-
-  urineCharacteristicsOptions = [
-    new FormOption('Cloudy', 'cloudy'),
-    new FormOption('Sediment', 'sediment'),
-    new FormOption('Odor', 'odor'),
-  ];
-
-  urinaryPatternOptions = [
-    new FormOption('Frequency', 'frequency'),
-    new FormOption('Nocturia', 'nocturia'),
-    new FormOption('Dysuria', 'dysuria'),
-    new FormOption('Incontinence', 'incontinence'),
-    new FormOption('Retention', 'retention'),
-  ];
+  urineColorOptions = urineColorOptions;
+  urineCharacteristicsOptions = urineCharacteristicsOptions;
+  urinaryPatternOptions = urinaryPatternOptions;
 
   get urineColorDefault() {
     return this.controlList[this.colorIndex].default;
@@ -61,12 +44,12 @@ export class GenitourinaryFormComponent extends AssessmentForm implements OnInit
     return this.formGroup.controls.urineColor as UntypedFormControl;
   }
 
-  get urineCharacteristicsFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.urineCharacteristics as UntypedFormGroup;
+  get urineCharacteristicsFormControl(): UntypedFormControl {
+    return this.formGroup.controls.urineCharacteristics as UntypedFormControl;
   }
 
-  get urinaryPatternFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.urinaryPattern as UntypedFormGroup;
+  get urinaryPatternFormControl(): UntypedFormControl {
+    return this.formGroup.controls.urinaryPattern as UntypedFormControl;
   }
 
   /**

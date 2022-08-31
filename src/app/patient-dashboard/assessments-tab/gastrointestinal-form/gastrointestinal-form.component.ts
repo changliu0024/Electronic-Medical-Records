@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
 import { FormOption } from 'src/app/shared/models/form-option.model';
 import { UntypedFormControl } from '@angular/forms';
+import { bowelSoundsOptions, emesisOptions, outputOptions, stomaSiteOptions } from './gastrointestinal-form.metadata';
 
 @Component({
   selector: 'app-gastrointestinal-form',
@@ -44,12 +45,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   luqIndex = 2;
   llqIndex = 3;
 
-  bowelSoundsOptions = [
-    new FormOption('Hypoactive'),
-    new FormOption('Hyperactive'),
-    new FormOption('Absent'),
-    new FormOption('WNL'),
-  ];
+  bowelSoundsOptions = bowelSoundsOptions;
 
   get bowelSoundsDefault() {
     return this.controlList[0].default;
@@ -79,7 +75,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   emesisIndex = 5;
   bowelControlIndex = 6;
 
-  emesisOptions = [new FormOption('Small'), new FormOption('Medium'), new FormOption('Large'), new FormOption('WNL')];
+  emesisOptions = emesisOptions;
 
   get nauseaDefault() {
     return this.controlList[this.nauseaIndex].default;
@@ -120,15 +116,9 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   stomaSiteIndex = 7;
   outputIndex = 8;
 
-  stomaSiteOptions = [
-    new FormOption('Pink'),
-    new FormOption('Beefy red'),
-    new FormOption('Pale'),
-    new FormOption('Purple'),
-    new FormOption('None'),
-  ];
+  stomaSiteOptions = stomaSiteOptions;
 
-  outputOptions = [new FormOption('Loose'), new FormOption('Watery'), new FormOption('Formed')];
+  outputOptions = outputOptions;
 
   get stomaSiteDefault() {
     return this.controlList[this.stomaSiteIndex].default;

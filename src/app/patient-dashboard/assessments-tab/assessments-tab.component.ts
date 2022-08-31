@@ -91,31 +91,13 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
       }),
       cough: false,
       coughDescription: [''], // productive, nonproductive, dry
-      productiveDescription: this.fb.group({
-        scant: false,
-        moderate: false,
-        large: false,
-        purulent: false,
-        bloodTinged: false,
-        black: false,
-        green: false,
-        yellow: false,
-        thick: false,
-        thin: false,
-        tenacious: false,
-      }),
+      productiveDescription: [[]],
     }),
 
     // Neurological
     neurological: this.fb.group({
       loc: [''], // lethargic, somnolent
-      orientation: this.fb.group({
-        // Not to person/place/time/situation
-        person: false,
-        place: false,
-        time: false,
-        situation: false,
-      }),
+      orientation: [[]],
       extremityMovement: [''],
       handGrips: [''], // moderate, weak
       lePushPull: [''], // moderate, weak
@@ -131,13 +113,7 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
         lle: [''],
         lue: [''],
       }),
-      tremors: this.fb.group({
-        // RUE, RLE, LLE, LUE
-        rue: false,
-        rle: false,
-        lle: false,
-        lue: false,
-      }),
+      tremors: [[]],
     }),
 
     // Musculoskeletal
@@ -151,25 +127,12 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
         medications: [''],
         // pce = patient care equipment
         pce: [''], // one present, two present, or 3 or more present
-        mobility: this.fb.group({
-          assistance: false, // "requires assistance..."
-          gait: false, // "unsteady gait"
-          impairment: false, // "visual or auditory impairment affecting mobility"
-        }),
-        cognition: this.fb.group({
-          awareness: false, // "altered awareness of immediate physical environment"
-          impulsive: false, // "impulsive"
-          understanding: false, // "lack of understanding of one's physical and cognitive limitations"
-        }),
+        mobility: [[]],
+        cognition: [[]],
       }),
       fallScore: [''],
       mobilityAndTransfers: [''],
-      assistiveDevices: this.fb.group({
-        gaitBelt: false,
-        walker: false,
-        cane: false,
-        trapeze: false,
-      }),
+      assistiveDevices: [[]],
     }),
 
     // Gastrointestinal
@@ -194,18 +157,8 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     // Genitourinary
     genitourinary: this.fb.group({
       urineColor: [''],
-      urineCharacteristics: this.fb.group({
-        cloudy: false,
-        sediment: false,
-        odor: false,
-      }),
-      urinaryPattern: this.fb.group({
-        frequency: false,
-        nocturia: false,
-        dysuria: false,
-        incontinence: false,
-        retention: false,
-      }),
+      urineCharacteristics: [[]],
+      urinaryPattern: [[]],
       foley: this.fb.group({
         justification: [''],
         securement: [''],
@@ -214,41 +167,17 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
 
     // Psychosocial
     psychosocial: this.fb.group({
-      mood: this.fb.group({
-        nonInteractive: false,
-        elated: false,
-        tearful: false,
-        anxious: false,
-        agitated: false,
-        withdrawn: false,
-        flat: false,
-      }),
+      mood: [[]],
       suicidal: false,
     }),
 
     // Integumentary (wounds)
     integumentary: this.fb.group({
-      skinAppearance: this.fb.group({
-        diaphoresis: false,
-        pallor: false,
-        poorTurgor: false,
-        cool: false,
-        modeling: false,
-        jaundice: false,
-      }),
+      skinAppearance: [[]],
       wounds: this.fb.group({
         location: [''],
         staging: [''],
-        care: this.fb.group({
-          abd: false,
-          gauze: false,
-          dressingChange: false,
-          pharmAgent: false,
-          steriStrips: false,
-          staples: false,
-          wellApproximated: false,
-          dehiscence: false,
-        }),
+        care: [[]],
       }),
     }),
   });
@@ -261,14 +190,12 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
 
   onSubmit(): void {
     this.form.enable();
-
-    let assessment = formToAssessment(this.form);
-    this.assessments.push(assessment);
-
-    this.assessments = ([] as any[]).concat(this.assessments);
-    this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
-
-    this.form.reset();
+    console.log(this.form.value);
+    // let assessment = formToAssessment(this.form);
+    // this.assessments.push(assessment);
+    // this.assessments = ([] as any[]).concat(this.assessments);
+    // this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
+    // this.form.reset();
   }
 
   get dateFormControl(): UntypedFormControl {

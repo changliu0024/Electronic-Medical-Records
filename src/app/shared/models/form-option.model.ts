@@ -1,3 +1,5 @@
+import { UntypedFormControl } from '@angular/forms';
+
 /**
  * Holds information about options for form inputs (e.g. select inputs).
  */
@@ -13,15 +15,20 @@ export class FormOption {
    */
   value: string;
 
-  /**
-   * The name of the FormControl that the option refers to, if any.
-   * This MUST be provided if the option is used in the emr-checkbox-group.
-   */
-  controlName?: string;
-
-  constructor(label: string, controlName?: string, value?: string) {
+  constructor(label: string, value?: string) {
     this.label = label;
     this.value = value ? value : label; // key defaults to label if no key is provided
-    this.controlName = controlName;
+  }
+}
+
+export class CheckboxOption {
+  label: string;
+  value?: string;
+  control: UntypedFormControl;
+
+  constructor(label: string, control: UntypedFormControl, value?: string) {
+    this.label = label;
+    this.value = value ? value : label;
+    this.control = control;
   }
 }

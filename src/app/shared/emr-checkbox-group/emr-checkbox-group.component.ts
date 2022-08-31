@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { UntypedFormGroup } from '@angular/forms';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import { UntypedFormControl } from '@angular/forms';
+import { CheckboxOption, FormOption } from 'src/app/shared/models/form-option.model';
 
 /**
  * Component to help manage multi-select form inputs. It generates a list
@@ -47,12 +47,6 @@ export class EmrCheckboxGroupComponent implements OnInit {
   @Input() wnl: boolean = false;
 
   /**
-   * The FormGroup to render as checkboxes. To use this properly, the FormGroup should
-   * contain one or more FormControls, each initialized to a boolean value (true or false).
-   */
-  @Input() group: UntypedFormGroup = new UntypedFormGroup({});
-
-  /**
    * The label to display next to the checkbox representing the default option.
    */
   @Input() wnlLabel: string = ''; // label for the default option
@@ -66,6 +60,8 @@ export class EmrCheckboxGroupComponent implements OnInit {
    * Emits when the "WNL" checkbox is changed.
    */
   @Output() wnlChange = new EventEmitter<boolean>();
+
+  @Input() control: UntypedFormControl = new UntypedFormControl();
 
   constructor() {}
 
@@ -95,15 +91,11 @@ export class EmrCheckboxGroupComponent implements OnInit {
    */
   toggleWNL() {
     if (this.wnl) {
-      Object.keys(this.group.controls).forEach((key) => {
-        this.group.controls[key].setValue(this.default, { onlySelf: true });
-        this.group.controls[key].disable({ onlySelf: true });
-      });
+      this.control.setValue(this.default, { onlySelf: true });
+      this.control.disable();
     } else {
-      Object.keys(this.group.controls).forEach((key) => {
-        this.group.controls[key].setValue(false, { onlySelf: true });
-        this.group.controls[key].enable({ onlySelf: true });
-      });
+      this.control.enable({ onlySelf: true });
+      this.control.setValue([], { onlySelf: true });
     }
 
     this.wnlChange.emit(this.wnl);
