@@ -1,4 +1,4 @@
-import { ROLE_ADMIN, CALVIN_EMAIL_SUFFIX, CALVIN_STUDENT_EMAIL_SUFFIX, ROLE_STUDENT } from "../global";
+import { ROLE_ADMIN, CALVIN_EMAIL_SUFFIX, CALVIN_STUDENT_EMAIL_SUFFIX, ROLE_STUDENT } from '../../global';
 
 /**
  * Represents a user for the application.
@@ -32,7 +32,7 @@ export class User {
   role: string;
 
   /**
-   * A list of IDs representing the user's assigned patients. The IDs are used to get the 
+   * A list of IDs representing the user's assigned patients. The IDs are used to get the
    * full patient document from Firestore.
    */
   patientIds: string[];
@@ -43,19 +43,18 @@ export class User {
    */
   studentIds?: string[];
 
-  constructor(id?: string, email?: string, firstName?: string, lastName?: string,
-              role?: string) {
-    this.id = id ? id : "";
-    this.email = email ? email : "";
-    this.firstName = firstName ? firstName : "";
-    this.lastName = lastName ? lastName : "";
-    this.role = role ? role : ROLE_STUDENT;      // user objects default to "student" role
+  constructor(id?: string, email?: string, firstName?: string, lastName?: string, role?: string) {
+    this.id = id ? id : '';
+    this.email = email ? email : '';
+    this.firstName = firstName ? firstName : '';
+    this.lastName = lastName ? lastName : '';
+    this.role = role ? role : ROLE_STUDENT; // user objects default to "student" role
     this.patientIds = [];
   }
 
   /**
    * Sets the user's ID to the ID passed to the function.
-   * 
+   *
    * @param id the user's new unique identifier.
    */
   setId(id: string) {
@@ -80,17 +79,20 @@ export class User {
    * @returns The user's last name followed by a comma, followed by their first name.
    */
   get lastNameFirstName() {
-    return this.lastName + ", " + this.firstName;
+    return this.lastName + ', ' + this.firstName;
   }
 
   /**
    * Used when creating new users through uploading a CSV. See the student-list component
    * for more information in how this accessor is used.
-   * 
+   *
    * @returns Whether the user's email is a Calvin University email or not.
    */
   get hasValidEmail() {
-    return this.email.toLocaleLowerCase().match(CALVIN_EMAIL_SUFFIX) || this.email.toLocaleLowerCase().match(CALVIN_STUDENT_EMAIL_SUFFIX);
+    return (
+      this.email.toLocaleLowerCase().match(CALVIN_EMAIL_SUFFIX) ||
+      this.email.toLocaleLowerCase().match(CALVIN_STUDENT_EMAIL_SUFFIX)
+    );
   }
 
   /**

@@ -14,7 +14,7 @@ import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angul
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
-import { Assessment } from 'src/app/types/assessment.type';
+import { Assessment } from 'src/app/shared/models/assessment.model';
 import { formToAssessment } from './assessment-converter.helper';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 

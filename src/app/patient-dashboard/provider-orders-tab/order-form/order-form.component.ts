@@ -2,11 +2,11 @@ import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
-import { Medication } from 'src/app/types/medication.type';
+import { Medication } from 'src/app/shared/models/medication.model';
 import { MedicationService } from 'src/app/shared/services/medication.service';
 import { prnOption, scheduledOption } from 'src/app/global';
-import { FormOption } from 'src/app/types/form-option.type';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 
 @Component({
   selector: 'app-order-form',

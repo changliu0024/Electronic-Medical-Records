@@ -5,7 +5,7 @@
  */
 
 import { Component, Input, OnInit } from '@angular/core';
-import { Vital } from 'src/app/types/vitals.type';
+import { Vital } from 'src/app/shared/models/vitals.model';
 import { EChartsOption } from 'echarts';
 
 @Component({

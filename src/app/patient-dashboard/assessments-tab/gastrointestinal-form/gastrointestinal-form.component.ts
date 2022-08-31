@@ -1,32 +1,31 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/types/form-option.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-gastrointestinal-form',
   templateUrl: './gastrointestinal-form.component.html',
-  styleUrls: ['./gastrointestinal-form.component.scss', '../assessments-tab.component.scss']
+  styleUrls: ['./gastrointestinal-form.component.scss', '../assessments-tab.component.scss'],
 })
 export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
-
   // Options for DatePicker
   minDate: Date;
   maxDate: Date;
 
-  constructor() { 
+  constructor() {
     super();
 
     this.controlList = [
-      {control: "ruq", default: "WNL", wnl: false},
-      {control: "rlq", default: "WNL", wnl: false},
-      {control: "luq", default: "WNL", wnl: false},
-      {control: "llq", default: "WNL", wnl: false},
-      {control: "nausea", default: false, wnl: false},
-      {control: "emesis",default: "WNL", wnl: false},
-      {control: "incontinence", default: false, wnl: false},
-      {control: "stomaSite", default: "None", wnl: false},
-      {control: "output", default: "Formed", wnl: false},
+      { control: 'ruq', default: 'WNL', wnl: false },
+      { control: 'rlq', default: 'WNL', wnl: false },
+      { control: 'luq', default: 'WNL', wnl: false },
+      { control: 'llq', default: 'WNL', wnl: false },
+      { control: 'nausea', default: false, wnl: false },
+      { control: 'emesis', default: 'WNL', wnl: false },
+      { control: 'incontinence', default: false, wnl: false },
+      { control: 'stomaSite', default: 'None', wnl: false },
+      { control: 'output', default: 'Formed', wnl: false },
     ];
 
     const currentYear = new Date().getFullYear();
@@ -34,8 +33,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     this.maxDate = new Date();
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   /**
    * Bowel Sounds
@@ -47,11 +45,11 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   llqIndex = 3;
 
   bowelSoundsOptions = [
-    new FormOption("Hypoactive"),
-    new FormOption("Hyperactive"),
-    new FormOption("Absent"),
-    new FormOption("WNL"),
-  ]
+    new FormOption('Hypoactive'),
+    new FormOption('Hyperactive'),
+    new FormOption('Absent'),
+    new FormOption('WNL'),
+  ];
 
   get bowelSoundsDefault() {
     return this.controlList[0].default;
@@ -73,7 +71,6 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.formGroup.get('bowelSounds.llq') as UntypedFormControl;
   }
 
-
   /**
    * Other
    */
@@ -82,12 +79,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   emesisIndex = 5;
   bowelControlIndex = 6;
 
-  emesisOptions = [
-    new FormOption("Small"),
-    new FormOption("Medium"),
-    new FormOption("Large"),
-    new FormOption("WNL"),
-  ]
+  emesisOptions = [new FormOption('Small'), new FormOption('Medium'), new FormOption('Large'), new FormOption('WNL')];
 
   get nauseaDefault() {
     return this.controlList[this.nauseaIndex].default;
@@ -121,7 +113,6 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
     return this.formGroup.controls.hemorrhoids as UntypedFormControl;
   }
 
-
   /**
    * Ostomy
    */
@@ -130,23 +121,19 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
   outputIndex = 8;
 
   stomaSiteOptions = [
-    new FormOption("Pink"),
-    new FormOption("Beefy red"),
-    new FormOption( "Pale"),
-    new FormOption("Purple"),
-    new FormOption("None"),
-  ]
+    new FormOption('Pink'),
+    new FormOption('Beefy red'),
+    new FormOption('Pale'),
+    new FormOption('Purple'),
+    new FormOption('None'),
+  ];
 
-  outputOptions = [
-    new FormOption("Loose"),
-    new FormOption("Watery"),
-    new FormOption("Formed"),
-  ]
+  outputOptions = [new FormOption('Loose'), new FormOption('Watery'), new FormOption('Formed')];
 
   get stomaSiteDefault() {
     return this.controlList[this.stomaSiteIndex].default;
   }
-  
+
   get outputDefault() {
     return this.controlList[this.outputIndex].default;
   }

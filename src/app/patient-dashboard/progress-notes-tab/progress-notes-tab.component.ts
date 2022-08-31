@@ -3,7 +3,7 @@ import { PROGRESS_NOTES_FIELD } from 'src/app/global';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/patient-dashboard/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
-import { ProgressNote } from 'src/app/types/progress-note.type';
+import { ProgressNote } from 'src/app/shared/models/progress-note.model';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';

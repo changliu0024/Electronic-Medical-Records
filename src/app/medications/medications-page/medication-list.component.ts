@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PageComponent } from 'src/app/shared/page.component';
-import { MedicationDialogComponent } from 'src/app/pages/medication-list/med-dialog/med-dialog.component';
-import { Medication } from 'src/app/types/medication.type';
+import { MedicationDialogComponent } from 'src/app/medications/med-dialog/med-dialog.component';
+import { Medication } from 'src/app/shared/models/medication.model';
 import { MedicationService } from 'src/app/shared/services/medication.service';
 import { Subscription } from 'rxjs';
 import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';

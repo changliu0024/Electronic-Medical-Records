@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AboutService } from 'src/app/shared/services/about.service';
-import { Developer } from 'src/app/types/developer.type';
+import { Developer } from 'src/app/shared/models/developer.model';
 
 @Component({
   selector: 'app-about-us',

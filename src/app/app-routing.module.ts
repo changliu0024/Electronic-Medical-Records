@@ -13,7 +13,7 @@ import { LoginComponent } from './pages/login/login.component';
 // Import canActivate guards
 import { LoginGuard } from './shared/guards/login.guard';
 import { AuthGuard } from './shared/guards/auth.guard';
-import { MedicationListComponent } from './pages/medication-list/medication-list.component';
+import { MedicationListComponent } from './medications/medications-page/medication-list.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { AdminGuard } from './shared/guards/admin.guard';
 import {

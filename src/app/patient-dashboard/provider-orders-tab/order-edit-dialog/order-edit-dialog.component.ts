@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { OrderFormComponent } from 'src/app/patient-dashboard/provider-orders-tab/order-form/order-form.component';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 
 @Component({
   selector: 'app-order-edit-dialog',

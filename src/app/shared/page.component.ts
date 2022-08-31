@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AuthService } from './services/auth.service';
-import { User } from '../types/user.type';
+import { User } from './models/user.model';
 
 /**
  * Component that provides the basic properties needed for pages.

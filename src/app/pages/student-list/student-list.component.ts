@@ -4,8 +4,8 @@
  */
 
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { User } from '../../types/user.type';
-import { Patient } from 'src/app/types/patient.type';
+import { User } from '../../shared/models/user.model';
+import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';

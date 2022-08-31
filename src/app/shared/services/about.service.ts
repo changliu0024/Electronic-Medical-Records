@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 import { collection, doc, getDoc, getDocs, getFirestore } from 'firebase/firestore';
 import { getDownloadURL, getStorage, ref } from 'firebase/storage';
 import { aboutUsPicturesPath, COLLECTION_DEVELOPERS, ERROR_PROFILE_PIC_LOADING } from '../../global';
-import { Developer } from '../../types/developer.type';
+import { Developer } from '../models/developer.model';
 
 @Injectable({
   providedIn: 'root',

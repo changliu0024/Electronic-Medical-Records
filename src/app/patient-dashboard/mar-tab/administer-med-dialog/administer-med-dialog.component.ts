@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
-import { Patient } from 'src/app/types/patient.type';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 
 @Component({
   selector: 'app-administer-med-dialog',

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { VITALS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
-import { Vital } from 'src/app/types/vitals.type';
+import { Vital } from 'src/app/shared/models/vitals.model';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 
 @Component({
   selector: 'app-vitals-tab',

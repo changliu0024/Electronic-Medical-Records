@@ -11,7 +11,7 @@ import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from '../state/patient-dashboard.store';
 
 @Component({

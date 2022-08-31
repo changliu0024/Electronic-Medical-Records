@@ -6,10 +6,10 @@ import { Timestamp } from 'firebase/firestore';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { ActivatedRoute } from '@angular/router';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { Observable } from 'rxjs';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({

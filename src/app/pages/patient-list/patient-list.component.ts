@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { NoteFormComponent } from 'src/app/patient-dashboard/progress-notes-tab/note-form/note-form.component';
-import { ProgressNote } from 'src/app/types/progress-note.type';
+import { ProgressNote } from 'src/app/shared/models/progress-note.model';
 
 @Component({
   selector: 'app-note-edit-dialog',

@@ -1,5 +1,5 @@
 import { Timestamp } from 'firebase/firestore';
-import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../global';
+import { HOUR24_DATE_CONFIG, HOUR24_TIME_CONFIG } from '../../global';
 
 /**
  * The base class for provider orders.

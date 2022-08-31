@@ -5,16 +5,15 @@
  * programmer interface with Patient object.
  */
 
-import { SimPerson } from './sim-person.type';
-import { MedicalCondition } from './medical-condition.type';
-import { GeneralInfo } from './general-info.type';
-import { HistoryAndPhysical } from './hist-and-phys.type';
+import { SimPerson } from './sim-person.model';
+import { MedicalCondition } from './medical-condition.model';
+import { GeneralInfo } from './general-info.model';
+import { HistoryAndPhysical } from './hist-and-phys.model';
 import { Timestamp } from 'firebase/firestore';
-import { Vital } from './vitals.type';
-import { ProgressNote } from './progress-note.type';
-import { Assessment } from './assessment.type';
-import { ProviderOrder } from './provider-order.type';
-import { number } from 'echarts';
+import { Vital } from './vitals.model';
+import { ProgressNote } from './progress-note.model';
+import { Assessment } from './assessment.model';
+import { ProviderOrder } from './provider-order.model';
 
 export class Patient {
   id: string; // ID is the unique identifier for patient

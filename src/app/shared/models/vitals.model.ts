@@ -1,5 +1,5 @@
 import { Timestamp } from '@firebase/firestore';
-import { HOUR24_DATE_CONFIG } from '../global';
+import { HOUR24_DATE_CONFIG } from '../../global';
 
 /**
  * Holds information about patient vitals.

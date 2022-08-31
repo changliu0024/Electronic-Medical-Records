@@ -8,9 +8,9 @@
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
-import { FormOption } from 'src/app/types/form-option.type';
-import { Medication } from 'src/app/types/medication.type';
-import { ActionName } from 'src/app/types/table-action.enum';
+import { FormOption } from 'src/app/shared/models/form-option.model';
+import { Medication } from 'src/app/shared/models/medication.model';
+import { ActionName } from 'src/app/shared/models/table-action.enum';
 import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
 import { EmrDialogComponent } from 'src/app/shared/emr-dialog/emr-dialog.component';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';

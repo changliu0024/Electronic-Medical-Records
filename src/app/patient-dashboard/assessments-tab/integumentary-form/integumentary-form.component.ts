@@ -1,51 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/types/form-option.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 
 @Component({
   selector: 'app-integumentary-form',
   templateUrl: './integumentary-form.component.html',
-  styleUrls: ['./integumentary-form.component.scss', '../assessments-tab.component.scss']
+  styleUrls: ['./integumentary-form.component.scss', '../assessments-tab.component.scss'],
 })
 export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
-
   constructor() {
     super();
-    this.controlList = [
-      {control: "skinAppearance", default: false,  wnl: false},
-    ];
+    this.controlList = [{ control: 'skinAppearance', default: false, wnl: false }];
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   skinAppearanceOptions = [
-    new FormOption("Diaphoresis", "diaphoresis"),
-    new FormOption("Pallor", "pallor"),
-    new FormOption("Poor turgor", "poorTurgor"),
-    new FormOption("Cool", "cool"),
-    new FormOption("Modeling", "modeling"),
-    new FormOption("Jaundice", "jaundice"),
+    new FormOption('Diaphoresis', 'diaphoresis'),
+    new FormOption('Pallor', 'pallor'),
+    new FormOption('Poor turgor', 'poorTurgor'),
+    new FormOption('Cool', 'cool'),
+    new FormOption('Modeling', 'modeling'),
+    new FormOption('Jaundice', 'jaundice'),
   ];
 
   stagingOptions = [
-    new FormOption("Stage One", "stageOne"),
-    new FormOption("Stage Two", "stageTwo"),
-    new FormOption("Stage Three", "stageThree"),
-    new FormOption("Stage Four", "stageFour"),
-    new FormOption("Unstageable", "unstageable"),
+    new FormOption('Stage One', 'stageOne'),
+    new FormOption('Stage Two', 'stageTwo'),
+    new FormOption('Stage Three', 'stageThree'),
+    new FormOption('Stage Four', 'stageFour'),
+    new FormOption('Unstageable', 'unstageable'),
   ];
 
   careOptions = [
-    new FormOption("ABD", "abd"),
-    new FormOption("Gauze", "gauze"),
-    new FormOption("Wet to dry dressing change", "dressingChange"),
-    new FormOption("Pharmaceutical agent (See MAR)", "pharmAgent"),
-    new FormOption("Steri strips", "steriStrips"),
-    new FormOption("Staples", "staples"),
-    new FormOption("Well Approximated", "wellApproximated"),
-    new FormOption("Dehiscence", "dehiscence"),
+    new FormOption('ABD', 'abd'),
+    new FormOption('Gauze', 'gauze'),
+    new FormOption('Wet to dry dressing change', 'dressingChange'),
+    new FormOption('Pharmaceutical agent (See MAR)', 'pharmAgent'),
+    new FormOption('Steri strips', 'steriStrips'),
+    new FormOption('Staples', 'staples'),
+    new FormOption('Well Approximated', 'wellApproximated'),
+    new FormOption('Dehiscence', 'dehiscence'),
   ];
 
   get skinAppearanceDefault() {
@@ -67,5 +63,4 @@ export class IntegumentaryFormComponent extends AssessmentForm implements OnInit
   get careFormGroup(): UntypedFormGroup {
     return this.formGroup.get('wounds.care') as UntypedFormGroup;
   }
-
 }

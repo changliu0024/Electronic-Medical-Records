@@ -4,7 +4,7 @@ import { WARN } from 'src/app/global';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UntypedFormControl } from '@angular/forms';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { DialogService } from 'primeng/dynamicdialog';
 

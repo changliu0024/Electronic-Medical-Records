@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Patient } from '../../types/patient.type';
+import { Patient } from '../../shared/models/patient.model';
 import { PatientService } from '../../shared/services/patient.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 import { PatientDashboardStore } from '../state/patient-dashboard.store';
 import { map, skip, takeUntil } from 'rxjs/operators';
 

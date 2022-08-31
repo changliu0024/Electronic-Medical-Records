@@ -8,10 +8,10 @@ import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.dir
 import { COLLECTION_PATIENTS, FEMALE, MALE } from 'src/app/global';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { UserService } from 'src/app/shared/services/user.service';
-import { Patient } from 'src/app/types/patient.type';
-import { SimPerson } from 'src/app/types/sim-person.type';
-import { MedicalCondition } from 'src/app/types/medical-condition.type';
-import { FormOption } from 'src/app/types/form-option.type';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { SimPerson } from 'src/app/shared/models/sim-person.model';
+import { MedicalCondition } from 'src/app/shared/models/medical-condition.model';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({

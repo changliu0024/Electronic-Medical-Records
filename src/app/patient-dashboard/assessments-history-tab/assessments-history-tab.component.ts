@@ -4,8 +4,8 @@ import { HOUR24_DATE_CONFIG } from 'src/app/global';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { Assessment } from 'src/app/types/assessment.type';
-import { Patient } from 'src/app/types/patient.type';
+import { Assessment } from 'src/app/shared/models/assessment.model';
+import { Patient } from 'src/app/shared/models/patient.model';
 
 @Component({
   selector: 'app-assessments-history-tab',

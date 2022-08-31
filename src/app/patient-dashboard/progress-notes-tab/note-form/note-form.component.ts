@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { ProgressNote } from '../../../types/progress-note.type';
+import { ProgressNote } from '../../../shared/models/progress-note.model';
 import { Timestamp } from '@firebase/firestore';
 
 @Component({

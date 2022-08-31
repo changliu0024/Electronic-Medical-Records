@@ -6,9 +6,10 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
+import { PatientDashboardModule } from './patient-dashboard/patient-dashboard.module';
+import { MedicationsModule } from './medications/medications.module';
 import { SettingsModule } from './settings/settings.module';
 import { SharedModule } from './shared/shared.module';
-import { PatientDashboardModule } from './patient-dashboard/patient-dashboard.module';
 
 import { environment } from 'src/environments/environment';
 
@@ -62,7 +63,6 @@ import { LoginComponent } from './pages/login/login.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
 import { StudentListComponent } from './pages/student-list/student-list.component';
-import { MedicationListComponent } from './pages/medication-list/medication-list.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
@@ -79,7 +79,6 @@ import { ToastService } from './shared/services/toast.service';
 import { PatientFormComponent } from './pages/create-patient/patient-form/patient-form.component';
 
 // Dialogs
-import { MedicationDialogComponent } from './pages/medication-list/med-dialog/med-dialog.component';
 import { PatientListDialogComponent } from './pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
@@ -102,6 +101,7 @@ initializeApp(environment.firebaseConfig);
     // Application modules
     SharedModule,
     PatientDashboardModule,
+    MedicationsModule,
     SettingsModule,
 
     // Angular
@@ -152,8 +152,6 @@ initializeApp(environment.firebaseConfig);
     PatientListComponent,
     CreatePatientComponent,
     PageComponent,
-    MedicationListComponent,
-    MedicationDialogComponent,
     PatientListDialogComponent,
     ForgotPasswordComponent,
     StudentPatientSelectDialogComponent,

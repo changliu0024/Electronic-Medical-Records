@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { FormOption } from 'src/app/types/form-option.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 
 /**
  * Customizable input used throughout the app (but mostly for the Nursing Assessments tab).

@@ -1,11 +1,11 @@
 import { Component, OnInit, Provider } from '@angular/core';
 import { OrderEditDialogComponent } from 'src/app/patient-dashboard/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
-import { Patient } from 'src/app/types/patient.type';
+import { Patient } from 'src/app/shared/models/patient.model';
 
 @Component({
   selector: 'app-provider-orders-tab',

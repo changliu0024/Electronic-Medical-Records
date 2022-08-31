@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { Observable } from 'rxjs';
-import { concatMap, map, switchMap, tap } from 'rxjs/operators';
+import { switchMap } from 'rxjs/operators';
 import { ERROR, SUCCESS } from 'src/app/global';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { Patient } from 'src/app/types/patient.type';
-import { ProviderOrder } from 'src/app/types/provider-order.type';
-import { Vital } from 'src/app/types/vitals.type';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
+import { Vital } from 'src/app/shared/models/vitals.model';
 
 export interface PatientDashboardState {
   patient: Patient;

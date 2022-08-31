@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/types/form-option.type';
+import { FormOption } from 'src/app/shared/models/form-option.model';
 
 @Component({
   selector: 'app-neurological-form',
