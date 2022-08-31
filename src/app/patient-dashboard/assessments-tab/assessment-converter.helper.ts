@@ -120,7 +120,7 @@ export function formToRespiratory(fg: UntypedFormGroup) {
   // Cough
   let cough = fg.controls.cough.value;
   let coughDescription = fg.controls.coughDescription.value;
-  let productiveDescription = getAllTrueValues(fg.controls.productiveDescription.value);
+  let productiveDescription = fg.controls.productiveDescription.value;
 
   return new Respiratory(
     irregularRhythm,
@@ -138,7 +138,7 @@ export function formToRespiratory(fg: UntypedFormGroup) {
 
 export function formToNeurological(fg: UntypedFormGroup) {
   let loc = fg.controls.loc.value;
-  let orientation = getAllTrueValues(fg.controls.orientation.value);
+  let orientation = fg.controls.orientation.value;
   let extremityMovement = fg.controls.extremityMovement.value;
   let handGrips = fg.controls.handGrips.value;
   let lePushPull = fg.controls.lePushPull.value;
@@ -153,7 +153,7 @@ export function formToNeurological(fg: UntypedFormGroup) {
   let lle = fg.get('sensation.lle')?.value;
   let lue = fg.get('sensation.lue')?.value;
 
-  let tremors = getAllTrueValues(fg.controls.tremors.value);
+  let tremors = fg.controls.tremors.value;
 
   return new Neurological(
     loc,
@@ -180,15 +180,15 @@ export function formToMusculoskeletal(fg: UntypedFormGroup) {
   let ebu = fg.get('fallRisk.ebu')?.value;
   let medications = fg.get('fallRisk.medications')?.value;
   let pce = fg.get('fallRisk.pce')?.value;
-  let fallRiskMobility = getAllTrueValues(fg.get('fallRisk.mobility')?.value);
-  let cognition = getAllTrueValues(fg.get('fallRisk.cognition')?.value);
+  let fallRiskMobility = fg.get('fallRisk.mobility')?.value;
+  let cognition = fg.get('fallRisk.cognition')?.value;
   let fallScore = fg.controls.fallScore.value;
 
   // Mobility
   let mobilityAndTransfers = fg.controls.mobilityAndTransfers.value;
 
   // Assistive Devices
-  let assistiveDevices = getAllTrueValues(fg.controls.assistiveDevices.value);
+  let assistiveDevices = fg.controls.assistiveDevices.value;
 
   return new Musculoskeletal(
     age,
@@ -241,8 +241,8 @@ export function formToGastrointestinal(fg: UntypedFormGroup) {
 
 export function formToGenitourinary(fg: UntypedFormGroup) {
   let urineColor = fg.controls.urineColor.value;
-  let urineChars = getAllTrueValues(fg.controls.urineCharacteristics.value);
-  let urinaryPattern = getAllTrueValues(fg.controls.urinaryPattern.value);
+  let urineChars = fg.controls.urineCharacteristics.value;
+  let urinaryPattern = fg.controls.urinaryPattern.value;
 
   // Foley
   let justification = fg.get('foley.justification')?.value;
@@ -252,23 +252,19 @@ export function formToGenitourinary(fg: UntypedFormGroup) {
 }
 
 export function formToPsychosocial(fg: UntypedFormGroup) {
-  let mood = getAllTrueValues(fg.controls.mood.value);
+  let mood = fg.controls.mood.value;
   let suicidal = fg.controls.suicidal.value;
 
   return new Psychosocial(mood, suicidal);
 }
 
 export function formToIntegumentary(fg: UntypedFormGroup) {
-  let skinAppearance = getAllTrueValues(fg.get('skinAppearance')?.value);
+  let skinAppearance = fg.get('skinAppearance')?.value;
 
   // Wounds
   let location = fg.get('wounds.location')?.value;
   let staging = fg.get('wounds.staging')?.value;
-  let care = getAllTrueValues(fg.get('wounds.care')?.value);
+  let care = fg.get('wounds.care')?.value;
 
   return new Integumentary(skinAppearance, location, staging, care);
-}
-
-function getAllTrueValues(obj: object): string[] {
-  return Object.keys(obj).filter((key) => obj[key as keyof object] == true);
 }

@@ -11,14 +11,18 @@ import { urinaryPatternOptions, urineCharacteristicsOptions, urineColorOptions }
 export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
+    this.reset();
+  }
+
+  ngOnInit(): void {}
+
+  reset() {
     this.controlList = [
       { control: 'urineColor', default: 'WNL', wnl: false },
       { control: 'urineCharacteristics', default: [], wnl: false },
       { control: 'urinaryPattern', default: [], wnl: false },
     ];
   }
-
-  ngOnInit(): void {}
 
   colorIndex = 0;
   characteristicsIndex = 1;

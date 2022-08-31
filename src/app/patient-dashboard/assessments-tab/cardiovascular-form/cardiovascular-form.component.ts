@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
 import {
   extremityOptions,
   generalizedPerfusionOptions,
@@ -19,6 +18,19 @@ import {
 export class CardiovascularFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
+    this.reset();
+  }
+
+  ngOnInit(): void {
+    // Clear the "Other Rhythm" control if the user switches from "Other" to a different option
+    this.rhythmFormControl.valueChanges.subscribe((value: string) => {
+      if (value != 'Other') {
+        this.otherRhythmFormControl.setValue('');
+      }
+    });
+  }
+
+  reset() {
     this.controlList = [
       { control: 'heartTones', default: 'WNL', wnl: false },
       { control: 'rhythm', default: 'NSR', wnl: false },
@@ -32,15 +44,6 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
       { control: 'lue', default: '+2 normal', wnl: false },
       { control: 'lle', default: '+2 normal', wnl: false },
     ];
-  }
-
-  ngOnInit(): void {
-    // Clear the "Other Rhythm" control if the user switches from "Other" to a different option
-    this.rhythmFormControl.valueChanges.subscribe((value: string) => {
-      if (value != 'Other') {
-        this.otherRhythmFormControl.setValue('');
-      }
-    });
   }
 
   /**

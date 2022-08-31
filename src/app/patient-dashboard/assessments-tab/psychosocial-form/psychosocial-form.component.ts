@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import { moodOptions } from './psychosocial-form.metadata';
 
 @Component({
   selector: 'app-psychosocial-form',
@@ -11,22 +11,16 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 export class PsychosocialFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [{ control: 'mood', default: false, wnl: false }];
   }
 
   ngOnInit(): void {}
 
-  moodIndex = 0;
+  reset() {
+    this.controlList = [{ control: 'mood', default: false, wnl: false }];
+  }
 
-  moodOptions = [
-    new FormOption('Non-interactive', 'nonInteractive'),
-    new FormOption('Elated', 'elated'),
-    new FormOption('Tearful', 'tearful'),
-    new FormOption('Anxious', 'anxious'),
-    new FormOption('Agitated', 'agitated'),
-    new FormOption('Withdrawn', 'withdrawn'),
-    new FormOption('Flat', 'flat'),
-  ];
+  moodIndex = 0;
+  moodOptions = moodOptions;
 
   get moodDefault() {
     return this.controlList[this.moodIndex].default;

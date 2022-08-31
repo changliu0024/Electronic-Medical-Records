@@ -1,15 +1,14 @@
 /**
  * assessments-tab.component.ts
  *
- * The nursing assessments tab contains several child components, each
- * which handle the form for each assessment category. The assessment
- * tab and the child components communicate via two-way data binding:
- * the assessment tab contains the Assessment object, which is passed to
- * and altered by the child (form handler) components. This enables the
+ * The nursing assessments tab contains several child components, each which handle the form group
+ * for their respective assessment category. The assessment tab and the child components
+ * communicate via two-way data binding: the assessment tab contains the Assessment object,
+ * which is passed to and altered by the child (or form handler) components. This enables the
  * inputs to the forms to immediately update the main Assessment object.
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -17,6 +16,16 @@ import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboar
 import { Assessment } from 'src/app/shared/models/assessment.model';
 import { formToAssessment } from './assessment-converter.helper';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { CardiovascularFormComponent } from './cardiovascular-form/cardiovascular-form.component';
+import { RespiratoryFormComponent } from './respiratory-form/respiratory-form.component';
+import { NeurologicalFormComponent } from './neurological-form/neurological-form.component';
+import { MusculoskeletalFormComponent } from './musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './gastrointestinal-form/gastrointestinal-form.component';
+import { GenitourinaryFormComponent } from './genitourinary-form/genitourinary-form.component';
+import { PsychosocialFormComponent } from './psychosocial-form/psychosocial-form.component';
+import { IntegumentaryFormComponent } from './integumentary-form/integumentary-form.component';
+import { initialFormState } from './assessments-tab.metadata';
 
 export interface FormControlData {
   control: UntypedFormControl;
@@ -30,7 +39,7 @@ export interface FormControlData {
   styleUrls: ['./assessments-tab.component.scss'],
 })
 export class AssessmentsTabComponent extends PatientDashboardTabComponent implements OnInit {
-  @Input() assessments: Assessment[] = [];
+  assessments: Assessment[] = [];
 
   /**
    * Overarching nursing assessment form
@@ -182,20 +191,61 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     }),
   });
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService, private fb: UntypedFormBuilder) {
+  // ViewChildren necessary to reset each form
+  @ViewChild('cardiovascularForm') cardiovascularForm!: CardiovascularFormComponent;
+  @ViewChild('respiratoryForm') respiratoryForm!: RespiratoryFormComponent;
+  @ViewChild('neurologicalForm') neurologicalForm!: NeurologicalFormComponent;
+  @ViewChild('musculoskeletalForm') musculoskeletalForm!: MusculoskeletalFormComponent;
+  @ViewChild('gastrointestinalForm') gastrointestinalForm!: GastrointestinalFormComponent;
+  @ViewChild('genitourinaryForm') genitourinaryForm!: GenitourinaryFormComponent;
+  @ViewChild('psychosocialForm') psychosocialForm!: PsychosocialFormComponent;
+  @ViewChild('integumentaryForm') integumentaryForm!: IntegumentaryFormComponent;
+
+  constructor(
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
+    private fb: UntypedFormBuilder,
+    private ref: ChangeDetectorRef
+  ) {
     super(patientStore, authService);
+    this.patient$.subscribe((patient: Patient) => {
+      this.assessments = patient.assessments;
+    });
   }
 
   ngOnInit(): void {}
 
   onSubmit(): void {
+    // Enable the form to get values of previously-disabled controls
     this.form.enable();
-    console.log(this.form.value);
-    // let assessment = formToAssessment(this.form);
-    // this.assessments.push(assessment);
-    // this.assessments = ([] as any[]).concat(this.assessments);
-    // this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
-    // this.form.reset();
+
+    // Update assessments field in current patient
+    let assessment = formToAssessment(this.form);
+    this.assessments.push(assessment);
+    this.assessments = ([] as any[]).concat(this.assessments);
+    this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
+
+    // Reset
+    this.resetAllForms();
+    this.form.reset(initialFormState);
+  }
+
+  /**
+   * Sets all sub-forms back to initial state (namely the WNL values).
+   */
+  resetAllForms() {
+    this.cardiovascularForm.reset();
+    this.respiratoryForm.reset();
+    this.neurologicalForm.reset();
+    this.musculoskeletalForm.reset();
+    this.gastrointestinalForm.reset();
+    this.genitourinaryForm.reset();
+    this.psychosocialForm.reset();
+    this.integumentaryForm.reset();
+
+    // Eliminates the "Changed After Checked" error since we could be
+    //  changing the WNL checkboxes from 'true' to 'false'
+    this.ref.detectChanges();
   }
 
   get dateFormControl(): UntypedFormControl {

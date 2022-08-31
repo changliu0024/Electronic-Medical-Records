@@ -16,14 +16,7 @@ import {
 export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [
-      { control: 'quality', default: 'WNL', wnl: false },
-      { control: 'rul', default: 'WNL', wnl: false },
-      { control: 'rll', default: 'WNL', wnl: false },
-      { control: 'rml', default: 'WNL', wnl: false },
-      { control: 'lul', default: 'WNL', wnl: false },
-      { control: 'lll', default: 'WNL', wnl: false },
-    ];
+    this.reset();
   }
 
   ngOnInit(): void {
@@ -62,6 +55,17 @@ export class RespiratoryFormComponent extends AssessmentForm implements OnInit {
         this.otherLLLFormControl.setValue('');
       }
     });
+  }
+
+  reset() {
+    this.controlList = [
+      { control: 'quality', default: 'WNL', wnl: false },
+      { control: 'rul', default: 'WNL', wnl: false },
+      { control: 'rll', default: 'WNL', wnl: false },
+      { control: 'rml', default: 'WNL', wnl: false },
+      { control: 'lul', default: 'WNL', wnl: false },
+      { control: 'lll', default: 'WNL', wnl: false },
+    ];
   }
 
   /**

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
 import { UntypedFormControl } from '@angular/forms';
 import { bowelSoundsOptions, emesisOptions, outputOptions, stomaSiteOptions } from './gastrointestinal-form.metadata';
 
@@ -16,7 +15,15 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
 
   constructor() {
     super();
+    const currentYear = new Date().getFullYear();
+    this.minDate = new Date(currentYear - 20, 0, 1);
+    this.maxDate = new Date();
+    this.reset();
+  }
 
+  ngOnInit(): void {}
+
+  reset() {
     this.controlList = [
       { control: 'ruq', default: 'WNL', wnl: false },
       { control: 'rlq', default: 'WNL', wnl: false },
@@ -28,13 +35,7 @@ export class GastrointestinalFormComponent extends AssessmentForm implements OnI
       { control: 'stomaSite', default: 'None', wnl: false },
       { control: 'output', default: 'Formed', wnl: false },
     ];
-
-    const currentYear = new Date().getFullYear();
-    this.minDate = new Date(currentYear - 20, 0, 1);
-    this.maxDate = new Date();
   }
-
-  ngOnInit(): void {}
 
   /**
    * Bowel Sounds

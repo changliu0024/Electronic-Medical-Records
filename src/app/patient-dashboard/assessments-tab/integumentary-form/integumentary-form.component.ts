@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
 import { careOptions, skinAppearanceOptions, stagingOptions } from './integumentary-form.metadata';
 
 @Component({
@@ -12,10 +11,14 @@ import { careOptions, skinAppearanceOptions, stagingOptions } from './integument
 export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [{ control: 'skinAppearance', default: false, wnl: false }];
+    this.reset();
   }
 
   ngOnInit(): void {}
+
+  reset() {
+    this.controlList = [{ control: 'skinAppearance', default: [], wnl: false }];
+  }
 
   skinAppearanceOptions = skinAppearanceOptions;
   stagingOptions = stagingOptions;

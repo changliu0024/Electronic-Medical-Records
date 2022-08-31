@@ -27,10 +27,7 @@ import {
 export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [
-      { control: 'mobilityAndTransfers', default: 'No assists', wnl: false },
-      { control: 'assistiveDevices', default: false, wnl: false },
-    ];
+    this.reset();
   }
 
   ngOnInit(): void {
@@ -39,6 +36,13 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     this.fallRiskFormGroup.valueChanges.subscribe(() => {
       this.fallScoreFormControl.setValue(this.fallRiskScore);
     });
+  }
+
+  reset() {
+    this.controlList = [
+      { control: 'mobilityAndTransfers', default: 'No assists', wnl: false },
+      { control: 'assistiveDevices', default: [], wnl: false },
+    ];
   }
 
   /**

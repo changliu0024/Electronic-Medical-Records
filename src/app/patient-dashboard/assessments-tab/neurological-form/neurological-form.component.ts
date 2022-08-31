@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
 import {
   extremityStrengthOptions,
   locOptions,
@@ -20,6 +19,12 @@ import {
 export class NeurologicalFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
+    this.reset();
+  }
+
+  ngOnInit(): void {}
+
+  reset() {
     this.controlList = [
       { control: 'loc', default: 'WNL', wnl: false },
       { control: 'handGrips', default: 'WNL', wnl: false },
@@ -31,11 +36,9 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
       { control: 'rle', default: 'Full sensation', wnl: false },
       { control: 'lle', default: 'Full sensation', wnl: false },
       { control: 'lue', default: 'Full sensation', wnl: false },
-      { control: 'tremors', default: 'None', wnl: false },
+      { control: 'tremors', default: [], wnl: false },
     ];
   }
-
-  ngOnInit(): void {}
 
   locIndex = 0;
   handGripsIndex = 1;

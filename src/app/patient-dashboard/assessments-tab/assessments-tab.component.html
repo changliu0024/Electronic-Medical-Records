@@ -1,34 +1,37 @@
 <p-accordion>
   <app-expansion-panel title="Cardiovascular">
-    <app-cardiovascular-form [formGroup]="cardiovascularFormGroup"></app-cardiovascular-form>
+    <app-cardiovascular-form #cardiovascularForm [formGroup]="cardiovascularFormGroup"></app-cardiovascular-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Respiratory">
-    <app-respiratory-form [formGroup]="respiratoryFormGroup"></app-respiratory-form>
+    <app-respiratory-form #respiratoryForm [formGroup]="respiratoryFormGroup"></app-respiratory-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Neurological">
-    <app-neurological-form [formGroup]="neurologicalFormGroup"></app-neurological-form>
+    <app-neurological-form #neurologicalForm [formGroup]="neurologicalFormGroup"></app-neurological-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Musculoskeletal">
-    <app-musculoskeletal-form [formGroup]="musculoskeletalFormGroup"></app-musculoskeletal-form>
+    <app-musculoskeletal-form #musculoskeletalForm [formGroup]="musculoskeletalFormGroup"></app-musculoskeletal-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Gastrointestinal">
-    <app-gastrointestinal-form [formGroup]="gastrointestinalFormGroup"></app-gastrointestinal-form>
+    <app-gastrointestinal-form
+      #gastrointestinalForm
+      [formGroup]="gastrointestinalFormGroup"
+    ></app-gastrointestinal-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Genitourinary">
-    <app-genitourinary-form [formGroup]="genitourinaryFormGroup"></app-genitourinary-form>
+    <app-genitourinary-form #genitourinaryForm [formGroup]="genitourinaryFormGroup"></app-genitourinary-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Psychosocial">
-    <app-psychosocial-form [formGroup]="psychosocialFormGroup"></app-psychosocial-form>
+    <app-psychosocial-form #psychosocialForm [formGroup]="psychosocialFormGroup"></app-psychosocial-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Integumentary">
-    <app-integumentary-form [formGroup]="integumentaryFormGroup"></app-integumentary-form>
+    <app-integumentary-form #integumentaryForm [formGroup]="integumentaryFormGroup"></app-integumentary-form>
   </app-expansion-panel>
 
   <div *ngIf="isAdmin" class="assessment-date">
