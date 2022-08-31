@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
-import { PatientDashboardComponent } from './pages/patient-dashboard/patient-dashboard.component';
+import { PatientDashboardComponent } from './patient-dashboard/dashboard-page/patient-dashboard.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { StudentListComponent } from './pages/student-list/student-list.component';
 import { CreatePatientComponent } from './pages/create-patient/create-patient.component';
