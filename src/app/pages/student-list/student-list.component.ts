@@ -18,6 +18,8 @@ import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { concat, forkJoin } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-student-list',
@@ -489,19 +491,18 @@ export class StudentListComponent extends PageComponent implements OnInit {
   importStudents(studentArray: User[]) {
     this.toastService.clear();
     studentArray.forEach((student: User) => {
-      this.userService
-        .createUserAccount(student)
-        .catch((error) => {
+      this.userService.createUserAccount(student);
+      forkJoin([this.userService.createUserAccount(student), this.userService.createUserDocument(student)]).subscribe(
+        (res) => {
+          console.log(res);
           this.toastService.addOne({
             severity: ERROR,
             summary: 'Error',
             detail: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
             life: 5000,
           });
-        })
-        .then(() => {
-          this.userService.createUserDocument(student);
-        });
+        }
+      );
     });
   }
 

@@ -25,6 +25,10 @@ export class ProviderOrdersTabComponent extends PatientDashboardTabComponent imp
 
   ngOnInit(): void {}
 
+  viewOrder(order: ProviderOrder) {
+    // this.dialogService.open()
+  }
+
   addOrder(order: ProviderOrder) {
     this.providerOrders.push(order);
     this.updatePatientField('providerOrders', this.providerOrders);
