@@ -21,23 +21,30 @@ export class AssessmentsHistoryTabComponent extends PatientDashboardTabComponent
     super(patientStore, authService);
     this.patient$.subscribe((patient: Patient) => {
       this.assessments = patient.assessments;
+
+      this.menuItems = this.assessments.map((assessment) => {
+        return {
+          label: this.getAssessmentDateString(assessment),
+          command: () => {
+            this.selectedAssessment = assessment;
+          },
+        };
+      });
+
+      this.menuItems.sort((a, b) => {
+        if (a.label && b.label) {
+          return b.label.localeCompare(a.label);
+        }
+        return 1;
+      });
+
+      if (this.hasAssessments) {
+        this.selectedAssessment = this.assessments[0];
+      }
     });
   }
 
-  ngOnInit(): void {
-    if (this.hasAssessments) {
-      this.selectedAssessment = this.assessments[0];
-    }
-
-    this.menuItems = this.assessments.map((assessment) => {
-      return {
-        label: this.getAssessmentDateString(assessment),
-        command: () => {
-          this.selectedAssessment = assessment;
-        },
-      };
-    });
-  }
+  ngOnInit(): void {}
 
   getAssessmentDateString(assessment: Assessment) {
     return assessment.date.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
