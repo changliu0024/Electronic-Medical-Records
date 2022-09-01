@@ -1,7 +1,5 @@
-import { UntypedFormControl } from '@angular/forms';
-
 /**
- * Holds information about options for form inputs (e.g. select inputs).
+ * Holds information about options for form inputs.
  */
 export class FormOption {
   /**
@@ -17,18 +15,6 @@ export class FormOption {
 
   constructor(label: string, value?: string) {
     this.label = label;
-    this.value = value ? value : label; // key defaults to label if no key is provided
-  }
-}
-
-export class CheckboxOption {
-  label: string;
-  value?: string;
-  control: UntypedFormControl;
-
-  constructor(label: string, control: UntypedFormControl, value?: string) {
-    this.label = label;
     this.value = value ? value : label;
-    this.control = control;
   }
 }

@@ -4,7 +4,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 
 /**
  * Customizable input used throughout the app (but mostly for the Nursing Assessments tab).
- * Input can be rendered as a text, numerical, select, or date input.
+ * Input can be rendered as a text, textarea, numerical, select, or date input.
  * This component makes it simple to implement an input paired with a "Within Normal Limits" checkbox,
  * which when checked, disables the input and fills it with a provided default value.
  *
@@ -20,13 +20,11 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 })
 export class EmrInputComponent implements OnInit {
   /**
-   * The type of HTML input to display.
+   * The type of input to display.
    *
    * Available options: "text", "number", "select", "date"
    */
   @Input() type: string = '';
-
-  /** General Inputs */
 
   /**
    * Controls whether or not to display the "WNL" checkbox next to the input.
@@ -39,12 +37,12 @@ export class EmrInputComponent implements OnInit {
   @Input() width: string = '100%';
 
   /**
-   * Label displayed next to the input element that describes what the input is for.
+   * Label displayed above the input field that describes what the input is for.
    */
   @Input() label: string = '';
 
   /**
-   * Text displayed within the input when nothing has been entered.
+   * Text displayed within the input field when nothing has been entered.
    */
   @Input() placeholder: string = '';
 
@@ -54,20 +52,13 @@ export class EmrInputComponent implements OnInit {
   @Input() hint?: string;
 
   /**
-   * Text that appears at the end of the input field.
-   */
-  @Input() suffix?: string;
-
-  /** Form control inputs */
-
-  /**
    * The FormControl to get/set the value for.
    */
   @Input() control: UntypedFormControl = new UntypedFormControl();
 
   /**
-   * The value that should be automatically entered when the "Within Normal Limits" checkbox
-   * is checked.
+   * The value that should be automatically entered into the input field
+   * when the "Within Normal Limits" checkbox is checked.
    */
   @Input() default: any;
 
@@ -75,8 +66,6 @@ export class EmrInputComponent implements OnInit {
    * Used to toggle whether the form control is within normal limits or not.
    */
   @Input() wnl: boolean = false;
-
-  /** Inputs for "number" type */
 
   /**
    * The minimum value that can be entered in the input.
@@ -90,18 +79,30 @@ export class EmrInputComponent implements OnInit {
    */
   @Input() max: number = 9999999999;
 
-  /** Inputs for "select" type */
-
   /**
    * The options to display in the list the user can select from.
    * Only used with the "select" type.
    */
   @Input() options: FormOption[] = [];
 
+  /**
+   * The text to display in the p-dropdown if there are no options.
+   * Only used with the "select" type.
+   */
   @Input() emptyMessage: string = 'No data';
 
+  /**
+   * Whether the input is a required input. This is used primarily to
+   * display a '*' character next to the label above the input field
+   * to indicate it is required.
+   */
   @Input() required: boolean = false;
 
+  /**
+   * Whether the component should have a blank space below the input field.
+   * This is used primarily to align the input field with other input fields
+   * that have hints displayed on the bottom.
+   */
   @Input() bottomSpace: boolean = false;
 
   /**
@@ -168,7 +169,7 @@ export class EmrInputComponent implements OnInit {
    * @param event The value that the select input has been changed to.
    */
   selectionChanged(event: any) {
-    if (event.value == this.default) {
+    if (event.value === this.default) {
       this.wnl = !this.wnl;
       this.toDefaultValue();
     }
