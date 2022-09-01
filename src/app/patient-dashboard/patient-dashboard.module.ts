@@ -74,6 +74,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
 import { EditorModule } from 'primeng/editor';
+import { AdministrationScheduleComponent } from './mar-tab/administration-schedule/administration-schedule.component';
 
 @NgModule({
   declarations: [
@@ -125,6 +126,7 @@ import { EditorModule } from 'primeng/editor';
     VitalsChartComponent,
     MedicationScheduleComponent,
     PrnScheduleComponent,
+    AdministrationScheduleComponent,
   ],
   imports: [
     CommonModule,

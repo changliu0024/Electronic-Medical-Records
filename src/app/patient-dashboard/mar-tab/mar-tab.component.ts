@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
 import { WARN } from 'src/app/global';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { DialogService } from 'primeng/dynamicdialog';
+import { MedicationScheduleComponent } from './medication-schedule/medication-schedule.component';
 
 @Component({
   selector: 'app-mar-tab',
@@ -28,6 +29,8 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
 
   patientMrn: string = '';
 
+  @ViewChild('medicationSchedule') medicationSchedule!: MedicationScheduleComponent;
+
   constructor(
     patientStore: PatientDashboardStore,
     authService: AuthService,
@@ -46,6 +49,12 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
 
   ngOnInit(): void {
     this.stopLoading();
+  }
+
+  tabChanged(event: any) {
+    if (event.index === 1) {
+      this.medicationSchedule.refresh();
+    }
   }
 
   verify() {
