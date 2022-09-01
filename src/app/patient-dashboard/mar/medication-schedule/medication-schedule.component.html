@@ -1,7 +1,7 @@
 <dx-scheduler
+  #scheduler
   id="scheduler"
-  [dataSource]="orders"
-  [allDayExpr]="allDayExpr"
+  [dataSource]="displayedOrders"
   [startDateExpr]="startDateExpr"
   [endDateExpr]="endDateExpr"
   [startDayHour]="startDayHour"
@@ -45,9 +45,7 @@
       <div class="medication-name">
         <strong>{{ model.appointmentData.medName }}</strong>
       </div>
-      <div>
-        {{ model.appointmentData.route }}
-      </div>
+      <div>Route: {{ model.appointmentData.route }}</div>
       <div class="quantity-given">
         {{ model.appointmentData.quantityGiven }} / {{ model.appointmentData.quantity }} given
       </div>

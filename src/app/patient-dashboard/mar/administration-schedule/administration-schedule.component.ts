@@ -2,26 +2,25 @@ import { Component, OnInit } from '@angular/core';
 import { DialogService } from 'primeng/dynamicdialog';
 import { Observable } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
+import { PatientDashboardStore } from '../../state/patient-dashboard.store';
 import { AdministerMedDialogComponent } from '../administer-med-dialog/administer-med-dialog.component';
 
 @Component({
-  selector: 'app-prn-schedule',
-  templateUrl: './prn-schedule.component.html',
-  styleUrls: ['./prn-schedule.component.scss'],
+  selector: 'app-administration-schedule',
+  template: ` <p>Administration schedule works!</p> `,
+  styles: [],
   providers: [DialogService],
 })
-export class PrnScheduleComponent implements OnInit {
+export class AdministrationScheduleComponent implements OnInit {
   patient$: Observable<Patient> = this.patientStore.patient$.pipe(takeUntil(this.patientStore.destroy$));
   patient: Patient = new Patient();
-  displayedOrders: ProviderOrder[] = [];
+  orders: ProviderOrder[] = [];
 
   constructor(private patientStore: PatientDashboardStore, private dialogService: DialogService) {
     this.patient$.subscribe((patient) => {
       this.patient = patient;
-      this.displayedOrders = patient.providerOrders.filter((order) => order.isPRN);
     });
   }
 

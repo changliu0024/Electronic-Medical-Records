@@ -1,4 +1,29 @@
-.mar-wrapper {
+.secondary-tabs ::ng-deep {
+  .p-tabview {
+    font-size: 0.9rem;
+  }
+
+  .p-tabview .p-tabview-nav {
+    background: white;
+  }
+
+  .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    background: white;
+    color: #6c757d;
+  }
+
+  li.p-highlight .p-tabview-nav-link {
+    background: white;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .p-tabview-panels {
+    padding: 0 1rem 1rem 1rem;
+  }
+}
+
+.verification-wrapper {
   flex-direction: column;
   align-items: center;
   justify-content: center;

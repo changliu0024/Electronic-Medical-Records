@@ -88,7 +88,7 @@ export class Vital {
    *
    * @returns whether the heart rate is within a normal range.
    */
-  isHeartRateWithinNormalRange(): boolean {
+  get isHeartRateWithinNormalRange(): boolean {
     return this.heartRate >= 40 && this.heartRate <= 100;
   }
 
@@ -98,7 +98,7 @@ export class Vital {
    *
    * @returns whether the oxygen saturation is within a normal range.
    */
-  isOxySatWithinNormalRange(): boolean {
+  get isOxySatWithinNormalRange(): boolean {
     return this.oxySat >= 92 && this.oxySat <= 100;
   }
 
@@ -108,7 +108,7 @@ export class Vital {
    *
    * @returns whether the number of respirations is within a normal range.
    */
-  isRespirationsWithinNormalRange(): boolean {
+  get isRespirationsWithinNormalRange(): boolean {
     return this.respirations >= 12 && this.respirations <= 25;
   }
 
@@ -118,7 +118,7 @@ export class Vital {
    *
    * @returns whether the temperature is within a normal range.
    */
-  isTempWithinNormalRange(): boolean {
+  get isTempWithinNormalRange(): boolean {
     return this.temp >= 36.1 && this.temp <= 37.2;
   }
 
@@ -128,7 +128,7 @@ export class Vital {
    *
    * @returns whether the systolic blood pressure is within a normal range.
    */
-  isSystolicWithinNormalRange(): boolean {
+  get isSystolicWithinNormalRange(): boolean {
     return this.systolic < 180;
   }
 
@@ -138,7 +138,7 @@ export class Vital {
    *
    * @returns whether the diastolic blood pressure is within a normal range.
    */
-  isDiastolicWithinNormalRange(): boolean {
+  get isDiastolicWithinNormalRange(): boolean {
     return this.diastolic >= 60 && this.diastolic <= 100;
   }
 

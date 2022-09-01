@@ -13,13 +13,13 @@ import { AssessmentsHistoryTabComponent } from './assessments-history-tab/assess
 import { ProviderChartsTabComponent } from './provider-charts-tab/provider-charts-tab.component';
 import { ProviderOrdersTabComponent } from './provider-orders-tab/provider-orders-tab.component';
 import { ProgressNotesTabComponent } from './progress-notes-tab/progress-notes-tab.component';
-import { MarTabComponent } from './mar-tab/mar-tab.component';
+import { MarTabComponent } from './mar/mar-tab/mar-tab.component';
 import { VitalsTabComponent } from './vitals-tab/vitals-tab.component';
 
 // Other components
 import { VitalsChartComponent } from './vitals-tab/vitals-chart/vitals-chart.component';
-import { MedicationScheduleComponent } from './mar-tab/medication-schedule/medication-schedule.component';
-import { PrnScheduleComponent } from './mar-tab/prn-schedule/prn-schedule.component';
+import { MedicationScheduleComponent } from './mar/medication-schedule/medication-schedule.component';
+import { PrnScheduleComponent } from './mar/prn-schedule/prn-schedule.component';
 
 // Services
 import { AuthService } from '../shared/services/auth.service';
@@ -57,7 +57,7 @@ import { HistoryAndPhysicalTabComponent } from './history-and-physical-tab/histo
 import { OrderFormComponent } from './provider-orders-tab/order-form/order-form.component';
 import { NoteFormComponent } from './progress-notes-tab/note-form/note-form.component';
 import { VitalsFormComponent } from './vitals-tab/vitals-form/vitals-form.component';
-import { AdministerMedDialogComponent } from './mar-tab/administer-med-dialog/administer-med-dialog.component';
+import { AdministerMedDialogComponent } from './mar/administer-med-dialog/administer-med-dialog.component';
 import { OrderEditDialogComponent } from './provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
 import { NoteEditDialogComponent } from './progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 
@@ -74,6 +74,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
 import { EditorModule } from 'primeng/editor';
+import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
 
 @NgModule({
   declarations: [
@@ -125,6 +126,7 @@ import { EditorModule } from 'primeng/editor';
     VitalsChartComponent,
     MedicationScheduleComponent,
     PrnScheduleComponent,
+    AdministrationScheduleComponent,
   ],
   imports: [
     CommonModule,

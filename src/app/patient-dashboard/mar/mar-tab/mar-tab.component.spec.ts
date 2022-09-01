@@ -8,9 +8,8 @@ describe('MarTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MarTabComponent ]
-    })
-    .compileComponents();
+      declarations: [MarTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

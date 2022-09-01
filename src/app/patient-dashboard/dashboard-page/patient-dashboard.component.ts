@@ -6,7 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import * as QRCode from 'qrcode';
 import { saveAs } from 'file-saver';
-import { MarTabComponent } from 'src/app/patient-dashboard/mar-tab/mar-tab.component';
+import { MarTabComponent } from 'src/app/patient-dashboard/mar/mar-tab/mar-tab.component';
 import { ERROR_PROFILE_PIC_LOADING, QR_CODE_SUFFIX } from 'src/app/global';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
