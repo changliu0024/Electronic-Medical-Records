@@ -1,4 +1,4 @@
-import { HOUR24_TIME_CONFIG } from '../global';
+import { HOUR24_TIME_CONFIG } from '../../global';
 
 /**
  * Does not support adding more than 24 hours.
