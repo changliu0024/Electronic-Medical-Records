@@ -23,16 +23,16 @@
   </assessment-row>
 
   <assessment-row title="Assistive Devices">
-    <!-- <emr-checkbox-group
+    <emr-checkbox-group
       [hasWNL]="true"
-      [group]="assistiveDevicesFormGroup"
+      [control]="assistiveDevicesFormControl"
       [options]="deviceOptions"
       [default]="assistiveDevicesDefault"
       wnlLabel="None"
       [(wnl)]="this.controlList[assistiveDevicesIndex].wnl"
       (wnlChange)="updateAllWNL()"
     >
-    </emr-checkbox-group> -->
+    </emr-checkbox-group>
   </assessment-row>
 
   <h2>Fall Risk</h2>
@@ -69,16 +69,18 @@
     </assessment-row>
 
     <assessment-row title="Mobility" subtitle="(multi-select; choose all that apply)">
-      <!-- <emr-checkbox-group [group]="mobilityFallRiskFormGroup" [options]="mobilityFallRiskOptions"></emr-checkbox-group> -->
+      <emr-checkbox-group
+        [control]="mobilityFallRiskFormControl"
+        [options]="mobilityFallRiskOptions"
+      ></emr-checkbox-group>
     </assessment-row>
 
     <assessment-row title="Cognition" subtitle="(multi-select; choose all that apply)">
-      <!-- <emr-checkbox-group [group]="cognitionFormGroup" [options]="cognitionOptions"></emr-checkbox-group> -->
+      <emr-checkbox-group [control]="cognitionFormControl" [options]="cognitionOptions"></emr-checkbox-group>
     </assessment-row>
 
     <assessment-row title="Total Fall Risk Score" description="Sum of all points per category">
       <h3 class="fr-score">{{ fallRiskScore }}</h3>
-      {{ fallScoreFormControl.value }}
     </assessment-row>
 
     <assessment-row title="Fall Risk">

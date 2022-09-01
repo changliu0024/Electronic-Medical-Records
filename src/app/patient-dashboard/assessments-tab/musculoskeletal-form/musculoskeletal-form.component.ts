@@ -1,7 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import {
+  ageOptions,
+  cognitionOptions,
+  COGNITION_FALL_RISK_AWARENESS,
+  COGNITION_FALL_RISK_IMPULSIVE,
+  COGNITION_FALL_RISK_UNDERSTANDING,
+  deviceOptions,
+  ebuOptions,
+  fallHistoryOption,
+  medicationsOptions,
+  mobilityAndTransfersOptions,
+  mobilityFallRiskOptions,
+  MOBILITY_FALL_RISK_ASSISTANCE,
+  MOBILITY_FALL_RISK_GAIT,
+  MOBILITY_FALL_RISK_IMPAIRMENT,
+  pceOptions,
+} from './musculoskeletal-form.metadata';
 
 @Component({
   selector: 'app-musculoskeletal-form',
@@ -11,10 +27,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [
-      { control: 'mobilityAndTransfers', default: 'No assists', wnl: false },
-      { control: 'assistiveDevices', default: false, wnl: false },
-    ];
+    this.reset();
   }
 
   ngOnInit(): void {
@@ -25,6 +38,13 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     });
   }
 
+  reset() {
+    this.controlList = [
+      { control: 'mobilityAndTransfers', default: 'No assists', wnl: false },
+      { control: 'assistiveDevices', default: [], wnl: false },
+    ];
+  }
+
   /**
    * Other
    */
@@ -32,20 +52,8 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
   mobilityAndTransfersIndex = 0;
   assistiveDevicesIndex = 1;
 
-  mobilityAndTransfersOptions = [
-    new FormOption('No assists'),
-    new FormOption('Standby assist'),
-    new FormOption('One assist'),
-    new FormOption('Two assists'),
-    new FormOption('Max assists'),
-  ];
-
-  deviceOptions = [
-    new FormOption('Gait Belt', 'gaitBelt'),
-    new FormOption('Walker', 'walker'),
-    new FormOption('Cane', 'cane'),
-    new FormOption('Trapeze', 'trapeze'),
-  ];
+  mobilityAndTransfersOptions = mobilityAndTransfersOptions;
+  deviceOptions = deviceOptions;
 
   get mobilityAndTransfersDefault() {
     return this.controlList[this.mobilityAndTransfersIndex].default;
@@ -59,51 +67,21 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.formGroup.controls.mobilityAndTransfers as UntypedFormControl;
   }
 
-  get assistiveDevicesFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.assistiveDevices as UntypedFormGroup;
+  get assistiveDevicesFormControl(): UntypedFormControl {
+    return this.formGroup.controls.assistiveDevices as UntypedFormControl;
   }
 
   /**
    * Fall Risk
    */
 
-  ageOptions = [
-    new FormOption('60 - 69 years (1 point)'),
-    new FormOption('70 - 79 years (2 points)'),
-    new FormOption('greater than or equal to 80 years (3 points)'),
-  ];
-
-  fallHistoryOption = 'One fall within 6 months before admission (5 points)';
-
-  ebuOptions = [
-    new FormOption('Incontinence (2 points)'),
-    new FormOption('Urgency or frequency (2 points)'),
-    new FormOption('Urgency/frequency and incontinence (4 points)'),
-  ];
-
-  medicationsOptions = [
-    new FormOption('On 1 high fall risk drug (3 points)'),
-    new FormOption('On 2 or more high fall risk drugs (5 points)'),
-    new FormOption('Sedated procedure within past 24 hours (7 points)'),
-  ];
-
-  pceOptions = [
-    new FormOption('One present (1 point)'),
-    new FormOption('Two present (2 points)'),
-    new FormOption('3 or more present (3 points)'),
-  ];
-
-  mobilityFallRiskOptions = [
-    new FormOption('Requires assistance or supervision for mobility, transfer, or ambulation (2 points)', 'assistance'),
-    new FormOption('Unsteady gait (2 points)', 'gait'),
-    new FormOption('Visual or auditory impairment affecting mobility (2 points)', 'impairment'),
-  ];
-
-  cognitionOptions = [
-    new FormOption('Altered awareness of immediate physical environment (1 point)', 'awareness'),
-    new FormOption('Impulsive (2 points)', 'impulsive'),
-    new FormOption("Lack of understanding of one's physical and cognitive limitations (4 points)", 'understanding'),
-  ];
+  ageOptions = ageOptions;
+  fallHistoryOption = fallHistoryOption;
+  ebuOptions = ebuOptions;
+  medicationsOptions = medicationsOptions;
+  pceOptions = pceOptions;
+  mobilityFallRiskOptions = mobilityFallRiskOptions;
+  cognitionOptions = cognitionOptions;
 
   get fallRiskDefault() {
     return this.controlList[0].default;
@@ -133,12 +111,12 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
     return this.formGroup.get('fallRisk.pce') as UntypedFormControl;
   }
 
-  get mobilityFallRiskFormGroup(): UntypedFormGroup {
-    return this.formGroup.get('fallRisk.mobility') as UntypedFormGroup;
+  get mobilityFallRiskFormControl(): UntypedFormControl {
+    return this.formGroup.get('fallRisk.mobility') as UntypedFormControl;
   }
 
-  get cognitionFormGroup(): UntypedFormGroup {
-    return this.formGroup.get('fallRisk.cognition') as UntypedFormGroup;
+  get cognitionFormControl(): UntypedFormControl {
+    return this.formGroup.get('fallRisk.cognition') as UntypedFormControl;
   }
 
   get fallScoreFormControl(): UntypedFormControl {
@@ -203,34 +181,34 @@ export class MusculoskeletalFormComponent extends AssessmentForm implements OnIn
 
   get mobilityFallRiskScore() {
     let score = 0;
-    let controls = this.mobilityFallRiskFormGroup.controls;
+    let mobilityFallRiskFactors: string[] = this.mobilityFallRiskFormControl.value;
 
-    if (controls.assistance.value) {
-      score += 2;
-    }
-    if (controls.gait.value) {
-      score += 2;
-    }
-    if (controls.impairment.value) {
-      score += 2;
-    }
+    mobilityFallRiskFactors.forEach((factor) => {
+      if (
+        factor === MOBILITY_FALL_RISK_ASSISTANCE ||
+        factor === MOBILITY_FALL_RISK_GAIT ||
+        factor === MOBILITY_FALL_RISK_IMPAIRMENT
+      ) {
+        score += 2;
+      }
+    });
 
     return score;
   }
 
   get cognitionScore() {
     let score = 0;
-    let controls = this.cognitionFormGroup.controls;
+    let cognitionFallRiskFactors: string[] = this.cognitionFormControl.value;
 
-    if (controls.awareness.value) {
-      score += 1;
-    }
-    if (controls.impulsive.value) {
-      score += 2;
-    }
-    if (controls.understanding.value) {
-      score += 4;
-    }
+    cognitionFallRiskFactors.forEach((factor) => {
+      if (factor === COGNITION_FALL_RISK_AWARENESS) {
+        score += 1;
+      } else if (factor === COGNITION_FALL_RISK_IMPULSIVE) {
+        score += 2;
+      } else if (factor === COGNITION_FALL_RISK_UNDERSTANDING) {
+        score += 4;
+      }
+    });
 
     return score;
   }

@@ -9,16 +9,16 @@
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Urine Characteristics">
-    <!-- <emr-checkbox-group
+    <emr-checkbox-group
       [hasWNL]="true"
-      [group]="urineCharacteristicsFormGroup"
+      [control]="urineCharacteristicsFormControl"
       [options]="urineCharacteristicsOptions"
       [default]="urineCharacteristicsDefault"
       wnlLabel="WNL"
       [(wnl)]="this.controlList[characteristicsIndex].wnl"
       (wnlChange)="updateAllWNL()"
     >
-    </emr-checkbox-group> -->
+    </emr-checkbox-group>
   </assessment-row>
 
   <assessment-row title="Urine Color">
@@ -35,16 +35,16 @@
   </assessment-row>
 
   <assessment-row title="Urinary Pattern">
-    <!-- <emr-checkbox-group
+    <emr-checkbox-group
       [hasWNL]="true"
-      [group]="urinaryPatternFormGroup"
+      [control]="urinaryPatternFormControl"
       [options]="urinaryPatternOptions"
       [default]="urinaryPatternDefault"
       wnlLabel="WNL"
       [(wnl)]="controlList[patternIndex].wnl"
       (wnlChange)="updateAllWNL()"
     >
-    </emr-checkbox-group> -->
+    </emr-checkbox-group>
   </assessment-row>
 
   <h2>Foley</h2>

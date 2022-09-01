@@ -1,7 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import {
+  extremityStrengthOptions,
+  locOptions,
+  orientationOptions,
+  pupillaryDilationOptions,
+  pupillaryResponseOptions,
+  sensationOptions,
+  tremorsOptions,
+} from './neurological-form.metadata';
 
 @Component({
   selector: 'app-neurological-form',
@@ -11,6 +19,12 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 export class NeurologicalFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
+    this.reset();
+  }
+
+  ngOnInit(): void {}
+
+  reset() {
     this.controlList = [
       { control: 'loc', default: 'WNL', wnl: false },
       { control: 'handGrips', default: 'WNL', wnl: false },
@@ -22,30 +36,21 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
       { control: 'rle', default: 'Full sensation', wnl: false },
       { control: 'lle', default: 'Full sensation', wnl: false },
       { control: 'lue', default: 'Full sensation', wnl: false },
-      { control: 'tremors', default: 'None', wnl: false },
+      { control: 'tremors', default: [], wnl: false },
     ];
   }
-
-  ngOnInit(): void {}
 
   locIndex = 0;
   handGripsIndex = 1;
   lePushPullIndex = 2;
   pupillaryResponseIndex = 3;
 
-  locOptions = [new FormOption('Lethargic'), new FormOption('Somnolent'), new FormOption('WNL')];
-
-  orientationOptions = [
-    new FormOption('NOT TO person', 'person'),
-    new FormOption('NOT TO place', 'place'),
-    new FormOption('NOT TO time', 'time'),
-    new FormOption('NOT TO situation', 'situation'),
-  ];
+  locOptions = locOptions;
+  orientationOptions = orientationOptions;
 
   // Options for handGrips and lePushPull
-  extremityStrengthOptions = [new FormOption('Moderate'), new FormOption('Weak'), new FormOption('WNL')];
-
-  pupillaryResponseOptions = [new FormOption('Sluggish'), new FormOption('Absent'), new FormOption('WNL')];
+  extremityStrengthOptions = extremityStrengthOptions;
+  pupillaryResponseOptions = pupillaryResponseOptions;
 
   get locDefault() {
     return this.controlList[this.locIndex].default;
@@ -67,8 +72,8 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
     return this.formGroup.controls.loc as UntypedFormControl;
   }
 
-  get orientationFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.orientation as UntypedFormGroup;
+  get orientationFormControl(): UntypedFormControl {
+    return this.formGroup.controls.orientation as UntypedFormControl;
   }
 
   get extremityMovementFormControl(): UntypedFormControl {
@@ -94,12 +99,7 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
   leftPupillaryDilationIndex = 4;
   rightPupillaryDilationIndex = 5;
 
-  pupillaryDilationOptions = [
-    new FormOption('2mm'),
-    new FormOption('4mm'),
-    new FormOption('6mm'),
-    new FormOption('8mm'),
-  ];
+  pupillaryDilationOptions = pupillaryDilationOptions;
 
   get pupillaryDilationDefault() {
     return this.controlList[this.leftPupillaryDilationIndex].default;
@@ -130,7 +130,7 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
   lleIndex = 8;
   lueIndex = 9;
 
-  sensationOptions = [new FormOption('Numbness'), new FormOption('Tingling'), new FormOption('Full sensation')];
+  sensationOptions = sensationOptions;
 
   get sensationDefault() {
     return this.controlList[this.rueIndex].default;
@@ -158,14 +158,9 @@ export class NeurologicalFormComponent extends AssessmentForm implements OnInit 
 
   tremorsIndex = 10;
 
-  tremorsOptions = [
-    new FormOption('RUE', 'rue'),
-    new FormOption('RLE', 'rle'),
-    new FormOption('LLE', 'lle'),
-    new FormOption('LUE', 'lue'),
-  ];
+  tremorsOptions = tremorsOptions;
 
-  get tremorsFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.tremors as UntypedFormGroup;
+  get tremorsFormControl(): UntypedFormControl {
+    return this.formGroup.controls.tremors as UntypedFormControl;
   }
 }

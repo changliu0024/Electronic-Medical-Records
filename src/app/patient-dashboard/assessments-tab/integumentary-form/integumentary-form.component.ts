@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import { careOptions, skinAppearanceOptions, stagingOptions } from './integumentary-form.metadata';
 
 @Component({
   selector: 'app-integumentary-form',
@@ -11,45 +11,25 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
-    this.controlList = [{ control: 'skinAppearance', default: false, wnl: false }];
+    this.reset();
   }
 
   ngOnInit(): void {}
 
-  skinAppearanceOptions = [
-    new FormOption('Diaphoresis', 'diaphoresis'),
-    new FormOption('Pallor', 'pallor'),
-    new FormOption('Poor turgor', 'poorTurgor'),
-    new FormOption('Cool', 'cool'),
-    new FormOption('Modeling', 'modeling'),
-    new FormOption('Jaundice', 'jaundice'),
-  ];
+  reset() {
+    this.controlList = [{ control: 'skinAppearance', default: [], wnl: false }];
+  }
 
-  stagingOptions = [
-    new FormOption('Stage One', 'stageOne'),
-    new FormOption('Stage Two', 'stageTwo'),
-    new FormOption('Stage Three', 'stageThree'),
-    new FormOption('Stage Four', 'stageFour'),
-    new FormOption('Unstageable', 'unstageable'),
-  ];
-
-  careOptions = [
-    new FormOption('ABD', 'abd'),
-    new FormOption('Gauze', 'gauze'),
-    new FormOption('Wet to dry dressing change', 'dressingChange'),
-    new FormOption('Pharmaceutical agent (See MAR)', 'pharmAgent'),
-    new FormOption('Steri strips', 'steriStrips'),
-    new FormOption('Staples', 'staples'),
-    new FormOption('Well Approximated', 'wellApproximated'),
-    new FormOption('Dehiscence', 'dehiscence'),
-  ];
+  skinAppearanceOptions = skinAppearanceOptions;
+  stagingOptions = stagingOptions;
+  careOptions = careOptions;
 
   get skinAppearanceDefault() {
     return this.controlList[0].default;
   }
 
-  get skinAppearanceFormGroup(): UntypedFormGroup {
-    return this.formGroup.controls.skinAppearance as UntypedFormGroup;
+  get skinAppearanceFormControl(): UntypedFormControl {
+    return this.formGroup.controls.skinAppearance as UntypedFormControl;
   }
 
   get locationFormControl(): UntypedFormControl {
@@ -60,7 +40,7 @@ export class IntegumentaryFormComponent extends AssessmentForm implements OnInit
     return this.formGroup.get('wounds.staging') as UntypedFormControl;
   }
 
-  get careFormGroup(): UntypedFormGroup {
-    return this.formGroup.get('wounds.care') as UntypedFormGroup;
+  get careFormControl(): UntypedFormControl {
+    return this.formGroup.get('wounds.care') as UntypedFormControl;
   }
 }

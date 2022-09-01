@@ -1,15 +1,14 @@
 /**
  * assessments-tab.component.ts
  *
- * The nursing assessments tab contains several child components, each
- * which handle the form for each assessment category. The assessment
- * tab and the child components communicate via two-way data binding:
- * the assessment tab contains the Assessment object, which is passed to
- * and altered by the child (form handler) components. This enables the
+ * The nursing assessments tab contains several child components, each which handle the form group
+ * for their respective assessment category. The assessment tab and the child components
+ * communicate via two-way data binding: the assessment tab contains the Assessment object,
+ * which is passed to and altered by the child (or form handler) components. This enables the
  * inputs to the forms to immediately update the main Assessment object.
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -17,6 +16,16 @@ import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboar
 import { Assessment } from 'src/app/shared/models/assessment.model';
 import { formToAssessment } from './assessment-converter.helper';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
+import { Patient } from 'src/app/shared/models/patient.model';
+import { CardiovascularFormComponent } from './cardiovascular-form/cardiovascular-form.component';
+import { RespiratoryFormComponent } from './respiratory-form/respiratory-form.component';
+import { NeurologicalFormComponent } from './neurological-form/neurological-form.component';
+import { MusculoskeletalFormComponent } from './musculoskeletal-form/musculoskeletal-form.component';
+import { GastrointestinalFormComponent } from './gastrointestinal-form/gastrointestinal-form.component';
+import { GenitourinaryFormComponent } from './genitourinary-form/genitourinary-form.component';
+import { PsychosocialFormComponent } from './psychosocial-form/psychosocial-form.component';
+import { IntegumentaryFormComponent } from './integumentary-form/integumentary-form.component';
+import { initialFormState } from './assessments-tab.metadata';
 
 export interface FormControlData {
   control: UntypedFormControl;
@@ -30,7 +39,7 @@ export interface FormControlData {
   styleUrls: ['./assessments-tab.component.scss'],
 })
 export class AssessmentsTabComponent extends PatientDashboardTabComponent implements OnInit {
-  @Input() assessments: Assessment[] = [];
+  assessments: Assessment[] = [];
 
   /**
    * Overarching nursing assessment form
@@ -91,31 +100,13 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
       }),
       cough: false,
       coughDescription: [''], // productive, nonproductive, dry
-      productiveDescription: this.fb.group({
-        scant: false,
-        moderate: false,
-        large: false,
-        purulent: false,
-        bloodTinged: false,
-        black: false,
-        green: false,
-        yellow: false,
-        thick: false,
-        thin: false,
-        tenacious: false,
-      }),
+      productiveDescription: [[]],
     }),
 
     // Neurological
     neurological: this.fb.group({
       loc: [''], // lethargic, somnolent
-      orientation: this.fb.group({
-        // Not to person/place/time/situation
-        person: false,
-        place: false,
-        time: false,
-        situation: false,
-      }),
+      orientation: [[]],
       extremityMovement: [''],
       handGrips: [''], // moderate, weak
       lePushPull: [''], // moderate, weak
@@ -131,13 +122,7 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
         lle: [''],
         lue: [''],
       }),
-      tremors: this.fb.group({
-        // RUE, RLE, LLE, LUE
-        rue: false,
-        rle: false,
-        lle: false,
-        lue: false,
-      }),
+      tremors: [[]],
     }),
 
     // Musculoskeletal
@@ -151,25 +136,12 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
         medications: [''],
         // pce = patient care equipment
         pce: [''], // one present, two present, or 3 or more present
-        mobility: this.fb.group({
-          assistance: false, // "requires assistance..."
-          gait: false, // "unsteady gait"
-          impairment: false, // "visual or auditory impairment affecting mobility"
-        }),
-        cognition: this.fb.group({
-          awareness: false, // "altered awareness of immediate physical environment"
-          impulsive: false, // "impulsive"
-          understanding: false, // "lack of understanding of one's physical and cognitive limitations"
-        }),
+        mobility: [[]],
+        cognition: [[]],
       }),
       fallScore: [''],
       mobilityAndTransfers: [''],
-      assistiveDevices: this.fb.group({
-        gaitBelt: false,
-        walker: false,
-        cane: false,
-        trapeze: false,
-      }),
+      assistiveDevices: [[]],
     }),
 
     // Gastrointestinal
@@ -194,18 +166,8 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     // Genitourinary
     genitourinary: this.fb.group({
       urineColor: [''],
-      urineCharacteristics: this.fb.group({
-        cloudy: false,
-        sediment: false,
-        odor: false,
-      }),
-      urinaryPattern: this.fb.group({
-        frequency: false,
-        nocturia: false,
-        dysuria: false,
-        incontinence: false,
-        retention: false,
-      }),
+      urineCharacteristics: [[]],
+      urinaryPattern: [[]],
       foley: this.fb.group({
         justification: [''],
         securement: [''],
@@ -214,61 +176,76 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
 
     // Psychosocial
     psychosocial: this.fb.group({
-      mood: this.fb.group({
-        nonInteractive: false,
-        elated: false,
-        tearful: false,
-        anxious: false,
-        agitated: false,
-        withdrawn: false,
-        flat: false,
-      }),
+      mood: [[]],
       suicidal: false,
     }),
 
     // Integumentary (wounds)
     integumentary: this.fb.group({
-      skinAppearance: this.fb.group({
-        diaphoresis: false,
-        pallor: false,
-        poorTurgor: false,
-        cool: false,
-        modeling: false,
-        jaundice: false,
-      }),
+      skinAppearance: [[]],
       wounds: this.fb.group({
         location: [''],
         staging: [''],
-        care: this.fb.group({
-          abd: false,
-          gauze: false,
-          dressingChange: false,
-          pharmAgent: false,
-          steriStrips: false,
-          staples: false,
-          wellApproximated: false,
-          dehiscence: false,
-        }),
+        care: [[]],
       }),
     }),
   });
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService, private fb: UntypedFormBuilder) {
+  // ViewChildren necessary to reset each form
+  @ViewChild('cardiovascularForm') cardiovascularForm!: CardiovascularFormComponent;
+  @ViewChild('respiratoryForm') respiratoryForm!: RespiratoryFormComponent;
+  @ViewChild('neurologicalForm') neurologicalForm!: NeurologicalFormComponent;
+  @ViewChild('musculoskeletalForm') musculoskeletalForm!: MusculoskeletalFormComponent;
+  @ViewChild('gastrointestinalForm') gastrointestinalForm!: GastrointestinalFormComponent;
+  @ViewChild('genitourinaryForm') genitourinaryForm!: GenitourinaryFormComponent;
+  @ViewChild('psychosocialForm') psychosocialForm!: PsychosocialFormComponent;
+  @ViewChild('integumentaryForm') integumentaryForm!: IntegumentaryFormComponent;
+
+  constructor(
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
+    private fb: UntypedFormBuilder,
+    private ref: ChangeDetectorRef
+  ) {
     super(patientStore, authService);
+    this.patient$.subscribe((patient: Patient) => {
+      this.assessments = patient.assessments;
+    });
   }
 
   ngOnInit(): void {}
 
   onSubmit(): void {
+    // Enable the form to get values of previously-disabled controls
     this.form.enable();
 
+    // Update assessments field in current patient
     let assessment = formToAssessment(this.form);
     this.assessments.push(assessment);
-
     this.assessments = ([] as any[]).concat(this.assessments);
     this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
 
-    this.form.reset();
+    // Reset
+    this.resetAllForms();
+    this.form.reset(initialFormState);
+  }
+
+  /**
+   * Sets all sub-forms back to initial state (namely the WNL values).
+   */
+  resetAllForms() {
+    this.cardiovascularForm.reset();
+    this.respiratoryForm.reset();
+    this.neurologicalForm.reset();
+    this.musculoskeletalForm.reset();
+    this.gastrointestinalForm.reset();
+    this.genitourinaryForm.reset();
+    this.psychosocialForm.reset();
+    this.integumentaryForm.reset();
+
+    // Eliminates the "Changed After Checked" error since we could be
+    //  changing the WNL checkboxes from 'true' to 'false'
+    this.ref.detectChanges();
   }
 
   get dateFormControl(): UntypedFormControl {

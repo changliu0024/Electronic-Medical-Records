@@ -7,16 +7,16 @@
 
 <div [formGroup]="formGroup" class="form-container">
   <assessment-row title="Skin Appearance">
-    <!-- <emr-checkbox-group
+    <emr-checkbox-group
       [hasWNL]="true"
-      [group]="skinAppearanceFormGroup"
+      [control]="skinAppearanceFormControl"
       [options]="skinAppearanceOptions"
       [default]="skinAppearanceDefault"
       wnlLabel="WNL"
       [(wnl)]="this.controlList[0].wnl"
       (wnlChange)="updateAllWNL()"
     >
-    </emr-checkbox-group> -->
+    </emr-checkbox-group>
   </assessment-row>
 
   <h2>Wounds</h2>
@@ -30,6 +30,6 @@
   </assessment-row>
 
   <assessment-row title="Wound Care">
-    <emr-checkbox-group [group]="careFormGroup" [options]="careOptions"></emr-checkbox-group>
+    <emr-checkbox-group [control]="careFormControl" [options]="careOptions"></emr-checkbox-group>
   </assessment-row>
 </div>

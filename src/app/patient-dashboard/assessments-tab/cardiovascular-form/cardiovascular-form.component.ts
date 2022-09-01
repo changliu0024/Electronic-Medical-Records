@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { FormOption } from 'src/app/shared/models/form-option.model';
+import {
+  extremityOptions,
+  generalizedPerfusionOptions,
+  heartTonesOptions,
+  pittingEdemaOptions,
+  pulseOptions,
+  rhythmOptions,
+} from './cardiovascular-form.metadata';
 
 @Component({
   selector: 'app-cardiovascular-form',
@@ -11,6 +18,19 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 export class CardiovascularFormComponent extends AssessmentForm implements OnInit {
   constructor() {
     super();
+    this.reset();
+  }
+
+  ngOnInit(): void {
+    // Clear the "Other Rhythm" control if the user switches from "Other" to a different option
+    this.rhythmFormControl.valueChanges.subscribe((value: string) => {
+      if (value != 'Other') {
+        this.otherRhythmFormControl.setValue('');
+      }
+    });
+  }
+
+  reset() {
     this.controlList = [
       { control: 'heartTones', default: 'WNL', wnl: false },
       { control: 'rhythm', default: 'NSR', wnl: false },
@@ -26,15 +46,6 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
     ];
   }
 
-  ngOnInit(): void {
-    // Clear the "Other Rhythm" control if the user switches from "Other" to a different option
-    this.rhythmFormControl.valueChanges.subscribe((value: string) => {
-      if (value != 'Other') {
-        this.otherRhythmFormControl.setValue('');
-      }
-    });
-  }
-
   /**
    * Heart Tones
    */
@@ -42,17 +53,8 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
   heartTonesIndex = 0;
   rhythmIndex = 1;
 
-  heartTonesOptions = [new FormOption('Murmur'), new FormOption('Gallup'), new FormOption('WNL')];
-
-  rhythmOptions = [
-    new FormOption('Atrial Fibrillation'),
-    new FormOption("PVC's"),
-    new FormOption("PAC's"),
-    new FormOption('SVT'),
-    new FormOption('Atrial Flutter'),
-    new FormOption('Other'),
-    new FormOption('NSR'),
-  ];
+  heartTonesOptions = heartTonesOptions;
+  rhythmOptions = rhythmOptions;
 
   get heartTonesDefault() {
     return this.controlList[this.heartTonesIndex].default;
@@ -91,13 +93,7 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
   leftFootIndex = 4;
   leftHandIndex = 5;
 
-  pittingEdemaOptions = [
-    new FormOption('1+'),
-    new FormOption('2+'),
-    new FormOption('3+'),
-    new FormOption('4+'),
-    new FormOption('WNL'),
-  ];
+  pittingEdemaOptions = pittingEdemaOptions;
 
   get pittingEdemaDefault() {
     return this.controlList[this.rightHandIndex].default;
@@ -137,22 +133,9 @@ export class CardiovascularFormComponent extends AssessmentForm implements OnIni
   lueIndex = 9;
   lleIndex = 10;
 
-  generalizedPerfusionOptions = [
-    new FormOption('Cold'),
-    new FormOption('Pale'),
-    new FormOption('Cyanotic'),
-    new FormOption('Palpitations'),
-    new FormOption('WNL'),
-  ];
-
-  extremityOptions = [new FormOption('RUE'), new FormOption('RLE'), new FormOption('LUE'), new FormOption('LLE')];
-
-  pulseOptions = [
-    new FormOption('+3 strong'),
-    new FormOption('+2 normal'),
-    new FormOption('+1 weak, thready'),
-    new FormOption('0 absent'),
-  ];
+  generalizedPerfusionOptions = generalizedPerfusionOptions;
+  extremityOptions = extremityOptions;
+  pulseOptions = pulseOptions;
 
   get generalizedPerfusionDefault() {
     return this.controlList[this.generalizedPerfusionIndex].default;

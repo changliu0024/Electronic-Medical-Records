@@ -128,8 +128,8 @@
     </assessment-row>
 
     <assessment-row *ngIf="isCoughProductive" title="Describe productive cough">
-      <!-- <emr-checkbox-group [group]="productiveDescriptionFormGroup" [options]="productiveDescriptionOptions">
-      </emr-checkbox-group> -->
+      <emr-checkbox-group [control]="productiveDescriptionFormControl" [options]="productiveDescriptionOptions">
+      </emr-checkbox-group>
     </assessment-row>
   </div>
 </div>
