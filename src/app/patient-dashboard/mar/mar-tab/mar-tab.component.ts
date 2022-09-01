@@ -7,7 +7,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { DialogService } from 'primeng/dynamicdialog';
-import { MedicationScheduleComponent } from './medication-schedule/medication-schedule.component';
+import { MedicationScheduleComponent } from '../medication-schedule/medication-schedule.component';
 
 @Component({
   selector: 'app-mar-tab',

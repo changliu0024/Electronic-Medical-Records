@@ -7,6 +7,25 @@ import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-d
 import { AdministrationScheduleComponent } from '../administration-schedule/administration-schedule.component';
 import { ToastService } from 'src/app/shared/services/toast.service';
 
+export interface MedicationScheduleOrder {
+  id: string;
+  medId: string;
+
+  // Used to display info in the order tooltip
+  medName: string;
+  route: string;
+  quantityGiven: number;
+  quantity: number;
+
+  // Used by the dx-scheduler to render the order's box
+  startDate: Date;
+  endDate: Date;
+
+  // Used to display the start and end times of the order within the order box
+  startTimeString: string;
+  endTimeString: string;
+}
+
 @Component({
   selector: 'app-medication-schedule',
   templateUrl: './medication-schedule.component.html',
@@ -91,15 +110,20 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
   /**
    * Converts ProviderOrder objects into objects that can be passed into the dx-scheduler.
    */
-  getDisplayedOrders() {
+  getDisplayedOrders(): MedicationScheduleOrder[] {
     return this.orders.map((order: ProviderOrder) => {
       return {
         id: order.id,
         medId: order.medId,
         medName: order.medName,
+        route: order.route,
+        quantityGiven: order.quantityGiven,
+        quantity: order.quantity,
         startDate: order.startDate?.toDate(),
         endDate: order.endDate?.toDate(),
-      };
+        startTimeString: order.startTimeString,
+        endTimeString: order.endTimeString,
+      } as MedicationScheduleOrder;
     });
   }
 
@@ -175,7 +199,7 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
    * @returns hex code of "administered"/"not administered" color
    */
   getBackgroundColor(order: any) {
-    if (order.administered) {
+    if (order.quantityGiven >= order.quantity) {
       return '#999999';
     }
     return '#3F51B5';
