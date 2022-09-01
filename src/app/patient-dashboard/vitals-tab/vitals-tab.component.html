@@ -78,35 +78,45 @@
         <tr class="p-selectable-row">
           <td>
             <span class="p-column-title">Date/Time</span>
-            {{ vital.dateString }}
+            <span>{{ vital.dateString }}</span>
           </td>
           <td>
             <span class="p-column-title">Heart Rate</span>
-            {{ vital.heartRate }}
+            <span [ngStyle]="{ color: vital.isHeartRateWithinNormalRange ? '#495057' : 'red' }">{{
+              vital.heartRate
+            }}</span>
           </td>
           <td>
             <span class="p-column-title">Oxygen Saturation</span>
-            {{ vital.oxySat }}
+            <span [ngStyle]="{ color: vital.isOxySatWithinNormalRange ? '#495057' : 'red' }">{{ vital.oxySat }}</span>
           </td>
           <td>
             <span class="p-column-title">Oxygen</span>
-            {{ vital.oxygen }}
+            <span>{{ vital.oxygen }}</span>
           </td>
           <td>
             <span class="p-column-title">Respirations</span>
-            {{ vital.respirations }}
+            <span [ngStyle]="{ color: vital.isRespirationsWithinNormalRange ? '#495057' : 'red' }">{{
+              vital.respirations
+            }}</span>
           </td>
           <td>
             <span class="p-column-title">Temperature</span>
-            {{ vital.temp }}
+            <span [ngStyle]="{ color: vital.isTemperatureWithinNormalRange ? '#495057' : 'red' }">{{
+              vital.temp
+            }}</span>
           </td>
           <td>
             <span class="p-column-title">Systolic</span>
-            {{ vital.systolic }}
+            <span [ngStyle]="{ color: vital.isSystolicWithinNormalRange ? '#495057' : 'red' }">{{
+              vital.systolic
+            }}</span>
           </td>
           <td>
             <span class="p-column-title">Diastolic</span>
-            {{ vital.diastolic }}
+            <span [ngStyle]="{ color: vital.isDiastolicWithinNormalRange ? '#495057' : 'red' }">{{
+              vital.diastolic
+            }}</span>
           </td>
           <td class="actions-container">
             <button
