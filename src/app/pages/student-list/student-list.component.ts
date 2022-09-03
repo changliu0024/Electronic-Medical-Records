@@ -12,14 +12,14 @@ import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
-import { ERROR } from 'src/app/global';
+import { ERROR, SUCCESS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { concat, forkJoin } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { forkJoin, Subscription } from 'rxjs';
+import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 
 @Component({
   selector: 'app-student-list',
@@ -28,7 +28,13 @@ import { tap } from 'rxjs/operators';
   providers: [DialogService],
 })
 export class StudentListComponent extends PageComponent implements OnInit {
+  studentsSubscription?: Subscription;
+
   patients: Patient[] = [];
+
+  /**
+   * The list of students to display in the table.
+   */
   students: User[] = [];
 
   /**
@@ -63,12 +69,13 @@ export class StudentListComponent extends PageComponent implements OnInit {
     private toastService: ToastService
   ) {
     super(authService);
+    this.fetchStudents();
 
     // Get the user's students each time the user's data changes.
-    this.currentUserSub = this.authService.currentUser$.subscribe(() => {
-      this.startLoading();
-      this.getStudents();
-    });
+    // this.currentUserSub = this.authService.currentUser$.subscribe(() => {
+    //   this.startLoading();
+    //   this.getStudents();
+    // });
   }
 
   ngOnInit(): void {
@@ -80,30 +87,33 @@ export class StudentListComponent extends PageComponent implements OnInit {
    */
   ngOnDestroy() {
     super.ngOnDestroy();
+    this.studentsSubscription?.unsubscribe();
     this.currentUserSub.unsubscribe();
   }
 
   /**
-   * Retrieve QuerySnapshot from the firebase backend
-   * that meets the condition of role being a "student"
-   * from the "users" document
+   * Retrieves all students one time.
    */
-  getStudents() {
-    this.students = [];
-    this.userService
-      .getAllStudents()
-      .then((res) => {
-        this.students = res.docs.map((doc) => {
-          let user = new User();
-          let obj = { id: doc.id, ...doc.data() };
-          Object.assign(user, obj);
-          return user;
-        });
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => this.stopLoading());
+  fetchStudents() {
+    this.startLoading();
+    this.studentsSubscription = this.userService.getAllStudents().subscribe((res) => {
+      this.students = res.docs.map((docSnapshot) => this.getUserFromSnapshot(docSnapshot));
+      this.stopLoading();
+    });
+  }
+
+  /**
+   * Takes data from a Firestore document snapshot and converts it into a
+   * User object.
+   *
+   * @param snapshot Snapshot of the user document
+   * @returns User object with the document data
+   */
+  getUserFromSnapshot(snapshot: QueryDocumentSnapshot<DocumentData>): User {
+    let user = new User();
+    let obj = { id: snapshot.id, ...snapshot.data() };
+    Object.assign(user, obj);
+    return user;
   }
 
   /**
@@ -491,16 +501,25 @@ export class StudentListComponent extends PageComponent implements OnInit {
   importStudents(studentArray: User[]) {
     this.toastService.clear();
     studentArray.forEach((student: User) => {
-      this.userService.createUserAccount(student);
-      forkJoin([this.userService.createUserAccount(student), this.userService.createUserDocument(student)]).subscribe(
+      student.sanitize();
+      forkJoin([this.userService.createUserAccount(student), this.userService.upsertUserDocument(student)]).subscribe(
         (res) => {
-          console.log(res);
-          this.toastService.addOne({
-            severity: ERROR,
-            summary: 'Error',
-            detail: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
-            life: 5000,
-          });
+          const accountRes = res[0];
+          if (accountRes.data.uid) {
+            this.toastService.addOne({
+              severity: SUCCESS,
+              summary: 'Success',
+              detail: `Created account for: ${accountRes.data.uid} ${student.firstNameLastName}`,
+              life: 2000,
+            });
+          } else {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
+              detail: accountRes.data.error.errorInfo.message,
+              life: 5000,
+            });
+          }
         }
       );
     });

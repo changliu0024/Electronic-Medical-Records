@@ -91,6 +91,17 @@ import { LoginGuard } from './shared/guards/login.guard';
 // Initialize firebase
 initializeApp(environment.firebaseConfig);
 
+// import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
+// // firebaseApps previously initialized using initializeApp()
+// const db = getFirestore();
+// connectFirestoreEmulator(db, 'localhost', 8080);
+
+// import { getApp } from 'firebase/app';
+// import { getFunctions, connectFunctionsEmulator } from 'firebase/functions';
+
+// const functions = getFunctions(getApp());
+// connectFunctionsEmulator(functions, 'localhost', 5001);
+
 @NgModule({
   imports: [
     // Firebase

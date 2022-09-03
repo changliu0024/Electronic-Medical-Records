@@ -1,5 +1,5 @@
 <div class="wrapper">
-  <div class="emr-page-container" *ngIf="!isLoading">
+  <div class="emr-page-container">
     <div class="emr-page-title">{{ currentUser.firstName }}'s Student List</div>
     <div class="btn-container">
       <div *ngIf="isAdmin">
@@ -41,6 +41,17 @@
             <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
               <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search students" />
+            </span>
+            <span>
+              <button
+                pButton
+                pRipple
+                type="button"
+                label="Refresh List"
+                icon="pi pi-refresh"
+                [loading]="isLoading"
+                (click)="fetchStudents()"
+              ></button>
             </span>
           </div>
         </ng-template>

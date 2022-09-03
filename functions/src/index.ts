@@ -1,9 +1,20 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
+// import {User} from "../../src/app/interface/user.model";
+
+// // Start writing Firebase Functions
+// // https://firebase.google.com/docs/functions/typescript
+//
+// export const helloWorld = functions.https.onRequest((request, response) => {
+//   functions.logger.info("Hello logs!", {structuredData: true});
+//   response.send("Hello from Firebase!");
+// });
 
 admin.initializeApp();
 
-exports.createUserAccount = functions.https.onCall((data, context) => {
+// Creates user account and corresponding document in Firestore
+exports.createUser = functions.https.onCall((data, context) => {
+  // Check if caller is authenticated
   if (!context.auth) {
     throw new functions.https.HttpsError(
         "unauthenticated",
@@ -11,27 +22,30 @@ exports.createUserAccount = functions.https.onCall((data, context) => {
     );
   }
 
-  // Assume an object of User type was passed as data
-  if (data.user) {
-    functions.logger.info("Creating account for", data.user);
-    admin.auth().createUser({
-      uid: data.user.id,
-      email: data.user.email,
-      password: data.user.email.split("@")[0] + data.user.id,
-      displayName: data.user.firstName + " " + data.user.lastName,
-      disabled: false,
-    }).catch((error) => {
-      functions.logger.error(
-          "Error creating new user account:", error, "for user:", data.user
-      );
-      throw new functions.https.HttpsError(
-          "unknown",
-          error.message
-      );
-    }).then((user) => {
-      return user;
-    });
+  // Check if there is a user object on the data instance
+  if (!data || !("user" in data)) {
+    functions.logger.error("No user data provided in function call!");
+    throw new functions.https.HttpsError(
+        "invalid-argument",
+        "The function must be called with one argument 'user'" +
+        " containing the User to add."
+    );
   }
+
+  // Create the user's account
+  functions.logger.info("Creating account for", data.user);
+  const user = data.user;
+  return admin.auth().createUser({
+    uid: user.id,
+    email: user.email,
+    password: user.email.split("@")[0] + user.id,
+    displayName: user.firstName + " " + user.lastName,
+    disabled: false,
+  }).then((userRecord) => {
+    return userRecord;
+  }).catch((error) => {
+    return {error: error};
+  });
 });
 
 // Deletes user account in Firestore
@@ -48,9 +62,9 @@ exports.deleteUser = functions.https.onCall((data, context) => {
     functions.logger.info("Deleting account for", data.id);
     admin.auth().deleteUser(data.id)
         .then(() => {
-          functions.logger.info("Successfully deleted user", data.id);
+          console.log("Successfully deleted user", data.id);
         }).catch((error) => {
-          functions.logger.error("Error deleting user:", error);
+          console.log("Error deleting user:", error);
         });
   }
 });
@@ -61,33 +75,3 @@ exports.userDeleted = functions.auth.user().onDelete((user) => {
   functions.logger.info("Deleting document for", user);
   return admin.firestore().collection("users").doc(user.uid).delete();
 });
-
-// Trigger for patient document deletion
-// Delete's the patient's ID in all user documents that have the patient
-// exports.patientDeleted =
-//   functions.firestore.document('patients/{docId}').onDelete((patient) => {
-//   functions.logger.info(
-//     `Deleting patient ID ${patient.id} in user patientIds`
-//   );
-//   admin.firestore()
-//       .collection("users")
-//       .where('patientIds', 'array-contains', patient.id)
-//       .get()
-//       .then((snapshot) => {
-//         const promises: Promise<any>[] = [];
-//         snapshot.forEach((userDoc) => {
-//           const ids = userDoc.data().patientIds
-//               .filter((id: string) => id === patient.id)
-//           promises.push(
-//             userDoc.ref.update({
-//               patientIds: ids
-//             })
-//           );
-//         });
-//         return Promise.all(promises);
-//       })
-//       .catch((error) => {
-//         console.log(error);
-
-//       })
-// })
