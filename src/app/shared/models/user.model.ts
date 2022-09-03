@@ -69,6 +69,16 @@ export class User {
   }
 
   /**
+   * Cleans the User object by ensuring no whitespaces are on either end
+   * of the properties, and that there are no spaces in the ID.
+   */
+  sanitize() {
+    this.id = this.id.replace(/\s/g, '');
+    this.firstName = this.firstName.trim();
+    this.lastName = this.lastName.trim();
+  }
+
+  /**
    * @returns The user's first name followed by their last name.
    */
   get firstNameLastName() {

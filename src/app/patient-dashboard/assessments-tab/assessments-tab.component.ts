@@ -1,6 +1,4 @@
 /**
- * assessments-tab.component.ts
- *
  * The nursing assessments tab contains several child components, each which handle the form group
  * for their respective assessment category. The assessment tab and the child components
  * communicate via two-way data binding: the assessment tab contains the Assessment object,
@@ -14,7 +12,7 @@ import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/patient-dashboard/dashboard-tab/dashboard-tab.component';
 import { Assessment } from 'src/app/shared/models/assessment.model';
-import { formToAssessment } from './assessment-converter.helper';
+import { formToAssessment } from './assessment-converter.util';
 import { PatientDashboardStore } from 'src/app/patient-dashboard/state/patient-dashboard.store';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { CardiovascularFormComponent } from './cardiovascular-form/cardiovascular-form.component';

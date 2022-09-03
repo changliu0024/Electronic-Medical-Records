@@ -15,6 +15,20 @@ export const environment = {
   },
 };
 
+// export const environment = {
+//   production: false,
+//   firebaseConfig: {
+//     host: 'localhost:8080',
+//     ssl: false,
+//     apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
+//     authDomain: 'calvin-emr.firebaseapp.com',
+//     databaseURL: 'http://localhost:9000?ns=calvin-emr',
+//     projectId: 'calvin-emr',
+//     appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
+//     measurementId: 'G-RKYF0QG1YN',
+//   },
+// };
+
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

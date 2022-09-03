@@ -12,12 +12,20 @@ You can read more about Firebase Hosting [here](https://firebase.google.com/docs
 
 The application uses Firebase Cloud Functions to handle user account creation and deletion. You can read more about Firebase Cloud Functions [here](cloud-functions.html).
 
-To deploy the Cloud Functions, run the following command:
+To deploy the Cloud Functions, first install all node modules in the `functions` directory. Assuming you are in the root directory:
 
+```bash
+cd functions
+nvm use v16.15.0
+npm install
 ```
+
+Then run the following command:
+
+```bash
 firebase deploy --only functions
 ```
 
-This will run a linter on the files containing the function code to ensure the code is formatted correctly. This check may fail, so be sure to fix all errors that are displayed in the console before running the command again (luckily, the errors are pretty informational).
+This will run a linter on the files containing the function code to ensure the code is formatted correctly. This check may fail, so be sure to fix all errors that are displayed in the console before running the command again (thankfully, the errors are pretty informational).
 
 After the code passes the formatting test, it will be packaged and deployed to Firebase. You can view the functions and the function logs under the `Functions` tab in the Firebase project.

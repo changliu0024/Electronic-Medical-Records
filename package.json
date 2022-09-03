@@ -9,7 +9,7 @@
     "test": "ng test",
     "compodoc:build": "compodoc -p tsconfig.doc.json --includes doc-markdown --includesName Important -a doc-images -d docs",
     "compodoc:build-and-serve": "compodoc -p tsconfig.doc.json --includes doc-markdown --includesName Important -a doc-images -d docs -s",
-    "compodoc:serve": "compodoc -s"
+    "compodoc:serve": "compodoc -d docs -s"
   },
   "private": true,
   "dependencies": {

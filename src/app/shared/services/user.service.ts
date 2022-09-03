@@ -10,6 +10,7 @@ import { arrayRemove } from 'firebase/firestore';
 import { ROLE_STUDENT, COLLECTION_USERS } from '../../global';
 import { AuthService } from './auth.service';
 import { from, Observable } from 'rxjs';
+import { filter, map, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -60,11 +61,15 @@ export class UserService {
       });
   }
 
-  // Returns query snapshot of all "student" role user in the database
-  async getAllStudents() {
+  /**
+   *
+   * @returns Observable of QuerySnapshot of all users with the role "student".
+   * The Observable completes with the results of the query.
+   */
+  getAllStudents() {
     const db = getFirestore();
     const q = query(collection(db, COLLECTION_USERS), where('role', '==', ROLE_STUDENT));
-    return await getDocs(q);
+    return from(getDocs(q));
   }
 
   /**
@@ -73,8 +78,8 @@ export class UserService {
    * @param user The user to create in Firestore.
    */
   createUserAccount(user: User) {
-    const createUserAccount = firebase.functions().httpsCallable('createUserAccount');
-    return from(createUserAccount({ user: user }));
+    const createUser = firebase.functions().httpsCallable('createUser');
+    return from(createUser({ user: user }));
   }
 
   /**
@@ -82,23 +87,9 @@ export class UserService {
    *
    * @param user The user to create a document for in Firestore.
    */
-  createUserDocument(user: User) {
-    this.cleanUserData(user);
+  upsertUserDocument(user: User) {
     let obj = this.extractUserData(user);
-
     return from(this.db.collection(COLLECTION_USERS).doc(user.id).set(obj));
-  }
-
-  /**
-   * Prepares the User object for Firestore before updating it
-   * in the backend.
-   *
-   * @param user The User object to update in Firestore.
-   */
-  updateUser(user: User) {
-    this.cleanUserData(user);
-    let obj = this.extractUserData(user);
-    return this.db.collection(COLLECTION_USERS).doc(user.id).set(obj);
   }
 
   /**
@@ -124,17 +115,5 @@ export class UserService {
     delete obj.id;
 
     return obj;
-  }
-
-  /**
-   * Cleans the User object by ensuring no whitespaces are on either end
-   * of the properties, and that there are no spaces in the ID.
-   *
-   * @param user The User object to clean the data for.
-   */
-  cleanUserData(user: User) {
-    user.id = user.id.replace(/\s/g, '');
-    user.firstName = user.firstName.trim();
-    user.lastName = user.lastName.trim();
   }
 }
