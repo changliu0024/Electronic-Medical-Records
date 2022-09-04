@@ -1,0 +1,18 @@
+<!-- <div class="subtitle-container">
+  <span class="date-text">{{ order.datetimeString }}</span>
+</div> -->
+<p-divider></p-divider>
+<div class="content-container">
+  <p><b>Medication:</b> {{ order.medName }}</p>
+  <p><b>Route:</b> {{ order.route }}</p>
+  <p><b>Dosage:</b> {{ order.dosage }}</p>
+  <p><b>Quantity Given:</b> {{ order.quantityGiven }} / {{ order.quantity }} ({{ order.administeredString }})</p>
+  <p><b>Type:</b> {{ order.type }}</p>
+  <p *ngIf="order.isScheduled">Administer between {{ order.startDatetimeString }} and {{ order.endDatetimeString }}</p>
+  <p><b>Order:</b> {{ order.order }}</p>
+</div>
+<p-divider></p-divider>
+<div class="footer">
+  <span>Signed by: {{ order.signature }}</span>
+  <button pButton pRipple type="button" class="close-button" (click)="closeDialog()">Close</button>
+</div>

@@ -3,7 +3,7 @@
     <p><b>Medication:</b> {{ order.medName }}</p>
     <p><b>Route:</b> {{ order.route }}</p>
     <p><b>Dosage:</b> {{ order.dosage }}</p>
-    <p *ngIf="order.isScheduled"><b>Date/Time to Administer:</b> {{ order.getDateString('@') }}</p>
+    <p *ngIf="order.isScheduled"><b>Date/Time to Administer:</b> {{ order.startDatetimeString }}</p>
     <p><b>Order:</b> {{ order.order }}</p>
   </div>
 

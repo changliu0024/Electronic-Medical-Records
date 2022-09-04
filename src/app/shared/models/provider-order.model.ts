@@ -127,38 +127,50 @@ export class ProviderOrder {
     return this.type === 'PRN';
   }
 
-  getAdministeredString() {
+  get administeredString() {
     if (this.quantityGiven > this.quantity) {
       return 'Overdosed';
     } else if (this.quantityGiven === this.quantity) {
-      return 'Yes';
+      return 'Fully administered';
     } else if (this.quantityGiven > 0 && this.quantityGiven < this.quantity) {
-      return 'Partial';
+      return 'Partially administered';
     } else {
-      return 'No';
+      return 'Not administered';
     }
   }
 
   /**
-   * @returns A date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   * @returns Start datetime as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-  getDateString(separator: string) {
-    return this.startDate?.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
+  get startDatetimeString() {
+    return this.startDate?.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 
+  /**
+   * @returns End datetime as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   */
+  get endDatetimeString() {
+    return this.endDate?.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
+  }
+
+  /**
+   * @returns Start time as string, formatted as HH:MM' (24-hour time).
+   */
   get startTimeString(): string {
     return this.startDate ? this.startDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG) : 'undefined';
   }
 
+  /**
+   * @returns End time as string, formatted as HH:MM' (24-hour time).
+   */
   get endTimeString(): string {
     return this.endDate ? this.endDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG) : 'undefined';
   }
 
   /**
-   * @returns The end date as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
+   * @returns The created datetime as string, formatted as 'DD/MM/YYYY @ HH:MM' (24-hour time).
    */
-  getDateCreatedString(separator?: string) {
-    separator = separator ? separator : '@';
-    return this.dateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ` ${separator}`);
+  get dateCreatedString(): string {
+    return this.dateCreated.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
 }
