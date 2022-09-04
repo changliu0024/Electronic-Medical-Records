@@ -74,7 +74,9 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
 import { EditorModule } from 'primeng/editor';
+import { DividerModule } from 'primeng/divider';
 import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
+import { OrderViewDialogComponent } from './provider-orders-tab/order-view-dialog/order-view-dialog.component';
 
 @NgModule({
   declarations: [
@@ -127,6 +129,7 @@ import { AdministrationScheduleComponent } from './mar/administration-schedule/a
     MedicationScheduleComponent,
     PrnScheduleComponent,
     AdministrationScheduleComponent,
+    OrderViewDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -153,6 +156,7 @@ import { AdministrationScheduleComponent } from './mar/administration-schedule/a
     DropdownModule,
     ButtonModule,
     EditorModule,
+    DividerModule,
   ],
   providers: [AuthService, MedicationService, PatientService, UserService, MessageService, ToastService],
 })

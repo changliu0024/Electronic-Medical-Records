@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
+import { ProgressNote } from '../models/progress-note.model';
 
 @Component({
   selector: 'app-html-dialog',
@@ -7,11 +8,6 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
   styleUrls: ['./html-dialog.component.scss'],
 })
 export class HtmlDialogComponent implements OnInit {
-  /**
-   * Title to display at the top of the dialog box.
-   */
-  title: string;
-
   /**
    * The date and time the note was created.
    */
@@ -28,10 +24,10 @@ export class HtmlDialogComponent implements OnInit {
   signature: string;
 
   constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
-    this.datetime = config.data.dateString;
-    this.title = config.data.title;
-    this.htmlString = config.data.content;
-    this.signature = config.data.signature;
+    const note = config.data as ProgressNote;
+    this.datetime = note.datetimeString;
+    this.htmlString = note.content;
+    this.signature = note.signature;
   }
 
   ngOnInit(): void {}

@@ -81,9 +81,9 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
     });
   }
 
-  deleteNote(id: string) {
-    this.progressNotes = this.progressNotes.filter((note) => {
-      return note.id !== id;
+  deleteNote(note: ProgressNote) {
+    this.progressNotes = this.progressNotes.filter((n) => {
+      return n.id !== note.id;
     });
     this.updatePatientField(PROGRESS_NOTES_FIELD, this.progressNotes);
   }

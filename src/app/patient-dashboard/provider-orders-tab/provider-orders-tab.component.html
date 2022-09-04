@@ -79,11 +79,11 @@
       </td>
       <td>
         <span class="p-column-title">Administered</span>
-        {{ order.getAdministeredString() }}
+        {{ order.administeredString }}
       </td>
       <td *ngIf="isAdmin">
         <span class="p-column-title">Date Created</span>
-        {{ order.getDateCreatedString() }}
+        {{ order.dateCreatedString }}
       </td>
       <td class="actions-container">
         <button
@@ -110,7 +110,7 @@
           class="p-button-danger"
           icon="pi pi-trash"
           pTooltip="Delete order"
-          (click)="deleteOrder(order.id)"
+          (click)="deleteOrder(order)"
         ></button>
       </td>
     </tr>
