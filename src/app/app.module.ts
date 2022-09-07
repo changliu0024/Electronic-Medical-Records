@@ -6,6 +6,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
+import { LoginModule } from './login/login.module';
 import { PatientsModule } from './patients/patients.module';
 import { MedicationsModule } from './medications/medications.module';
 import { SettingsModule } from './settings/settings.module';
@@ -59,9 +60,7 @@ import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { PageComponent } from './shared/page.component';
 
 // Pages
-import { LoginComponent } from './pages/login/login.component';
 import { StudentListComponent } from './pages/student-list/student-list.component';
-import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
@@ -106,6 +105,7 @@ initializeApp(environment.firebaseConfig);
 
     // Application modules
     SharedModule,
+    LoginModule,
     PatientsModule,
     MedicationsModule,
     SettingsModule,
@@ -152,12 +152,10 @@ initializeApp(environment.firebaseConfig);
   declarations: [
     AppComponent,
     NavBarComponent,
-    LoginComponent,
     AboutUsComponent,
     PageNotFoundComponent,
     PageComponent,
     PatientListDialogComponent,
-    ForgotPasswordComponent,
     StudentPatientSelectDialogComponent,
     StudentListComponent,
     StudentDialogComponent,

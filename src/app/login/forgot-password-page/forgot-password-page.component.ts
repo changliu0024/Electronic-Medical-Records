@@ -1,6 +1,6 @@
 /**
  * Forgot Password page
- * 
+ *
  * Initially displays a card with an email form. The email form, when submitted,
  * sends an email containing a link to reset the user's password (if the email)
  * is linked to an account. After the submit button is clicked, another card will
@@ -9,15 +9,14 @@
 
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
-import { ActionCodeSettings, getAuth, sendPasswordResetEmail } from "firebase/auth";
+import { ActionCodeSettings, getAuth, sendPasswordResetEmail } from 'firebase/auth';
 
 @Component({
-  selector: 'app-forgot-password',
-  templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.scss']
+  selector: 'app-forgot-password-page',
+  templateUrl: './forgot-password-page.component.html',
+  styleUrls: ['./forgot-password-page.component.scss'],
 })
-export class ForgotPasswordComponent implements OnInit {
-
+export class ForgotPasswordPageComponent implements OnInit {
   email = new UntypedFormControl('', [Validators.required, Validators.email]);
 
   // Boolean for error messages
@@ -27,18 +26,16 @@ export class ForgotPasswordComponent implements OnInit {
   emailSent = false;
   noEmailExists = false;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   onSubmit() {
     // Check for errors
-    if(!this.email.valid) {
+    if (!this.email.valid) {
       this.invalidEmail = true;
       this.noEmailExists = false;
-    }
-    else {
+    } else {
       this.sendEmail();
     }
   }
@@ -51,15 +48,15 @@ export class ForgotPasswordComponent implements OnInit {
 
     // Create ActionCodeSettings object to redirect back to login page after password reset
     let actionCodeSettings = {
-      url: "https://calvin-emr.web.app"
-    }
+      url: 'https://calvin-emr.web.app',
+    };
 
     sendPasswordResetEmail(auth, this.email.value, actionCodeSettings)
       .then(() => {
         this.emailSent = true;
       })
       .catch((error) => {
-        console.log(error)
+        console.log(error);
         this.invalidEmail = false;
         this.noEmailExists = true;
       });

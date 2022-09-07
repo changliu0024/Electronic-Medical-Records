@@ -6,11 +6,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
 
 // Components
-import { SettingsComponent } from './settings/settings.component';
+import { SettingsPageComponent } from './settings-page/settings-page.component';
 import { SettingsHelpComponent } from './settings-help/settings-help.component';
 import { SettingsProfileComponent } from './settings-profile/settings-profile.component';
 import { SettingsGeneralComponent } from './settings-general/settings-general.component';
-import { ChangePasswordComponent } from './change-password/change-password.component';
+import { ChangePasswordPageComponent } from './change-password-page/change-password-page.component';
 
 // PrimeNG
 import { PanelModule } from 'primeng/panel';
@@ -23,17 +23,18 @@ import { AuthGuard } from '../shared/guards/auth.guard';
 
 @NgModule({
   declarations: [
-    SettingsComponent,
+    SettingsPageComponent,
     SettingsProfileComponent,
     SettingsGeneralComponent,
     SettingsHelpComponent,
-    ChangePasswordComponent,
+    ChangePasswordPageComponent,
   ],
   imports: [
     CommonModule,
     SharedModule,
-    ReactiveFormsModule,
+    RouterModule,
     SettingsRoutingModule,
+    ReactiveFormsModule,
 
     // PrimeNG
     CardModule,
@@ -43,12 +44,11 @@ import { AuthGuard } from '../shared/guards/auth.guard';
     ToastModule,
   ],
   exports: [
-    RouterModule,
-    SettingsComponent,
+    SettingsPageComponent,
     SettingsProfileComponent,
     SettingsGeneralComponent,
     SettingsHelpComponent,
-    ChangePasswordComponent,
+    ChangePasswordPageComponent,
   ],
   providers: [AuthGuard],
 })

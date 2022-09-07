@@ -3,7 +3,6 @@ import { UntypedFormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import {
-  PATH_FORGOT_PASSWORD,
   ERROR_INVALID_EMAIL,
   ERROR_NO_EMAIL,
   ERROR_NO_PASSWORD,
@@ -12,13 +11,14 @@ import {
 } from 'src/app/global';
 import { PATH_PATIENTS } from 'src/app/patients/patients.global';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { PATH_FORGOT_PASSWORD } from '../login.global';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
+  selector: 'app-login-page',
+  templateUrl: './login-page.component.html',
+  styleUrls: ['./login-page.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginPageComponent implements OnInit {
   /**
    * Local constant to specify the path to the ForgotPassword page.
    */

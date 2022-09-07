@@ -17,12 +17,12 @@ import { LoginDialogComponent } from 'src/app/shared/login-dialog/login-dialog.c
 import { PATH_SETTINGS_PROFILE } from '../settings.global';
 
 @Component({
-  selector: 'app-change-password',
-  templateUrl: './change-password.component.html',
-  styleUrls: ['./change-password.component.scss'],
+  selector: 'app-change-password-page',
+  templateUrl: './change-password-page.component.html',
+  styleUrls: ['./change-password-page.component.scss'],
   providers: [DialogService],
 })
-export class ChangePasswordComponent implements OnInit {
+export class ChangePasswordPageComponent implements OnInit {
   /**
    * Local constant to store the value of global variable 'passwordLengthHint'.
    */

@@ -37,8 +37,6 @@ export const MALE: string = 'Male';
  * Route constants
  */
 export const PATH_HOME: string = '';
-export const PATH_LOGIN: string = 'login';
-export const PATH_FORGOT_PASSWORD: string = 'forgot-password';
 export const PATH_STUDENTS: string = 'students';
 export const PATH_MEDICATIONS: string = 'medications';
 export const PATH_ABOUT_US: string = 'about-us';

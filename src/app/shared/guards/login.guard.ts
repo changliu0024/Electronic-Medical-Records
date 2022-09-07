@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
+import { PATH_PATIENTS } from 'src/app/patients/patients.global';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Injectable({
@@ -36,7 +37,7 @@ export class LoginGuard implements CanActivate {
       map((auth) => {
         const authenticated = !!auth;
         if (authenticated) {
-          this.router.navigateByUrl('/patients');
+          this.router.navigateByUrl(PATH_PATIENTS);
           return false;
         } else {
           return true;
