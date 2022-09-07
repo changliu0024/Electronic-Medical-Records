@@ -331,8 +331,8 @@ export class PatientFormComponent implements OnInit {
    * @returns A Patient object using the data from the form.
    */
   getPatientFromForm() {
-    // Format form as Patient object
-    let patient = new Patient();
+    // Create new patient or edit existing one depending on if form is create or edit type
+    let patient = this.isEditType ? this.patient : new Patient();
 
     // Change height in feet to height in inches, store only inches in patient
     const heightInches = this.heightFeetFormControl.value * 12 + this.heightInchesFormControl.value;
