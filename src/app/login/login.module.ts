@@ -12,8 +12,6 @@ import { ForgotPasswordPageComponent } from './forgot-password-page/forgot-passw
 // PrimeNG
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
-
-import { LoginGuard } from '../shared/guards/login.guard';
 import { InputTextModule } from 'primeng/inputtext';
 
 @NgModule({
@@ -30,6 +28,6 @@ import { InputTextModule } from 'primeng/inputtext';
     InputTextModule,
     ButtonModule,
   ],
-  providers: [LoginGuard],
+  providers: [],
 })
 export class LoginModule {}

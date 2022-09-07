@@ -28,14 +28,6 @@ import { MedicationScheduleComponent } from './mar/medication-schedule/medicatio
 import { PrnScheduleComponent } from './mar/prn-schedule/prn-schedule.component';
 import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
 
-// Services
-import { AuthService } from '../shared/services/auth.service';
-import { MedicationService } from '../shared/services/medication.service';
-import { PatientService } from '../shared/services/patient.service';
-import { UserService } from '../shared/services/user.service';
-import { MessageService } from 'primeng/api';
-import { ToastService } from '../shared/services/toast.service';
-
 // Assessments
 import { AssessmentRowComponent } from './assessments-tab/assessment-row/assessment-row.component';
 import { CardiovascularFormComponent } from './assessments-tab/cardiovascular-form/cardiovascular-form.component';
@@ -88,10 +80,6 @@ import { DividerModule } from 'primeng/divider';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FileUploadModule } from 'primeng/fileupload';
 import { FieldsetModule } from 'primeng/fieldset';
-
-// Guards
-import { AuthGuard } from '../shared/guards/auth.guard';
-import { AdminGuard } from '../shared/guards/admin.guard';
 
 @NgModule({
   declarations: [
@@ -181,15 +169,6 @@ import { AdminGuard } from '../shared/guards/admin.guard';
     FileUploadModule,
     FieldsetModule,
   ],
-  providers: [
-    AuthService,
-    MedicationService,
-    PatientService,
-    UserService,
-    MessageService,
-    ToastService,
-    AuthGuard,
-    AdminGuard,
-  ],
+  providers: [],
 })
 export class PatientsModule {}

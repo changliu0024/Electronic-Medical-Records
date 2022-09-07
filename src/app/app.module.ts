@@ -8,6 +8,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { LoginModule } from './login/login.module';
 import { PatientsModule } from './patients/patients.module';
+import { StudentsModule } from './students/students.module';
 import { MedicationsModule } from './medications/medications.module';
 import { SettingsModule } from './settings/settings.module';
 import { SharedModule } from './shared/shared.module';
@@ -60,7 +61,7 @@ import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { PageComponent } from './shared/page.component';
 
 // Pages
-import { StudentListPageComponent } from './students/student-list-page/student-list-page.component';
+// import { StudentListPageComponent } from './students/student-list-page/student-list-page.component';
 import { AboutUsComponent } from './about-us/about-us.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
@@ -75,7 +76,6 @@ import { ToastService } from './shared/services/toast.service';
 // Dialogs
 import { PatientListDialogComponent } from './patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from './students/student-patient-select-dialog/student-patient-select-dialog.component';
-import { StudentDialogComponent } from './students/student-dialog/student-dialog.component';
 
 // Guard
 import { AdminGuard } from './shared/guards/admin.guard';
@@ -107,6 +107,7 @@ initializeApp(environment.firebaseConfig);
     SharedModule,
     LoginModule,
     PatientsModule,
+    StudentsModule,
     MedicationsModule,
     SettingsModule,
 
@@ -149,8 +150,6 @@ initializeApp(environment.firebaseConfig);
     PageComponent,
     PatientListDialogComponent,
     StudentPatientSelectDialogComponent,
-    StudentListPageComponent,
-    StudentDialogComponent,
   ],
   providers: [
     // Services

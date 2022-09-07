@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
-import { Route, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { LoginGuard } from '../shared/guards/login.guard';
 import { ForgotPasswordPageComponent } from './forgot-password-page/forgot-password-page.component';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { PATH_LOGIN, PATH_FORGOT_PASSWORD } from './login.global';
 
-const routes: Route[] = [
+const routes: Routes = [
   { path: PATH_LOGIN, component: LoginPageComponent, canActivate: [LoginGuard] },
   { path: PATH_FORGOT_PASSWORD, component: ForgotPasswordPageComponent },
 ];

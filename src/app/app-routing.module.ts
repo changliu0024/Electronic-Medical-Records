@@ -18,9 +18,6 @@ import { PATH_LOGIN, PATH_FORGOT_PASSWORD } from './login/login.global';
 
 const appRoutes: Routes = [
   { path: '', redirectTo: PATH_LOGIN, pathMatch: 'full' },
-  { path: PATH_LOGIN, component: LoginPageComponent, canActivate: [LoginGuard] },
-  { path: PATH_FORGOT_PASSWORD, component: ForgotPasswordPageComponent },
-  { path: PATH_STUDENTS, component: StudentListPageComponent, canActivate: [AuthGuard] },
   { path: PATH_MEDICATIONS, component: MedicationsPageComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: PATH_ABOUT_US, component: AboutUsComponent },
   { path: PATH_PAGE_NOT_FOUND, component: PageNotFoundComponent },

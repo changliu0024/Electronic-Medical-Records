@@ -19,8 +19,6 @@ import { MenuModule } from 'primeng/menu';
 import { CardModule } from 'primeng/card';
 import { ToastModule } from 'primeng/toast';
 
-import { AuthGuard } from '../shared/guards/auth.guard';
-
 @NgModule({
   declarations: [
     SettingsPageComponent,
@@ -50,6 +48,6 @@ import { AuthGuard } from '../shared/guards/auth.guard';
     SettingsHelpComponent,
     ChangePasswordPageComponent,
   ],
-  providers: [AuthGuard],
+  providers: [],
 })
 export class SettingsModule {}
