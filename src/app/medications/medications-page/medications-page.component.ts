@@ -21,12 +21,12 @@ import { DialogService } from 'primeng/dynamicdialog';
  * update, delete, and import medications.
  */
 @Component({
-  selector: 'app-medication-list',
-  templateUrl: './medication-list.component.html',
-  styleUrls: ['./medication-list.component.scss'],
+  selector: 'app-medications-page',
+  templateUrl: './medications-page.component.html',
+  styleUrls: ['./medications-page.component.scss'],
   providers: [DialogService],
 })
-export class MedicationListComponent extends PageComponent implements OnInit {
+export class MedicationsPageComponent extends PageComponent implements OnInit {
   /**
    * List containing all Medication objects.
    */

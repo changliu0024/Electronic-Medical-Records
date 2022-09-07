@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PatientListComponent } from './patient-list/patient-list.component';
-import { CreatePatientComponent } from './create-patient/create-patient.component';
+import { PatientListPageComponent } from './patient-list-page/patient-list-page.component';
+import { CreatePatientPageComponent } from './create-patient-page/create-patient-page.component';
 import { PatientDashboardComponent } from './dashboard-page/dashboard-page.component';
 
 // Import canActivate guards
@@ -18,20 +18,24 @@ import {
   PATH_PATIENTS_LIST,
   PATH_PATIENT_DASHBOARD,
 } from './patients.global';
-import { PatientsComponent } from './patients/patients';
+import { PatientsHomePageComponent } from './patients-home-page/patients-home-page';
 
 const routes: Routes = [
   {
     path: PATH_PATIENTS,
-    component: PatientsComponent,
+    component: PatientsHomePageComponent,
     canActivate: [AuthGuard],
     canActivateChild: [AuthGuard],
     children: [
       { path: '', redirectTo: PATH_PATIENTS_LIST, pathMatch: 'full' },
-      { path: PATH_PATIENTS_LIST, component: PatientListComponent },
+      { path: PATH_PATIENTS_LIST, component: PatientListPageComponent },
       { path: `${PATH_PATIENT_DASHBOARD}/:${PATH_ROLE_PARAM}/:${PATH_ID_PARAM}`, component: PatientDashboardComponent },
-      { path: PATH_CREATE_PATIENT, component: CreatePatientComponent, canActivate: [AdminGuard] },
-      { path: `${PATH_EDIT_PATIENT}/:${PATH_ID_PARAM}`, component: CreatePatientComponent, canActivate: [AdminGuard] },
+      { path: PATH_CREATE_PATIENT, component: CreatePatientPageComponent, canActivate: [AdminGuard] },
+      {
+        path: `${PATH_EDIT_PATIENT}/:${PATH_ID_PARAM}`,
+        component: CreatePatientPageComponent,
+        canActivate: [AdminGuard],
+      },
     ],
   },
 ];

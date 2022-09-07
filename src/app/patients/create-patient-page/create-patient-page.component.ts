@@ -15,11 +15,11 @@ export interface InterdisciplinaryTeamForm {
 }
 
 @Component({
-  selector: 'app-create-patient',
-  templateUrl: './create-patient.component.html',
-  styleUrls: ['./create-patient.component.scss'],
+  selector: 'app-create-patient-page',
+  templateUrl: './create-patient-page.component.html',
+  styleUrls: ['./create-patient-page.component.scss'],
 })
-export class CreatePatientComponent implements OnInit {
+export class CreatePatientPageComponent implements OnInit {
   prefillForm: boolean = false;
   type: string = '';
   pid: string | null;

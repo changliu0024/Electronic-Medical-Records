@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { MedicationListComponent } from './medications-page/medication-list.component';
+import { MedicationsPageComponent } from './medications-page/medications-page.component';
 import { MedicationDialogComponent } from './med-dialog/med-dialog.component';
 
 // PrimeNG
@@ -16,7 +16,7 @@ import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
-  declarations: [MedicationListComponent, MedicationDialogComponent],
+  declarations: [MedicationsPageComponent, MedicationDialogComponent],
   imports: [
     CommonModule,
     FormsModule,

@@ -7,9 +7,9 @@ import { NgxEchartsModule } from 'ngx-echarts'; // for Vitals chart
 import { DxSchedulerModule } from 'devextreme-angular'; // for MAR tab
 
 import { PatientsRoutingModule } from './patients-routing.module';
-import { PatientsComponent } from './patients/patients';
-import { PatientListComponent } from './patient-list/patient-list.component';
-import { CreatePatientComponent } from './create-patient/create-patient.component';
+import { PatientsHomePageComponent } from './patients-home-page/patients-home-page';
+import { PatientListPageComponent } from './patient-list-page/patient-list-page.component';
+import { CreatePatientPageComponent } from './create-patient-page/create-patient-page.component';
 import { PatientDashboardComponent } from './dashboard-page/dashboard-page.component';
 
 // Tabs
@@ -59,7 +59,7 @@ import { PsychosocialInfoComponent } from './assessments-history-tab/psychosocia
 import { RespiratoryInfoComponent } from './assessments-history-tab/respiratory-info/respiratory-info.component';
 
 // Forms
-import { PatientFormComponent } from './create-patient/patient-form/patient-form.component';
+import { PatientFormComponent } from './create-patient-page/patient-form/patient-form.component';
 import { HistoryAndPhysicalTabComponent } from './history-and-physical-tab/history-and-physical-tab.component';
 import { OrderFormComponent } from './provider-orders-tab/order-form/order-form.component';
 import { NoteFormComponent } from './progress-notes-tab/note-form/note-form.component';
@@ -95,9 +95,9 @@ import { AdminGuard } from '../shared/guards/admin.guard';
 
 @NgModule({
   declarations: [
-    PatientsComponent,
-    PatientListComponent,
-    CreatePatientComponent,
+    PatientsHomePageComponent,
+    PatientListPageComponent,
+    CreatePatientPageComponent,
     PatientDashboardComponent,
 
     // Tabs

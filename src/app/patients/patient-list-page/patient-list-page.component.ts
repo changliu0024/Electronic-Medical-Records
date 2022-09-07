@@ -10,15 +10,15 @@ import { PATH_CREATE_PATIENT, PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from '../p
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { StudentPatientSelectDialogComponent } from '../../pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentPatientSelectDialogComponent } from '../../students/student-patient-select-dialog/student-patient-select-dialog.component';
 
 @Component({
-  selector: 'app-patient-list',
-  templateUrl: './patient-list.component.html',
-  styleUrls: ['./patient-list.component.scss'],
+  selector: 'app-patient-list-page',
+  templateUrl: './patient-list-page.component.html',
+  styleUrls: ['./patient-list-page.component.scss'],
   providers: [DialogService],
 })
-export class PatientListComponent extends PageComponent implements OnInit {
+export class PatientListPageComponent extends PageComponent implements OnInit {
   /**
    * Array of all patients held by the current user.
    */

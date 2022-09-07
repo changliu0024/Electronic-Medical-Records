@@ -60,9 +60,9 @@ import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { PageComponent } from './shared/page.component';
 
 // Pages
-import { StudentListComponent } from './pages/student-list/student-list.component';
-import { AboutUsComponent } from './pages/about-us/about-us.component';
-import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { StudentListPageComponent } from './students/student-list-page/student-list-page.component';
+import { AboutUsComponent } from './about-us/about-us.component';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 // Services
 import { AboutService } from './shared/services/about.service';
@@ -73,9 +73,9 @@ import { UserService } from './shared/services/user.service';
 import { ToastService } from './shared/services/toast.service';
 
 // Dialogs
-import { PatientListDialogComponent } from './patients/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from './pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
-import { StudentDialogComponent } from './pages/student-list/student-dialog/student-dialog.component';
+import { PatientListDialogComponent } from './patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
+import { StudentPatientSelectDialogComponent } from './students/student-patient-select-dialog/student-patient-select-dialog.component';
+import { StudentDialogComponent } from './students/student-dialog/student-dialog.component';
 
 // Guard
 import { AdminGuard } from './shared/guards/admin.guard';
@@ -129,23 +129,15 @@ initializeApp(environment.firebaseConfig);
     InputTextModule,
     InputTextareaModule,
     InputNumberModule,
-    PasswordModule,
     DropdownModule,
     CheckboxModule,
     ButtonModule,
     SplitButtonModule,
-    SpeedDialModule,
     TooltipModule,
     CardModule,
     TableModule,
-    TabViewModule,
     PanelModule,
     OverlayPanelModule,
-    EditorModule,
-    CalendarModule,
-    AccordionModule,
-    // FieldsetModule,
-    // FileUploadModule,
     DividerModule,
     ToastModule,
   ],
@@ -157,7 +149,7 @@ initializeApp(environment.firebaseConfig);
     PageComponent,
     PatientListDialogComponent,
     StudentPatientSelectDialogComponent,
-    StudentListComponent,
+    StudentListPageComponent,
     StudentDialogComponent,
   ],
   providers: [

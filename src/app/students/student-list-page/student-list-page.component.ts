@@ -9,11 +9,11 @@ import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
-import { PatientListDialogComponent } from 'src/app/patients/patient-list/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
+import { PatientListDialogComponent } from 'src/app/patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
+import { StudentPatientSelectDialogComponent } from 'src/app/students/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { ERROR, SUCCESS } from 'src/app/global';
-import { StudentDialogComponent } from 'src/app/pages/student-list/student-dialog/student-dialog.component';
+import { StudentDialogComponent } from 'src/app/students/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -22,12 +22,12 @@ import { forkJoin, Subscription } from 'rxjs';
 import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 
 @Component({
-  selector: 'app-student-list',
-  templateUrl: './student-list.component.html',
-  styleUrls: ['./student-list.component.scss'],
+  selector: 'app-student-list-page',
+  templateUrl: './student-list-page.component.html',
+  styleUrls: ['./student-list-page.component.scss'],
   providers: [DialogService],
 })
-export class StudentListComponent extends PageComponent implements OnInit {
+export class StudentListPageComponent extends PageComponent implements OnInit {
   studentsSubscription?: Subscription;
 
   patients: Patient[] = [];
