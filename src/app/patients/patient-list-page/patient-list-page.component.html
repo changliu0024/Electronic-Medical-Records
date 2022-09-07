@@ -11,7 +11,7 @@
           icon="pi pi-plus"
           [routerLink]="createPatientPath"
         ></button>
-        <button
+        <!-- <button
           pButton
           pRipple
           type="button"
@@ -19,8 +19,8 @@
           icon="pi pi-upload"
           [disabled]="true"
           (click)="openImportPatientsDialog()"
-        ></button>
-        <button
+        ></button> -->
+        <!-- <button
           pButton
           pRipple
           type="button"
@@ -28,7 +28,7 @@
           icon="pi pi-user-edit"
           [disabled]="!didSelectPatients"
           (click)="openAssignPatientsDialog()"
-        ></button>
+        ></button> -->
         <button
           pButton
           pRipple
@@ -75,7 +75,7 @@
         [rowsPerPageOptions]="[10, 25, 50]"
         responsiveLayout="scroll"
         [paginator]="true"
-        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} patients"
         [filterDelay]="0"
         [globalFilterFields]="tableFilterFields"
         selectionMode="multiple"
