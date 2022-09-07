@@ -49,7 +49,7 @@ export class Patient {
   // Vitals
   vitals: Vital[];
 
-  // Profile picture URL
+  // Profile picture name
   profilePicName?: string;
 
   constructor(id?: string, mrn?: string, firstName?: string, lastName?: string, studentId?: string) {
@@ -318,7 +318,7 @@ export class Patient {
 
   getProfilePicURL(): string {
     return this.profilePicName && this.profilePicName !== 'blank-profile.webp'
-      ? this.id + '/' + this.profilePicName
+      ? `${this.id}/${this.profilePicName}`
       : 'blank-profile.webp';
   }
 

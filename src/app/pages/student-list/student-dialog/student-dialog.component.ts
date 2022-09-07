@@ -1,8 +1,8 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
-import { ActionName, TableEvent } from 'src/app/shared/models/table-action.enum';
+import { ActionName } from 'src/app/shared/models/table-action.enum';
 import { User } from 'src/app/shared/models/user.model';
 
 @Component({

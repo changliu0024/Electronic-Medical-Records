@@ -9,8 +9,8 @@ import {
   ERROR_NO_PASSWORD,
   ERROR_INVALID_PASSWORD,
   KEY_CODE_RETURN,
-  PATH_PATIENTS,
 } from 'src/app/global';
+import { PATH_PATIENTS } from 'src/app/patients/patients.global';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({

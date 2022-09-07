@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { Router } from '@angular/router';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -14,7 +14,11 @@ export class StudentPatientSelectDialogComponent implements OnInit {
   selectedPatient: Patient = new Patient();
   selectedRow: number = -1;
 
-  constructor(private router: Router, public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig) {}
+  selectedPatients: Patient[];
+
+  constructor(private router: Router, public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig) {
+    this.selectedPatients = config.data.selectedPatients;
+  }
 
   ngOnInit(): void {
     this.dataSource = this.config.data;

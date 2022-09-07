@@ -2,21 +2,30 @@
   <div class="emr-page-container">
     <div class="emr-page-title">{{ currentUser.firstName }}'s Student List</div>
     <div class="btn-container">
-      <div *ngIf="isAdmin">
-        <button
-          pButton
-          pRipple
-          type="button"
-          label="Import Students"
-          icon="pi pi-upload"
-          (click)="openImportStudentsDialog()"
-        ></button>
-        <emr-file-upload-dialog
-          title="Import Students"
-          [(display)]="showImportStudentsDialog"
-          (onClose)="onCloseImportStudentsDialog($event)"
-        ></emr-file-upload-dialog>
-      </div>
+      <button
+        pButton
+        pRipple
+        type="button"
+        label="Import Students"
+        icon="pi pi-upload"
+        (click)="openImportStudentsDialog()"
+      ></button>
+      <!-- <button
+        pButton
+        pRipple
+        type="button"
+        label="Assign Patient"
+        icon="pi pi-user-edit"
+        (click)="openAssignPatientsDialog()"
+        [disabled]="!didSelectStudents"
+      ></button> -->
+    </div>
+    <div class="dialog-container">
+      <emr-file-upload-dialog
+        title="Import Students"
+        [(display)]="showImportStudentsDialog"
+        (onClose)="onCloseImportStudentsDialog($event)"
+      ></emr-file-upload-dialog>
     </div>
 
     <div class="table-container">
@@ -35,6 +44,7 @@
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} students"
         [filterDelay]="0"
         [globalFilterFields]="tableFilterFields"
+        [(selection)]="selectedStudents"
       >
         <ng-template pTemplate="caption">
           <div class="table-header">
@@ -116,13 +126,7 @@
               {{ student.email }}
             </td>
             <td style="text-align: center">
-              <button
-                pButton
-                type="button"
-                class="p-button-primary"
-                icon="pi pi-arrow-right"
-                pTooltip="View student"
-              ></button>
+              <button pButton type="button" class="p-button-primary" icon="pi pi-eye" pTooltip="View student"></button>
             </td>
           </tr>
         </ng-template>

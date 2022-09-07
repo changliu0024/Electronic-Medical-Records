@@ -9,7 +9,7 @@ import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
-import { PatientListDialogComponent } from 'src/app/pages/patient-list/patient-list-dialog/patient-list-dialog.component';
+import { PatientListDialogComponent } from 'src/app/patients/patient-list/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/pages/student-list/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { ERROR, SUCCESS } from 'src/app/global';
@@ -36,6 +36,7 @@ export class StudentListComponent extends PageComponent implements OnInit {
    * The list of students to display in the table.
    */
   students: User[] = [];
+  selectedStudents: User[] = [];
 
   /**
    * List containing only the IDs for all existing students.
@@ -70,12 +71,6 @@ export class StudentListComponent extends PageComponent implements OnInit {
   ) {
     super(authService);
     this.fetchStudents();
-
-    // Get the user's students each time the user's data changes.
-    // this.currentUserSub = this.authService.currentUser$.subscribe(() => {
-    //   this.startLoading();
-    //   this.getStudents();
-    // });
   }
 
   ngOnInit(): void {
@@ -532,5 +527,9 @@ export class StudentListComponent extends PageComponent implements OnInit {
   get numStudents() {
     let students = this.currentUser.studentIds;
     return students ? students.length : 0;
+  }
+
+  get didSelectStudents() {
+    return this.selectedStudents.length > 0;
   }
 }
