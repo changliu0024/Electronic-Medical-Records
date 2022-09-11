@@ -62,7 +62,6 @@ export class PatientListPageComponent extends PageComponent implements OnInit {
 
     // Get the user's patients each time the user's data changes.
     this.currentUserSub = this.authService.currentUser$.subscribe(() => {
-      this.startLoading();
       this.getPatients();
     });
   }
@@ -86,6 +85,11 @@ export class PatientListPageComponent extends PageComponent implements OnInit {
   getPatients() {
     this.patients = [];
     this.startLoading();
+    if (this.currentUser.patientIds.length === 0) {
+      this.stopLoading();
+      return;
+    }
+
     this.currentUser.patientIds.forEach((id) => {
       this.patientService
         .getStaticPatient(id, COLLECTION_PATIENTS)

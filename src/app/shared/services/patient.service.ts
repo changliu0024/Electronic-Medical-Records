@@ -135,31 +135,6 @@ export class PatientService {
       });
   }
 
-  // updateField(field: string, data: any, id: string, col: string) {
-  //   const updateRef = this.db.collection(col).doc(id);
-  //   return from(
-  //     updateRef.update({
-  //       [field]: data,
-  //     })
-  //   );
-  // }
-
-  /**
-   * Update the specific field value of the firebase document. Only different value
-   * will be added at the end of the field
-   *
-   * @param id    Patient unique document id value
-   * @param field Key name of the field that will be updated
-   * @param data  Data used to update the document
-   * @param col   Collection name to perform update
-   */
-  // updateField(id: string, field: string, data: any, col: string) {
-  //   const updateRef = this.db.collection(col).doc(id);
-  //   updateRef.update({
-  //     [field]: arrayUnion(data),
-  //   });
-  // }
-
   /**
    *  Check both student id and patient id and returns querySnapshot of
    * document that fits condition
