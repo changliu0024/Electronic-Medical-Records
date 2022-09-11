@@ -124,31 +124,12 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     }
   }
 
-  openStudentDialog() {
-    const dialogRef = this.dialogService.open(StudentDialogComponent, {});
-
-    // Execute REST operations based on action
-    // dialogRef.onClose.subscribe((student: User) => {
-    //   if (student) {
-    //     switch (event.action.name) {
-    //       case ActionName.Create: {
-    //         // this.userService.createUser(student);
-    //         break;
-    //       }
-    //       case ActionName.Update: {
-    //         this.userService.updateUser(student);
-    //         break;
-    //       }
-    //       case ActionName.Delete: {
-    //         this.userService.deleteUser(student.id);
-    //         break;
-    //       }
-    //       default: {
-    //         console.log(event.action.name, invalidActionErrorSuffix);
-    //       }
-    //     }
-    //   }
-    // });
+  openStudentDialog(student: User) {
+    const dialogRef = this.dialogService.open(StudentDialogComponent, {
+      header: `Viewing Student: ${student.firstNameLastName}`,
+      data: student,
+      width: '70%',
+    });
   }
 
   /**
