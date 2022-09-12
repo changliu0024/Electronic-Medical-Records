@@ -6,6 +6,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
 
 // Components
+import { StudentsHomePageComponent } from './students-home-page/students-home-page';
+import { AssignPatientsPageComponent } from './assign-patients-page/assign-patients-page.component';
 import { StudentListPageComponent } from './student-list-page/student-list-page.component';
 import { StudentDialogComponent } from './student-dialog/student-dialog.component';
 
@@ -16,7 +18,12 @@ import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 
 @NgModule({
-  declarations: [StudentListPageComponent, StudentDialogComponent],
+  declarations: [
+    StudentsHomePageComponent,
+    StudentListPageComponent,
+    StudentDialogComponent,
+    AssignPatientsPageComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,

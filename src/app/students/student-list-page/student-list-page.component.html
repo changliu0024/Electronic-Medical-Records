@@ -14,10 +14,9 @@
         pButton
         pRipple
         type="button"
-        label="Assign Patient"
+        label="Assign Patients"
         icon="pi pi-user-edit"
-        routerLink="/patients"
-        [disabled]="!didSelectStudents"
+        [routerLink]="assignPatientsPath"
       ></button>
     </div>
     <div class="dialog-container">

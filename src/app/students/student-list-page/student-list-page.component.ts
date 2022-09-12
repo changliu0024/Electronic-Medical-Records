@@ -20,6 +20,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { forkJoin, Subscription } from 'rxjs';
 import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
+import { PATH_ASSIGN_PATIENTS } from '../students.global';
 
 @Component({
   selector: 'app-student-list-page',
@@ -29,7 +30,7 @@ import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 })
 export class StudentListPageComponent extends PageComponent implements OnInit {
   studentsSubscription?: Subscription;
-
+  assignPatientsPath = `/${PATH_ASSIGN_PATIENTS}`;
   patients: Patient[] = [];
 
   /**
