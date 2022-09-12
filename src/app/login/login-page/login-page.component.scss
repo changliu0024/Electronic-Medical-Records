@@ -2,12 +2,15 @@
   justify-content: center;
 }
 
+.card-container {
+  margin-top: 10vh;
+}
+
 .title-text {
   font-size: large;
 }
 
 p-card {
-  padding: 5%;
   height: fit-content;
   width: fit-content;
   text-align: center;

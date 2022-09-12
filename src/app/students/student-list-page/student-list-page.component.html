@@ -10,15 +10,15 @@
         icon="pi pi-upload"
         (click)="openImportStudentsDialog()"
       ></button>
-      <!-- <button
+      <button
         pButton
         pRipple
         type="button"
         label="Assign Patient"
         icon="pi pi-user-edit"
-        (click)="openAssignPatientsDialog()"
+        routerLink="/patients"
         [disabled]="!didSelectStudents"
-      ></button> -->
+      ></button>
     </div>
     <div class="dialog-container">
       <emr-file-upload-dialog

@@ -21,15 +21,15 @@
   background: var(--primary-200);
 }
 
-@media only screen and (max-width: 599px) {
-  #nav-button-container {
-    display: none;
-  }
-}
+// @media only screen and (max-width: 599px) {
+//   #nav-button-container {
+//     display: none;
+//   }
+// }
 
-@media only screen and (min-width: 600px) {
-  .sidenav,
-  .drawerbutton {
-    display: none;
-  }
-}
+// @media only screen and (min-width: 600px) {
+//   .sidenav,
+//   .drawerbutton {
+//     display: none;
+//   }
+// }

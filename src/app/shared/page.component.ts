@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AuthService } from './services/auth.service';
 import { User } from './models/user.model';
@@ -11,7 +11,7 @@ import { User } from './models/user.model';
   template: ``,
   styles: [],
 })
-export class PageComponent implements OnInit {
+export class PageComponent implements OnInit, OnDestroy {
   // Loading indicator values
 
   /**

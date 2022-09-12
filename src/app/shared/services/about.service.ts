@@ -3,8 +3,11 @@
  */
 
 import { Injectable } from '@angular/core';
-import { collection, doc, getDoc, getDocs, getFirestore } from 'firebase/firestore';
+import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { collection, getDocs, getFirestore } from 'firebase/firestore';
 import { getDownloadURL, getStorage, ref } from 'firebase/storage';
+import { from } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { aboutUsPicturesPath, COLLECTION_DEVELOPERS, ERROR_PROFILE_PIC_LOADING } from '../../global';
 import { Developer } from '../models/developer.model';
 
@@ -12,53 +15,27 @@ import { Developer } from '../models/developer.model';
   providedIn: 'root',
 })
 export class AboutService {
-  constructor() {}
-
-  /**
-   * Retrieves a developer's data one time. This function allows us to get data without
-   * subscribing to a data source, allowing for less need to clean up subscriptions.
-   *
-   * @param id The ID of the developer document to retrieve.
-   * @returns Promise to load developer data.
-   */
-  async getDeveloper(id: string): Promise<Developer | null> {
-    // Set up and execute query
-    const db = getFirestore();
-    const docRef = doc(db, COLLECTION_DEVELOPERS, id);
-    const docSnap = await getDoc(docRef);
-
-    // Return result of query
-    if (docSnap.exists()) {
-      let dev = new Developer(docSnap.data());
-      return dev;
-    } else {
-      return null;
-    }
-  }
+  constructor(private db: AngularFirestore) {}
 
   /**
    * Retrieves all developer data one time. This function allows us to get data without
    * subscribing to a data source, allowing for less need to clean up subscriptions.
    *
-   * @returns Promise to load all developer data.
+   * @returns
    */
-  async getDevelopers(): Promise<Developer[]> {
-    // Set up query
+  getDevelopers() {
     const db = getFirestore();
-    const collRef = collection(db, COLLECTION_DEVELOPERS);
-    const collSnap = await getDocs(collRef);
 
-    // Map each document to a DeveloperProfile object, and return the array
-    let devs = collSnap.docs.map((doc) => {
-      let dev = new Developer(doc.data());
-
-      // Get image URL for dev profile
-      this.setURL(dev);
-
-      return dev;
-    });
-
-    return devs;
+    const collectionRef = collection(db, COLLECTION_DEVELOPERS);
+    return from(getDocs(collectionRef)).pipe(
+      map((snapshot) =>
+        snapshot.docs.map((doc) => {
+          let dev = new Developer(doc.data());
+          this.setURL(dev);
+          return dev;
+        })
+      )
+    );
   }
 
   /**

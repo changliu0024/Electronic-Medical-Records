@@ -2,4 +2,10 @@
   <p><b>ID: </b>{{ student.id }}</p>
   <p><b>Email: </b>{{ student.email }}</p>
   <p><b>Role: </b>{{ student.role }}</p>
+
+  <app-patient-table
+    [patients]="patients"
+    [(selectedPatients)]="selectedPatients"
+    [loading]="isLoading"
+  ></app-patient-table>
 </div>

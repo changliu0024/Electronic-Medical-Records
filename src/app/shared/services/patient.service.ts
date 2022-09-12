@@ -3,9 +3,11 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore';
 import { Patient } from '../models/patient.model';
 import { getStorage, ref, uploadBytes } from 'firebase/storage';
-import { arrayUnion, deleteDoc, getDoc } from 'firebase/firestore';
+import { deleteDoc, DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../../global';
-import { from } from 'rxjs';
+import { forkJoin, from, Observable, of } from 'rxjs';
+import { User } from '../models/user.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -14,44 +16,42 @@ export class PatientService {
   constructor(private db: AngularFirestore) {}
 
   /**
-   * Retrieves a patient's data one time. This function allows us to get data without
-   * subscribing to a data source, allowing for less need to clean up subscriptions.
+   * Retrieves all patients from Firestore one time for the given user.
    *
-   * @param id The ID of the patient document to retrieve.
-   * @param col The name of the Firestore collection to retrieve the document from.
-   * @returns Promise to load Patient data.
+   * @param user The user to retrieve patients for.
+   * @returns List of user's patients.
    */
-  async getStaticPatient(id: string, col: string): Promise<Patient | null> {
-    const db = getFirestore();
-
-    const docRef = doc(db, COLLECTION_PATIENTS, id);
-    const docSnap = await getDoc(docRef);
-
-    if (docSnap.exists()) {
-      let patient = new Patient();
-      Object.assign(patient, docSnap.data());
-
-      // Format patient data
-      patient.id = docSnap.id;
-      patient.toJSObject();
-
-      return patient;
-    } else {
-      return null;
+  getPatientsForUser(user: User): Observable<Patient[]> {
+    // If user has no patients, return Observable of empty list
+    if (user.patientIds.length === 0) {
+      return of([]);
     }
+
+    const col = user.isAdmin ? COLLECTION_PATIENTS : COLLECTION_STUDENT_PATIENTS;
+    const observables: Observable<any>[] = [];
+
+    user.patientIds.forEach((id: string) => {
+      observables.push(this.db.collection(col).doc(id).get());
+    });
+
+    return forkJoin(observables).pipe(map((snapshot) => this.getPatientsFromSnapshot(snapshot)));
   }
 
   /**
    * Get patient data that matches document id and collection name from firebase.
    *
-   * @param id  Patient unique document id value
-   * @param col Collection name ("patients" || "studentPatients")
-   * @returns   Observable<Action<DocumentSnapshot<unknown>>>
+   * @param id  ID of the patient document to retrieve.
+   * @param col Name of the collection to retrieve the document from ("patients" || "studentPatients").
+   * @returns   Observable for the patient document.
    */
   getPatient(id: string, col: string) {
     return this.db.collection(col).doc(id).snapshotChanges();
   }
 
+  /**
+   *
+   * @returns A list of all admin patient medical record numbers.
+   */
   getAllMRNs() {
     return this.db.collection(COLLECTION_PATIENTS).snapshotChanges();
   }
@@ -99,15 +99,16 @@ export class PatientService {
    * @param id    Patient unique document id value
    * @param data  Data used to update the document
    * @param col   Collection name to perform update
+   * @deprecated Use upsertPatient function instead.
    */
   async setPatient(id: string, data: any, col: string) {
     return await this.db.collection(col).doc(id).update(data);
   }
 
   /**
-   *  Delete patient document that matches document id from patients collection
+   * Delete patient document that matches document id from patients collection.
    *
-   * @param id  Patient unique document id value
+   * @param id Patient unique document id value.
    */
   async deletePatient(id: string) {
     return await this.db.collection(COLLECTION_PATIENTS).doc(id).delete();
@@ -203,5 +204,21 @@ export class PatientService {
       }
     });
     console.log('deleteStudentPatient working!');
+  }
+
+  /**
+   * Converts each Firestore document snapshot in the list into a Patient object.
+   *
+   * @param snapshots Snapshot of the patient document
+   * @returns List of Patient objects created from the corresponding document data
+   */
+  getPatientsFromSnapshot(snapshots: QueryDocumentSnapshot<DocumentData>[]): Patient[] {
+    return snapshots.map((snapshot) => {
+      let patient = new Patient();
+      let obj = { id: snapshot.id, ...snapshot.data() };
+      Object.assign(patient, obj);
+      patient.toJSObject();
+      return patient;
+    });
   }
 }

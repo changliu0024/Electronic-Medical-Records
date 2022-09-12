@@ -25,7 +25,10 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { AccordionModule } from 'primeng/accordion';
 import { CalendarModule } from 'primeng/calendar';
 import { DropdownModule } from 'primeng/dropdown';
+import { TableModule } from 'primeng/table';
+
 import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
+import { PatientTableComponent } from './patient-table/patient-table.component';
 
 @NgModule({
   declarations: [
@@ -41,6 +44,7 @@ import { UniqueEntryValidatorDirective } from './directives/unique-entry.directi
     LoginDialogComponent,
     PasswordInputComponent,
     UniqueEntryValidatorDirective,
+    PatientTableComponent,
   ],
   imports: [
     CommonModule,
@@ -59,6 +63,7 @@ import { UniqueEntryValidatorDirective } from './directives/unique-entry.directi
     PanelModule,
     DividerModule,
     FileUploadModule,
+    TableModule,
   ],
   exports: [
     ConfirmationDialogComponent,
@@ -73,6 +78,7 @@ import { UniqueEntryValidatorDirective } from './directives/unique-entry.directi
     LoginDialogComponent,
     PasswordInputComponent,
     UniqueEntryValidatorDirective,
+    PatientTableComponent,
   ],
 })
 export class SharedModule {}
