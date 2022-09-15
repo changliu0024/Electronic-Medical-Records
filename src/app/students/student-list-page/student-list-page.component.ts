@@ -7,7 +7,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../shared/models/user.model';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
-import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientListDialogComponent } from 'src/app/patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
 import { StudentPatientSelectDialogComponent } from 'src/app/students/student-patient-select-dialog/student-patient-select-dialog.component';
@@ -18,9 +17,9 @@ import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { forkJoin, Subscription } from 'rxjs';
-import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
-import { PATH_ASSIGN_PATIENTS } from '../students.global';
+import { forkJoin } from 'rxjs';
+import { PATH_ASSIGN_PATIENTS, PATH_STUDENTS } from '../students.global';
+import { StudentsPageComponent } from '../students-page/students-page';
 
 @Component({
   selector: 'app-student-list-page',
@@ -28,24 +27,13 @@ import { PATH_ASSIGN_PATIENTS } from '../students.global';
   styleUrls: ['./student-list-page.component.scss'],
   providers: [DialogService],
 })
-export class StudentListPageComponent extends PageComponent implements OnInit {
-  studentsSubscription?: Subscription;
-  assignPatientsPath = `/${PATH_ASSIGN_PATIENTS}`;
-  patients: Patient[] = [];
+export class StudentListPageComponent extends StudentsPageComponent implements OnInit {
+  assignPatientsPath = `/${PATH_STUDENTS}/${PATH_ASSIGN_PATIENTS}`;
 
   /**
    * The list of students to display in the table.
    */
-  students: User[] = [];
   selectedStudents: User[] = [];
-
-  /**
-   * List containing only the IDs for all existing students.
-   */
-  ids: string[] = [];
-
-  // Variable used for accepting return value from modal
-  selectedPatient: string = '';
 
   /**
    * The PrimeNG table HTML element.
@@ -65,12 +53,12 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
 
   constructor(
     authService: AuthService,
-    private userService: UserService,
-    private patientService: PatientService,
+    userService: UserService,
+    patientService: PatientService,
     private dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(authService);
+    super(authService, userService, patientService);
     this.fetchStudents();
   }
 
@@ -78,38 +66,8 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     super.ngOnInit();
   }
 
-  /**
-   * Unsubscribes from the currentUser$ Observable.
-   */
   ngOnDestroy() {
     super.ngOnDestroy();
-    this.studentsSubscription?.unsubscribe();
-    this.currentUserSub.unsubscribe();
-  }
-
-  /**
-   * Retrieves all students one time.
-   */
-  fetchStudents() {
-    this.startLoading();
-    this.studentsSubscription = this.userService.getAllStudents().subscribe((res) => {
-      this.students = res.docs.map((docSnapshot) => this.getUserFromSnapshot(docSnapshot));
-      this.stopLoading();
-    });
-  }
-
-  /**
-   * Takes data from a Firestore document snapshot and converts it into a
-   * User object.
-   *
-   * @param snapshot Snapshot of the user document
-   * @returns User object with the document data
-   */
-  getUserFromSnapshot(snapshot: QueryDocumentSnapshot<DocumentData>): User {
-    let user = new User();
-    let obj = { id: snapshot.id, ...snapshot.data() };
-    Object.assign(user, obj);
-    return user;
   }
 
   /**
@@ -504,11 +462,6 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
 
   isValidUser(student: User) {
     return student.hasValidEmail;
-  }
-
-  get numStudents() {
-    let students = this.currentUser.studentIds;
-    return students ? students.length : 0;
   }
 
   get didSelectStudents() {

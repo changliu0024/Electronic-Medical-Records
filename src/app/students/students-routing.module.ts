@@ -4,13 +4,13 @@ import { AdminGuard } from '../shared/guards/admin.guard';
 import { AuthGuard } from '../shared/guards/auth.guard';
 import { AssignPatientsPageComponent } from './assign-patients-page/assign-patients-page.component';
 import { StudentListPageComponent } from './student-list-page/student-list-page.component';
-import { StudentsHomePageComponent } from './students-home-page/students-home-page';
+import { StudentsPageComponent } from './students-page/students-page';
 import { PATH_ASSIGN_PATIENTS, PATH_STUDENTS, PATH_STUDENTS_LIST } from './students.global';
 
 const routes: Routes = [
   {
     path: PATH_STUDENTS,
-    component: StudentsHomePageComponent,
+    component: StudentsPageComponent,
     canActivate: [AuthGuard, AdminGuard],
     canActivateChild: [AuthGuard, AdminGuard],
     children: [

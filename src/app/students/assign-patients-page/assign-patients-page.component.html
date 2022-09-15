@@ -1,1 +1,92 @@
-<p>assign-patients-page works!</p>
+<div class="wrapper">
+  <div class="emr-page-container">
+    <div class="emr-page-title">Assign Patients</div>
+    <div class="tables-container">
+      <div class="table-container">
+        <p-table
+          #studentTable
+          [value]="students"
+          class="emr-table"
+          [loading]="isLoading"
+          [rowHover]="true"
+          responsiveLayout="scroll"
+          [filterDelay]="0"
+          selectionMode="single"
+          [(selection)]="selectedStudent"
+        >
+          <ng-template pTemplate="caption"> Students </ng-template>
+          <ng-template pTemplate="header">
+            <tr>
+              <th>
+                <div class="flex justify-content-between align-items-center">ID</div>
+              </th>
+              <th>
+                <div class="flex justify-content-between align-items-center">Student Name</div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-student>
+            <tr [pSelectableRow]="student">
+              <td>{{ student.id }}</td>
+              <td>{{ student.firstNameLastName }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 3rem">No students found.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <p-divider layout="vertical"></p-divider>
+
+      <div class="table-container">
+        <p-table
+          #studentTable
+          *ngIf="selectedStudent"
+          [value]="students"
+          class="emr-table"
+          [loading]="isLoading"
+          [rowHover]="true"
+          responsiveLayout="scroll"
+          [filterDelay]="0"
+          selectionMode="single"
+          [(selection)]="selectedStudent"
+        >
+          <ng-template pTemplate="caption"> {{ selectedStudent.firstNameLastName }} </ng-template>
+          <ng-template pTemplate="header">
+            <tr>
+              <th>
+                <div class="flex justify-content-between align-items-center">ID</div>
+              </th>
+              <th>
+                <div class="flex justify-content-between align-items-center">Student Name</div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-student>
+            <tr [pSelectableRow]="student">
+              <td>{{ student.id }}</td>
+              <td>{{ student.firstNameLastName }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 3rem">No students found.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <!-- <div class="table-container"></div>
+      <p-divider layout="vertical"></p-divider>
+
+      <div class="table-container"></div> -->
+    </div>
+  </div>
+</div>
