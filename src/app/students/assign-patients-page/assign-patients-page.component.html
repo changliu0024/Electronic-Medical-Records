@@ -8,11 +8,11 @@
           [value]="students"
           class="emr-table"
           [loading]="isLoading"
-          [rowHover]="true"
-          responsiveLayout="scroll"
           [filterDelay]="0"
           selectionMode="single"
           [(selection)]="selectedStudent"
+          (onRowSelect)="studentSelected($event)"
+          dataKey="id"
         >
           <ng-template pTemplate="caption"> Students </ng-template>
           <ng-template pTemplate="header">
@@ -47,37 +47,34 @@
         <p-table
           #studentTable
           *ngIf="selectedStudent"
-          [value]="students"
+          [value]="patients"
           class="emr-table"
-          [loading]="isLoading"
+          [loading]="isPatientsLoading"
           [rowHover]="true"
-          responsiveLayout="scroll"
           [filterDelay]="0"
-          selectionMode="single"
-          [(selection)]="selectedStudent"
         >
           <ng-template pTemplate="caption"> {{ selectedStudent.firstNameLastName }} </ng-template>
           <ng-template pTemplate="header">
             <tr>
               <th>
-                <div class="flex justify-content-between align-items-center">ID</div>
+                <div class="flex justify-content-between align-items-center">MRN</div>
               </th>
               <th>
-                <div class="flex justify-content-between align-items-center">Student Name</div>
+                <div class="flex justify-content-between align-items-center">Patient Name</div>
               </th>
             </tr>
           </ng-template>
 
-          <ng-template pTemplate="body" let-student>
-            <tr [pSelectableRow]="student">
-              <td>{{ student.id }}</td>
-              <td>{{ student.firstNameLastName }}</td>
+          <ng-template pTemplate="body" let-patient>
+            <tr [pSelectableRow]="patient">
+              <td>{{ patient.mrn }}</td>
+              <td>{{ patient.getNameFirstMiddleLast() }}</td>
             </tr>
           </ng-template>
 
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="8" style="text-align: center; padding: 3rem">No students found.</td>
+              <td colspan="8" style="text-align: center; padding: 3rem">No patients found.</td>
             </tr>
           </ng-template>
         </p-table>
