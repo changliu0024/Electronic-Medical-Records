@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { StudentsRoutingModule } from './students-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
+import { PatientsModule } from '../patients/patients.module';
 
 // Components
 import { StudentsPageComponent } from './students-page/students-page';
@@ -23,6 +24,7 @@ import { DividerModule } from 'primeng/divider';
   imports: [
     CommonModule,
     SharedModule,
+    PatientsModule,
     RouterModule,
     StudentsRoutingModule,
     ReactiveFormsModule,

@@ -3,9 +3,9 @@ import { Router } from '@angular/router';
 import { Table } from 'primeng/table';
 import { Subscription } from 'rxjs';
 import { PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from 'src/app/patients/patients.global';
-import { Patient } from '../models/patient.model';
-import { User } from '../models/user.model';
-import { AuthService } from '../services/auth.service';
+import { Patient } from '../../shared/models/patient.model';
+import { User } from '../../shared/models/user.model';
+import { AuthService } from '../../shared/services/auth.service';
 
 @Component({
   selector: 'app-patient-table',

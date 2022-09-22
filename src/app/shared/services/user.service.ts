@@ -9,8 +9,7 @@ import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { ROLE_STUDENT, COLLECTION_USERS } from '../../global';
 import { AuthService } from './auth.service';
-import { from, Observable } from 'rxjs';
-import { filter, map, tap } from 'rxjs/operators';
+import { from } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -31,13 +30,15 @@ export class UserService {
    *
    * @param patientId The patient ID to add to the patientIds array.
    * @param userId The ID of the user document to add the patient ID to.
-   * @returns Promise
+   * @returns Observable
    */
-  async addPatientIdToUser(patientId: string, userId: string) {
+  addPatientIdsToUser(patientIds: string[], userId: string) {
     const updateRef = this.db.collection(COLLECTION_USERS).doc(userId);
-    return updateRef.update({
-      patientIds: arrayUnion(patientId),
-    });
+    return from(
+      updateRef.update({
+        patientIds: arrayUnion(...patientIds),
+      })
+    );
   }
 
   /**

@@ -14,11 +14,36 @@
 
 .table-container {
   display: flex;
+  flex-direction: column;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   padding-top: 1rem;
-  background-color: cyan;
   height: 20rem;
   width: 20rem;
+}
+
+.no-student-selected {
+  width: 100%;
+}
+
+.student-selected {
+  width: 100%;
+}
+
+h2 {
+  margin: 0;
+}
+
+.table-container-header {
+  width: 100%;
+  height: 3rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.emr-table {
+  width: 100%;
 }

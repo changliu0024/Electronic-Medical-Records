@@ -28,7 +28,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { TableModule } from 'primeng/table';
 
 import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
-import { PatientTableComponent } from './patient-table/patient-table.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +43,6 @@ import { PatientTableComponent } from './patient-table/patient-table.component';
     LoginDialogComponent,
     PasswordInputComponent,
     UniqueEntryValidatorDirective,
-    PatientTableComponent,
   ],
   imports: [
     CommonModule,
@@ -78,7 +76,6 @@ import { PatientTableComponent } from './patient-table/patient-table.component';
     LoginDialogComponent,
     PasswordInputComponent,
     UniqueEntryValidatorDirective,
-    PatientTableComponent,
   ],
 })
 export class SharedModule {}

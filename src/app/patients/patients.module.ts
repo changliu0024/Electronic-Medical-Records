@@ -27,6 +27,7 @@ import { VitalsChartComponent } from './vitals-tab/vitals-chart/vitals-chart.com
 import { MedicationScheduleComponent } from './mar/medication-schedule/medication-schedule.component';
 import { PrnScheduleComponent } from './mar/prn-schedule/prn-schedule.component';
 import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
+import { PatientTableComponent } from './patient-table/patient-table.component';
 
 // Assessments
 import { AssessmentRowComponent } from './assessments-tab/assessment-row/assessment-row.component';
@@ -137,6 +138,7 @@ import { FieldsetModule } from 'primeng/fieldset';
     PrnScheduleComponent,
     AdministrationScheduleComponent,
     OrderViewDialogComponent,
+    PatientTableComponent,
   ],
   imports: [
     CommonModule,
@@ -170,5 +172,6 @@ import { FieldsetModule } from 'primeng/fieldset';
     FieldsetModule,
   ],
   providers: [],
+  exports: [PatientTableComponent],
 })
 export class PatientsModule {}

@@ -361,7 +361,7 @@ export class PatientFormComponent implements OnInit {
     // If patient is being created
     if (!this.patientId) {
       // Add patient to user's patient list
-      this.userService.addPatientIdToUser(this.patient.getId(), this.authService.currentUser.id);
+      this.userService.addPatientIdsToUser([this.patient.getId()], this.authService.currentUser.id);
     }
 
     // Send formatted patient to PatientService

@@ -114,26 +114,21 @@ export class PatientService {
     return await this.db.collection(COLLECTION_PATIENTS).doc(id).delete();
   }
 
+  getAllStudentPatientIds() {
+    return from(this.db.collection(COLLECTION_STUDENT_PATIENTS).get());
+  }
+
   /**
-   * Create studentPatient document based on the provided patient argument and image file.
+   * Create studentPatient document based on the provided patient and patientId.
    *
    * @param patient Patient object that contains all the necessary data
+   * @param patientId ID of the document to assign the patient to
    */
-  createStudentPatient(patient: Patient) {
+  createStudentPatient(patient: Patient, patientId: string): Observable<void> {
     // Convert Patient object to a JSON object
     let obj = patient.toFirebase();
 
-    // Use "add" method to create unique ID as
-    // patient ID cannot be used for the document ID
-    this.db
-      .collection(COLLECTION_STUDENT_PATIENTS)
-      .add(obj)
-      .then((res) => {
-        console.log(res);
-      })
-      .catch((e) => {
-        console.log(e);
-      });
+    return from(this.db.collection(COLLECTION_STUDENT_PATIENTS).doc(patientId).set(obj));
   }
 
   /**

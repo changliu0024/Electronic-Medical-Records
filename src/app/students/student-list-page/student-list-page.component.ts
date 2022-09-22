@@ -134,27 +134,6 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   }
 
   /**
-   *  Get all "patient" documents linked to current user
-   */
-  getPatients() {
-    this.currentUser.patientIds.forEach((id) => {
-      this.patientService.getPatient(id, 'patients').subscribe(
-        (action) => {
-          let patient = new Patient();
-          let obj = { id: action.payload.id, ...(action.payload.data() as object) };
-          Object.assign(patient, obj);
-          this.patients.push(patient);
-
-          if (this.patients.length == this.currentUser.patientIds.length) {
-            this.stopLoading();
-          }
-        },
-        (err) => console.error('Error loading patient data!')
-      );
-    });
-  }
-
-  /**
    * Add student object to the "students" array
    *
    * @param res User firebase document containing user information
@@ -225,28 +204,28 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
    * @param patientUid  identification number for the selected patient template
    * @param studentList list of selected students
    */
-  assignPatient(patient: Patient, studentList: string[]): void {
-    if (studentList.length > 0) {
-      studentList.forEach((student) => {
-        // Checks if student already had a patient assigned
-        this.patientService.patientDuplicateCheck(student, patient.getId(), 'studentPatients').then((res) => {
-          // If not assigned
-          if (res.empty) {
-            // append student id value to the studentPatient to identify who is responsible for this student patient
-            patient.setStudentId(student);
-            this.patientService.createStudentPatient(patient);
-            this.assignStudentPatientToUser(student);
-          }
-          // If assigned
-          else {
-            alert(`student ${student} already has patient ${patient.getId()} assigned`);
-          }
-        });
-      });
-    } else {
-      alert('no student was selected');
-    }
-  }
+  // assignPatient(patient: Patient, studentList: string[]): void {
+  //   if (studentList.length > 0) {
+  //     studentList.forEach((student) => {
+  //       // Checks if student already had a patient assigned
+  //       this.patientService.patientDuplicateCheck(student, patient.getId(), 'studentPatients').then((res) => {
+  //         // If not assigned
+  //         if (res.empty) {
+  //           // append student id value to the studentPatient to identify who is responsible for this student patient
+  //           patient.setStudentId(student);
+  //           this.patientService.createStudentPatient(patient);
+  //           this.assignStudentPatientToUser(student);
+  //         }
+  //         // If assigned
+  //         else {
+  //           alert(`student ${student} already has patient ${patient.getId()} assigned`);
+  //         }
+  //       });
+  //     });
+  //   } else {
+  //     alert('no student was selected');
+  //   }
+  // }
 
   /**
    * @description Add studentPatient to the patient list array on the user when assigning a patient
