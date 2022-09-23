@@ -1,42 +1,44 @@
 <div class="wrapper">
-  <p-card>
-    <ng-template pTemplate="title">
-      <p class="title-text"><strong>Email</strong></p>
-      <span class="form-field">
-        <input
-          pInputText
-          id="email"
-          class="login-input"
-          type="text"
-          placeholder="abc123@calvin.edu"
-          [formControl]="email"
-          (keyup)="handleKeyUp($event)"
-        />
-      </span>
+  <div class="card-container">
+    <p-card>
+      <ng-template pTemplate="title">
+        <p class="title-text"><strong>Email</strong></p>
+        <span class="form-field">
+          <input
+            pInputText
+            id="email"
+            class="login-input"
+            type="text"
+            placeholder="abc123@calvin.edu"
+            [formControl]="email"
+            (keyup)="handleKeyUp($event)"
+          />
+        </span>
 
-      <p class="title-text"><strong>Password</strong></p>
-      <app-password-input [control]="password" (keyup)="handleKeyUp($event)"> </app-password-input>
-    </ng-template>
+        <p class="title-text"><strong>Password</strong></p>
+        <app-password-input [control]="password" (keyup)="handleKeyUp($event)"> </app-password-input>
+      </ng-template>
 
-    <ng-template pTemplate="subtitle">
-      <p *ngIf="invalidLogin" class="error-msg">Invalid email or password!</p>
-    </ng-template>
+      <ng-template pTemplate="subtitle">
+        <p *ngIf="invalidLogin" class="error-msg">Invalid email or password!</p>
+      </ng-template>
 
-    <ng-template pTemplate="content">
-      <button
-        pButton
-        pRipple
-        type="button"
-        [style]="{ width: '100%', 'text-align': 'center' }"
-        label="Login"
-        (click)="login()"
-      ></button>
-    </ng-template>
+      <ng-template pTemplate="content">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [style]="{ width: '100%', 'text-align': 'center' }"
+          label="Login"
+          (click)="login()"
+        ></button>
+      </ng-template>
 
-    <ng-template pTemplate="footer">
-      <a [routerLink]="forgotPasswordPath" routerLinkActive="active" class="forgot-password-text"
-        ><strong>Forgot Password</strong></a
-      >
-    </ng-template>
-  </p-card>
+      <ng-template pTemplate="footer">
+        <a [routerLink]="forgotPasswordPath" routerLinkActive="active" class="forgot-password-text"
+          ><strong>Forgot Password</strong></a
+        >
+      </ng-template>
+    </p-card>
+  </div>
 </div>

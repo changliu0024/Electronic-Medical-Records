@@ -1,0 +1,117 @@
+<p-table
+  #patientTable
+  [value]="patients"
+  class="emr-table"
+  styleClass="data-table"
+  [loading]="loading"
+  [rowHover]="true"
+  [rows]="10"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  responsiveLayout="scroll"
+  [paginator]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} patients"
+  [filterDelay]="0"
+  [globalFilterFields]="tableFilterFields"
+  selectionMode="multiple"
+  (onRowSelect)="onRowSelect($event)"
+  (onRowUnselect)="onRowUnselect($event)"
+>
+  <ng-template pTemplate="caption">
+    <div class="table-header">
+      <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search patients" />
+      </span>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="header">
+    <tr>
+      <th *ngIf="isAdmin && isPatientListView" style="width: 3rem">
+        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+      </th>
+      <th pSortableColumn="mrn">
+        <div class="flex justify-content-between align-items-center">
+          MRN
+          <p-sortIcon field="mrn"></p-sortIcon>
+          <p-columnFilter type="text" field="mrn" display="menu" class="ml-auto"></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="id">
+        <div class="flex justify-content-between align-items-center">
+          ID
+          <p-sortIcon field="id"></p-sortIcon>
+          <p-columnFilter type="text" field="id" display="menu" class="ml-auto"></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="firstName">
+        <div class="flex justify-content-between align-items-center">
+          First Name
+          <p-sortIcon field="firstName"></p-sortIcon>
+          <p-columnFilter type="text" field="firstName" display="menu" class="ml-auto"></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="lastName">
+        <div class="flex justify-content-between align-items-center">
+          Last Name
+          <p-sortIcon field="lastName"></p-sortIcon>
+          <p-columnFilter type="text" field="lastName" display="menu" class="ml-auto"></p-columnFilter>
+        </div>
+      </th>
+      <th *ngIf="isAdmin" pSortableColumn="dateCreated">
+        <div class="flex justify-content-between align-items-center">
+          Date Created
+          <p-sortIcon field="dateCreated"></p-sortIcon>
+        </div>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-patient>
+    <tr class="p-selectable-row">
+      <td *ngIf="isAdmin && isPatientListView">
+        <p-tableCheckbox [value]="patient"></p-tableCheckbox>
+      </td>
+      <td>
+        <span class="p-column-title">MRN</span>
+        {{ patient.mrn }}
+      </td>
+      <td>
+        <span class="p-column-title">ID</span>
+        {{ patient.id }}
+      </td>
+      <td>
+        <span class="p-column-title">Patient First Name</span>
+        {{ patient.firstName }}
+      </td>
+      <td>
+        <span class="p-column-title">Patient Last Name</span>
+        {{ patient.lastName }}
+      </td>
+      <td *ngIf="isAdmin">
+        <span class="p-column-title">Date Created</span>
+        {{ patient.getDisplayDateCreated() }}
+      </td>
+      <td style="text-align: center">
+        <button
+          pButton
+          type="button"
+          class="p-button-primary"
+          icon="pi pi-arrow-right"
+          pTooltip="View patient"
+          (click)="navigateToPatient(patient.id)"
+        ></button>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr *ngIf="isAdmin && isPatientListView">
+      <td colspan="8" style="text-align: center; padding: 3rem">
+        You currently have no patients. Click the "New Patient" button to get started!
+      </td>
+    </tr>
+    <tr *ngIf="!isAdmin || (isAdmin && !isPatientListView)">
+      <td colspan="8" style="text-align: center; padding: 3rem">No patients assigned.</td>
+    </tr>
+  </ng-template>
+</p-table>

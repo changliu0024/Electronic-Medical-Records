@@ -7,10 +7,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../shared/models/user.model';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
-import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientListDialogComponent } from 'src/app/patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from 'src/app/students/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { ERROR, SUCCESS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/students/student-dialog/student-dialog.component';
@@ -18,8 +16,9 @@ import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { forkJoin, Subscription } from 'rxjs';
-import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
+import { forkJoin } from 'rxjs';
+import { PATH_ASSIGN_PATIENTS, PATH_STUDENTS } from '../students.global';
+import { StudentsPageComponent } from '../students-page/students-page';
 
 @Component({
   selector: 'app-student-list-page',
@@ -27,24 +26,13 @@ import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
   styleUrls: ['./student-list-page.component.scss'],
   providers: [DialogService],
 })
-export class StudentListPageComponent extends PageComponent implements OnInit {
-  studentsSubscription?: Subscription;
-
-  patients: Patient[] = [];
+export class StudentListPageComponent extends StudentsPageComponent implements OnInit {
+  assignPatientsPath = `/${PATH_STUDENTS}/${PATH_ASSIGN_PATIENTS}`;
 
   /**
    * The list of students to display in the table.
    */
-  students: User[] = [];
   selectedStudents: User[] = [];
-
-  /**
-   * List containing only the IDs for all existing students.
-   */
-  ids: string[] = [];
-
-  // Variable used for accepting return value from modal
-  selectedPatient: string = '';
 
   /**
    * The PrimeNG table HTML element.
@@ -64,12 +52,12 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
 
   constructor(
     authService: AuthService,
-    private userService: UserService,
-    private patientService: PatientService,
+    userService: UserService,
+    patientService: PatientService,
     private dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(authService);
+    super(authService, userService, patientService);
     this.fetchStudents();
   }
 
@@ -77,38 +65,8 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     super.ngOnInit();
   }
 
-  /**
-   * Unsubscribes from the currentUser$ Observable.
-   */
   ngOnDestroy() {
     super.ngOnDestroy();
-    this.studentsSubscription?.unsubscribe();
-    this.currentUserSub.unsubscribe();
-  }
-
-  /**
-   * Retrieves all students one time.
-   */
-  fetchStudents() {
-    this.startLoading();
-    this.studentsSubscription = this.userService.getAllStudents().subscribe((res) => {
-      this.students = res.docs.map((docSnapshot) => this.getUserFromSnapshot(docSnapshot));
-      this.stopLoading();
-    });
-  }
-
-  /**
-   * Takes data from a Firestore document snapshot and converts it into a
-   * User object.
-   *
-   * @param snapshot Snapshot of the user document
-   * @returns User object with the document data
-   */
-  getUserFromSnapshot(snapshot: QueryDocumentSnapshot<DocumentData>): User {
-    let user = new User();
-    let obj = { id: snapshot.id, ...snapshot.data() };
-    Object.assign(user, obj);
-    return user;
   }
 
   /**
@@ -124,31 +82,12 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     }
   }
 
-  openStudentDialog() {
-    const dialogRef = this.dialogService.open(StudentDialogComponent, {});
-
-    // Execute REST operations based on action
-    // dialogRef.onClose.subscribe((student: User) => {
-    //   if (student) {
-    //     switch (event.action.name) {
-    //       case ActionName.Create: {
-    //         // this.userService.createUser(student);
-    //         break;
-    //       }
-    //       case ActionName.Update: {
-    //         this.userService.updateUser(student);
-    //         break;
-    //       }
-    //       case ActionName.Delete: {
-    //         this.userService.deleteUser(student.id);
-    //         break;
-    //       }
-    //       default: {
-    //         console.log(event.action.name, invalidActionErrorSuffix);
-    //       }
-    //     }
-    //   }
-    // });
+  openStudentDialog(student: User) {
+    const dialogRef = this.dialogService.open(StudentDialogComponent, {
+      header: `Viewing Student: ${student.firstNameLastName}`,
+      data: student,
+      width: '70%',
+    });
   }
 
   /**
@@ -191,27 +130,6 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     // } else {
     //   console.error("Error in navigating to patient: event is not category 'Navigate");
     // }
-  }
-
-  /**
-   *  Get all "patient" documents linked to current user
-   */
-  getPatients() {
-    this.currentUser.patientIds.forEach((id) => {
-      this.patientService.getPatient(id, 'patients').subscribe(
-        (action) => {
-          let patient = new Patient();
-          let obj = { id: action.payload.id, ...(action.payload.data() as object) };
-          Object.assign(patient, obj);
-          this.patients.push(patient);
-
-          if (this.patients.length == this.currentUser.patientIds.length) {
-            this.stopLoading();
-          }
-        },
-        (err) => console.error('Error loading patient data!')
-      );
-    });
   }
 
   /**
@@ -285,61 +203,28 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
    * @param patientUid  identification number for the selected patient template
    * @param studentList list of selected students
    */
-  assignPatient(patient: Patient, studentList: string[]): void {
-    if (studentList.length > 0) {
-      studentList.forEach((student) => {
-        // Checks if student already had a patient assigned
-        this.patientService.patientDuplicateCheck(student, patient.getId(), 'studentPatients').then((res) => {
-          // If not assigned
-          if (res.empty) {
-            // append student id value to the studentPatient to identify who is responsible for this student patient
-            patient.setStudentId(student);
-            this.patientService.createStudentPatient(patient);
-            this.assignStudentPatientToUser(student);
-          }
-          // If assigned
-          else {
-            alert(`student ${student} already has patient ${patient.getId()} assigned`);
-          }
-        });
-      });
-    } else {
-      alert('no student was selected');
-    }
-  }
-
-  /**
-   * @description Add studentPatient to the patient list array on the user when assigning a patient
-   * @param studentId
-   */
-  assignStudentPatientToUser(studentId: string) {
-    console.log('studentId: ', studentId);
-
-    this.patientService.getStudentPatientbyId(studentId).then((res) => {
-      if (!res.empty) {
-        res.forEach((docs) => {
-          // TODO: figure out how to use addPatientId() method to replace this function
-          // this.userService.tempAddPatientId(docs.id, studentId);
-        });
-      }
-    });
-  }
-
-  /**
-   * Delete studentPatient associated with the selected patient template
-   *
-   * @param patientUid  identification number for the selected patient template
-   * @param studentList list of selected students
-   * @param col         collection value for the firebase
-   */
-  deletePatients(patientUid: string, studentList: string[], col: string): void {
-    // Check if any student is selected
-    if (studentList.length) {
-      studentList.forEach((studentId) => this.patientService.deleteStudentPatient(studentId, patientUid, col));
-    } else {
-      alert('no student was selected');
-    }
-  }
+  // assignPatient(patient: Patient, studentList: string[]): void {
+  //   if (studentList.length > 0) {
+  //     studentList.forEach((student) => {
+  //       // Checks if student already had a patient assigned
+  //       this.patientService.patientDuplicateCheck(student, patient.getId(), 'studentPatients').then((res) => {
+  //         // If not assigned
+  //         if (res.empty) {
+  //           // append student id value to the studentPatient to identify who is responsible for this student patient
+  //           patient.setStudentId(student);
+  //           this.patientService.createStudentPatient(patient);
+  //           this.assignStudentPatientToUser(student);
+  //         }
+  //         // If assigned
+  //         else {
+  //           alert(`student ${student} already has patient ${patient.getId()} assigned`);
+  //         }
+  //       });
+  //     });
+  //   } else {
+  //     alert('no student was selected');
+  //   }
+  // }
 
   /**
    * Update studentPatient document in the firebase
@@ -377,18 +262,6 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
     }
 
     console.log('updatePatient work!');
-  }
-
-  /**
-   * Open dialog box for selecting studentPatient. studentPatients data is
-   * transfered to the studentPatientSelectDialog component
-   * @param studentPatients
-   */
-  openStudentPatientSelectDialog(studentPatients: any[]): void {
-    const dialogRef = this.dialogService.open(StudentPatientSelectDialogComponent, {
-      width: '50%',
-      data: studentPatients,
-    });
   }
 
   /**
@@ -522,11 +395,6 @@ export class StudentListPageComponent extends PageComponent implements OnInit {
 
   isValidUser(student: User) {
     return student.hasValidEmail;
-  }
-
-  get numStudents() {
-    let students = this.currentUser.studentIds;
-    return students ? students.length : 0;
   }
 
   get didSelectStudents() {

@@ -1,0 +1,104 @@
+<div class="wrapper">
+  <div class="emr-page-container">
+    <div class="emr-page-title">Assign Patients</div>
+    <div class="tables-container">
+      <div class="table-container">
+        <div class="table-container-header">
+          <h2>Students</h2>
+        </div>
+        <p-table
+          #studentTable
+          [value]="students"
+          class="emr-table"
+          [loading]="isLoading"
+          [filterDelay]="0"
+          selectionMode="single"
+          [(selection)]="selectedStudent"
+          (onRowSelect)="studentSelected($event)"
+          dataKey="id"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>
+                <div class="flex justify-content-between align-items-center">ID</div>
+              </th>
+              <th>
+                <div class="flex justify-content-between align-items-center">Student Name</div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-student>
+            <tr [pSelectableRow]="student">
+              <td>{{ student.id }}</td>
+              <td>{{ student.firstNameLastName }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 3rem">No students found.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <p-divider layout="vertical"></p-divider>
+
+      <div class="table-container">
+        <div *ngIf="!didSelectStudent" class="no-student-selected">
+          <h2>Select a student to get started</h2>
+        </div>
+        <div *ngIf="didSelectStudent" class="student-selected">
+          <div class="table-container-header">
+            <h2>Assigning Patients To: {{ selectedStudent?.firstNameLastName }}</h2>
+            <button
+              pButton
+              type="button"
+              label="Save"
+              icon="pi pi-save"
+              (click)="saveSelectedPatients()"
+              [loading]="isSaving"
+              [disabled]="isSaveDisabled"
+            ></button>
+          </div>
+          <p-table
+            #patientTable
+            [value]="patients"
+            class="emr-table"
+            [filterDelay]="0"
+            selectionMode="multiple"
+            [(selection)]="selectedPatients"
+            (onRowSelect)="patientSelected($event)"
+            (onRowUnselect)="patientSelected($event)"
+            dataKey="mrn"
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  <div class="flex justify-content-between align-items-center">MRN</div>
+                </th>
+                <th>
+                  <div class="flex justify-content-between align-items-center">Patient Name</div>
+                </th>
+              </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-patient>
+              <tr [pSelectableRow]="patient" [pSelectableRowDisabled]="!didSelectStudent">
+                <td>{{ patient.mrn }}</td>
+                <td>{{ patient.getNameFirstMiddleLast() }}</td>
+              </tr>
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="8" style="text-align: center; padding: 3rem">No patients found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

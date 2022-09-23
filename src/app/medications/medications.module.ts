@@ -14,6 +14,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { SharedModule } from '../shared/shared.module';
+import { RouterModule } from '@angular/router';
+import { MedicationsRoutingModule } from './medications-routing.module';
 
 @NgModule({
   declarations: [MedicationsPageComponent, MedicationDialogComponent],
@@ -22,6 +24,8 @@ import { SharedModule } from '../shared/shared.module';
     FormsModule,
     ReactiveFormsModule,
     SharedModule,
+    RouterModule,
+    MedicationsRoutingModule,
 
     // PrimeNG
     ProgressSpinnerModule,

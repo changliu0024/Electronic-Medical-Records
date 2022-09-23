@@ -5,29 +5,14 @@
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
-    authDomain: 'calvin-emr.firebaseapp.com',
-    projectId: 'calvin-emr',
-    storageBucket: 'calvin-emr.appspot.com',
-    messagingSenderId: '796970903777',
-    appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
-    measurementId: 'G-RKYF0QG1YN',
+    apiKey: 'AIzaSyB_yb_EC_Dt9IR3m9trXTDst5zYaDnv3Tc',
+    authDomain: 'calvin-emr-dev.firebaseapp.com',
+    projectId: 'calvin-emr-dev',
+    storageBucket: 'calvin-emr-dev.appspot.com',
+    messagingSenderId: '519461604257',
+    appId: '1:519461604257:web:d318a11af183f5b5d799e0',
   },
 };
-
-// export const environment = {
-//   production: false,
-//   firebaseConfig: {
-//     host: 'localhost:8080',
-//     ssl: false,
-//     apiKey: 'AIzaSyCKYZmZdb3EEnUWJ483vp4a8DHr3VQG1Jw',
-//     authDomain: 'calvin-emr.firebaseapp.com',
-//     databaseURL: 'http://localhost:9000?ns=calvin-emr',
-//     projectId: 'calvin-emr',
-//     appId: '1:796970903777:web:c5b2fbea226435a5f0afa0',
-//     measurementId: 'G-RKYF0QG1YN',
-//   },
-// };
 
 /*
  * For easier debugging in development mode, you can import the following file

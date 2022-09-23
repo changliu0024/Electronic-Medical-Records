@@ -25,6 +25,8 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { AccordionModule } from 'primeng/accordion';
 import { CalendarModule } from 'primeng/calendar';
 import { DropdownModule } from 'primeng/dropdown';
+import { TableModule } from 'primeng/table';
+
 import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
 
 @NgModule({
@@ -59,6 +61,7 @@ import { UniqueEntryValidatorDirective } from './directives/unique-entry.directi
     PanelModule,
     DividerModule,
     FileUploadModule,
+    TableModule,
   ],
   exports: [
     ConfirmationDialogComponent,

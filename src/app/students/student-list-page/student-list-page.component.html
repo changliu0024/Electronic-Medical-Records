@@ -10,15 +10,14 @@
         icon="pi pi-upload"
         (click)="openImportStudentsDialog()"
       ></button>
-      <!-- <button
+      <button
         pButton
         pRipple
         type="button"
-        label="Assign Patient"
+        label="Assign Patients"
         icon="pi pi-user-edit"
-        (click)="openAssignPatientsDialog()"
-        [disabled]="!didSelectStudents"
-      ></button> -->
+        [routerLink]="assignPatientsPath"
+      ></button>
     </div>
     <div class="dialog-container">
       <emr-file-upload-dialog
@@ -126,7 +125,14 @@
               {{ student.email }}
             </td>
             <td style="text-align: center">
-              <button pButton type="button" class="p-button-primary" icon="pi pi-eye" pTooltip="View student"></button>
+              <button
+                pButton
+                type="button"
+                class="p-button-primary"
+                icon="pi pi-eye"
+                pTooltip="View student"
+                (click)="openStudentDialog(student)"
+              ></button>
             </td>
           </tr>
         </ng-template>
