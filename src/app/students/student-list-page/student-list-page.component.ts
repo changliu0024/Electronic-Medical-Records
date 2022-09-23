@@ -9,7 +9,6 @@ import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientListDialogComponent } from 'src/app/patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from 'src/app/students/student-patient-select-dialog/student-patient-select-dialog.component';
 import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { ERROR, SUCCESS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/students/student-dialog/student-dialog.component';
@@ -263,18 +262,6 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
     }
 
     console.log('updatePatient work!');
-  }
-
-  /**
-   * Open dialog box for selecting studentPatient. studentPatients data is
-   * transfered to the studentPatientSelectDialog component
-   * @param studentPatients
-   */
-  openStudentPatientSelectDialog(studentPatients: any[]): void {
-    const dialogRef = this.dialogService.open(StudentPatientSelectDialogComponent, {
-      width: '50%',
-      data: studentPatients,
-    });
   }
 
   /**

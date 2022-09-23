@@ -24,9 +24,6 @@ export class Patient {
   dateCreated: Timestamp;
   currentDate: Timestamp; // used to build all other times around a set time
 
-  // studentPatient identification values
-  studentId: string;
-
   // General info
   generalInfo: GeneralInfo;
 
@@ -52,7 +49,7 @@ export class Patient {
   // Profile picture name
   profilePicName?: string;
 
-  constructor(id?: string, mrn?: string, firstName?: string, lastName?: string, studentId?: string) {
+  constructor(id?: string, mrn?: string, firstName?: string, lastName?: string) {
     this.id = id ? id : '';
     this.mrn = mrn ? mrn : '';
     this.firstName = firstName ? firstName : '';
@@ -60,7 +57,6 @@ export class Patient {
     this.middleName = '';
     this.dateCreated = Timestamp.now();
     this.currentDate = Timestamp.now();
-    this.studentId = studentId ? studentId : '';
     this.generalInfo = new GeneralInfo();
     this.historyAndPhysical = new HistoryAndPhysical();
     this.interdisciplinaryTeam = [];
@@ -78,10 +74,6 @@ export class Patient {
 
   getMRN() {
     return this.mrn;
-  }
-
-  getStudentId() {
-    return this.studentId;
   }
 
   getLastFirstMiddleName() {
@@ -326,10 +318,6 @@ export class Patient {
     this.id = id;
   }
 
-  setStudentId(sid: string): void {
-    this.studentId = sid;
-  }
-
   setMRN(mrn: string): void {
     this.mrn = mrn;
   }
@@ -353,7 +341,7 @@ export class Patient {
     this.profilePicName = imgName;
   }
 
-  toJSObject(): void {
+  public toJSObject(): void {
     this.providerOrders = this.providerOrders.map((order: ProviderOrder) => {
       return new ProviderOrder(
         order.id,
@@ -397,8 +385,11 @@ export class Patient {
    *
    * @returns a Vital represented as JSON.
    */
-  toFirebase() {
+  public toFirebase() {
     let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
+
+    // Delete the ID field from object
+    delete obj.id;
 
     // Convert {seconds, nanoseconds} object produced by JSON.parse to Timestamp object
     obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
@@ -416,7 +407,7 @@ export class Patient {
 
   // add assessmentsToFirebase to handle gastrointestinal dates
 
-  datesToFirebase(objArray: any[], dateFields: string[]) {
+  private datesToFirebase(objArray: any[], dateFields: string[]) {
     objArray = objArray.map((obj) => {
       dateFields.forEach((field) => {
         if (field in obj && obj[field] !== null) {

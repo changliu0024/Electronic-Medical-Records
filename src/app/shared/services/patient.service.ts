@@ -41,11 +41,11 @@ export class PatientService {
    * Get patient data that matches document id and collection name from firebase.
    *
    * @param id  ID of the patient document to retrieve.
-   * @param col Name of the collection to retrieve the document from ("patients" || "studentPatients").
+   * @param collection Name of the collection to retrieve the document from ("patients" || "studentPatients").
    * @returns   Observable for the patient document.
    */
-  getPatient(id: string, col: string) {
-    return this.db.collection(col).doc(id).snapshotChanges();
+  getPatient(id: string, collection: string) {
+    return this.db.collection(collection).doc(id).snapshotChanges();
   }
 
   /**
@@ -85,7 +85,7 @@ export class PatientService {
     return from(
       this.db
         .collection(collection)
-        .doc(patient.getId())
+        .doc(patient.id)
         .set(obj)
         .catch((e) => {
           console.error(e);
@@ -164,7 +164,7 @@ export class PatientService {
   getPatientsFromSnapshot(snapshots: QueryDocumentSnapshot<DocumentData>[]): Patient[] {
     return snapshots.map((snapshot) => {
       let patient = new Patient();
-      let obj = { id: snapshot.id, ...snapshot.data() };
+      let obj = { ...snapshot.data(), id: snapshot.id };
       Object.assign(patient, obj);
       patient.toJSObject();
       return patient;

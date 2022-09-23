@@ -75,7 +75,6 @@ import { ToastService } from './shared/services/toast.service';
 
 // Dialogs
 import { PatientListDialogComponent } from './patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
-import { StudentPatientSelectDialogComponent } from './students/student-patient-select-dialog/student-patient-select-dialog.component';
 
 // Guard
 import { AdminGuard } from './shared/guards/admin.guard';
@@ -149,7 +148,6 @@ initializeApp(environment.firebaseConfig);
     PageNotFoundComponent,
     PageComponent,
     PatientListDialogComponent,
-    StudentPatientSelectDialogComponent,
   ],
   providers: [
     // Services

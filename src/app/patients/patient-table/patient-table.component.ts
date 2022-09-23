@@ -30,7 +30,7 @@ export class PatientTableComponent implements OnInit, OnDestroy {
    * Specifies which page the table appears on. Currently,
    * 'main' specifies that the table is on the patient list page.
    */
-  @Input() from: string = '';
+  @Input() type: string = '';
   @Input() loading: boolean = false;
 
   /**
@@ -92,6 +92,6 @@ export class PatientTableComponent implements OnInit, OnDestroy {
   }
 
   get isPatientListView(): boolean {
-    return this.from === 'main';
+    return this.type === 'main';
   }
 }

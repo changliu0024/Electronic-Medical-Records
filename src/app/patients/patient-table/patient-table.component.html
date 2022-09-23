@@ -27,7 +27,7 @@
   </ng-template>
   <ng-template pTemplate="header">
     <tr>
-      <th *ngIf="isAdmin" style="width: 3rem">
+      <th *ngIf="isAdmin && isPatientListView" style="width: 3rem">
         <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
       </th>
       <th pSortableColumn="mrn">
@@ -69,7 +69,7 @@
 
   <ng-template pTemplate="body" let-patient>
     <tr class="p-selectable-row">
-      <td *ngIf="isAdmin">
+      <td *ngIf="isAdmin && isPatientListView">
         <p-tableCheckbox [value]="patient"></p-tableCheckbox>
       </td>
       <td>

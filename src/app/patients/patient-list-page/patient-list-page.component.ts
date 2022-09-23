@@ -9,7 +9,6 @@ import { PATH_CREATE_PATIENT, PATH_PATIENTS } from '../patients.global';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { StudentPatientSelectDialogComponent } from '../../students/student-patient-select-dialog/student-patient-select-dialog.component';
 
 @Component({
   selector: 'app-patient-list-page',
@@ -79,16 +78,6 @@ export class PatientListPageComponent extends PageComponent implements OnInit {
 
   openImportPatientsDialog() {
     this.showImportPatientsDialog = true;
-  }
-
-  openAssignPatientsDialog() {
-    const dialogRef = this.dialogService.open(StudentPatientSelectDialogComponent, {
-      header: 'Assign Patients',
-      data: {
-        selectedPatients: this.selectedPatients,
-      },
-      width: '90%',
-    });
   }
 
   /**

@@ -18,7 +18,6 @@ export class StudentDialogComponent implements OnInit {
   student: User = new User();
 
   patients: Patient[] = [];
-  selectedPatients: Patient[] = [];
 
   constructor(
     public ref: DynamicDialogRef,

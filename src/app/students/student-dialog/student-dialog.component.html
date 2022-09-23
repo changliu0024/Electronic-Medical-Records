@@ -3,9 +3,5 @@
   <p><b>Email: </b>{{ student.email }}</p>
   <p><b>Role: </b>{{ student.role }}</p>
 
-  <app-patient-table
-    [patients]="patients"
-    [(selectedPatients)]="selectedPatients"
-    [loading]="isLoading"
-  ></app-patient-table>
+  <app-patient-table [patients]="patients" [loading]="isLoading"></app-patient-table>
 </div>

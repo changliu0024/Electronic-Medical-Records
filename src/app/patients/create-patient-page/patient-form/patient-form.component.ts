@@ -144,7 +144,7 @@ export class PatientFormComponent implements OnInit {
     if (this.prefill) {
       const pid = this.route.snapshot.paramMap.get('id');
       if (pid) {
-        let patientSubscription = this.patientService.getPatient(pid, 'patients').subscribe((res) => {
+        let patientSubscription = this.patientService.getPatient(pid, COLLECTION_PATIENTS).subscribe((res) => {
           let patient = new Patient();
           let obj = { id: res.payload.id, ...(res.payload.data() as object) };
           Object.assign(patient, obj);
