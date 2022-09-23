@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { doc, DocumentReference, QuerySnapshot } from 'firebase/firestore';
-import { forkJoin, from, Observable } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { SUCCESS } from 'src/app/global';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { User } from 'src/app/shared/models/user.model';
@@ -23,6 +22,7 @@ export class AssignPatientsPageComponent extends StudentsPageComponent implement
   selectedPatients: Patient[] = [];
 
   isSaving: boolean = false;
+  isSaveDisabled: boolean = true;
 
   constructor(
     authService: AuthService,
@@ -46,41 +46,83 @@ export class AssignPatientsPageComponent extends StudentsPageComponent implement
     });
   }
 
+  /**
+   * Every time a student is selected, get the patients that the student
+   * already has and make them selected in the patient table.
+   *
+   * @param event Object containing the User object of the row clicked
+   */
   studentSelected(event: any) {
+    this.isSaveDisabled = true;
     const user = event.data as User;
 
-    // Get the patients the selected student already has
     this.selectedPatients = this.patients.filter((patient: Patient) => {
       return user.patientIds.some((id) => id.split('-').pop() === patient.mrn);
     });
   }
 
+  /**
+   * Every time a patient is selected/unselected, enable the save button.
+   *
+   * @param event Object containing the Patient object of the row clicked.
+   */
+  patientSelected(event: any) {
+    this.isSaveDisabled = false;
+  }
+
+  /**
+   * Saves the selected patient IDs to the selected student, and creates
+   * new student patients if they do not already exist.
+   * Currently overwrites currently existing student patients that are not assigned.
+   */
   saveSelectedPatients() {
     this.isSaving = true;
 
     if (this.selectedStudent) {
-      // get student's current patients and new selection
+      let toAddObservables: Observable<any>[] = [];
+      let toRemoveObservables: Observable<any>[] = [];
+      const studentId = this.selectedStudent.id;
+
+      // Get student's current patients and new selection
+      // Student's patient IDs are of the form [student ID]-[patient MRN]
       const oldPatientIds = this.selectedStudent.patientIds;
-      const newPatientIds = this.selectedPatients.map((patient: Patient) => patient.mrn);
-      oldPatientIds.sort();
-      newPatientIds.sort();
+      const newPatientIds = this.selectedPatients.map((patient: Patient) => `${studentId}-${patient.mrn}`);
 
-      // compare the two
-      const toAdd = newPatientIds.filter((newId) => !oldPatientIds.some((oldId) => oldId === newId));
-      const toRemove = oldPatientIds.filter((oldId) => !newPatientIds.some((newId) => newId === oldId));
+      // Patients to add are in selectedPatients and not in oldPatientIds
+      const patientsToAdd = this.selectedPatients.filter(
+        (newPatient) => !oldPatientIds.some((oldId) => oldId === `${studentId}-${newPatient.id}`)
+      );
+      // Patients to remove are in oldPatientIds and not in selectedPatients
+      const patientIdsToRemove = oldPatientIds.filter((oldId) => !newPatientIds.some((newId) => newId === oldId));
 
-      // if new selection has a new id, create patient
-      if (!!toAdd.length) {
-        console.log('To add:', toAdd);
+      // Create student patients
+      if (!!patientsToAdd.length) {
+        // TODO: will need to change this in order to avoid overwriting currently existing student patients that aren't assigned
+        toAddObservables = patientsToAdd.map((patient) => this.patientService.createStudentPatient(patient, studentId));
       }
 
-      // if new selection is missing an id, delete patient
-      if (!!toRemove.length) {
-        console.log('To remove:', toRemove);
-      }
-      // push new selection to student's patientIds
+      // TODO: decide if we should delete patients, or have a "reset" button
+      // Delete student patients
+      // if (!!patientIdsToRemove.length) {
+      //   toRemoveObservables = patientIdsToRemove.map((patientId) =>
+      //     this.patientService.deletePatient(patientId, COLLECTION_STUDENT_PATIENTS)
+      //   );
+      // }
 
-      this.isSaving = false;
+      forkJoin([
+        ...toAddObservables,
+        // ...toRemoveObservables,
+        this.userService.setPatientIdsForUser(newPatientIds, studentId),
+      ]).subscribe(() => {
+        this.toastService.clear();
+        this.toastService.addOne({
+          severity: SUCCESS,
+          summary: 'Success',
+          detail: `Updated patients for ${this.selectedStudent?.firstNameLastName}!`,
+        });
+        this.isSaving = false;
+        this.isSaveDisabled = true;
+      });
     }
   }
 

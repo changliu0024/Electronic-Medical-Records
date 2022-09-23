@@ -110,8 +110,8 @@ export class PatientService {
    *
    * @param id Patient unique document id value.
    */
-  async deletePatient(id: string) {
-    return await this.db.collection(COLLECTION_PATIENTS).doc(id).delete();
+  deletePatient(id: string, collection: string) {
+    return from(this.db.collection(collection).doc(id).delete());
   }
 
   getAllStudentPatientIds() {
@@ -124,7 +124,10 @@ export class PatientService {
    * @param patient Patient object that contains all the necessary data
    * @param patientId ID of the document to assign the patient to
    */
-  createStudentPatient(patient: Patient, patientId: string): Observable<void> {
+  createStudentPatient(patient: Patient, studentId: string): Observable<void> {
+    // Store student patient ID
+    const patientId = `${studentId}-${patient.mrn}`;
+
     // Convert Patient object to a JSON object
     let obj = patient.toFirebase();
 
@@ -150,55 +153,6 @@ export class PatientService {
     const querySnapshot = await getDocs(q);
 
     return querySnapshot;
-  }
-
-  /**
-   * Check studentId with the provided id and return querySnapshot of document that fits the condition
-   *
-   * @param {string} id   string constraint value for thet "studentId" field
-   * @returns QuerySnapshot of DocumentData
-   */
-  async getStudentPatientbyId(id: string) {
-    const db = getFirestore();
-
-    // query(collectionReference, condition)
-    // Goes through studentpatients collection and find a patient assigned to a specific user
-    const q = query(collection(db, COLLECTION_STUDENT_PATIENTS), where('studentId', '==', id));
-
-    const querySnapshot = await getDocs(q);
-
-    return querySnapshot;
-  }
-
-  /**
-   * @param {string} studentList
-   * @param {string} patientId
-   * @param {string} col
-   *
-   * : Delete patients/studentPatients document based on student id and patient id
-   */
-  deleteStudentPatient(studentId: string, patientuid: string, col: string) {
-    const db = getFirestore();
-    let counter = 0;
-    let deleted = true;
-
-    // Retrieve document(s) that matches provided arguments
-    this.patientDuplicateCheck(studentId, patientuid, col).then((patientuid) => {
-      console.log('size: ', patientuid.size);
-      counter++;
-      if (!patientuid.empty) {
-        // Delete all matching document(s)
-        patientuid.forEach((document) => deleteDoc(doc(db, col, document.id)));
-      }
-      // When delete failed at any point
-      else if (counter >= patientuid.size - 1 && !deleted) {
-        alert('Deletion failed for one or more student(s)');
-      } else {
-        deleted = false;
-        console.log('deleteStudentPatient: ', patientuid, ' does not exist');
-      }
-    });
-    console.log('deleteStudentPatient working!');
   }
 
   /**

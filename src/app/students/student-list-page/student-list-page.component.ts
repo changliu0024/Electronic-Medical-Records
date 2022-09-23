@@ -228,39 +228,6 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   // }
 
   /**
-   * @description Add studentPatient to the patient list array on the user when assigning a patient
-   * @param studentId
-   */
-  assignStudentPatientToUser(studentId: string) {
-    console.log('studentId: ', studentId);
-
-    this.patientService.getStudentPatientbyId(studentId).then((res) => {
-      if (!res.empty) {
-        res.forEach((docs) => {
-          // TODO: figure out how to use addPatientId() method to replace this function
-          // this.userService.tempAddPatientId(docs.id, studentId);
-        });
-      }
-    });
-  }
-
-  /**
-   * Delete studentPatient associated with the selected patient template
-   *
-   * @param patientUid  identification number for the selected patient template
-   * @param studentList list of selected students
-   * @param col         collection value for the firebase
-   */
-  deletePatients(patientUid: string, studentList: string[], col: string): void {
-    // Check if any student is selected
-    if (studentList.length) {
-      studentList.forEach((studentId) => this.patientService.deleteStudentPatient(studentId, patientUid, col));
-    } else {
-      alert('no student was selected');
-    }
-  }
-
-  /**
    * Update studentPatient document in the firebase
    * Currently work in progress (Need a way to only update the difference between
    * the template patient data and studentPatient data)

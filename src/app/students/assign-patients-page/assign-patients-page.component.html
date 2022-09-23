@@ -52,15 +52,25 @@
         <div *ngIf="didSelectStudent" class="student-selected">
           <div class="table-container-header">
             <h2>Assigning Patients To: {{ selectedStudent?.firstNameLastName }}</h2>
-            <p-button label="Save" icon="pi pi-save" (click)="saveSelectedPatients()" [loading]="isSaving"></p-button>
+            <button
+              pButton
+              type="button"
+              label="Save"
+              icon="pi pi-save"
+              (click)="saveSelectedPatients()"
+              [loading]="isSaving"
+              [disabled]="isSaveDisabled"
+            ></button>
           </div>
           <p-table
-            #studentTable
+            #patientTable
             [value]="patients"
             class="emr-table"
             [filterDelay]="0"
             selectionMode="multiple"
             [(selection)]="selectedPatients"
+            (onRowSelect)="patientSelected($event)"
+            (onRowUnselect)="patientSelected($event)"
             dataKey="mrn"
           >
             <ng-template pTemplate="header">

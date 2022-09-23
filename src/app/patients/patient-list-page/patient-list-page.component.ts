@@ -4,7 +4,7 @@ import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { Router } from '@angular/router';
-import { ERROR, SUCCESS } from 'src/app/global';
+import { COLLECTION_PATIENTS, ERROR, SUCCESS } from 'src/app/global';
 import { PATH_CREATE_PATIENT, PATH_PATIENTS } from '../patients.global';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -112,26 +112,15 @@ export class PatientListPageComponent extends PageComponent implements OnInit {
     this.selectedPatients.forEach((patient) => {
       this.userService.deletePatientIdFromAllUsers(patient.id);
 
-      this.patientService
-        .deletePatient(patient.id)
-        .catch((error) => {
-          this.toastService.addOne({
-            severity: ERROR,
-            summary: 'Error',
-            detail: `Unable to delete patient ${patient.id}!`,
-          });
-        })
-        .then(() => {
-          this.patients = this.patients.filter((p) => p.id !== patient.id);
-          this.toastService.addOne({
-            severity: SUCCESS,
-            summary: 'Success',
-            detail: `Deleted patient ${patient.id}!`,
-          });
-        })
-        .finally(() => {
-          this.stopLoading();
+      this.patientService.deletePatient(patient.id, COLLECTION_PATIENTS).subscribe(() => {
+        this.patients = this.patients.filter((p) => p.id !== patient.id);
+        this.toastService.addOne({
+          severity: SUCCESS,
+          summary: 'Success',
+          detail: `Deleted patient ${patient.id}!`,
         });
+        this.stopLoading();
+      });
     });
   }
 
