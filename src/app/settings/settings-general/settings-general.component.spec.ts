@@ -8,9 +8,8 @@ describe('SettingsGeneralComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SettingsGeneralComponent ]
-    })
-    .compileComponents();
+      declarations: [SettingsGeneralComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

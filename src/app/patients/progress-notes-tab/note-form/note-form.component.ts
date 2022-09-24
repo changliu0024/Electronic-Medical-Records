@@ -66,7 +66,14 @@ export class NoteFormComponent implements OnInit {
       dateCreated = this.note?.dateCreated;
     }
 
-    return new ProgressNote(id, simDateCreated, title, this.noteFormControl.value, signature, dateCreated);
+    return new ProgressNote(
+      id,
+      simDateCreated,
+      title,
+      this.noteFormControl.value,
+      signature,
+      dateCreated
+    );
   }
 
   /**

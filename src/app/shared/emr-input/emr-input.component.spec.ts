@@ -8,9 +8,8 @@ describe('hasWNLComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ hasWNLComponent ]
-    })
-    .compileComponents();
+      declarations: [hasWNLComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

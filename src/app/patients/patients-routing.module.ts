@@ -29,8 +29,15 @@ const routes: Routes = [
     children: [
       { path: '', redirectTo: PATH_PATIENTS_LIST, pathMatch: 'full' },
       { path: PATH_PATIENTS_LIST, component: PatientListPageComponent },
-      { path: `${PATH_PATIENT_DASHBOARD}/:${PATH_ROLE_PARAM}/:${PATH_ID_PARAM}`, component: PatientDashboardComponent },
-      { path: PATH_CREATE_PATIENT, component: CreatePatientPageComponent, canActivate: [AdminGuard] },
+      {
+        path: `${PATH_PATIENT_DASHBOARD}/:${PATH_ROLE_PARAM}/:${PATH_ID_PARAM}`,
+        component: PatientDashboardComponent,
+      },
+      {
+        path: PATH_CREATE_PATIENT,
+        component: CreatePatientPageComponent,
+        canActivate: [AdminGuard],
+      },
       {
         path: `${PATH_EDIT_PATIENT}/:${PATH_ID_PARAM}`,
         component: CreatePatientPageComponent,

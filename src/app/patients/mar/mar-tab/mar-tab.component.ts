@@ -29,7 +29,8 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
 
   patientMrn: string = '';
 
-  @ViewChild('medicationSchedule') medicationSchedule!: MedicationScheduleComponent;
+  @ViewChild('medicationSchedule')
+  medicationSchedule!: MedicationScheduleComponent;
 
   constructor(
     patientStore: PatientDashboardStore,

@@ -8,9 +8,8 @@ describe('ProgressNotesTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProgressNotesTabComponent ]
-    })
-    .compileComponents();
+      declarations: [ProgressNotesTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './neurological-info.component.html',
   styleUrls: ['./neurological-info.component.scss'],
 })
-export class NeurologicalInfoComponent extends AssessmentInfoComponent<Neurological> implements OnInit {
+export class NeurologicalInfoComponent
+  extends AssessmentInfoComponent<Neurological>
+  implements OnInit
+{
   constructor() {
     super();
   }

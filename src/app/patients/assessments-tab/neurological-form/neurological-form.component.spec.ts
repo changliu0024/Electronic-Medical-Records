@@ -8,9 +8,8 @@ describe('NeurologicalFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NeurologicalFormComponent ]
-    })
-    .compileComponents();
+      declarations: [NeurologicalFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

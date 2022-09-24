@@ -8,9 +8,8 @@ describe('GenitourinaryFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GenitourinaryFormComponent ]
-    })
-    .compileComponents();
+      declarations: [GenitourinaryFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

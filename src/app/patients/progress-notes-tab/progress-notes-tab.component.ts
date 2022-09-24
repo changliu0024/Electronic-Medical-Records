@@ -42,7 +42,11 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
   progressNotes: ProgressNote[] = [];
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService, public dialogService: DialogService) {
+  constructor(
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
+    public dialogService: DialogService
+  ) {
     super(patientStore, authService);
     this.patient$.subscribe((patient: Patient) => {
       this.progressNotes = patient.progressNotes;

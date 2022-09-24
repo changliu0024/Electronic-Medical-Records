@@ -7,7 +7,11 @@ import { PATH_LOGIN } from '../login/login.global';
 import { PATH_PATIENTS } from '../patients/patients.global';
 import { PATH_STUDENTS } from '../students/students.global';
 import { PATH_MEDICATIONS } from '../medications/medications.global';
-import { PATH_SETTINGS, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP } from '../settings/settings.global';
+import {
+  PATH_SETTINGS,
+  PATH_SETTINGS_GENERAL,
+  PATH_SETTINGS_HELP,
+} from '../settings/settings.global';
 import { AuthService } from '../shared/services/auth.service';
 
 @Component({

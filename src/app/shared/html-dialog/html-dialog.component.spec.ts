@@ -8,9 +8,8 @@ describe('HtmlDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ HtmlDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [HtmlDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

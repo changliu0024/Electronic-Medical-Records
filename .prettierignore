@@ -1,2 +1,18 @@
-# Ignore functions
+# Markdown files
+**/*.md
+
+# Functions
 functions/*
+
+# Docs
+doc-*
+docs
+
+# Node modules
+node_modules
+*.json
+
+# Others
+*.yml
+*.yaml
+.*

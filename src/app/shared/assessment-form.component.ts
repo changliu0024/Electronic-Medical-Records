@@ -10,12 +10,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 
 @Component({
-  selector: 'app-base',
+  selector: 'app-assessment-form',
   template: ` <p>assessment-form works!</p> `,
   styles: [],
 })
-export class AssessmentForm implements OnInit {
-  // Assume formGroup will be non-null; it must be passed to any extensions of AssessmentForm
+export class AssessmentFormComponent implements OnInit {
+  // Assume formGroup will be non-null; it must be passed to any extensions of AssessmentFormComponent
   @Input() formGroup!: UntypedFormGroup;
 
   // Boolean to store value of "All Within Normal Limits" checkbox

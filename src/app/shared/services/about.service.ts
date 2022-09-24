@@ -8,7 +8,11 @@ import { collection, getDocs, getFirestore } from 'firebase/firestore';
 import { getDownloadURL, getStorage, ref } from 'firebase/storage';
 import { from } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { aboutUsPicturesPath, COLLECTION_DEVELOPERS, ERROR_PROFILE_PIC_LOADING } from '../../global';
+import {
+  aboutUsPicturesPath,
+  COLLECTION_DEVELOPERS,
+  ERROR_PROFILE_PIC_LOADING,
+} from '../../global';
 import { Developer } from '../models/developer.model';
 
 @Injectable({

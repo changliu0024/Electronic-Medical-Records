@@ -11,7 +11,8 @@ $maroon-palette: (
   500: #c13336,
   600: #b22d35,
   700: #9f2733,
-  800: #8c2131, // primary
+  800: #8c2131,
+  // primary
   900: #6a182c,
   contrast: (
     50: #ffe2be,
@@ -19,12 +20,13 @@ $maroon-palette: (
     200: #dd9d7e,
     300: #bc7a58,
     400: #a4603c,
-    500: #8c4621, // primary
+    500: #8c4621,
+    // primary
     600: #803d1c,
     700: #703113,
     800: #62230e,
     900: #521302,
-  )
+  ),
 );
 
 $gold-palette: (
@@ -34,7 +36,8 @@ $gold-palette: (
   300: #f7ea65,
   400: #f5e540,
   500: #f2e004,
-  600: #f3cf00, // primary
+  600: #f3cf00,
+  // primary
   700: #f2b600,
   800: #f29e00,
   900: #f07300,
@@ -44,22 +47,25 @@ $gold-palette: (
     200: #dd9d7e,
     300: #bc7a58,
     400: #a4603c,
-    500: #8c4621, // primary
+    500: #8c4621,
+    // primary
     600: #803d1c,
     700: #703113,
     800: #62230e,
     900: #521302,
-  )
+  ),
 );
 
 $my-primary: mat.define-palette($maroon-palette, 800);
 $my-accent: mat.define-palette($gold-palette, 600, 300, 800);
 
-$my-theme: mat.define-light-theme((
- color: (
-   primary: $my-primary,
-   accent: $my-accent,
- )
-));
+$my-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $my-primary,
+      accent: $my-accent,
+    ),
+  )
+);
 
 @include mat.core-theme($my-theme);

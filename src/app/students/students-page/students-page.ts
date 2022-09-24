@@ -23,7 +23,11 @@ export class StudentsPageComponent extends PageComponent implements OnInit, OnDe
   students: User[] = [];
   patients: Patient[] = [];
 
-  constructor(public authService: AuthService, public userService: UserService, public patientService: PatientService) {
+  constructor(
+    public authService: AuthService,
+    public userService: UserService,
+    public patientService: PatientService
+  ) {
     super(authService);
   }
 

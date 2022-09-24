@@ -1,6 +1,10 @@
 import { FormOption } from 'src/app/shared/models/form-option.model';
 
-export const heartTonesOptions = [new FormOption('Murmur'), new FormOption('Gallup'), new FormOption('WNL')];
+export const heartTonesOptions = [
+  new FormOption('Murmur'),
+  new FormOption('Gallup'),
+  new FormOption('WNL'),
+];
 
 export const rhythmOptions = [
   new FormOption('Atrial Fibrillation'),

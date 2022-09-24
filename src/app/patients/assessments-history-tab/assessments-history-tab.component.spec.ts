@@ -8,9 +8,8 @@ describe('AssessmentsHistoryTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AssessmentsHistoryTabComponent ]
-    })
-    .compileComponents();
+      declarations: [AssessmentsHistoryTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

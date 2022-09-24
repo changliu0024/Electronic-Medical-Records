@@ -1,14 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
-import { urinaryPatternOptions, urineCharacteristicsOptions, urineColorOptions } from './genitourinary-form.metadata';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
+import {
+  urinaryPatternOptions,
+  urineCharacteristicsOptions,
+  urineColorOptions,
+} from './genitourinary-form.metadata';
 
 @Component({
   selector: 'app-genitourinary-form',
   templateUrl: './genitourinary-form.component.html',
   styleUrls: ['./genitourinary-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class GenitourinaryFormComponent extends AssessmentForm implements OnInit {
+export class GenitourinaryFormComponent extends AssessmentFormComponent implements OnInit {
   constructor() {
     super();
     this.reset();

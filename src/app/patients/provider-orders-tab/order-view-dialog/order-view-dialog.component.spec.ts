@@ -8,9 +8,8 @@ describe('OrderViewDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OrderViewDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [OrderViewDialogComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OrderViewDialogComponent);
     component = fixture.componentInstance;

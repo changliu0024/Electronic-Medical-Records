@@ -3,7 +3,7 @@
  * This information is displayed in the patient snapshot on the "Patient Dashboard" page.
  */
 
-import { Timestamp } from "firebase/firestore";
+import { Timestamp } from 'firebase/firestore';
 
 export class GeneralInfo {
   /**
@@ -43,12 +43,12 @@ export class GeneralInfo {
   isolation: string;
 
   constructor() {
-    this.codeStatus = "";
+    this.codeStatus = '';
     this.dob = Timestamp.now();
     this.age = 0;
-    this.sex = "";
+    this.sex = '';
     this.weight = 0;
     this.heightInches = 0;
-    this.isolation = "";
+    this.isolation = '';
   }
 }

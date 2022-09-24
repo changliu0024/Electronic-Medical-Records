@@ -23,7 +23,7 @@
       <emr-file-upload-dialog
         title="Import Students"
         [(display)]="showImportStudentsDialog"
-        (onClose)="onCloseImportStudentsDialog($event)"
+        (dialogClose)="onCloseImportStudentsDialog($event)"
       ></emr-file-upload-dialog>
     </div>
 
@@ -49,7 +49,12 @@
           <div class="table-header">
             <span class="p-input-icon-left">
               <i class="pi pi-search"></i>
-              <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search students" />
+              <input
+                pInputText
+                type="text"
+                (input)="filterTable($event.target)"
+                placeholder="Search students"
+              />
             </span>
             <span>
               <button
@@ -73,28 +78,48 @@
               <div class="flex justify-content-between align-items-center">
                 ID
                 <p-sortIcon field="id"></p-sortIcon>
-                <p-columnFilter type="text" field="id" display="menu" class="ml-auto"></p-columnFilter>
+                <p-columnFilter
+                  type="text"
+                  field="id"
+                  display="menu"
+                  class="ml-auto"
+                ></p-columnFilter>
               </div>
             </th>
             <th pSortableColumn="firstName">
               <div class="flex justify-content-between align-items-center">
                 First Name
                 <p-sortIcon field="firstName"></p-sortIcon>
-                <p-columnFilter type="text" field="firstName" display="menu" class="ml-auto"></p-columnFilter>
+                <p-columnFilter
+                  type="text"
+                  field="firstName"
+                  display="menu"
+                  class="ml-auto"
+                ></p-columnFilter>
               </div>
             </th>
             <th pSortableColumn="lastName">
               <div class="flex justify-content-between align-items-center">
                 Last Name
                 <p-sortIcon field="lastName"></p-sortIcon>
-                <p-columnFilter type="text" field="lastName" display="menu" class="ml-auto"></p-columnFilter>
+                <p-columnFilter
+                  type="text"
+                  field="lastName"
+                  display="menu"
+                  class="ml-auto"
+                ></p-columnFilter>
               </div>
             </th>
             <th pSortableColumn="email">
               <div class="flex justify-content-between align-items-center">
                 Email
                 <p-sortIcon field="email"></p-sortIcon>
-                <p-columnFilter type="text" field="email" display="menu" class="ml-auto"></p-columnFilter>
+                <p-columnFilter
+                  type="text"
+                  field="email"
+                  display="menu"
+                  class="ml-auto"
+                ></p-columnFilter>
               </div>
             </th>
             <th>
@@ -140,7 +165,8 @@
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="8" style="text-align: center; padding: 3rem">
-              You currently have no students. Click the "Upload Students" button to enter student data!
+              You currently have no students. Click the "Upload Students" button to enter student
+              data!
             </td>
           </tr>
         </ng-template>

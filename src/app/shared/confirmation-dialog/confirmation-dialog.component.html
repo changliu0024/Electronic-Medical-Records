@@ -14,7 +14,13 @@
   <ng-template pTemplate="footer">
     <div class="footer-container">
       <button pButton type="button" label="No" (click)="closeDialog(false)"></button>
-      <button pButton type="button" label="Yes" [disabled]="confirmDisabled" (click)="closeDialog(true)"></button>
+      <button
+        pButton
+        type="button"
+        label="Yes"
+        [disabled]="confirmDisabled"
+        (click)="closeDialog(true)"
+      ></button>
     </div>
   </ng-template>
 </p-dialog>

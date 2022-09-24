@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Patient } from '../../shared/models/patient.model';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,7 +21,12 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 import { PatientDashboardStore } from '../state/dashboard-page.store';
 import { map, skip, takeUntil } from 'rxjs/operators';
-import { PATH_EDIT_PATIENT, PATH_ID_PARAM, PATH_PATIENTS, PATH_ROLE_PARAM } from '../patients.global';
+import {
+  PATH_EDIT_PATIENT,
+  PATH_ID_PARAM,
+  PATH_PATIENTS,
+  PATH_ROLE_PARAM,
+} from '../patients.global';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -29,7 +34,7 @@ import { PATH_EDIT_PATIENT, PATH_ID_PARAM, PATH_PATIENTS, PATH_ROLE_PARAM } from
   styleUrls: ['./dashboard-page.component.scss'],
   providers: [PatientDashboardStore],
 })
-export class PatientDashboardComponent extends PageComponent implements OnInit {
+export class PatientDashboardComponent extends PageComponent implements OnInit, OnDestroy {
   // Stores current patient information
   currentPatient = new Patient();
   patientId: string | null = '';
@@ -40,8 +45,16 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   patientSub?: Subscription;
 
   menuItems: MenuItem[] = [
-    { label: 'Edit Patient Info', icon: 'pi pi-pencil', command: () => this.navigateToEditPatientPage() },
-    { label: 'Download QR Code', icon: 'pi pi-qrcode', command: () => this.downloadQR() },
+    {
+      label: 'Edit Patient Info',
+      icon: 'pi pi-pencil',
+      command: () => this.navigateToEditPatientPage(),
+    },
+    {
+      label: 'Download QR Code',
+      icon: 'pi pi-qrcode',
+      command: () => this.downloadQR(),
+    },
   ];
 
   // Needed to repaint the MAR scheduler so that it loads correctly on the first open
@@ -88,7 +101,10 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
     if (!this.patientId || !this.isRoleValid) {
       this.router.navigate([PATH_PAGE_NOT_FOUND]);
     } else {
-      this.patientStore.getPatient({ patientId: this.patientId, collection: col });
+      this.patientStore.getPatient({
+        patientId: this.patientId,
+        collection: col,
+      });
     }
   }
 
@@ -133,6 +149,10 @@ export class PatientDashboardComponent extends PageComponent implements OnInit {
   }
 
   get isRoleValid(): boolean {
-    return this.role !== undefined && this.role !== null && (this.role === ROLE_ADMIN || this.role === ROLE_STUDENT);
+    return (
+      this.role !== undefined &&
+      this.role !== null &&
+      (this.role === ROLE_ADMIN || this.role === ROLE_STUDENT)
+    );
   }
 }

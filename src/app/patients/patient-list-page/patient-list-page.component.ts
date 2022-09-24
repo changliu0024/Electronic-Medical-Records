@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
@@ -16,7 +16,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   styleUrls: ['./patient-list-page.component.scss'],
   providers: [DialogService],
 })
-export class PatientListPageComponent extends PageComponent implements OnInit {
+export class PatientListPageComponent extends PageComponent implements OnInit, OnDestroy {
   /**
    * Array of all patients held by the current user.
    */

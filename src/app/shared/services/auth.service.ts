@@ -3,7 +3,13 @@ import { Router } from '@angular/router';
 
 // New angular and firebase require compat layer to follow old tutorials
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, UserCredential } from 'firebase/auth';
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  UserCredential,
+} from 'firebase/auth';
 import { COLLECTION_USERS, ROLE_ADMIN } from '../../global';
 import { Observable, ReplaySubject, Subscription } from 'rxjs';
 import { User } from '../models/user.model';
@@ -45,7 +51,9 @@ export class AuthService {
 
   constructor(private router: Router, private db: AngularFirestore) {
     this._currentUser = new ReplaySubject<User>(1);
-    this.currentUser$ = this._currentUser.asObservable().pipe(distinctUntilChanged(this.userCompare));
+    this.currentUser$ = this._currentUser
+      .asObservable()
+      .pipe(distinctUntilChanged(this.userCompare));
 
     const auth = getAuth();
 
@@ -128,7 +136,10 @@ export class AuthService {
       .snapshotChanges()
       .subscribe(
         (action) => {
-          let obj = { id: action.payload.id, ...(action.payload.data() as object) };
+          let obj = {
+            id: action.payload.id,
+            ...(action.payload.data() as object),
+          };
           Object.assign(this.currentUser, obj);
           this.emitUser();
         },

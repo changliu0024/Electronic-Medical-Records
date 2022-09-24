@@ -8,9 +8,8 @@ describe('PatientListDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PatientListDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [PatientListDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

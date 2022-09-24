@@ -1,18 +1,30 @@
 <p-accordion>
   <app-expansion-panel title="Cardiovascular">
-    <app-cardiovascular-form #cardiovascularForm [formGroup]="cardiovascularFormGroup"></app-cardiovascular-form>
+    <app-cardiovascular-form
+      #cardiovascularForm
+      [formGroup]="cardiovascularFormGroup"
+    ></app-cardiovascular-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Respiratory">
-    <app-respiratory-form #respiratoryForm [formGroup]="respiratoryFormGroup"></app-respiratory-form>
+    <app-respiratory-form
+      #respiratoryForm
+      [formGroup]="respiratoryFormGroup"
+    ></app-respiratory-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Neurological">
-    <app-neurological-form #neurologicalForm [formGroup]="neurologicalFormGroup"></app-neurological-form>
+    <app-neurological-form
+      #neurologicalForm
+      [formGroup]="neurologicalFormGroup"
+    ></app-neurological-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Musculoskeletal">
-    <app-musculoskeletal-form #musculoskeletalForm [formGroup]="musculoskeletalFormGroup"></app-musculoskeletal-form>
+    <app-musculoskeletal-form
+      #musculoskeletalForm
+      [formGroup]="musculoskeletalFormGroup"
+    ></app-musculoskeletal-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Gastrointestinal">
@@ -23,21 +35,36 @@
   </app-expansion-panel>
 
   <app-expansion-panel title="Genitourinary">
-    <app-genitourinary-form #genitourinaryForm [formGroup]="genitourinaryFormGroup"></app-genitourinary-form>
+    <app-genitourinary-form
+      #genitourinaryForm
+      [formGroup]="genitourinaryFormGroup"
+    ></app-genitourinary-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Psychosocial">
-    <app-psychosocial-form #psychosocialForm [formGroup]="psychosocialFormGroup"></app-psychosocial-form>
+    <app-psychosocial-form
+      #psychosocialForm
+      [formGroup]="psychosocialFormGroup"
+    ></app-psychosocial-form>
   </app-expansion-panel>
 
   <app-expansion-panel title="Integumentary">
-    <app-integumentary-form #integumentaryForm [formGroup]="integumentaryFormGroup"></app-integumentary-form>
+    <app-integumentary-form
+      #integumentaryForm
+      [formGroup]="integumentaryFormGroup"
+    ></app-integumentary-form>
   </app-expansion-panel>
 
   <div *ngIf="isAdmin" class="assessment-date">
     <h3>Date and Time of Assessment</h3>
-    <emr-input type="date" [control]="dateFormControl" placeholder="Assessment Date/Time"></emr-input>
+    <emr-input
+      type="date"
+      [control]="dateFormControl"
+      placeholder="Assessment Date/Time"
+    ></emr-input>
   </div>
 
-  <button pButton class="add-assessment-btn" color="accent" (click)="onSubmit()">Add Assessment</button>
+  <button pButton class="add-assessment-btn" color="accent" (click)="onSubmit()">
+    Add Assessment
+  </button>
 </p-accordion>

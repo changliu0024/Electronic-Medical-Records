@@ -1,7 +1,7 @@
 <div class="wnl-header">
   <p>
-    WNL: Independent with ADL, no assistive devices, strong gait, not scored as fall risk on fall scale. Moves all
-    extremities.
+    WNL: Independent with ADL, no assistive devices, strong gait, not scored as fall risk on fall
+    scale. Moves all extremities.
   </p>
   <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
@@ -38,7 +38,12 @@
   <h2>Fall Risk</h2>
   <div class="fall-risk">
     <assessment-row title="Age" subtitle="(single-select)">
-      <emr-input type="select" width="60%" [control]="ageFormControl" [options]="ageOptions"></emr-input>
+      <emr-input
+        type="select"
+        width="60%"
+        [control]="ageFormControl"
+        [options]="ageOptions"
+      ></emr-input>
     </assessment-row>
 
     <assessment-row title="Fall History" subtitle="(single-select)">
@@ -46,7 +51,8 @@
     </assessment-row>
 
     <assessment-row title="Elimination, Bowel and Urine" subtitle="(single-select)">
-      <emr-input type="select" width="60%" [control]="ebuFormControl" [options]="ebuOptions"> </emr-input>
+      <emr-input type="select" width="60%" [control]="ebuFormControl" [options]="ebuOptions">
+      </emr-input>
     </assessment-row>
 
     <assessment-row
@@ -55,7 +61,12 @@
       description="Includes PCA/opiates, anticonvulsants, 
       anti-hypertensives, diuretics, hypnotics, laxatives, sedatives, and psychotropics"
     >
-      <emr-input type="select" width="60%" [control]="medicationsFormControl" [options]="medicationsOptions">
+      <emr-input
+        type="select"
+        width="60%"
+        [control]="medicationsFormControl"
+        [options]="medicationsOptions"
+      >
       </emr-input>
     </assessment-row>
 
@@ -65,7 +76,8 @@
       description="Any equipment that 
       tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, etc.)"
     >
-      <emr-input type="select" width="60%" [control]="pceFormControl" [options]="pceOptions"> </emr-input>
+      <emr-input type="select" width="60%" [control]="pceFormControl" [options]="pceOptions">
+      </emr-input>
     </assessment-row>
 
     <assessment-row title="Mobility" subtitle="(multi-select; choose all that apply)">
@@ -76,7 +88,10 @@
     </assessment-row>
 
     <assessment-row title="Cognition" subtitle="(multi-select; choose all that apply)">
-      <emr-checkbox-group [control]="cognitionFormControl" [options]="cognitionOptions"></emr-checkbox-group>
+      <emr-checkbox-group
+        [control]="cognitionFormControl"
+        [options]="cognitionOptions"
+      ></emr-checkbox-group>
     </assessment-row>
 
     <assessment-row title="Total Fall Risk Score" description="Sum of all points per category">

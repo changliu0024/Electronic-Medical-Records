@@ -6,7 +6,11 @@ import { MedicationsPageComponent } from './medications-page/medications-page.co
 import { PATH_MEDICATIONS } from './medications.global';
 
 const routes: Routes = [
-  { path: PATH_MEDICATIONS, component: MedicationsPageComponent, canActivate: [AuthGuard, AdminGuard] },
+  {
+    path: PATH_MEDICATIONS,
+    component: MedicationsPageComponent,
+    canActivate: [AuthGuard, AdminGuard],
+  },
 ];
 
 @NgModule({

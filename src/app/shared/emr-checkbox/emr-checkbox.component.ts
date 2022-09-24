@@ -6,7 +6,7 @@ import { UntypedFormControl } from '@angular/forms';
  * next to it.
  *
  * To see examples where this component is used, visit any of the classes that extend the
- * AssessmentForm class (e.g. Cardiovascular, Gastrointestinal, Genitourinary).
+ * AssessmentFormComponent class (e.g. Cardiovascular, Gastrointestinal, Genitourinary).
  */
 @Component({
   selector: 'emr-checkbox',

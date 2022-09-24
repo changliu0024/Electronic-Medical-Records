@@ -79,14 +79,16 @@ export const ERROR_INVALID_EMAIL: string = 'Not a valid email.';
 /**
  * Password hint text constants
  */
-export const HINT_PASSWORD_LENGTH: string = 'Password must be between 6 and 32 characters in length.';
+export const HINT_PASSWORD_LENGTH: string =
+  'Password must be between 6 and 32 characters in length.';
 
 /**
  * Password error message constants
  */
 export const ERROR_NO_PASSWORD: string = 'You must enter a password';
 export const ERROR_INVALID_PASSWORD: string = 'Password is incorrect.';
-export const ERROR_PASSWORD_INVALID_LENGTH: string = 'Password must be between 6 and 32 characters in length!';
+export const ERROR_PASSWORD_INVALID_LENGTH: string =
+  'Password must be between 6 and 32 characters in length!';
 export const ERROR_PASSWORD_MATCH: string = 'Passwords do not match!';
 export const ERROR_PASSWORD_MISC: string = 'Something went wrong - try again.';
 export const ERROR_NOT_LOGGED_IN: string =

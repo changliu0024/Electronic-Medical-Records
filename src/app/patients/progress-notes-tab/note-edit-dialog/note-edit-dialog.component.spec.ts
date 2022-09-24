@@ -8,9 +8,8 @@ describe('NoteEditDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NoteEditDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [NoteEditDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

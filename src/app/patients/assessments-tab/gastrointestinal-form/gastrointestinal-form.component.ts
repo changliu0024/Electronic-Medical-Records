@@ -1,14 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
 import { UntypedFormControl } from '@angular/forms';
-import { bowelSoundsOptions, emesisOptions, outputOptions, stomaSiteOptions } from './gastrointestinal-form.metadata';
+import {
+  bowelSoundsOptions,
+  emesisOptions,
+  outputOptions,
+  stomaSiteOptions,
+} from './gastrointestinal-form.metadata';
 
 @Component({
   selector: 'app-gastrointestinal-form',
   templateUrl: './gastrointestinal-form.component.html',
   styleUrls: ['./gastrointestinal-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class GastrointestinalFormComponent extends AssessmentForm implements OnInit {
+export class GastrointestinalFormComponent extends AssessmentFormComponent implements OnInit {
   // Options for DatePicker
   minDate: Date;
   maxDate: Date;

@@ -9,7 +9,7 @@ import { EmrDialogComponent } from '../emr-dialog/emr-dialog.component';
 })
 export class FileUploadDialogComponent extends EmrDialogComponent implements OnInit {
   file?: Blob;
-  @Output() onClose = new EventEmitter<Blob>();
+  @Output() dialogClose = new EventEmitter<Blob>();
   @ViewChild('fileUploader') fileUploader?: FileUpload;
 
   constructor() {
@@ -42,11 +42,15 @@ export class FileUploadDialogComponent extends EmrDialogComponent implements OnI
         this.file = files[0];
       }
     }
-    this.onClose.emit(this.file);
+    this.dialogClose.emit(this.file);
     this.displayChange.emit(false);
   }
 
   get didUploadFile(): boolean {
-    return this.fileUploader != undefined && this.fileUploader.files && this.fileUploader.files.length > 0;
+    return (
+      this.fileUploader != undefined &&
+      this.fileUploader.files &&
+      this.fileUploader.files.length > 0
+    );
   }
 }

@@ -49,7 +49,7 @@
       <emr-confirmation-dialog
         title="Delete Medication(s)"
         [(display)]="showDeleteMedicationsDialog"
-        (onClose)="onCloseDeleteMedicationsDialog($event)"
+        (dialogClose)="onCloseDeleteMedicationsDialog($event)"
         [confirmDisabled]="!confirmDeleteMedications"
       >
         <p>You are about to delete the following medications:</p>
@@ -67,7 +67,7 @@
       <emr-file-upload-dialog
         title="Import Medications"
         [(display)]="showImportMedicationsDialog"
-        (onClose)="onCloseImportMedicationsDialog($event)"
+        (dialogClose)="onCloseImportMedicationsDialog($event)"
       ></emr-file-upload-dialog>
     </div>
 
@@ -93,7 +93,12 @@
         <div class="table-header">
           <span class="p-input-icon-left">
             <i class="pi pi-search"></i>
-            <input pInputText type="text" (input)="filterTable($event.target)" placeholder="Search medications" />
+            <input
+              pInputText
+              type="text"
+              (input)="filterTable($event.target)"
+              placeholder="Search medications"
+            />
           </span>
         </div>
       </ng-template>
@@ -106,21 +111,36 @@
             <div class="flex justify-content-between align-items-center">
               Name
               <p-sortIcon field="name"></p-sortIcon>
-              <p-columnFilter type="text" field="name" display="menu" class="ml-auto"></p-columnFilter>
+              <p-columnFilter
+                type="text"
+                field="name"
+                display="menu"
+                class="ml-auto"
+              ></p-columnFilter>
             </div>
           </th>
           <th pSortableColumn="id">
             <div class="flex justify-content-between align-items-center">
               ID
               <p-sortIcon field="id"></p-sortIcon>
-              <p-columnFilter type="text" field="id" display="menu" class="ml-auto"></p-columnFilter>
+              <p-columnFilter
+                type="text"
+                field="id"
+                display="menu"
+                class="ml-auto"
+              ></p-columnFilter>
             </div>
           </th>
           <th pSortableColumn="routes">
             <div class="flex justify-content-between align-items-center">
               Routes
               <p-sortIcon field="routes"></p-sortIcon>
-              <p-columnFilter type="text" field="routes" display="menu" class="ml-auto"></p-columnFilter>
+              <p-columnFilter
+                type="text"
+                field="routes"
+                display="menu"
+                class="ml-auto"
+              ></p-columnFilter>
             </div>
           </th>
           <th>
@@ -162,7 +182,8 @@
       <ng-template pTemplate="emptymessage">
         <tr>
           <td colspan="8" style="text-align: center; padding: 3rem">
-            No medications have been entered. Click the "New Medication" or "Import Medications" button to begin!
+            No medications have been entered. Click the "New Medication" or "Import Medications"
+            button to begin!
           </td>
         </tr>
       </ng-template>

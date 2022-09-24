@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
 import { moodOptions } from './psychosocial-form.metadata';
 
 @Component({
@@ -8,7 +8,7 @@ import { moodOptions } from './psychosocial-form.metadata';
   templateUrl: './psychosocial-form.component.html',
   styleUrls: ['./psychosocial-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class PsychosocialFormComponent extends AssessmentForm implements OnInit {
+export class PsychosocialFormComponent extends AssessmentFormComponent implements OnInit {
   constructor() {
     super();
   }

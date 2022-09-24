@@ -23,7 +23,7 @@ export class ConfirmationDialogComponent extends EmrDialogComponent implements O
   /**
    * For emitting whether the user confirmed or not back to the parent component.
    */
-  @Output() onClose = new EventEmitter<boolean>();
+  @Output() dialogClose = new EventEmitter<boolean>();
 
   constructor() {
     super();
@@ -36,7 +36,7 @@ export class ConfirmationDialogComponent extends EmrDialogComponent implements O
    * @param didConfirm Whether the user clicked the confirm button or not.
    */
   closeDialog(didConfirm: boolean) {
-    this.onClose.emit(didConfirm);
+    this.dialogClose.emit(didConfirm);
     super.closeDialog();
   }
 }

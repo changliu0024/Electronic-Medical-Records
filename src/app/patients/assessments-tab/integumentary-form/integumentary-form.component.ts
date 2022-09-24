@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
 import { careOptions, skinAppearanceOptions, stagingOptions } from './integumentary-form.metadata';
 
 @Component({
@@ -8,7 +8,7 @@ import { careOptions, skinAppearanceOptions, stagingOptions } from './integument
   templateUrl: './integumentary-form.component.html',
   styleUrls: ['./integumentary-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class IntegumentaryFormComponent extends AssessmentForm implements OnInit {
+export class IntegumentaryFormComponent extends AssessmentFormComponent implements OnInit {
   constructor() {
     super();
     this.reset();

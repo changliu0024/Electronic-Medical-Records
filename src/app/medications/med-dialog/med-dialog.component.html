@@ -1,17 +1,29 @@
 <div class="content-container">
   <div class="form-container">
     <p *ngIf="isCreateType">
-      <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the medication.
-    </p>
-    <p *ngIf="isEditType">
-      <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must create a new
+      <b>Note:</b> Barcode will automatically be downloaded upon submitting this form to create the
       medication.
     </p>
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="form" #documentEditForm="ngForm" autocomplete="off">
+    <p *ngIf="isEditType">
+      <b>Note:</b> Medication IDs cannot be changed. If you wish to edit a medication's ID, you must
+      create a new medication.
+    </p>
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      id="form"
+      #documentEditForm="ngForm"
+      autocomplete="off"
+    >
       <div *ngIf="isCreateType">
         <div class="content-section">
           <div class="id-container">
-            <emr-input type="text" label="Medication ID" [control]="idFormControl" [bottomSpace]="true"></emr-input>
+            <emr-input
+              type="text"
+              label="Medication ID"
+              [control]="idFormControl"
+              [bottomSpace]="true"
+            ></emr-input>
             <button
               pButton
               pRipple
@@ -25,7 +37,9 @@
 
         <span *ngIf="hasIdError">
           <span *ngIf="hasIdRequiredError" class="error-msg"> ID is required. </span>
-          <span *ngIf="hasIdMinLengthError" class="warn-msg"> ID must be at least 4 characters. </span>
+          <span *ngIf="hasIdMinLengthError" class="warn-msg">
+            ID must be at least 4 characters.
+          </span>
           <span *ngIf="hasIdUniqueEntryError" class="error-msg">
             This ID is already in use by another medication!
           </span>
@@ -42,7 +56,10 @@
       <div class="content-section routes-container">
         <h3>Administration Routes</h3>
         <ng-container formArrayName="routes">
-          <ng-container *ngFor="let routeFormGroup of routesFormArray.controls; let i = index" [formGroupName]="i">
+          <ng-container
+            *ngFor="let routeFormGroup of routesFormArray.controls; let i = index"
+            [formGroupName]="i"
+          >
             <div class="route-form-row">
               <span class="route-field-container">
                 <label for="route-name">Route {{ i + 1 }}</label>

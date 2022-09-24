@@ -8,9 +8,8 @@ describe('AdministrationScheduleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AdministrationScheduleComponent ]
-    })
-    .compileComponents();
+      declarations: [AdministrationScheduleComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AdministrationScheduleComponent);
     component = fixture.componentInstance;

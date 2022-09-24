@@ -8,9 +8,8 @@ describe('FileUploadDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FileUploadDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [FileUploadDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

@@ -1,7 +1,7 @@
 <div class="wnl-header">
   <p>
-    WDL: Regular respiratory rate and quality. Lung sounds clear to auscultation. No cough noted. Pulse oximetry greater
-    than 92% on room air.
+    WDL: Regular respiratory rate and quality. Lung sounds clear to auscultation. No cough noted.
+    Pulse oximetry greater than 92% on room air.
   </p>
 
   <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
@@ -43,7 +43,12 @@
         [bottomSpace]="true"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherRUL" type="text" label="Other" [control]="otherRULFormControl"></emr-input>
+      <emr-input
+        *ngIf="isOtherRUL"
+        type="text"
+        label="Other"
+        [control]="otherRULFormControl"
+      ></emr-input>
     </div>
 
     <div class="lung-sound">
@@ -59,7 +64,12 @@
         [bottomSpace]="true"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherRML" type="text" label="Other" [control]="otherRMLFormControl"></emr-input>
+      <emr-input
+        *ngIf="isOtherRML"
+        type="text"
+        label="Other"
+        [control]="otherRMLFormControl"
+      ></emr-input>
     </div>
 
     <div class="lung-sound">
@@ -75,7 +85,12 @@
         [bottomSpace]="true"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherRLL" type="text" label="Other" [control]="otherRLLFormControl"></emr-input>
+      <emr-input
+        *ngIf="isOtherRLL"
+        type="text"
+        label="Other"
+        [control]="otherRLLFormControl"
+      ></emr-input>
     </div>
 
     <div class="lung-sound">
@@ -91,7 +106,12 @@
         [bottomSpace]="true"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherLUL" type="text" label="Other" [control]="otherLULFormControl"></emr-input>
+      <emr-input
+        *ngIf="isOtherLUL"
+        type="text"
+        label="Other"
+        [control]="otherLULFormControl"
+      ></emr-input>
     </div>
 
     <div class="lung-sound">
@@ -107,7 +127,12 @@
         [bottomSpace]="true"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherLLL" type="text" label="Other" [control]="otherLLLFormControl"></emr-input>
+      <emr-input
+        *ngIf="isOtherLLL"
+        type="text"
+        label="Other"
+        [control]="otherLLLFormControl"
+      ></emr-input>
     </div>
   </div>
 
@@ -128,7 +153,10 @@
     </assessment-row>
 
     <assessment-row *ngIf="isCoughProductive" title="Describe productive cough">
-      <emr-checkbox-group [control]="productiveDescriptionFormControl" [options]="productiveDescriptionOptions">
+      <emr-checkbox-group
+        [control]="productiveDescriptionFormControl"
+        [options]="productiveDescriptionOptions"
+      >
       </emr-checkbox-group>
     </assessment-row>
   </div>

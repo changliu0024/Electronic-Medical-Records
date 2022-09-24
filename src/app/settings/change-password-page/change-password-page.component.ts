@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { getAuth, updatePassword } from 'firebase/auth';
@@ -22,7 +22,7 @@ import { PATH_SETTINGS_PROFILE } from '../settings.global';
   styleUrls: ['./change-password-page.component.scss'],
   providers: [DialogService],
 })
-export class ChangePasswordPageComponent implements OnInit {
+export class ChangePasswordPageComponent implements OnInit, OnDestroy {
   /**
    * Local constant to store the value of global variable 'passwordLengthHint'.
    */

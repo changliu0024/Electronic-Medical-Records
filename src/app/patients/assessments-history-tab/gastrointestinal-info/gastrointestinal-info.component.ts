@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './gastrointestinal-info.component.html',
   styleUrls: ['./gastrointestinal-info.component.scss'],
 })
-export class GastrointestinalInfoComponent extends AssessmentInfoComponent<Gastrointestinal> implements OnInit {
+export class GastrointestinalInfoComponent
+  extends AssessmentInfoComponent<Gastrointestinal>
+  implements OnInit
+{
   constructor() {
     super();
   }

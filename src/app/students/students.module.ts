@@ -20,7 +20,12 @@ import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
 
 @NgModule({
-  declarations: [StudentsPageComponent, StudentListPageComponent, StudentDialogComponent, AssignPatientsPageComponent],
+  declarations: [
+    StudentsPageComponent,
+    StudentListPageComponent,
+    StudentDialogComponent,
+    AssignPatientsPageComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,

@@ -8,9 +8,8 @@ describe('NotesFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NoteFormComponent ]
-    })
-    .compileComponents();
+      declarations: [NoteFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

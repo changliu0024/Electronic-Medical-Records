@@ -1,6 +1,13 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getFirestore, collection, query, where, getDocs, arrayUnion } from '@angular/fire/firestore';
+import {
+  getFirestore,
+  collection,
+  query,
+  where,
+  getDocs,
+  arrayUnion,
+} from '@angular/fire/firestore';
 import { User } from '../models/user.model';
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
@@ -58,7 +65,9 @@ export class UserService {
    * @returns Observable
    */
   public setPatientIdsForUser(patientIds: string[], userId: string) {
-    return from(this.db.collection(COLLECTION_USERS).doc(userId).set({ patientIds }, { merge: true }));
+    return from(
+      this.db.collection(COLLECTION_USERS).doc(userId).set({ patientIds }, { merge: true })
+    );
   }
 
   /**

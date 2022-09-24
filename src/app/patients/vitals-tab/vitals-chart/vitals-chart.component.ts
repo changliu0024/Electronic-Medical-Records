@@ -4,7 +4,7 @@
  * Echarts Options Documentation: https://echarts.apache.org/en/option.html#title
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { Vital } from 'src/app/shared/models/vitals.model';
 import { EChartsOption } from 'echarts';
 
@@ -13,7 +13,7 @@ import { EChartsOption } from 'echarts';
   templateUrl: './vitals-chart.component.html',
   styleUrls: ['./vitals-chart.component.scss'],
 })
-export class VitalsChartComponent implements OnInit {
+export class VitalsChartComponent implements OnInit, OnChanges {
   options: EChartsOption = {};
   selectedVital: string = 'Heart Rate';
 

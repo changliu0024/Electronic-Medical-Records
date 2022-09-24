@@ -20,8 +20,8 @@ export class Medication {
   routes: string[];
 
   constructor(id?: string, name?: string, routes?: string[]) {
-    this.id = id ? id : "";
-    this.name = name ? name : "";
+    this.id = id ? id : '';
+    this.name = name ? name : '';
     this.routes = routes ? routes : [];
   }
 

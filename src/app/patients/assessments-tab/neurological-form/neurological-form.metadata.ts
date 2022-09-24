@@ -1,6 +1,10 @@
 import { FormOption } from 'src/app/shared/models/form-option.model';
 
-export const locOptions = [new FormOption('Lethargic'), new FormOption('Somnolent'), new FormOption('WNL')];
+export const locOptions = [
+  new FormOption('Lethargic'),
+  new FormOption('Somnolent'),
+  new FormOption('WNL'),
+];
 
 export const orientationOptions = [
   new FormOption('NOT TO person', 'person'),
@@ -10,8 +14,16 @@ export const orientationOptions = [
 ];
 
 // Options for handGrips and lePushPull
-export const extremityStrengthOptions = [new FormOption('Moderate'), new FormOption('Weak'), new FormOption('WNL')];
-export const pupillaryResponseOptions = [new FormOption('Sluggish'), new FormOption('Absent'), new FormOption('WNL')];
+export const extremityStrengthOptions = [
+  new FormOption('Moderate'),
+  new FormOption('Weak'),
+  new FormOption('WNL'),
+];
+export const pupillaryResponseOptions = [
+  new FormOption('Sluggish'),
+  new FormOption('Absent'),
+  new FormOption('WNL'),
+];
 
 export const pupillaryDilationOptions = [
   new FormOption('2mm'),

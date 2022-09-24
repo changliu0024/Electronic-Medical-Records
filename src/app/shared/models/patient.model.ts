@@ -361,7 +361,14 @@ export class Patient {
     });
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNote(note.id, note.simDateCreated, note.title, note.content, note.signature, note.dateCreated);
+      return new ProgressNote(
+        note.id,
+        note.simDateCreated,
+        note.title,
+        note.content,
+        note.signature,
+        note.dateCreated
+      );
     });
 
     this.vitals = this.vitals.map((vital) => {

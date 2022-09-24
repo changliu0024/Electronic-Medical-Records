@@ -65,6 +65,13 @@
     <span *ngIf="hasBottomSpace" style="font-size: 0.8em" class="input-hint">&nbsp;</span>
   </div>
   <div *ngIf="hasWNL" class="wnl-checkbox">
-    <p-checkbox inputId="wnl" [(ngModel)]="wnl" [binary]="true" label="WNL" (ngModelChange)="toggleWNL()"> </p-checkbox>
+    <p-checkbox
+      inputId="wnl"
+      [(ngModel)]="wnl"
+      [binary]="true"
+      label="WNL"
+      (ngModelChange)="toggleWNL()"
+    >
+    </p-checkbox>
   </div>
 </div>

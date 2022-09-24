@@ -8,9 +8,8 @@ describe('VitalsFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VitalsFormComponent ]
-    })
-    .compileComponents();
+      declarations: [VitalsFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

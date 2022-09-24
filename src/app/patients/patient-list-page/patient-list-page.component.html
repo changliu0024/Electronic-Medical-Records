@@ -44,12 +44,14 @@
         <emr-confirmation-dialog
           title="Delete Patients"
           [(display)]="showDeletePatientsDialog"
-          (onClose)="onCloseDeletePatientsDialog($event)"
+          (dialogClose)="onCloseDeletePatientsDialog($event)"
           [confirmDisabled]="!confirmDeletePatients"
         >
           <p>You are about to delete the following patients:</p>
           <ul>
-            <li *ngFor="let patient of selectedPatients">{{ patient.getNameFirstMiddleLast() }} ({{ patient.id }})</li>
+            <li *ngFor="let patient of selectedPatients">
+              {{ patient.getNameFirstMiddleLast() }} ({{ patient.id }})
+            </li>
           </ul>
           <p>This will also delete these patients for all users they are assigned to.</p>
           <p>Are you sure you would like to continue?</p>

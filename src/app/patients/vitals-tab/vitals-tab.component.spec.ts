@@ -8,9 +8,8 @@ describe('VitalsTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VitalsTabComponent ]
-    })
-    .compileComponents();
+      declarations: [VitalsTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

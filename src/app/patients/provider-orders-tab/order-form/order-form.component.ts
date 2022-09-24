@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input, OnDestroy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Timestamp } from '@firebase/firestore';
@@ -13,7 +13,7 @@ import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
   templateUrl: './order-form.component.html',
   styleUrls: ['./order-form.component.scss'],
 })
-export class OrderFormComponent implements OnInit {
+export class OrderFormComponent implements OnInit, OnDestroy {
   /**
    * A ProviderOrder used to prefill the form. For example,
    * if an order is being edited by the user.
@@ -67,7 +67,10 @@ export class OrderFormComponent implements OnInit {
     this.medicationSubscription = this.medService.getAllMedications().subscribe((res) => {
       this.medications = res.map((item) => {
         let med = new Medication();
-        let obj = { id: item.payload.doc.id, ...(item.payload.doc.data() as object) };
+        let obj = {
+          id: item.payload.doc.id,
+          ...(item.payload.doc.data() as object),
+        };
         Object.assign(med, obj);
         return med;
       });

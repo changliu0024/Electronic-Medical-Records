@@ -1,6 +1,10 @@
 <div>
   <h4>View vital:</h4>
-  <p-dropdown [options]="viewableVitals" [(ngModel)]="selectedVital" (onChange)="onViewChange()"></p-dropdown>
+  <p-dropdown
+    [options]="viewableVitals"
+    [(ngModel)]="selectedVital"
+    (onChange)="onViewChange()"
+  ></p-dropdown>
 </div>
 
 <div echarts *ngIf="hasData" [options]="options" class="vitals-chart"></div>

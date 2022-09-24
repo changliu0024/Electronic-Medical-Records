@@ -1,7 +1,7 @@
 <div class="wnl-header">
   <p>
-    WNL: Alert and oriented to person, place time and situation. Strong movement of all extremities. PERRLA. No tremors
-    noted.
+    WNL: Alert and oriented to person, place time and situation. Strong movement of all extremities.
+    PERRLA. No tremors noted.
   </p>
   <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
@@ -23,7 +23,8 @@
   </assessment-row>
 
   <assessment-row title="Orientation">
-    <emr-checkbox-group [control]="orientationFormControl" [options]="orientationOptions"> </emr-checkbox-group>
+    <emr-checkbox-group [control]="orientationFormControl" [options]="orientationOptions">
+    </emr-checkbox-group>
   </assessment-row>
 
   <assessment-row title="Extremity Movement">
@@ -154,6 +155,9 @@
   </div>
 
   <assessment-row title="Tremors">
-    <emr-checkbox-group [control]="tremorsFormControl" [options]="tremorsOptions"></emr-checkbox-group>
+    <emr-checkbox-group
+      [control]="tremorsFormControl"
+      [options]="tremorsOptions"
+    ></emr-checkbox-group>
   </assessment-row>
 </div>

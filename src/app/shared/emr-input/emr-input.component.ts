@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { FormOption } from 'src/app/shared/models/form-option.model';
 
@@ -9,7 +9,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
  * which when checked, disables the input and fills it with a provided default value.
  *
  * To see examples where this component is used, visit the any of the classes that extend the
- * AssessmentForm class (e.g. Neurological, Gastrointestinal, Cardiovascular).
+ * AssessmentFormComponent class (e.g. Neurological, Gastrointestinal, Cardiovascular).
  *
  * Note: WNL = "Within Normal Limits"
  */
@@ -18,7 +18,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
   templateUrl: './emr-input.component.html',
   styleUrls: ['./emr-input.component.scss'],
 })
-export class EmrInputComponent implements OnInit {
+export class EmrInputComponent implements OnInit, OnChanges {
   /**
    * The type of input to display.
    *

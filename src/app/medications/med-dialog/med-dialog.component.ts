@@ -7,7 +7,13 @@
  */
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  UntypedFormArray,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  Validators,
+} from '@angular/forms';
 import { FormOption } from 'src/app/shared/models/form-option.model';
 import { Medication } from 'src/app/shared/models/medication.model';
 import { ActionName } from 'src/app/shared/models/table-action.enum';
@@ -80,7 +86,11 @@ export class MedicationDialogComponent implements OnInit {
   /**
    * Assigns the dialog's properties values based on the action passed to it.
    */
-  constructor(private fb: UntypedFormBuilder, public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
+  constructor(
+    private fb: UntypedFormBuilder,
+    public ref: DynamicDialogRef,
+    public config: DynamicDialogConfig
+  ) {
     this.action = config.data.action;
     this.med = config.data.medication;
     this.ids = config.data.ids;

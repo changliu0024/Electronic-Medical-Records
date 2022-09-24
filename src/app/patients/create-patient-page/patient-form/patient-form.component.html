@@ -6,8 +6,8 @@
       <button pButton pRipple type="button" label="Randomize" (click)="randomizeForm()"></button>
     </div>
     <p>
-      <b>Note:</b> This button is a simple randomizer. Be sure to check the randomized values and change any that may
-      not line up with others.
+      <b>Note:</b> This button is a simple randomizer. Be sure to check the randomized values and
+      change any that may not line up with others.
     </p>
   </div>
   <div class="fieldset-container">
@@ -36,7 +36,11 @@
         ></button>
       </div>
       <!-- Errors for MRN -->
-      <span *ngIf="isCreateType && idFormControl.invalid && (idFormControl.dirty || idFormControl.touched)">
+      <span
+        *ngIf="
+          isCreateType && idFormControl.invalid && (idFormControl.dirty || idFormControl.touched)
+        "
+      >
         <span *ngIf="idFormControl.errors?.['required']" class="error-msg"> MRN is required. </span>
         <span *ngIf="idFormControl.errors?.['uniqueEntry']" class="error-msg">
           This MRN is already in use by another patient.
@@ -48,7 +52,12 @@
   <div class="fieldset-container" formGroupName="generalInfo">
     <p-fieldset legend="General Information" [toggleable]="true">
       <div class="form-container">
-        <emr-input type="date" label="Date of Birth *" [control]="dobFormControl" [bottomSpace]="true"></emr-input>
+        <emr-input
+          type="date"
+          label="Date of Birth *"
+          [control]="dobFormControl"
+          [bottomSpace]="true"
+        ></emr-input>
         <emr-input
           type="number"
           label="Age *"
@@ -106,8 +115,9 @@
   <div class="fieldset-container">
     <p-fieldset legend="Medical Information" [toggleable]="true">
       <p class="med-info-note">
-        <b>Note:</b> If the patient does not have any interdisciplinary team individuals, active medical problems, or
-        allergies, make sure to delete the form boxes under that specific category in order to submit the form.
+        <b>Note:</b> If the patient does not have any interdisciplinary team individuals, active
+        medical problems, or allergies, make sure to delete the form boxes under that specific
+        category in order to submit the form.
       </p>
 
       <div class="med-info">
@@ -120,7 +130,12 @@
             <div class="med-info-form-row">
               <div class="med-info-input-div">
                 <label for="providerSpecialization">Provider {{ i + 1 }} Specialization</label>
-                <input id="providerSpecialization" type="text" pInputText formControlName="specialization" />
+                <input
+                  id="providerSpecialization"
+                  type="text"
+                  pInputText
+                  formControlName="specialization"
+                />
               </div>
               <div class="med-info-input-div">
                 <label for="providerName">Provider {{ i + 1 }} Name</label>
@@ -195,7 +210,10 @@
       <div class="med-info">
         <h2>Allergies</h2>
         <ng-container formArrayName="allergies">
-          <ng-container *ngFor="let allergyFormGroup of allergiesFormArray.controls; let i = index" [formGroupName]="i">
+          <ng-container
+            *ngFor="let allergyFormGroup of allergiesFormArray.controls; let i = index"
+            [formGroupName]="i"
+          >
             <div class="med-info-form-row">
               <div class="med-info-input-div">
                 <label for="medicalProblem">Allergy {{ i + 1 }}</label>

@@ -8,9 +8,8 @@ describe('ProviderChartsTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProviderChartsTabComponent ]
-    })
-    .compileComponents();
+      declarations: [ProviderChartsTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

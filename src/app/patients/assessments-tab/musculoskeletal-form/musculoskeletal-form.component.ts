@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
 import {
   ageOptions,
   cognitionOptions,
@@ -24,7 +24,7 @@ import {
   templateUrl: './musculoskeletal-form.component.html',
   styleUrls: ['./musculoskeletal-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class MusculoskeletalFormComponent extends AssessmentForm implements OnInit {
+export class MusculoskeletalFormComponent extends AssessmentFormComponent implements OnInit {
   constructor() {
     super();
     this.reset();

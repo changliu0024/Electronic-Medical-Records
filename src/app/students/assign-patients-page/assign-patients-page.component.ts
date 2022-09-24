@@ -86,19 +86,25 @@ export class AssignPatientsPageComponent extends StudentsPageComponent implement
       // Get student's current patients and new selection
       // Student's patient IDs are of the form [student ID]-[patient MRN]
       const oldPatientIds = this.selectedStudent.patientIds;
-      const newPatientIds = this.selectedPatients.map((patient: Patient) => `${studentId}-${patient.mrn}`);
+      const newPatientIds = this.selectedPatients.map(
+        (patient: Patient) => `${studentId}-${patient.mrn}`
+      );
 
       // Patients to add are in selectedPatients and not in oldPatientIds
       const patientsToAdd = this.selectedPatients.filter(
         (newPatient) => !oldPatientIds.some((oldId) => oldId === `${studentId}-${newPatient.id}`)
       );
       // Patients to remove are in oldPatientIds and not in selectedPatients
-      const patientIdsToRemove = oldPatientIds.filter((oldId) => !newPatientIds.some((newId) => newId === oldId));
+      const patientIdsToRemove = oldPatientIds.filter(
+        (oldId) => !newPatientIds.some((newId) => newId === oldId)
+      );
 
       // Create student patients
       if (!!patientsToAdd.length) {
         // TODO: will need to change this in order to avoid overwriting currently existing student patients that aren't assigned
-        toAddObservables = patientsToAdd.map((patient) => this.patientService.createStudentPatient(patient, studentId));
+        toAddObservables = patientsToAdd.map((patient) =>
+          this.patientService.createStudentPatient(patient, studentId)
+        );
       }
 
       // TODO: decide if we should delete patients, or have a "reset" button

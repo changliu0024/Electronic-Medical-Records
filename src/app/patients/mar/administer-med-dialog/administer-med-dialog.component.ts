@@ -24,7 +24,11 @@ export class AdministerMedDialogComponent implements OnInit {
   submitted: boolean = false;
   error: string = '';
 
-  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, private fb: UntypedFormBuilder) {
+  constructor(
+    public ref: DynamicDialogRef,
+    public config: DynamicDialogConfig,
+    private fb: UntypedFormBuilder
+  ) {
     // Set submitted to false whenever the form's value changes;
     // this gets rid of any error messages when the user starts typing
     this.medicationIdSubscription = this.medicationIdFormControl.valueChanges.subscribe(() => {

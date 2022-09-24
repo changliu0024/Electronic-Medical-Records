@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './integumentary-info.component.html',
   styleUrls: ['./integumentary-info.component.scss'],
 })
-export class IntegumentaryInfoComponent extends AssessmentInfoComponent<Integumentary> implements OnInit {
+export class IntegumentaryInfoComponent
+  extends AssessmentInfoComponent<Integumentary>
+  implements OnInit
+{
   constructor() {
     super();
   }

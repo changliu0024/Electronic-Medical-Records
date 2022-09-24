@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { FormOption } from 'src/app/shared/models/form-option.model';
 
@@ -13,7 +13,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
  * enable/disable the other checkboxes if the WNL option is checked.
  *
  * To see examples where this component is used, visit some of the classes that extend the
- * AssessmentForm class (e.g. Neurological, Genitourinary, Musculoskeletal).
+ * AssessmentFormComponent class (e.g. Neurological, Genitourinary, Musculoskeletal).
  *
  * Note: WNL = "Within Normal Limits"
  */
@@ -22,7 +22,7 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
   templateUrl: './emr-checkbox-group.component.html',
   styleUrls: ['./emr-checkbox-group.component.scss'],
 })
-export class EmrCheckboxGroupComponent implements OnInit {
+export class EmrCheckboxGroupComponent implements OnInit, OnChanges {
   /**
    * Controls whether or not to display the "WNL" checkbox.
    */

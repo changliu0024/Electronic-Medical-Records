@@ -1,20 +1,26 @@
 <h2>Fall Risk Assessment</h2>
 <assessment-row title="Age">
-  <p>{{data.age}}</p>
+  <p>{{ data.age }}</p>
 </assessment-row>
 <assessment-row title="Fall History">
-  <p>{{hasFallHistory}}</p>
+  <p>{{ hasFallHistory }}</p>
 </assessment-row>
 <assessment-row title="Elimination, Bowel and Urine">
-  <p>{{data.ebu}}</p>
+  <p>{{ data.ebu }}</p>
 </assessment-row>
-<assessment-row title="Medications" description="Includes PCA/opiates, anticonvulsants, 
-  anti-hypertensives, diuretics, hypnotics, laxatives, sedatives, and psychotropics">
-  <p>{{data.medications}}</p>
+<assessment-row
+  title="Medications"
+  description="Includes PCA/opiates, anticonvulsants, 
+  anti-hypertensives, diuretics, hypnotics, laxatives, sedatives, and psychotropics"
+>
+  <p>{{ data.medications }}</p>
 </assessment-row>
-<assessment-row title="Patient Care Equipment" description="Any equipment that 
-  tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, etc.)">
-  <p>{{data.pce}}</p>
+<assessment-row
+  title="Patient Care Equipment"
+  description="Any equipment that 
+  tethers patient (e.g. IV infusion, chest tube, indwelling catheter, SCDs, etc.)"
+>
+  <p>{{ data.pce }}</p>
 </assessment-row>
 <assessment-row title="Mobility">
   <emr-list [list]="data.mobilityFallRisk"></emr-list>
@@ -23,15 +29,14 @@
   <emr-list [list]="data.cognition"></emr-list>
 </assessment-row>
 <assessment-row title="Total Fall Risk Score" description="Sum of all points per category">
-  <p>{{data.fallScore}}</p>
+  <p>{{ data.fallScore }}</p>
 </assessment-row>
 <assessment-row title="Fall Risk">
-  <p>{{fallRiskCategory}}</p>
+  <p>{{ fallRiskCategory }}</p>
 </assessment-row>
 
-
 <assessment-row title="Mobility">
-  <p>{{data.mobilityAndTransfers}}</p>
+  <p>{{ data.mobilityAndTransfers }}</p>
 </assessment-row>
 <assessment-row title="Assistive Devices">
   <emr-list [list]="data.assistiveDevices" emptyText="None"></emr-list>

@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './musculoskeletal-info.component.html',
   styleUrls: ['./musculoskeletal-info.component.scss'],
 })
-export class MusculoskeletalInfoComponent extends AssessmentInfoComponent<Musculoskeletal> implements OnInit {
+export class MusculoskeletalInfoComponent
+  extends AssessmentInfoComponent<Musculoskeletal>
+  implements OnInit
+{
   constructor() {
     super();
   }

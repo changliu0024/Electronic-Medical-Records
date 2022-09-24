@@ -8,9 +8,8 @@ describe('VitalsChartComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VitalsChartComponent ]
-    })
-    .compileComponents();
+      declarations: [VitalsChartComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

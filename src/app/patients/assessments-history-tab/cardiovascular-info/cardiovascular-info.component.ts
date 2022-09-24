@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './cardiovascular-info.component.html',
   styleUrls: ['./cardiovascular-info.component.scss'],
 })
-export class CardiovascularInfoComponent extends AssessmentInfoComponent<Cardiovascular> implements OnInit {
+export class CardiovascularInfoComponent
+  extends AssessmentInfoComponent<Cardiovascular>
+  implements OnInit
+{
   constructor() {
     super();
   }

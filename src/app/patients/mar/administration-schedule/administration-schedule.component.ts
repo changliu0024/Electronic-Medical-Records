@@ -14,7 +14,9 @@ import { AdministerMedDialogComponent } from '../administer-med-dialog/administe
   providers: [DialogService],
 })
 export class AdministrationScheduleComponent implements OnInit {
-  patient$: Observable<Patient> = this.patientStore.patient$.pipe(takeUntil(this.patientStore.destroy$));
+  patient$: Observable<Patient> = this.patientStore.patient$.pipe(
+    takeUntil(this.patientStore.destroy$)
+  );
   patient: Patient = new Patient();
   orders: ProviderOrder[] = [];
 
@@ -38,7 +40,10 @@ export class AdministrationScheduleComponent implements OnInit {
       if (res.order && res.administered) {
         let indexToSplice = this.patient.providerOrders.findIndex((o) => o.id == order.id);
         this.patient.providerOrders.splice(indexToSplice, 1, order);
-        this.patientStore.setField({ field: 'providerOrders', data: this.patient.providerOrders });
+        this.patientStore.setField({
+          field: 'providerOrders',
+          data: this.patient.providerOrders,
+        });
       }
     });
   }

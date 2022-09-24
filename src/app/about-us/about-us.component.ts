@@ -7,7 +7,7 @@ import { Developer } from 'src/app/shared/models/developer.model';
   templateUrl: './about-us.component.html',
   styleUrls: ['./about-us.component.scss'],
 })
-export class AboutUsComponent implements OnInit {
+export class AboutUsComponent {
   developers: Developer[] = [];
   bannerImageName: string = '../../../assets/images/EHR_students_photo_2022-04-06.jpg';
   gridColumns = 3;
@@ -22,8 +22,6 @@ export class AboutUsComponent implements OnInit {
       this.developers = devs.sort((a, b) => a.lastName.localeCompare(b.lastName));
     });
   }
-
-  ngOnInit(): void {}
 
   getDevDegreeInfo(dev: Developer): string[] {
     return dev.getDegreeInfoArray();

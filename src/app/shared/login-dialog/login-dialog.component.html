@@ -1,6 +1,11 @@
 <div class="content-container">
   <p class="prompt-text">{{ prompt }}</p>
-  <app-password-input [label]="label" [control]="password" placeholder="Enter password" (keyup)="handleKeyUp($event)">
+  <app-password-input
+    [label]="label"
+    [control]="password"
+    placeholder="Enter password"
+    (keyup)="handleKeyUp($event)"
+  >
   </app-password-input>
 
   <div>

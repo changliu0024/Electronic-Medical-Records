@@ -8,9 +8,8 @@ describe('IntegumentaryFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ IntegumentaryFormComponent ]
-    })
-    .compileComponents();
+      declarations: [IntegumentaryFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

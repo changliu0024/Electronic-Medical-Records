@@ -157,14 +157,18 @@ export class ProviderOrder {
    * @returns Start time as string, formatted as HH:MM' (24-hour time).
    */
   get startTimeString(): string {
-    return this.startDate ? this.startDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG) : 'undefined';
+    return this.startDate
+      ? this.startDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG)
+      : 'undefined';
   }
 
   /**
    * @returns End time as string, formatted as HH:MM' (24-hour time).
    */
   get endTimeString(): string {
-    return this.endDate ? this.endDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG) : 'undefined';
+    return this.endDate
+      ? this.endDate.toDate().toLocaleString([], HOUR24_TIME_CONFIG)
+      : 'undefined';
   }
 
   /**

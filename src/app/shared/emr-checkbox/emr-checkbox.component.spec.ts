@@ -8,9 +8,8 @@ describe('EmrCheckboxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EmrCheckboxComponent ]
-    })
-    .compileComponents();
+      declarations: [EmrCheckboxComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

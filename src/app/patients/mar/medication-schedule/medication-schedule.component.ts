@@ -96,7 +96,11 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
 
   displayedOrders: object[] = [];
 
-  constructor(patientStore: PatientDashboardStore, dialogService: DialogService, private toastService: ToastService) {
+  constructor(
+    patientStore: PatientDashboardStore,
+    dialogService: DialogService,
+    private toastService: ToastService
+  ) {
     super(patientStore, dialogService);
 
     this.patient$.subscribe((patient) => {

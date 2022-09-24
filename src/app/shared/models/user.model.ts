@@ -1,4 +1,9 @@
-import { ROLE_ADMIN, CALVIN_EMAIL_SUFFIX, CALVIN_STUDENT_EMAIL_SUFFIX, ROLE_STUDENT } from '../../global';
+import {
+  ROLE_ADMIN,
+  CALVIN_EMAIL_SUFFIX,
+  CALVIN_STUDENT_EMAIL_SUFFIX,
+  ROLE_STUDENT,
+} from '../../global';
 
 /**
  * Represents a user for the application.

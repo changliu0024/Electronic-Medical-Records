@@ -1,5 +1,10 @@
 <div *ngIf="hasWNL" class="wnl-checkbox">
-  <p-checkbox [label]="wnlLabel" [(ngModel)]="wnl" (ngModelChange)="toggleWNL()" [binary]="true"></p-checkbox>
+  <p-checkbox
+    [label]="wnlLabel"
+    [(ngModel)]="wnl"
+    (ngModelChange)="toggleWNL()"
+    [binary]="true"
+  ></p-checkbox>
 </div>
 <div *ngFor="let option of options" class="option-checkbox">
   <p-checkbox [label]="option.label" [value]="option.label" [formControl]="control"></p-checkbox>

@@ -1,6 +1,7 @@
 <div class="wnl-header">
   <p>
-    WDL: Voiding without difficulty, Urine straw color, no bladder distention noted. Continent with bladder control.
+    WDL: Voiding without difficulty, Urine straw color, no bladder distention noted. Continent with
+    bladder control.
   </p>
   <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
     All Within Normal Limits
@@ -49,10 +50,12 @@
 
   <h2>Foley</h2>
   <assessment-row title="Justification">
-    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleyJustificationFormControl"> </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleyJustificationFormControl">
+    </emr-input>
   </assessment-row>
 
   <assessment-row title="Securement">
-    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleySecurementFormControl"> </emr-input>
+    <emr-input type="text" [hasWNL]="false" width="50%" [control]="foleySecurementFormControl">
+    </emr-input>
   </assessment-row>
 </div>

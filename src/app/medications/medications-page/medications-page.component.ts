@@ -1,10 +1,16 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { PageComponent } from 'src/app/shared/page.component';
 import { MedicationDialogComponent } from 'src/app/medications/med-dialog/med-dialog.component';
 import { Medication } from 'src/app/shared/models/medication.model';
 import { MedicationService } from 'src/app/shared/services/medication.service';
 import { Subscription } from 'rxjs';
-import { BARCODE_ERROR_DOWNLOAD, BARCODE_PDF_NAME, BARCODE_SUFFIX, ERROR, SUCCESS } from 'src/app/global';
+import {
+  BARCODE_ERROR_DOWNLOAD,
+  BARCODE_PDF_NAME,
+  BARCODE_SUFFIX,
+  ERROR,
+  SUCCESS,
+} from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
@@ -26,7 +32,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   styleUrls: ['./medications-page.component.scss'],
   providers: [DialogService],
 })
-export class MedicationsPageComponent extends PageComponent implements OnInit {
+export class MedicationsPageComponent extends PageComponent implements OnInit, OnDestroy {
   /**
    * List containing all Medication objects.
    */
@@ -97,7 +103,10 @@ export class MedicationsPageComponent extends PageComponent implements OnInit {
     this.medicationsSub = this.medService.getAllMedications().subscribe((actionArray) => {
       this.medications = actionArray.map((item) => {
         let med = new Medication();
-        let obj = { id: item.payload.doc.id, ...(item.payload.doc.data() as object) };
+        let obj = {
+          id: item.payload.doc.id,
+          ...(item.payload.doc.data() as object),
+        };
         Object.assign(med, obj);
         return med;
       });
@@ -144,7 +153,9 @@ export class MedicationsPageComponent extends PageComponent implements OnInit {
             this.toastService.addOne({
               severity: SUCCESS,
               summary: 'Success',
-              detail: `${action === 'Create' ? 'Created' : 'Updated'} medication ${med.id}: ${med.name}!`,
+              detail: `${action === 'Create' ? 'Created' : 'Updated'} medication ${med.id}: ${
+                med.name
+              }!`,
             });
           });
       }

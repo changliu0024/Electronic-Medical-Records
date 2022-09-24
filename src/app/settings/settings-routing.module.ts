@@ -4,7 +4,12 @@ import { ChangePasswordPageComponent } from './change-password-page/change-passw
 import { SettingsGeneralComponent } from './settings-general/settings-general.component';
 import { SettingsHelpComponent } from './settings-help/settings-help.component';
 import { SettingsProfileComponent } from './settings-profile/settings-profile.component';
-import { PATH_CHANGE_PASSWORD, PATH_SETTINGS, PATH_SETTINGS_GENERAL, PATH_SETTINGS_HELP } from './settings.global';
+import {
+  PATH_CHANGE_PASSWORD,
+  PATH_SETTINGS,
+  PATH_SETTINGS_GENERAL,
+  PATH_SETTINGS_HELP,
+} from './settings.global';
 import { SettingsPageComponent } from './settings-page/settings-page.component';
 import { AuthGuard } from '../shared/guards/auth.guard';
 

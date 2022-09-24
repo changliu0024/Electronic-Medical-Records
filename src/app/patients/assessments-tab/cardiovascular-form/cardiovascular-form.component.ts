@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { AssessmentForm } from 'src/app/shared/assessment-form.component';
+import { AssessmentFormComponent } from 'src/app/shared/assessment-form.component';
 import {
   extremityOptions,
   generalizedPerfusionOptions,
@@ -15,7 +15,7 @@ import {
   templateUrl: './cardiovascular-form.component.html',
   styleUrls: ['./cardiovascular-form.component.scss', '../assessments-tab.component.scss'],
 })
-export class CardiovascularFormComponent extends AssessmentForm implements OnInit {
+export class CardiovascularFormComponent extends AssessmentFormComponent implements OnInit {
   constructor() {
     super();
     this.reset();

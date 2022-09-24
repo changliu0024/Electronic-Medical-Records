@@ -18,7 +18,11 @@ import { OrderViewDialogComponent } from './order-view-dialog/order-view-dialog.
 export class ProviderOrdersTabComponent extends PatientDashboardTabComponent implements OnInit {
   providerOrders: ProviderOrder[] = [];
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService, public dialogService: DialogService) {
+  constructor(
+    patientStore: PatientDashboardStore,
+    authService: AuthService,
+    public dialogService: DialogService
+  ) {
     super(patientStore, authService);
     this.patient$.subscribe((patient: Patient) => {
       this.providerOrders = patient.providerOrders;

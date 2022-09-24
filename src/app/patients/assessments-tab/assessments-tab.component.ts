@@ -190,14 +190,19 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
   });
 
   // ViewChildren necessary to reset each form
-  @ViewChild('cardiovascularForm') cardiovascularForm!: CardiovascularFormComponent;
+  @ViewChild('cardiovascularForm')
+  cardiovascularForm!: CardiovascularFormComponent;
   @ViewChild('respiratoryForm') respiratoryForm!: RespiratoryFormComponent;
   @ViewChild('neurologicalForm') neurologicalForm!: NeurologicalFormComponent;
-  @ViewChild('musculoskeletalForm') musculoskeletalForm!: MusculoskeletalFormComponent;
-  @ViewChild('gastrointestinalForm') gastrointestinalForm!: GastrointestinalFormComponent;
-  @ViewChild('genitourinaryForm') genitourinaryForm!: GenitourinaryFormComponent;
+  @ViewChild('musculoskeletalForm')
+  musculoskeletalForm!: MusculoskeletalFormComponent;
+  @ViewChild('gastrointestinalForm')
+  gastrointestinalForm!: GastrointestinalFormComponent;
+  @ViewChild('genitourinaryForm')
+  genitourinaryForm!: GenitourinaryFormComponent;
   @ViewChild('psychosocialForm') psychosocialForm!: PsychosocialFormComponent;
-  @ViewChild('integumentaryForm') integumentaryForm!: IntegumentaryFormComponent;
+  @ViewChild('integumentaryForm')
+  integumentaryForm!: IntegumentaryFormComponent;
 
   constructor(
     patientStore: PatientDashboardStore,

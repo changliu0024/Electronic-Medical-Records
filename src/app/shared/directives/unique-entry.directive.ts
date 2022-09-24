@@ -1,5 +1,11 @@
 import { Directive, Input } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator, ValidatorFn } from '@angular/forms';
+import {
+  AbstractControl,
+  NG_VALIDATORS,
+  ValidationErrors,
+  Validator,
+  ValidatorFn,
+} from '@angular/forms';
 
 /**
  * A validator directive that takes a list to check if a given input is present in the
@@ -7,16 +13,21 @@ import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator, ValidatorF
  */
 @Directive({
   selector: '[uniqueEntry]',
-  providers: [{provide: NG_VALIDATORS, useExisting: UniqueEntryValidatorDirective, multi: true}]
+  providers: [
+    {
+      provide: NG_VALIDATORS,
+      useExisting: UniqueEntryValidatorDirective,
+      multi: true,
+    },
+  ],
 })
 export class UniqueEntryValidatorDirective implements Validator {
-
   /**
    * The list of values to check the input against.
    */
   @Input('uniqueEntry') list: string[] = [];
 
-  constructor() { }
+  constructor() {}
 
   /**
    * @param control The control that the Validator will check.
@@ -24,8 +35,7 @@ export class UniqueEntryValidatorDirective implements Validator {
    * the list length is 0.
    */
   validate(control: AbstractControl): ValidationErrors | null {
-    return this.list.length > 0 ? uniqueEntryValidator(this.list)(control)
-                                : null            
+    return this.list.length > 0 ? uniqueEntryValidator(this.list)(control) : null;
   }
 }
 
@@ -36,6 +46,6 @@ export class UniqueEntryValidatorDirective implements Validator {
 export function uniqueEntryValidator(list: any[]): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const notUnique = list.includes(control.value);
-    return notUnique ? {uniqueEntry: {value: control.value}} : null;
+    return notUnique ? { uniqueEntry: { value: control.value } } : null;
   };
 }

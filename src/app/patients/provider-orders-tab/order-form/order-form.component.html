@@ -83,13 +83,18 @@
 
     <div class="order-subcontainer">
       <h2>Order/Additional Instructions</h2>
-      <emr-input type="textarea" [control]="orderFormControl" placeholder="Enter order here"></emr-input>
+      <emr-input
+        type="textarea"
+        [control]="orderFormControl"
+        placeholder="Enter order here"
+      ></emr-input>
     </div>
   </div>
 
   <div class="signature-container">
     <h2>Signature</h2>
-    <emr-input type="text" width="25%" [control]="signatureFormControl" placeholder="Signature *"> </emr-input>
+    <emr-input type="text" width="25%" [control]="signatureFormControl" placeholder="Signature *">
+    </emr-input>
     <div class="submit-btn-container">
       <button
         pButton

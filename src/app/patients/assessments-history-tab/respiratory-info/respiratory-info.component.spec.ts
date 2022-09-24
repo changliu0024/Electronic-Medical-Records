@@ -8,9 +8,8 @@ describe('RespiratoryInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RespiratoryInfoComponent ]
-    })
-    .compileComponents();
+      declarations: [RespiratoryInfoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

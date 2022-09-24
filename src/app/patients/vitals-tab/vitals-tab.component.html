@@ -82,13 +82,21 @@
           </td>
           <td>
             <span class="p-column-title">Heart Rate</span>
-            <span [ngStyle]="{ color: vital.isHeartRateWithinNormalRange ? '#495057' : 'red' }">{{
-              vital.heartRate
-            }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isHeartRateWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.heartRate }}</span
+            >
           </td>
           <td>
             <span class="p-column-title">Oxygen Saturation</span>
-            <span [ngStyle]="{ color: vital.isOxySatWithinNormalRange ? '#495057' : 'red' }">{{ vital.oxySat }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isOxySatWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.oxySat }}</span
+            >
           </td>
           <td>
             <span class="p-column-title">Oxygen</span>
@@ -96,27 +104,39 @@
           </td>
           <td>
             <span class="p-column-title">Respirations</span>
-            <span [ngStyle]="{ color: vital.isRespirationsWithinNormalRange ? '#495057' : 'red' }">{{
-              vital.respirations
-            }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isRespirationsWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.respirations }}</span
+            >
           </td>
           <td>
             <span class="p-column-title">Temperature</span>
-            <span [ngStyle]="{ color: vital.isTemperatureWithinNormalRange ? '#495057' : 'red' }">{{
-              vital.temp
-            }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isTemperatureWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.temp }}</span
+            >
           </td>
           <td>
             <span class="p-column-title">Systolic</span>
-            <span [ngStyle]="{ color: vital.isSystolicWithinNormalRange ? '#495057' : 'red' }">{{
-              vital.systolic
-            }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isSystolicWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.systolic }}</span
+            >
           </td>
           <td>
             <span class="p-column-title">Diastolic</span>
-            <span [ngStyle]="{ color: vital.isDiastolicWithinNormalRange ? '#495057' : 'red' }">{{
-              vital.diastolic
-            }}</span>
+            <span
+              [ngStyle]="{
+                color: vital.isDiastolicWithinNormalRange ? '#495057' : 'red'
+              }"
+              >{{ vital.diastolic }}</span
+            >
           </td>
           <td class="actions-container">
             <button

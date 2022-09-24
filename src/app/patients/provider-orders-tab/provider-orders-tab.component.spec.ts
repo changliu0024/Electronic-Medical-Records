@@ -8,9 +8,8 @@ describe('ProviderOrdersTabComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProviderOrdersTabComponent ]
-    })
-    .compileComponents();
+      declarations: [ProviderOrdersTabComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

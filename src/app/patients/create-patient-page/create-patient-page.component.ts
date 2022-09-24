@@ -40,7 +40,9 @@ export class CreatePatientPageComponent implements OnInit {
   ngOnInit(): void {}
 
   get isValidPath() {
-    return this.isCreatePatientPage || (this.isEditPatientPage && this.pid !== null && this.pid !== '');
+    return (
+      this.isCreatePatientPage || (this.isEditPatientPage && this.pid !== null && this.pid !== '')
+    );
   }
 
   get isCreatePatientPage() {

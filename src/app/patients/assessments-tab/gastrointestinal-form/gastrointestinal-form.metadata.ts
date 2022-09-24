@@ -22,4 +22,8 @@ export const stomaSiteOptions = [
   new FormOption('None'),
 ];
 
-export const outputOptions = [new FormOption('Loose'), new FormOption('Watery'), new FormOption('Formed')];
+export const outputOptions = [
+  new FormOption('Loose'),
+  new FormOption('Watery'),
+  new FormOption('Formed'),
+];

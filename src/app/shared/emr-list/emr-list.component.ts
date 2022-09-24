@@ -7,10 +7,9 @@ import { Component, Input, OnInit } from '@angular/core';
 @Component({
   selector: 'emr-list',
   templateUrl: './emr-list.component.html',
-  styleUrls: ['./emr-list.component.scss']
+  styleUrls: ['./emr-list.component.scss'],
 })
 export class EmrListComponent implements OnInit {
-
   /**
    * The array to render within the <ul> element (see template).
    */
@@ -19,12 +18,11 @@ export class EmrListComponent implements OnInit {
   /**
    * The text to display if the list is empty.
    */
-  @Input() emptyText: string = "None";
+  @Input() emptyText: string = 'None';
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   /**
    * Returns whether the passed list is empty or not.

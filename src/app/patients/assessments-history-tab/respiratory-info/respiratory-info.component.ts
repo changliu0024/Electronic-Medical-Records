@@ -7,7 +7,10 @@ import { AssessmentInfoComponent } from '../assessment-info/assessment-info.comp
   templateUrl: './respiratory-info.component.html',
   styleUrls: ['./respiratory-info.component.scss'],
 })
-export class RespiratoryInfoComponent extends AssessmentInfoComponent<Respiratory> implements OnInit {
+export class RespiratoryInfoComponent
+  extends AssessmentInfoComponent<Respiratory>
+  implements OnInit
+{
   constructor() {
     super();
   }

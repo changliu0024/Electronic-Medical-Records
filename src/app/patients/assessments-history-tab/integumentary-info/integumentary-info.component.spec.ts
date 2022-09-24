@@ -8,9 +8,8 @@ describe('IntegumentaryInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ IntegumentaryInfoComponent ]
-    })
-    .compileComponents();
+      declarations: [IntegumentaryInfoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

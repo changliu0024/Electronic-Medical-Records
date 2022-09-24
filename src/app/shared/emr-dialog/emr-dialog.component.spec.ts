@@ -8,9 +8,8 @@ describe('EmrDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EmrDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [EmrDialogComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EmrDialogComponent);
     component = fixture.componentInstance;

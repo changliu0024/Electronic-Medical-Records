@@ -44,14 +44,16 @@ export const pceOptions = [
 export const MOBILITY_FALL_RISK_ASSISTANCE =
   'Requires assistance or supervision for mobility, transfer, or ambulation (2 points)';
 export const MOBILITY_FALL_RISK_GAIT = 'Unsteady gait (2 points)';
-export const MOBILITY_FALL_RISK_IMPAIRMENT = 'Visual or auditory impairment affecting mobility (2 points)';
+export const MOBILITY_FALL_RISK_IMPAIRMENT =
+  'Visual or auditory impairment affecting mobility (2 points)';
 export const mobilityFallRiskOptions = [
   new FormOption(MOBILITY_FALL_RISK_ASSISTANCE),
   new FormOption(MOBILITY_FALL_RISK_GAIT),
   new FormOption(MOBILITY_FALL_RISK_IMPAIRMENT),
 ];
 
-export const COGNITION_FALL_RISK_AWARENESS = 'Altered awareness of immediate physical environment (1 point)';
+export const COGNITION_FALL_RISK_AWARENESS =
+  'Altered awareness of immediate physical environment (1 point)';
 export const COGNITION_FALL_RISK_IMPULSIVE = 'Impulsive (2 points)';
 export const COGNITION_FALL_RISK_UNDERSTANDING =
   "Lack of understanding of one's physical and cognitive limitations (4 points)";

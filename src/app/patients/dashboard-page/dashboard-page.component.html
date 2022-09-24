@@ -19,7 +19,11 @@
         </div>
       </ng-template>
       <ng-template pTemplate="icons">
-        <button pButton class="p-panel-header-icon p-link settings-btn" (click)="menu.toggle($event)">
+        <button
+          pButton
+          class="p-panel-header-icon p-link settings-btn"
+          (click)="menu.toggle($event)"
+        >
           <span class="pi pi-cog"></span>
         </button>
         <p-menu #menu id="config_menu" [model]="menuItems" [popup]="true"></p-menu>
@@ -40,7 +44,7 @@
           <ul class="team-members">
             <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
               <span>{{ member.specialization }}: {{ member.name }}</span>
-              <span *ngIf="member.title && member.title != ''"> ({{ member.title }})</span>
+              <span *ngIf="member.title && member.title !== ''"> ({{ member.title }})</span>
             </li>
           </ul>
         </div>
@@ -49,14 +53,18 @@
           <ul class="allergies">
             <li *ngFor="let allergy of currentPatient.allergies">
               <span>{{ allergy.name }}</span>
-              <span *ngIf="allergy.altName && allergy.altName != ''"> ({{ allergy.altName }})</span>
+              <span *ngIf="allergy.altName && allergy.altName !== ''">
+                ({{ allergy.altName }})</span
+              >
             </li>
           </ul>
           <p>Current Active Medical Problems:</p>
           <ul class="active-medical-problems">
             <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
               <span>{{ medProb.name }}</span>
-              <span *ngIf="medProb.altName && medProb.altName != ''"> ({{ medProb.altName }})</span>
+              <span *ngIf="medProb.altName && medProb.altName !== ''">
+                ({{ medProb.altName }})</span
+              >
             </li>
           </ul>
         </div>

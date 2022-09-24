@@ -56,7 +56,10 @@ export class AssessmentsHistoryTabComponent extends PatientDashboardTabComponent
 
   get selectedAssessmentDateString(): string {
     if (this.hasAssessments && this.selectedAssessment) {
-      return this.selectedAssessment?.date.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' at');
+      return this.selectedAssessment?.date
+        .toDate()
+        .toLocaleString([], HOUR24_DATE_CONFIG)
+        .replace(',', ' at');
     }
     return 'NULL';
   }

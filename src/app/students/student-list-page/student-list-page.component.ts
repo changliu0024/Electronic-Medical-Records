@@ -3,7 +3,7 @@
  * including assgining or deleting patient(s) from the user or uploading more students
  */
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../shared/models/user.model';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
@@ -26,7 +26,7 @@ import { StudentsPageComponent } from '../students-page/students-page';
   styleUrls: ['./student-list-page.component.scss'],
   providers: [DialogService],
 })
-export class StudentListPageComponent extends StudentsPageComponent implements OnInit {
+export class StudentListPageComponent extends StudentsPageComponent implements OnInit, OnDestroy {
   assignPatientsPath = `/${PATH_STUDENTS}/${PATH_ASSIGN_PATIENTS}`;
 
   /**
@@ -141,7 +141,9 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
     let student = new User();
     Object.assign(student, res.data());
 
-    this.students.push(new User(res.id, student.email, student.firstName, student.lastName, student.role));
+    this.students.push(
+      new User(res.id, student.email, student.firstName, student.lastName, student.role)
+    );
   }
 
   // Open modal dialog
@@ -302,7 +304,8 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
       return transform(newObj, function (result: any, value, key) {
         if (!isEqual(value, origObj[key])) {
           let resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
-          result[resultKey] = isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
+          result[resultKey] =
+            isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
         }
       });
     };
@@ -315,7 +318,8 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
       return transform(newObj, function (result: any, value, key) {
         if (isEqual(value, origObj[key])) {
           let resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
-          result[resultKey] = isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
+          result[resultKey] =
+            isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
         }
       });
     };
@@ -370,26 +374,27 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
     this.toastService.clear();
     studentArray.forEach((student: User) => {
       student.sanitize();
-      forkJoin([this.userService.createUserAccount(student), this.userService.upsertUserDocument(student)]).subscribe(
-        (res) => {
-          const accountRes = res[0];
-          if (accountRes.data.uid) {
-            this.toastService.addOne({
-              severity: SUCCESS,
-              summary: 'Success',
-              detail: `Created account for: ${accountRes.data.uid} ${student.firstNameLastName}`,
-              life: 2000,
-            });
-          } else {
-            this.toastService.addOne({
-              severity: ERROR,
-              summary: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
-              detail: accountRes.data.error.errorInfo.message,
-              life: 5000,
-            });
-          }
+      forkJoin([
+        this.userService.createUserAccount(student),
+        this.userService.upsertUserDocument(student),
+      ]).subscribe((res) => {
+        const accountRes = res[0];
+        if (accountRes.data.uid) {
+          this.toastService.addOne({
+            severity: SUCCESS,
+            summary: 'Success',
+            detail: `Created account for: ${accountRes.data.uid} ${student.firstNameLastName}`,
+            life: 2000,
+          });
+        } else {
+          this.toastService.addOne({
+            severity: ERROR,
+            summary: `Unable to create account for: ${student.id} ${student.firstNameLastName}!`,
+            detail: accountRes.data.error.errorInfo.message,
+            life: 5000,
+          });
         }
-      );
+      });
     });
   }
 

@@ -8,9 +8,8 @@ describe('MarAdminDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MarAdminDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [MarAdminDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

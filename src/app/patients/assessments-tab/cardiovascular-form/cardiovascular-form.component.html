@@ -1,7 +1,7 @@
 <div class="wnl-header">
   <p>
-    WDL: Regular rate, rhythm, SI S2, no edema, extremities warm with capillary refill less than 3 seconds. Pulses
-    strong. No chest pain or palpations.
+    WDL: Regular rate, rhythm, SI S2, no edema, extremities warm with capillary refill less than 3
+    seconds. Pulses strong. No chest pain or palpations.
   </p>
 
   <mat-checkbox [checked]="allWNL" [indeterminate]="someWNL()" (change)="setAllWNL($event.checked)">
@@ -39,7 +39,8 @@
         (wnlChange)="updateAllWNL()"
       >
       </emr-input>
-      <emr-input *ngIf="isOtherRhythm" type="text" label="Other" [control]="otherRhythmFormControl"> </emr-input>
+      <emr-input *ngIf="isOtherRhythm" type="text" label="Other" [control]="otherRhythmFormControl">
+      </emr-input>
     </assessment-row>
   </div>
 
@@ -47,7 +48,10 @@
     <h2>Edema</h2>
     <div class="edema-checkboxes">
       <emr-checkbox [control]="jvdFormControl" label="Presence of JVD"></emr-checkbox>
-      <emr-checkbox [control]="gnpeFormControl" label="Generalized Non-Pitting Edema"></emr-checkbox>
+      <emr-checkbox
+        [control]="gnpeFormControl"
+        label="Generalized Non-Pitting Edema"
+      ></emr-checkbox>
     </div>
 
     <h2>Pitting Edema</h2>

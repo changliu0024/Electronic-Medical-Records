@@ -8,9 +8,8 @@ describe('VerifyPatientDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AdministerMedDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [AdministerMedDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

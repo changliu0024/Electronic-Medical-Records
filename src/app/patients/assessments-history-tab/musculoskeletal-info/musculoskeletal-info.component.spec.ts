@@ -8,9 +8,8 @@ describe('MusculoskeletalInfoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MusculoskeletalInfoComponent ]
-    })
-    .compileComponents();
+      declarations: [MusculoskeletalInfoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

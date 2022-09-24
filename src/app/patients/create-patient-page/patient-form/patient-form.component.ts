@@ -1,5 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Validators, UntypedFormBuilder, UntypedFormGroup, UntypedFormArray, UntypedFormControl } from '@angular/forms';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import {
+  Validators,
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  UntypedFormArray,
+  UntypedFormControl,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
@@ -21,7 +27,7 @@ import { PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from '../../patients.global';
   templateUrl: './patient-form.component.html',
   styleUrls: ['./patient-form.component.scss'],
 })
-export class PatientFormComponent implements OnInit {
+export class PatientFormComponent implements OnInit, OnDestroy {
   @Input() type: string = '';
   @Input() prefill: boolean = false;
   @Input() patientId: string | null = null;
@@ -50,11 +56,23 @@ export class PatientFormComponent implements OnInit {
     generalInfo: this.fb.group({
       codeStatus: ['', Validators.required],
       dob: ['', [Validators.required]],
-      age: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)]],
+      age: [
+        null,
+        [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxAge)],
+      ],
       sex: ['', Validators.required],
-      weight: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)]],
-      heightFeet: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)]],
-      heightInches: [null, [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)]],
+      weight: [
+        null,
+        [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxWeight)],
+      ],
+      heightFeet: [
+        null,
+        [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxFeet)],
+      ],
+      heightInches: [
+        null,
+        [Validators.required, Validators.min(this.minMeasurement), Validators.max(this.maxInches)],
+      ],
       isolation: ['', Validators.required],
     }),
 
@@ -144,15 +162,17 @@ export class PatientFormComponent implements OnInit {
     if (this.prefill) {
       const pid = this.route.snapshot.paramMap.get('id');
       if (pid) {
-        let patientSubscription = this.patientService.getPatient(pid, COLLECTION_PATIENTS).subscribe((res) => {
-          let patient = new Patient();
-          let obj = { id: res.payload.id, ...(res.payload.data() as object) };
-          Object.assign(patient, obj);
-          patient.toJSObject();
-          this.patient = patient;
-          this.setFormValues();
-          patientSubscription.unsubscribe();
-        });
+        let patientSubscription = this.patientService
+          .getPatient(pid, COLLECTION_PATIENTS)
+          .subscribe((res) => {
+            let patient = new Patient();
+            let obj = { id: res.payload.id, ...(res.payload.data() as object) };
+            Object.assign(patient, obj);
+            patient.toJSObject();
+            this.patient = patient;
+            this.setFormValues();
+            patientSubscription.unsubscribe();
+          });
       }
     }
   }
@@ -365,10 +385,12 @@ export class PatientFormComponent implements OnInit {
     }
 
     // Send formatted patient to PatientService
-    this.patientService.upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic).subscribe(() => {
-      this.router.navigate([PATH_PATIENTS, PATH_PATIENT_DASHBOARD, ROLE_ADMIN, this.patient.id]);
-      this.patientForm.reset();
-    });
+    this.patientService
+      .upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic)
+      .subscribe(() => {
+        this.router.navigate([PATH_PATIENTS, PATH_PATIENT_DASHBOARD, ROLE_ADMIN, this.patient.id]);
+        this.patientForm.reset();
+      });
   }
 
   /**

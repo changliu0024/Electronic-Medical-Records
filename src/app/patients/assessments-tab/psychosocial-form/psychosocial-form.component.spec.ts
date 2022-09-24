@@ -8,9 +8,8 @@ describe('PsychosocialFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PsychosocialFormComponent ]
-    })
-    .compileComponents();
+      declarations: [PsychosocialFormComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

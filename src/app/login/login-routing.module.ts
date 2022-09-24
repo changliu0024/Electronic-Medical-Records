@@ -6,7 +6,11 @@ import { LoginPageComponent } from './login-page/login-page.component';
 import { PATH_LOGIN, PATH_FORGOT_PASSWORD } from './login.global';
 
 const routes: Routes = [
-  { path: PATH_LOGIN, component: LoginPageComponent, canActivate: [LoginGuard] },
+  {
+    path: PATH_LOGIN,
+    component: LoginPageComponent,
+    canActivate: [LoginGuard],
+  },
   { path: PATH_FORGOT_PASSWORD, component: ForgotPasswordPageComponent },
 ];
 

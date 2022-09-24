@@ -55,49 +55,49 @@ export class HistoryAndPhysical {
   // Please do not re-arrange because they are based on the order of
   // paramaters that the nursing professor has to fill out in the CSV template
   constructor() {
-    this.allergies = "";
-    this.cardiovascular = "";
-    this.chiefComplaint = "";
-    this.contagiousDiseases = "";
-    this.currentMeds = "";
-    this.developmental = "";
-    this.dietHistory = "";
-    this.endocrine = "";
-    this.familyHistory = "";
-    this.gastrointestinal = "";
-    this.genitourinary = "";
-    this.heent = "";
-    this.histOfCurrProb = "";
-    this.impressions = "";
-    this.impressionsDay = "";
-    this.informant = "";
-    this.injuries = "";
-    this.integument = "";
-    this.lymphatic = "";
-    this.musculoskeletal = "";
-    this.neurologic = "";
-    this.otherPastMedHist = "";
-    this.plan = "";
-    this.previousIllnesses = "";
-    this.provSignature = "";
-    this.respiratory = "";
-    this.socialHistory = "";
-    this.surgicalHistory = "";
+    this.allergies = '';
+    this.cardiovascular = '';
+    this.chiefComplaint = '';
+    this.contagiousDiseases = '';
+    this.currentMeds = '';
+    this.developmental = '';
+    this.dietHistory = '';
+    this.endocrine = '';
+    this.familyHistory = '';
+    this.gastrointestinal = '';
+    this.genitourinary = '';
+    this.heent = '';
+    this.histOfCurrProb = '';
+    this.impressions = '';
+    this.impressionsDay = '';
+    this.informant = '';
+    this.injuries = '';
+    this.integument = '';
+    this.lymphatic = '';
+    this.musculoskeletal = '';
+    this.neurologic = '';
+    this.otherPastMedHist = '';
+    this.plan = '';
+    this.previousIllnesses = '';
+    this.provSignature = '';
+    this.respiratory = '';
+    this.socialHistory = '';
+    this.surgicalHistory = '';
     // below are propoerties pertaining to Physical Examination.
     // again, please do not rearrange.
-    this.peCardiovascular = "";
-    this.peDevelopmental = "";
-    this.peEndocrine = "";
-    this.peGastrointestinal = "";
-    this.peGeneral = "";
-    this.peGenitourinary = "";
-    this.peHEENT = "";
-    this.peLymphatic = "";
-    this.peMusculoskeletal = "";
-    this.peNeurologic = "";
-    this.peRespiratory = "";
-    this.peSkin = "";
-    this.peVitalSigns = "";
+    this.peCardiovascular = '';
+    this.peDevelopmental = '';
+    this.peEndocrine = '';
+    this.peGastrointestinal = '';
+    this.peGeneral = '';
+    this.peGenitourinary = '';
+    this.peHEENT = '';
+    this.peLymphatic = '';
+    this.peMusculoskeletal = '';
+    this.peNeurologic = '';
+    this.peRespiratory = '';
+    this.peSkin = '';
+    this.peVitalSigns = '';
   }
   // start getters for history and physical information
   // getAllergies(): string { return this.allergies; }
@@ -129,4 +129,3 @@ export class HistoryAndPhysical {
   // getSocialHistory(): string { return this.socialHistory; }
   // getSurgicalHistory(): string { return this.surgicalHistory; }
 }
-

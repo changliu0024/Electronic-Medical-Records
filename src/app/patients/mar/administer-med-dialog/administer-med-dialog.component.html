@@ -9,7 +9,12 @@
 
   <div class="administer-container">
     <div class="administer-content">
-      <emr-input type="text" label="Medication ID" [control]="medicationIdFormControl" [bottomSpace]="true"></emr-input>
+      <emr-input
+        type="text"
+        label="Medication ID"
+        [control]="medicationIdFormControl"
+        [bottomSpace]="true"
+      ></emr-input>
       <button
         pButton
         pRipple
@@ -23,8 +28,8 @@
   </div>
 
   <p>
-    <span [ngStyle]="{ color: isOverdosed ? 'red' : 'black' }">{{ order.quantityGiven }}</span> out of
-    {{ order.quantity }} administered.
+    <span [ngStyle]="{ color: isOverdosed ? 'red' : 'black' }">{{ order.quantityGiven }}</span>
+    out of {{ order.quantity }} administered.
   </p>
 </div>
 
