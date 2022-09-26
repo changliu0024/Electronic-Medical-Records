@@ -42,7 +42,7 @@
           <p-columnFilter type="text" field="mrn" display="menu" class="ml-auto"></p-columnFilter>
         </div>
       </th>
-      <th pSortableColumn="id">
+      <th *ngIf="isAdmin" pSortableColumn="id">
         <div class="flex justify-content-between align-items-center">
           ID
           <p-sortIcon field="id"></p-sortIcon>
@@ -91,7 +91,7 @@
         <span class="p-column-title">MRN</span>
         {{ patient.mrn }}
       </td>
-      <td>
+      <td *ngIf="isAdmin">
         <span class="p-column-title">ID</span>
         {{ patient.id }}
       </td>
