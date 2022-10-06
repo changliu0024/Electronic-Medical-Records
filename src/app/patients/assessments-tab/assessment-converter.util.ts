@@ -34,7 +34,7 @@ export function formToAssessment(fg: UntypedFormGroup): Assessment {
 export function getFormDate(fc: UntypedFormControl) {
   // Assume fc.value is of the form YYYY-MM-DDTHH:MM; this allows us to convert it
   //  to a date
-  let val = fc.value;
+  const val = fc.value;
   if (val) {
     return Timestamp.fromDate(new Date(val));
   } else {
@@ -44,8 +44,8 @@ export function getFormDate(fc: UntypedFormControl) {
 
 export function formToCardiovascular(fg: UntypedFormGroup) {
   // Heart tones
-  let pulsePattern = fg.get('heartTones.pulsePattern')?.value;
-  let heartTones = fg.get('heartTones.heartTones')?.value;
+  const pulsePattern = fg.get('heartTones.pulsePattern')?.value;
+  const heartTones = fg.get('heartTones.heartTones')?.value;
   let rhythm = fg.get('heartTones.rhythm')?.value;
 
   // Append other text to form values that are "Other"
@@ -54,20 +54,20 @@ export function formToCardiovascular(fg: UntypedFormGroup) {
   }
 
   // Edema
-  let jvd = fg.get('edema.jvd')?.value;
-  let gnpe = fg.get('edema.gnpe')?.value;
-  let rightHand = fg.get('edema.pittingEdema.rightHand')?.value;
-  let rightFoot = fg.get('edema.pittingEdema.rightFoot')?.value;
-  let leftFoot = fg.get('edema.pittingEdema.leftFoot')?.value;
-  let leftHand = fg.get('edema.pittingEdema.leftHand')?.value;
+  const jvd = fg.get('edema.jvd')?.value;
+  const gnpe = fg.get('edema.gnpe')?.value;
+  const rightHand = fg.get('edema.pittingEdema.rightHand')?.value;
+  const rightFoot = fg.get('edema.pittingEdema.rightFoot')?.value;
+  const leftFoot = fg.get('edema.pittingEdema.leftFoot')?.value;
+  const leftHand = fg.get('edema.pittingEdema.leftHand')?.value;
 
   // Other
-  let generalizedPerfusion = fg.controls.generalizedPerfusion.value;
-  let capRefill = fg.controls.capRefill.value;
-  let rue = fg.get('pulses.rue')?.value;
-  let rle = fg.get('pulses.rle')?.value;
-  let lue = fg.get('pulses.lue')?.value;
-  let lle = fg.get('pulses.lle')?.value;
+  const generalizedPerfusion = fg.controls.generalizedPerfusion.value;
+  const capRefill = fg.controls.capRefill.value;
+  const rue = fg.get('pulses.rue')?.value;
+  const rle = fg.get('pulses.rle')?.value;
+  const lue = fg.get('pulses.lue')?.value;
+  const lle = fg.get('pulses.lle')?.value;
 
   return new Cardiovascular(
     pulsePattern,
@@ -90,8 +90,8 @@ export function formToCardiovascular(fg: UntypedFormGroup) {
 
 export function formToRespiratory(fg: UntypedFormGroup) {
   // Respiratory Pattern
-  let irregularRhythm = fg.get('respiratoryPattern.irregularRhythm')?.value;
-  let quality = fg.get('respiratoryPattern.quality')?.value;
+  const irregularRhythm = fg.get('respiratoryPattern.irregularRhythm')?.value;
+  const quality = fg.get('respiratoryPattern.quality')?.value;
 
   // Lung sounds
   let rul = fg.get('lungSounds.rul')?.value;
@@ -118,9 +118,9 @@ export function formToRespiratory(fg: UntypedFormGroup) {
   }
 
   // Cough
-  let cough = fg.controls.cough.value;
-  let coughDescription = fg.controls.coughDescription.value;
-  let productiveDescription = fg.controls.productiveDescription.value;
+  const cough = fg.controls.cough.value;
+  const coughDescription = fg.controls.coughDescription.value;
+  const productiveDescription = fg.controls.productiveDescription.value;
 
   return new Respiratory(
     irregularRhythm,
@@ -137,23 +137,23 @@ export function formToRespiratory(fg: UntypedFormGroup) {
 }
 
 export function formToNeurological(fg: UntypedFormGroup) {
-  let loc = fg.controls.loc.value;
-  let orientation = fg.controls.orientation.value;
-  let extremityMovement = fg.controls.extremityMovement.value;
-  let handGrips = fg.controls.handGrips.value;
-  let lePushPull = fg.controls.lePushPull.value;
-  let pupillaryResponse = fg.controls.pupillaryResponse.value;
-  let leftPupillaryDilation = fg.get('pupillaryDilation.left')?.value;
-  let rightPupillaryDilation = fg.get('pupillaryDilation.right')?.value;
-  let gcss = fg.controls.gcss.value;
+  const loc = fg.controls.loc.value;
+  const orientation = fg.controls.orientation.value;
+  const extremityMovement = fg.controls.extremityMovement.value;
+  const handGrips = fg.controls.handGrips.value;
+  const lePushPull = fg.controls.lePushPull.value;
+  const pupillaryResponse = fg.controls.pupillaryResponse.value;
+  const leftPupillaryDilation = fg.get('pupillaryDilation.left')?.value;
+  const rightPupillaryDilation = fg.get('pupillaryDilation.right')?.value;
+  const gcss = fg.controls.gcss.value;
 
   // Sensation
-  let rue = fg.get('sensation.rue')?.value;
-  let rle = fg.get('sensation.rle')?.value;
-  let lle = fg.get('sensation.lle')?.value;
-  let lue = fg.get('sensation.lue')?.value;
+  const rue = fg.get('sensation.rue')?.value;
+  const rle = fg.get('sensation.rle')?.value;
+  const lle = fg.get('sensation.lle')?.value;
+  const lue = fg.get('sensation.lue')?.value;
 
-  let tremors = fg.controls.tremors.value;
+  const tremors = fg.controls.tremors.value;
 
   return new Neurological(
     loc,
@@ -175,20 +175,20 @@ export function formToNeurological(fg: UntypedFormGroup) {
 
 export function formToMusculoskeletal(fg: UntypedFormGroup) {
   // Fall Risk
-  let age = fg.get('fallRisk.age')?.value;
-  let fallHistory = fg.get('fallRisk.fallHistory')?.value;
-  let ebu = fg.get('fallRisk.ebu')?.value;
-  let medications = fg.get('fallRisk.medications')?.value;
-  let pce = fg.get('fallRisk.pce')?.value;
-  let fallRiskMobility = fg.get('fallRisk.mobility')?.value;
-  let cognition = fg.get('fallRisk.cognition')?.value;
-  let fallScore = fg.controls.fallScore.value;
+  const age = fg.get('fallRisk.age')?.value;
+  const fallHistory = fg.get('fallRisk.fallHistory')?.value;
+  const ebu = fg.get('fallRisk.ebu')?.value;
+  const medications = fg.get('fallRisk.medications')?.value;
+  const pce = fg.get('fallRisk.pce')?.value;
+  const fallRiskMobility = fg.get('fallRisk.mobility')?.value;
+  const cognition = fg.get('fallRisk.cognition')?.value;
+  const fallScore = fg.controls.fallScore.value;
 
   // Mobility
-  let mobilityAndTransfers = fg.controls.mobilityAndTransfers.value;
+  const mobilityAndTransfers = fg.controls.mobilityAndTransfers.value;
 
   // Assistive Devices
-  let assistiveDevices = fg.controls.assistiveDevices.value;
+  const assistiveDevices = fg.controls.assistiveDevices.value;
 
   return new Musculoskeletal(
     age,
@@ -205,24 +205,24 @@ export function formToMusculoskeletal(fg: UntypedFormGroup) {
 }
 
 export function formToGastrointestinal(fg: UntypedFormGroup) {
-  let controls = fg.controls;
+  const controls = fg.controls;
 
   // Bowel Sounds
-  let ruq = fg.get('bowelSounds.ruq')?.value;
-  let rlq = fg.get('bowelSounds.rlq')?.value;
-  let luq = fg.get('bowelSounds.luq')?.value;
-  let llq = fg.get('bowelSounds.llq')?.value;
+  const ruq = fg.get('bowelSounds.ruq')?.value;
+  const rlq = fg.get('bowelSounds.rlq')?.value;
+  const luq = fg.get('bowelSounds.luq')?.value;
+  const llq = fg.get('bowelSounds.llq')?.value;
 
   // Other info
-  let dateLastBM = controls.dateLastBM.value;
-  let nausea = controls.nausea.value;
-  let emesis = controls.emesis.value;
-  let incontinence = controls.incontinence.value;
-  let hemorrhoids = controls.hemorrhoids.value;
+  const dateLastBM = Timestamp.fromDate(new Date(controls.dateLastBM.value));
+  const nausea = controls.nausea.value;
+  const emesis = controls.emesis.value;
+  const incontinence = controls.incontinence.value;
+  const hemorrhoids = controls.hemorrhoids.value;
 
   // Ostomy
-  let stomaSite = fg.get('ostomy.stomaSite')?.value;
-  let output = fg.get('ostomy.output')?.value;
+  const stomaSite = fg.get('ostomy.stomaSite')?.value;
+  const output = fg.get('ostomy.output')?.value;
 
   return new Gastrointestinal(
     ruq,
@@ -240,31 +240,31 @@ export function formToGastrointestinal(fg: UntypedFormGroup) {
 }
 
 export function formToGenitourinary(fg: UntypedFormGroup) {
-  let urineColor = fg.controls.urineColor.value;
-  let urineChars = fg.controls.urineCharacteristics.value;
-  let urinaryPattern = fg.controls.urinaryPattern.value;
+  const urineColor = fg.controls.urineColor.value;
+  const urineChars = fg.controls.urineCharacteristics.value;
+  const urinaryPattern = fg.controls.urinaryPattern.value;
 
   // Foley
-  let justification = fg.get('foley.justification')?.value;
-  let securement = fg.get('foley.securement')?.value;
+  const justification = fg.get('foley.justification')?.value;
+  const securement = fg.get('foley.securement')?.value;
 
   return new Genitourinary(urineColor, urineChars, urinaryPattern, justification, securement);
 }
 
 export function formToPsychosocial(fg: UntypedFormGroup) {
-  let mood = fg.controls.mood.value;
-  let suicidal = fg.controls.suicidal.value;
+  const mood = fg.controls.mood.value;
+  const suicidal = fg.controls.suicidal.value;
 
   return new Psychosocial(mood, suicidal);
 }
 
 export function formToIntegumentary(fg: UntypedFormGroup) {
-  let skinAppearance = fg.get('skinAppearance')?.value;
+  const skinAppearance = fg.get('skinAppearance')?.value;
 
   // Wounds
-  let location = fg.get('wounds.location')?.value;
-  let staging = fg.get('wounds.staging')?.value;
-  let care = fg.get('wounds.care')?.value;
+  const location = fg.get('wounds.location')?.value;
+  const staging = fg.get('wounds.staging')?.value;
+  const care = fg.get('wounds.care')?.value;
 
   return new Integumentary(skinAppearance, location, staging, care);
 }

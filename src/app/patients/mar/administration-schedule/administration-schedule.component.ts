@@ -38,7 +38,7 @@ export class AdministrationScheduleComponent implements OnInit {
 
     dialogRef.onClose.subscribe((res: { order: ProviderOrder; administered: boolean }) => {
       if (res.order && res.administered) {
-        let indexToSplice = this.patient.providerOrders.findIndex((o) => o.id == order.id);
+        const indexToSplice = this.patient.providerOrders.findIndex((o) => o.id == order.id);
         this.patient.providerOrders.splice(indexToSplice, 1, order);
         this.patientStore.setField({
           field: 'providerOrders',

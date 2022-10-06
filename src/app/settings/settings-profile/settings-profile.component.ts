@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from 'src/app/shared/services/auth.service';
+import { Store } from '@ngrx/store';
 import { SettingsPageComponent } from '../settings-page/settings-page.component';
 
 @Component({
@@ -8,8 +8,8 @@ import { SettingsPageComponent } from '../settings-page/settings-page.component'
   styleUrls: ['./settings-profile.component.scss'],
 })
 export class SettingsProfileComponent extends SettingsPageComponent implements OnInit {
-  constructor(authService: AuthService) {
-    super(authService);
+  constructor(store: Store) {
+    super(store);
   }
 
   ngOnInit(): void {}

@@ -86,30 +86,11 @@
         <h1 style="text-align: center">Our Team</h1>
       </div>
       <div class="team-content">
-        <p-card *ngFor="let dev of developers" header="{{ dev.firstName }} {{ dev.lastName }}">
-          <ng-template class="team-card-header" pTemplate="header">
-            <div class="profile-picture-container">
-              <img class="profile-picture" [src]="dev.imageUrl" />
-            </div>
-          </ng-template>
-          <ng-template pTemplate="subtitle">
-            <div class="subtitle-container">
-              <span *ngFor="let infoLine of getDevDegreeInfo(dev)">{{ infoLine }}</span>
-            </div>
-          </ng-template>
-          <div class="card-content-container"><b>Hobbies:</b> {{ dev.hobby }}</div>
-          <ng-template pTemplate="footer">
-            <div class="team-card-footer">
-              <a
-                pButton
-                class="filled-btn"
-                [label]="dev.hasLinkedIn ? 'Add Me on LinkedIn' : 'Calvin Directory'"
-                target="_blank"
-                [href]="dev.contactLink"
-              ></a>
-            </div>
-          </ng-template>
-        </p-card>
+        <app-developer-card
+          *ngFor="let dev of developers"
+          class="team-card"
+          [developer]="dev"
+        ></app-developer-card>
       </div>
     </div>
   </div>

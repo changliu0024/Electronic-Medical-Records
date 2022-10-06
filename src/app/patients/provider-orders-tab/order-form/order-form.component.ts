@@ -66,8 +66,8 @@ export class OrderFormComponent implements OnInit, OnDestroy {
     // Get all medications from backend
     this.medicationSubscription = this.medService.getAllMedications().subscribe((res) => {
       this.medications = res.map((item) => {
-        let med = new Medication();
-        let obj = {
+        const med = new Medication();
+        const obj = {
           id: item.payload.doc.id,
           ...(item.payload.doc.data() as object),
         };
@@ -121,9 +121,9 @@ export class OrderFormComponent implements OnInit, OnDestroy {
    */
   public getOrderFromForm() {
     // Get medication information
-    let med = this.medicationFormControl.value as Medication;
-    let medId = med.getId();
-    let medName = med.getName();
+    const med = this.medicationFormControl.value as Medication;
+    const medId = med.getId();
+    const medName = med.getName();
 
     // Remove whitespace
     const dosage = this.providerOrderForm.value.dosage.trim();
@@ -177,7 +177,7 @@ export class OrderFormComponent implements OnInit, OnDestroy {
    * Creates a new ProviderOrder from the form and emits the instance to the parent.
    */
   onSubmit() {
-    let newOrder = this.getOrderFromForm();
+    const newOrder = this.getOrderFromForm();
     this.providerOrderForm.reset();
 
     // Emit the new provider order to provider-charts-tab, which calls addOrder(newOrder)

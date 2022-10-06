@@ -11,16 +11,19 @@ import { Timestamp } from 'firebase/firestore';
 import { map } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
-import { COLLECTION_PATIENTS, ROLE_ADMIN } from 'src/app/global';
+import { COLLECTION_PATIENTS, ERROR, ROLE_ADMIN, SUCCESS } from 'src/app/global';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { UserService } from 'src/app/shared/services/user.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { SimPerson } from 'src/app/shared/models/sim-person.model';
 import { MedicalCondition } from 'src/app/shared/models/medical-condition.model';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { firstNames, lastNames } from '../names';
 import { codeStatusOptions, maxAge, minMeasurement, sexOptions } from './patient-form.metadata';
 import { PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from '../../patients.global';
+import { Store } from '@ngrx/store';
+import { selectUser } from 'src/app/state/auth/auth.selector';
+import { User } from 'src/app/shared/models/user.model';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Component({
   selector: 'app-patient-form',
@@ -28,16 +31,16 @@ import { PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from '../../patients.global';
   styleUrls: ['./patient-form.component.scss'],
 })
 export class PatientFormComponent implements OnInit, OnDestroy {
-  @Input() type: string = '';
-  @Input() prefill: boolean = false;
+  @Input() type = '';
+  @Input() prefill = false;
   @Input() patientId: string | null = null;
 
   // Limit constants for certain inputs
   minMeasurement = minMeasurement;
   maxAge = maxAge;
-  maxWeight: number = 300;
-  maxFeet: number = 10;
-  maxInches: number = 11;
+  maxWeight = 300;
+  maxFeet = 10;
+  maxInches = 11;
   codeStatusOptions = codeStatusOptions;
   sexOptions = sexOptions;
 
@@ -100,6 +103,10 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * the "patients" collection.
    */
   mrnsSub?: Subscription;
+  currentUserSub: Subscription;
+  currentUser = new User();
+
+  didSubmit = false;
 
   constructor(
     private router: Router,
@@ -107,8 +114,15 @@ export class PatientFormComponent implements OnInit, OnDestroy {
     private fb: UntypedFormBuilder,
     private patientService: PatientService,
     private userService: UserService,
-    private authService: AuthService
-  ) {}
+    private store: Store,
+    private toastService: ToastService
+  ) {
+    this.currentUserSub = this.store.select(selectUser).subscribe((user: User | null) => {
+      if (user) {
+        this.currentUser = user;
+      }
+    });
+  }
 
   /**
    * Get all MRNs that are already in use by existing patients.
@@ -134,6 +148,7 @@ export class PatientFormComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.mrnsSub?.unsubscribe();
+    this.currentUserSub.unsubscribe();
   }
 
   randomizeForm() {
@@ -162,11 +177,11 @@ export class PatientFormComponent implements OnInit, OnDestroy {
     if (this.prefill) {
       const pid = this.route.snapshot.paramMap.get('id');
       if (pid) {
-        let patientSubscription = this.patientService
+        const patientSubscription = this.patientService
           .getPatient(pid, COLLECTION_PATIENTS)
           .subscribe((res) => {
-            let patient = new Patient();
-            let obj = { id: res.payload.id, ...(res.payload.data() as object) };
+            const patient = new Patient();
+            const obj = { id: res.payload.id, ...(res.payload.data() as object) };
             Object.assign(patient, obj);
             patient.toJSObject();
             this.patient = patient;
@@ -225,7 +240,7 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * is never 0. Set the ID FormControl to this value.
    */
   generateMRN() {
-    let mrn = '' + Math.floor(1000000000 + Math.random() * 9000000000);
+    const mrn = '' + Math.floor(1000000000 + Math.random() * 9000000000);
     this.idFormControl.setValue(mrn);
   }
 
@@ -258,9 +273,9 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * @param member Optional parameter that is used to prefill the FormGroup's control values.
    */
   addInterdisciplinaryTeamFormGroup(member?: SimPerson) {
-    let specialization = member?.specialization ? member.specialization : '';
-    let name = member?.name ? member.name : '';
-    let title = member?.title ? member.title : '';
+    const specialization = member?.specialization ? member.specialization : '';
+    const name = member?.name ? member.name : '';
+    const title = member?.title ? member.title : '';
 
     const formGroup = this.fb.group({
       specialization: [specialization, Validators.required],
@@ -277,8 +292,8 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * @param problem Optional parameter that is used to prefill the FormGroup's control values.
    */
   addMedicalProblemFormGroup(problem?: MedicalCondition) {
-    let name = problem?.name ? problem.name : '';
-    let altName = problem?.altName ? problem.altName : '';
+    const name = problem?.name ? problem.name : '';
+    const altName = problem?.altName ? problem.altName : '';
 
     const formGroup = this.fb.group({
       name: [name, Validators.required],
@@ -294,8 +309,8 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * @param allergy Optional parameter that is used to prefill the FormGroup's control values.
    */
   addAllergyFormGroup(allergy?: MedicalCondition) {
-    let name = allergy?.name ? allergy.name : '';
-    let altName = allergy?.altName ? allergy.altName : '';
+    const name = allergy?.name ? allergy.name : '';
+    const altName = allergy?.altName ? allergy.altName : '';
 
     const formGroup = this.fb.group({
       name: [name, Validators.required],
@@ -336,7 +351,7 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * @param event Object passed from p-fileUpload containing file information.
    */
   onFileChange(event: any) {
-    let files = event.currentFiles as File[];
+    const files = event.currentFiles as File[];
     if (files && files.length > 0) {
       this.profilePic = event.currentFiles[0];
       this.profilePicNameFormControl.setValue(this.profilePic?.name);
@@ -352,13 +367,13 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    */
   getPatientFromForm() {
     // Create new patient or edit existing one depending on if form is create or edit type
-    let patient = this.isEditType ? this.patient : new Patient();
+    const patient = this.isEditType ? this.patient : new Patient();
 
     // Change height in feet to height in inches, store only inches in patient
     const heightInches = this.heightFeetFormControl.value * 12 + this.heightInchesFormControl.value;
 
     // Remove heightFeet from the object, since we converted it to inches
-    let formValue = this.patientForm.getRawValue();
+    const formValue = this.patientForm.getRawValue();
     delete formValue.heightFeet;
 
     // Assign form value to Patient object
@@ -376,21 +391,38 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * Create patient using the patient form and stores height information as inch unit.
    */
   upsertPatient(): void {
+    this.didSubmit = true;
     this.patient = this.getPatientFromForm();
 
     // If patient is being created
     if (!this.patientId) {
       // Add patient to user's patient list
-      this.userService.addPatientIdsToUser([this.patient.getId()], this.authService.currentUser.id);
+      this.userService.addPatientIdsToUser([this.patient.getId()], this.currentUser.id);
     }
 
     // Send formatted patient to PatientService
-    this.patientService
-      .upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic)
-      .subscribe(() => {
+    this.patientService.upsertPatient(this.patient, COLLECTION_PATIENTS, this.profilePic).subscribe(
+      () => {
+        this.toastService.clearAndAddOne({
+          severity: SUCCESS,
+          summary: 'Success',
+          detail: `Created patient ${this.patient.getLastFirstMiddleName()}!`,
+        });
+
         this.router.navigate([PATH_PATIENTS, PATH_PATIENT_DASHBOARD, ROLE_ADMIN, this.patient.id]);
         this.patientForm.reset();
-      });
+      },
+      (error) => {
+        this.toastService.clearAndAddOne({
+          severity: ERROR,
+          summary: 'Error',
+          detail: `Unable to create patient ${this.patient.getLastFirstMiddleName()}: ${error}`,
+        });
+      },
+      () => {
+        this.didSubmit = false;
+      }
+    );
   }
 
   /**
@@ -398,7 +430,7 @@ export class PatientFormComponent implements OnInit, OnDestroy {
    * @returns The date of birth as a Timestamp object.
    */
   getDOBTimestamp() {
-    let date = new Date(this.dobFormControl.value);
+    const date = new Date(this.dobFormControl.value);
     return Timestamp.fromDate(date);
   }
 

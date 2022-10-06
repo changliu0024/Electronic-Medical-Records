@@ -89,7 +89,7 @@ export class Patient {
   }
 
   getDisplayDateCreated(): string {
-    let date = this.dateCreated.toDate();
+    const date = this.dateCreated.toDate();
     return `${date.getUTCMonth()}/${date.getUTCDate()}/${date.getUTCFullYear()}`;
   }
 
@@ -159,7 +159,7 @@ export class Patient {
 
   getBMI(): number {
     try {
-      let heightMeters = 0.0254 * this.generalInfo.heightInches;
+      const heightMeters = 0.0254 * this.generalInfo.heightInches;
       return Math.round((this.generalInfo.weight / Math.pow(heightMeters, 2)) * 100) / 100; // to get 2 decimal precision
     } catch (err) {
       console.error(err);
@@ -176,8 +176,8 @@ export class Patient {
   }
 
   getHeightString(): string {
-    let feet = Math.floor(this.generalInfo.heightInches / 12);
-    let inches = this.generalInfo.heightInches % 12;
+    const feet = Math.floor(this.generalInfo.heightInches / 12);
+    const inches = this.generalInfo.heightInches % 12;
     return `${feet}'${inches}"`;
   }
 
@@ -387,13 +387,13 @@ export class Patient {
   }
 
   /**
-   * Prepares the Vital's format for Firebase by converting the vital to an object,
-   * with the object's date being a Timestamp.
+   * Prepares the Patient's format for Firebase by converting the patient to JSON,
+   * with the object's dates being Timestamps.
    *
-   * @returns a Vital represented as JSON.
+   * @returns a Patient represented as JSON.
    */
   public toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
+    const obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
 
     // Delete the ID field from object
     delete obj.id;
@@ -402,6 +402,12 @@ export class Patient {
     obj.dateCreated = Timestamp.fromMillis(obj.dateCreated.seconds * 1000);
     obj.currentDate = Timestamp.fromMillis(obj.currentDate.seconds * 1000);
     obj.generalInfo.dob = Timestamp.fromMillis(obj.generalInfo.dob.seconds * 1000);
+
+    obj.assessments.forEach((assessment: any) => {
+      assessment.gastrointestinal.dateLastBM = Timestamp.fromMillis(
+        assessment.gastrointestinal.dateLastBM.seconds * 1000
+      );
+    });
 
     // Call toFirebase() in contained classes
     this.datesToFirebase(obj.assessments, ['date']);
@@ -414,6 +420,11 @@ export class Patient {
 
   // add assessmentsToFirebase to handle gastrointestinal dates
 
+  /**
+   *
+   * @param objArray An array of objects to iterate over and convert the specified fields to Timestamps
+   * @param dateFields The fields to convert to Timestamps
+   */
   private datesToFirebase(objArray: any[], dateFields: string[]) {
     objArray = objArray.map((obj) => {
       dateFields.forEach((field) => {

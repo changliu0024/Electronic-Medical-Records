@@ -22,4 +22,15 @@ export class ToastService {
   clear() {
     this.messageService.clear();
   }
+
+  /**
+   * Clears all toast notifications and adds a toast message to PrimeNG's
+   * MessageService.
+   *
+   * @param message The message to inject into a toast notification.
+   */
+  clearAndAddOne(message: Message) {
+    this.clear();
+    this.addOne(message);
+  }
 }

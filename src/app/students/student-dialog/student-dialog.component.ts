@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { User } from 'src/app/shared/models/user.model';
 import { PatientService } from 'src/app/shared/services/patient.service';
+import { PATH_STUDENTS, PATH_VIEW_STUDENT_PATIENT } from '../students.global';
 
 @Component({
   selector: 'app-student-dialog',
@@ -10,7 +12,7 @@ import { PatientService } from 'src/app/shared/services/patient.service';
   styleUrls: ['./student-dialog.component.scss'],
 })
 export class StudentDialogComponent implements OnInit {
-  isLoading: boolean = false;
+  isLoading = false;
 
   /**
    * The student object being examined in the dialog.
@@ -22,7 +24,8 @@ export class StudentDialogComponent implements OnInit {
   constructor(
     public ref: DynamicDialogRef,
     public config: DynamicDialogConfig,
-    private patientService: PatientService
+    private patientService: PatientService,
+    private router: Router
   ) {
     this.isLoading = true;
     this.student = config.data;
@@ -34,5 +37,8 @@ export class StudentDialogComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  navigateToPatient(id: string) {}
+  navigateToPatient(id: string) {
+    this.ref.close();
+    this.router.navigate([PATH_STUDENTS, PATH_VIEW_STUDENT_PATIENT, id]);
+  }
 }

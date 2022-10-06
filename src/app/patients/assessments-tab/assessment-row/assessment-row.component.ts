@@ -6,9 +6,9 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./assessment-row.component.scss'],
 })
 export class AssessmentRowComponent implements OnInit {
-  @Input() title: string = '';
-  @Input() subtitle: string = '';
-  @Input() description: string = '';
+  @Input() title = '';
+  @Input() subtitle = '';
+  @Input() description = '';
 
   constructor() {}
 

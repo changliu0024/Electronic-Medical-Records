@@ -28,7 +28,7 @@ export class VitalsFormComponent implements OnInit {
   addNewVital(): void {
     // We assume nothing from the vitals array can be truly deleted, so use
     //  array length as vitals ID
-    let newVital = new Vital(
+    const newVital = new Vital(
       Timestamp.now(),
       this.vitalsForm.value.heartRate,
       this.vitalsForm.value.oxySat,

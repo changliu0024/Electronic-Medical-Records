@@ -71,9 +71,9 @@
         </ng-template>
         <ng-template pTemplate="header">
           <tr>
-            <th style="width: 3rem">
+            <!-- <th style="width: 3rem">
               <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-            </th>
+            </th> -->
             <th pSortableColumn="id">
               <div class="flex justify-content-between align-items-center">
                 ID
@@ -130,9 +130,9 @@
 
         <ng-template pTemplate="body" let-student>
           <tr class="p-selectable-row">
-            <td>
+            <!-- <td>
               <p-tableCheckbox [value]="student"></p-tableCheckbox>
-            </td>
+            </td> -->
             <td>
               <span class="p-column-title">ID</span>
               {{ student.id }}

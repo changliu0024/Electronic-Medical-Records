@@ -9,7 +9,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
-import { ActionCodeSettings, getAuth, sendPasswordResetEmail } from 'firebase/auth';
+import { getAuth, sendPasswordResetEmail } from 'firebase/auth';
 
 @Component({
   selector: 'app-forgot-password-page',
@@ -47,7 +47,7 @@ export class ForgotPasswordPageComponent implements OnInit {
     const auth = getAuth();
 
     // Create ActionCodeSettings object to redirect back to login page after password reset
-    let actionCodeSettings = {
+    const actionCodeSettings = {
       url: 'https://calvin-emr.web.app',
     };
 

@@ -181,7 +181,7 @@ export class MusculoskeletalFormComponent extends AssessmentFormComponent implem
 
   get mobilityFallRiskScore() {
     let score = 0;
-    let mobilityFallRiskFactors: string[] = this.mobilityFallRiskFormControl.value;
+    const mobilityFallRiskFactors: string[] = this.mobilityFallRiskFormControl.value;
 
     mobilityFallRiskFactors.forEach((factor) => {
       if (
@@ -198,7 +198,7 @@ export class MusculoskeletalFormComponent extends AssessmentFormComponent implem
 
   get cognitionScore() {
     let score = 0;
-    let cognitionFallRiskFactors: string[] = this.cognitionFormControl.value;
+    const cognitionFallRiskFactors: string[] = this.cognitionFormControl.value;
 
     cognitionFallRiskFactors.forEach((factor) => {
       if (factor === COGNITION_FALL_RISK_AWARENESS) {

@@ -18,7 +18,7 @@ export class ConfirmationDialogComponent extends EmrDialogComponent implements O
    * or not should be disabled. This is used to dynamically enable/disable
    * the confirm button.
    */
-  @Input() confirmDisabled: boolean = false;
+  @Input() confirmDisabled = false;
 
   /**
    * For emitting whether the user confirmed or not back to the parent component.

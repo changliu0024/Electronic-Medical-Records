@@ -76,7 +76,7 @@ export class Vital {
    * @returns a Vital represented as JSON.
    */
   toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
+    const obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
     obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
 
     return obj;

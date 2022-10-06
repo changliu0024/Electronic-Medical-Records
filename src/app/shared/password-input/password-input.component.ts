@@ -15,12 +15,12 @@ export class PasswordInputComponent implements OnInit {
   /**
    * The text to show in the form field.
    */
-  @Input() label: string = '';
+  @Input() label = '';
 
   /**
    * The text to show in the form field when no value has been entered.
    */
-  @Input() placeholder: string = '******';
+  @Input() placeholder = '******';
 
   /**
    * The text to show below the form field.

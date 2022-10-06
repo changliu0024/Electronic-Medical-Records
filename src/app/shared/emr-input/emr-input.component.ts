@@ -24,27 +24,27 @@ export class EmrInputComponent implements OnInit, OnChanges {
    *
    * Available options: "text", "number", "select", "date"
    */
-  @Input() type: string = '';
+  @Input() type = '';
 
   /**
    * Controls whether or not to display the "WNL" checkbox next to the input.
    */
-  @Input() hasWNL: boolean = false;
+  @Input() hasWNL = false;
 
   /**
    * Controls the width of the p-input element that is displayed.
    */
-  @Input() width: string = '100%';
+  @Input() width = '100%';
 
   /**
    * Label displayed above the input field that describes what the input is for.
    */
-  @Input() label: string = '';
+  @Input() label = '';
 
   /**
    * Text displayed within the input field when nothing has been entered.
    */
-  @Input() placeholder: string = '';
+  @Input() placeholder = '';
 
   /**
    * Hint that appears under the input box.
@@ -65,19 +65,19 @@ export class EmrInputComponent implements OnInit, OnChanges {
   /**
    * Used to toggle whether the form control is within normal limits or not.
    */
-  @Input() wnl: boolean = false;
+  @Input() wnl = false;
 
   /**
    * The minimum value that can be entered in the input.
    * Only used with the "number" type.
    */
-  @Input() min: number = 0;
+  @Input() min = 0;
 
   /**
    * The maximum value that can be entered in the input.
    * Only used with the "number" type.
    */
-  @Input() max: number = 9999999999;
+  @Input() max = 9999999999;
 
   /**
    * The options to display in the list the user can select from.
@@ -89,21 +89,21 @@ export class EmrInputComponent implements OnInit, OnChanges {
    * The text to display in the p-dropdown if there are no options.
    * Only used with the "select" type.
    */
-  @Input() emptyMessage: string = 'No data';
+  @Input() emptyMessage = 'No data';
 
   /**
    * Whether the input is a required input. This is used primarily to
    * display a '*' character next to the label above the input field
    * to indicate it is required.
    */
-  @Input() required: boolean = false;
+  @Input() required = false;
 
   /**
    * Whether the component should have a blank space below the input field.
    * This is used primarily to align the input field with other input fields
    * that have hints displayed on the bottom.
    */
-  @Input() bottomSpace: boolean = false;
+  @Input() bottomSpace = false;
 
   /**
    * Emits when the "WNL" checkbox is changed.

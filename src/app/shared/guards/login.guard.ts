@@ -6,44 +6,42 @@ import {
   UrlTree,
   Router,
 } from '@angular/router';
+import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { PATH_PATIENTS } from 'src/app/patients/patients.global';
-import { AuthService } from 'src/app/shared/services/auth.service';
+import { selectIsLoggedIn } from 'src/app/state/auth/auth.selector';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LoginGuard implements CanActivate {
-  loggedIn$: Observable<boolean>;
-
-  constructor(public authService: AuthService, public router: Router) {
-    this.loggedIn$ = authService.loggedIn$;
-  }
+  constructor(private store: Store, public router: Router) {}
 
   /**
-   * Returns the loggedIn$ Observable from AuthService in order to wait for the AuthService
-   * to emit the current logged in/out state. If the user is not logged in, the '/login'
+   * Returns the loggedIn$ Observable from the auth Store in order to wait for the Store
+   * to get the current logged in/out state. If the user is not logged in, the '/login'
    * route can be accessed. If the user is logged in, they are redirected to the '/patients'
    * route. They are also unable to access the '/login' route, and will continue to be redirected
    * to '/patients' so long as they are logged in.
    *
    * @param route
    * @param state
-   * @returns The loggedIn$ Observable from AuthService.
+   * @returns The loggedIn$ Observable from the auth Store.
    */
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    const url: string = state.url;
+    return this.getIsLoggedIn();
+  }
 
-    return this.loggedIn$.pipe(
-      take(1),
-      map((auth) => {
-        const authenticated = !!auth;
-        if (authenticated) {
-          this.router.navigateByUrl(PATH_PATIENTS);
+  private getIsLoggedIn(): Observable<boolean> {
+    return this.store.select(selectIsLoggedIn).pipe(
+      filter((isLoggedIn: boolean | null) => isLoggedIn !== null),
+      map((isLoggedIn) => {
+        if (isLoggedIn) {
+          this.router.navigate([PATH_PATIENTS]);
           return false;
         } else {
           return true;

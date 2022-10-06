@@ -12,7 +12,9 @@ import {
   PATH_SETTINGS_GENERAL,
   PATH_SETTINGS_HELP,
 } from '../settings/settings.global';
-import { AuthService } from '../shared/services/auth.service';
+import { selectIsAdmin, selectIsLoggedIn } from '../state/auth/auth.selector';
+import { Store } from '@ngrx/store';
+import { logout } from '../state/auth/auth.actions';
 
 @Component({
   selector: 'app-nav-bar',
@@ -60,10 +62,12 @@ export class NavBarComponent implements OnInit {
    * Local reference to the loggedIn Observable in order to determine the current
    * auth state.
    */
-  loggedIn: Observable<boolean>;
+  loggedIn: Observable<boolean | null>;
+  isAdmin: Observable<boolean>;
 
-  constructor(private router: Router, private authService: AuthService) {
-    this.loggedIn = authService.loggedIn$;
+  constructor(private router: Router, private store: Store) {
+    this.loggedIn = this.store.select(selectIsLoggedIn);
+    this.isAdmin = this.store.select(selectIsAdmin);
   }
 
   ngOnInit(): void {}
@@ -90,13 +94,9 @@ export class NavBarComponent implements OnInit {
   }
 
   /**
-   * Calls the AuthService to log the user out.
+   * Calls the Store to log the user out.
    */
   logout() {
-    this.authService.logout();
-  }
-
-  get isAdmin() {
-    return this.authService.isCurrentUserAdmin;
+    this.store.dispatch(logout());
   }
 }

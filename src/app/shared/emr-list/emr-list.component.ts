@@ -18,7 +18,7 @@ export class EmrListComponent implements OnInit {
   /**
    * The text to display if the list is empty.
    */
-  @Input() emptyText: string = 'None';
+  @Input() emptyText = 'None';
 
   constructor() {}
 

@@ -1,21 +1,40 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CalendarModule } from 'primeng/calendar';
+import { CheckboxModule } from 'primeng/checkbox';
+import { DropdownModule } from 'primeng/dropdown';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 
-import { hasWNLComponent } from './emr-input.component';
+import { EmrInputComponent } from './emr-input.component';
 
-describe('hasWNLComponent', () => {
-  let component: hasWNLComponent;
-  let fixture: ComponentFixture<hasWNLComponent>;
+describe('EmrInputComponent', () => {
+  let component: EmrInputComponent;
+  let fixture: ComponentFixture<EmrInputComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [hasWNLComponent],
+      declarations: [EmrInputComponent],
+      imports: [
+        InputTextModule,
+        InputTextareaModule,
+        InputNumberModule,
+        DropdownModule,
+        CalendarModule,
+        CheckboxModule,
+      ],
     }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(hasWNLComponent);
+    fixture = TestBed.createComponent(EmrInputComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    fixture.destroy();
   });
 
   it('should create', () => {

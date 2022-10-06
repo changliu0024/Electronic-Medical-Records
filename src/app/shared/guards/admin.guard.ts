@@ -8,48 +8,44 @@ import {
   UrlTree,
 } from '@angular/router';
 import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
-import { AuthService } from '../services/auth.service';
+import { filter, map } from 'rxjs/operators';
 import { User } from '../models/user.model';
+import { Store } from '@ngrx/store';
+import { selectUser } from 'src/app/state/auth/auth.selector';
+import { PATH_PATIENTS } from 'src/app/patients/patients.global';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AdminGuard implements CanActivate, CanActivateChild {
-  currentUser$: Observable<User>;
+  currentUser$: Observable<User | null>;
 
-  constructor(public authService: AuthService, public router: Router) {
-    this.currentUser$ = authService.currentUser$;
+  constructor(private store: Store, public router: Router) {
+    this.currentUser$ = this.store.select(selectUser);
   }
 
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    return this.currentUser$.pipe(
-      take(1),
-      map((user: User) => {
-        if (user.isAdmin) {
-          return true;
-        } else {
-          this.router.navigateByUrl('/patients');
-          return false;
-        }
-      })
-    );
+    return this.getUser();
   }
 
   canActivateChild(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+    return this.getUser();
+  }
+
+  private getUser() {
     return this.currentUser$.pipe(
-      take(1),
-      map((user: User) => {
-        if (user.isAdmin) {
+      filter((user) => user !== null),
+      map((user) => {
+        if (user?.isAdmin) {
           return true;
         } else {
-          this.router.navigateByUrl('/patients');
+          this.router.navigateByUrl(PATH_PATIENTS);
           return false;
         }
       })

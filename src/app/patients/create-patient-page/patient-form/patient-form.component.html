@@ -265,6 +265,7 @@
       type="button"
       (click)="upsertPatient()"
       [disabled]="!patientForm.valid"
+      [loading]="didSubmit"
     ></button>
   </div>
 </form>

@@ -19,7 +19,7 @@ export class AssessmentFormComponent implements OnInit {
   @Input() formGroup!: UntypedFormGroup;
 
   // Boolean to store value of "All Within Normal Limits" checkbox
-  allWNL: boolean = false;
+  allWNL = false;
 
   /**
    * controlList

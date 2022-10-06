@@ -8,12 +8,13 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
 import { Table } from 'primeng/table';
 import { Subscription } from 'rxjs';
 import { PATH_PATIENTS, PATH_PATIENT_DASHBOARD } from 'src/app/patients/patients.global';
+import { selectUser } from 'src/app/state/auth/auth.selector';
 import { Patient } from '../../shared/models/patient.model';
 import { User } from '../../shared/models/user.model';
-import { AuthService } from '../../shared/services/auth.service';
 
 @Component({
   selector: 'app-patient-table',
@@ -34,12 +35,7 @@ export class PatientTableComponent implements OnInit, OnDestroy {
    */
   tableFilterFields: string[] = ['mrn', 'id', 'firstName', 'lastName'];
 
-  /**
-   * Specifies which page the table appears on. Currently,
-   * 'main' specifies that the table is on the patient list page.
-   */
-  @Input() type: string = '';
-  @Input() loading: boolean = false;
+  @Input() loading = false;
 
   /**
    * Array of all patients held by the current user.
@@ -49,9 +45,11 @@ export class PatientTableComponent implements OnInit, OnDestroy {
   @Input() selectedPatients: Patient[] = [];
   @Output() selectedPatientsChange = new EventEmitter<Patient[]>();
 
-  constructor(private router: Router, private authService: AuthService) {
-    this.currentUserSub = authService.currentUser$.subscribe((user: User) => {
-      this.currentUser = user;
+  constructor(private router: Router, private store: Store) {
+    this.currentUserSub = store.select(selectUser).subscribe((user: User | null) => {
+      if (user) {
+        this.currentUser = user;
+      }
     });
   }
 
@@ -92,14 +90,7 @@ export class PatientTableComponent implements OnInit, OnDestroy {
     this.router.navigate([PATH_PATIENTS, PATH_PATIENT_DASHBOARD, this.currentUser.role, id]);
   }
 
-  /**
-   * @returns whether the user has the admin role or not.
-   */
-  get isAdmin(): boolean {
-    return this.authService.isCurrentUserAdmin;
-  }
-
-  get isPatientListView(): boolean {
-    return this.type === 'main';
+  get isAdmin() {
+    return this.currentUser.isAdmin;
   }
 }

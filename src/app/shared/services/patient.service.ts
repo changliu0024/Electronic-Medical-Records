@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { getFirestore, collection, query, where, getDocs, doc } from '@angular/fire/firestore';
+import { getFirestore, collection, query, where, getDocs } from '@angular/fire/firestore';
 import { Patient } from '../models/patient.model';
 import { getStorage, ref, uploadBytes } from 'firebase/storage';
-import { deleteDoc, DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
+import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 import { COLLECTION_PATIENTS, COLLECTION_STUDENT_PATIENTS } from '../../global';
 import { forkJoin, from, Observable, of } from 'rxjs';
 import { User } from '../models/user.model';
@@ -65,7 +65,7 @@ export class PatientService {
    */
   upsertPatient(patient: Patient, collection: string, img?: File) {
     // Convert Patient object to a JSON object
-    let obj = patient.toFirebase();
+    const obj = patient.toFirebase();
     if (img) {
       patient.setProfilePicName(img.name);
       const storage = getStorage();
@@ -79,6 +79,8 @@ export class PatientService {
           console.error('Error uploading image:', error);
         });
     }
+
+    console.log(patient);
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
@@ -129,7 +131,7 @@ export class PatientService {
     const patientId = `${studentId}-${patient.mrn}`;
 
     // Convert Patient object to a JSON object
-    let obj = patient.toFirebase();
+    const obj = patient.toFirebase();
 
     return from(this.db.collection(COLLECTION_STUDENT_PATIENTS).doc(patientId).set(obj));
   }
@@ -161,10 +163,10 @@ export class PatientService {
    * @param snapshots Snapshot of the patient document
    * @returns List of Patient objects created from the corresponding document data
    */
-  getPatientsFromSnapshot(snapshots: QueryDocumentSnapshot<DocumentData>[]): Patient[] {
+  private getPatientsFromSnapshot(snapshots: QueryDocumentSnapshot<DocumentData>[]): Patient[] {
     return snapshots.map((snapshot) => {
-      let patient = new Patient();
-      let obj = { ...snapshot.data(), id: snapshot.id };
+      const patient = new Patient();
+      const obj = { ...snapshot.data(), id: snapshot.id };
       Object.assign(patient, obj);
       patient.toJSObject();
       return patient;

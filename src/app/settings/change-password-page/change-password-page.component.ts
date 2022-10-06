@@ -29,11 +29,6 @@ export class ChangePasswordPageComponent implements OnInit, OnDestroy {
   passwordLengthHint = HINT_PASSWORD_LENGTH;
 
   /**
-   *
-   */
-  // credential?: AuthCredential;
-
-  /**
    * Form that contains the controls for the password inputs.
    */
   passwordForm = this.fb.group({
@@ -59,7 +54,9 @@ export class ChangePasswordPageComponent implements OnInit, OnDestroy {
   /**
    * Error message to display on the page.
    */
-  error: string = '';
+  error = '';
+
+  didSubmit = false;
 
   /**
    * Subscribes to the form to set error to blank whenever the form's value changes;
@@ -121,6 +118,8 @@ export class ChangePasswordPageComponent implements OnInit, OnDestroy {
   onSubmit() {
     // If password is valid, update it with new value
     if (this.passwordsMatch && this.isValidLength) {
+      this.didSubmit = true;
+
       // Get current user information
       const auth = getAuth();
       const user = auth.currentUser;
@@ -132,11 +131,13 @@ export class ChangePasswordPageComponent implements OnInit, OnDestroy {
             this.router.navigateByUrl(PATH_SETTINGS_PROFILE);
           })
           .catch((error) => {
+            this.didSubmit = false;
+
             this.error = error.message;
           })
           .finally(() => {
-            this.toastService.clear();
-            this.toastService.addOne({
+            this.didSubmit = false;
+            this.toastService.clearAndAddOne({
               severity: SUCCESS,
               summary: 'Success',
               detail: 'Updated password!',
@@ -177,7 +178,7 @@ export class ChangePasswordPageComponent implements OnInit, OnDestroy {
   }
 
   get isValidLength() {
-    let pwdLength = (this.password.value as String).length;
+    const pwdLength = (this.password.value as string).length;
     return pwdLength >= 6 && pwdLength <= 32;
   }
 

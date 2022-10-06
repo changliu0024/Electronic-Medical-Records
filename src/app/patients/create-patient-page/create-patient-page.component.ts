@@ -1,7 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MenuItem } from 'primeng/api';
 import { PATH_PAGE_NOT_FOUND } from 'src/app/global';
-import { PATH_CREATE_PATIENT, PATH_EDIT_PATIENT, PATH_ID_PARAM } from '../patients.global';
+import {
+  PATH_CREATE_PATIENT,
+  PATH_EDIT_PATIENT,
+  PATH_ID_PARAM,
+  PATH_PATIENTS,
+} from '../patients.global';
 
 export interface MedicalConditionForm {
   name: string;
@@ -20,8 +26,13 @@ export interface InterdisciplinaryTeamForm {
   styleUrls: ['./create-patient-page.component.scss'],
 })
 export class CreatePatientPageComponent implements OnInit {
-  prefillForm: boolean = false;
-  type: string = '';
+  breadcrumbItems: MenuItem[] = [
+    { label: 'Patient List', routerLink: `/${PATH_PATIENTS}` },
+    { label: 'Create Patient' },
+  ];
+
+  prefillForm = false;
+  type = '';
   pid: string | null;
 
   constructor(private router: Router, private route: ActivatedRoute) {

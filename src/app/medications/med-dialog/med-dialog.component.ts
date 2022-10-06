@@ -6,7 +6,7 @@
  * Depending on the dialog type, carry out different actions as well.
  */
 
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
   UntypedFormArray,
@@ -18,7 +18,6 @@ import { FormOption } from 'src/app/shared/models/form-option.model';
 import { Medication } from 'src/app/shared/models/medication.model';
 import { ActionName } from 'src/app/shared/models/table-action.enum';
 import { uniqueEntryValidator } from 'src/app/shared/directives/unique-entry.directive';
-import { EmrDialogComponent } from 'src/app/shared/emr-dialog/emr-dialog.component';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 
 export interface MedicationDialogData {
@@ -81,7 +80,7 @@ export class MedicationDialogComponent implements OnInit {
   /**
    * Text to be displayed in the submit button.
    */
-  btnLabel: string = '';
+  btnLabel = '';
 
   /**
    * Assigns the dialog's properties values based on the action passed to it.
@@ -129,7 +128,7 @@ export class MedicationDialogComponent implements OnInit {
    * field with the value.
    */
   generateID() {
-    let id = ('D9' + Date.now()).slice(0, 14);
+    const id = ('D9' + Date.now()).slice(0, 14);
     this.form.controls.id.setValue(id);
   }
 
@@ -149,7 +148,7 @@ export class MedicationDialogComponent implements OnInit {
 
     // Get route name; if route name is "Other", get other name as well
     if (name) {
-      let routeNames = name.split(' - ');
+      const routeNames = name.split(' - ');
       rName = routeNames[0];
 
       if (rName == 'Other') {
@@ -211,7 +210,7 @@ export class MedicationDialogComponent implements OnInit {
    *
    */
   getRoutes(): string[] {
-    let routeObjs = this.form.get('routes')?.value;
+    const routeObjs = this.form.get('routes')?.value;
     let routeStr = '';
     let routes: string[] = [];
 

@@ -14,15 +14,15 @@ export class AdministerMedDialogComponent implements OnInit {
   // Variables to store data
   patient!: Patient;
   order!: ProviderOrder;
-  orderAdministered: boolean = false;
+  orderAdministered = false;
 
   medicationIdFormControl: UntypedFormControl = new UntypedFormControl('');
 
   medicationIdSubscription: Subscription;
 
   // Variables to handle error messages
-  submitted: boolean = false;
-  error: string = '';
+  submitted = false;
+  error = '';
 
   constructor(
     public ref: DynamicDialogRef,
@@ -76,7 +76,7 @@ export class AdministerMedDialogComponent implements OnInit {
   }
 
   get correctMedId(): boolean {
-    let val = this.medicationIdFormControl.value as string;
+    const val = this.medicationIdFormControl.value as string;
     return val != null && val.trim() === this.order.medId;
   }
 

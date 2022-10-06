@@ -8,6 +8,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { ProviderOrder } from 'src/app/shared/models/provider-order.model';
 import { Vital } from 'src/app/shared/models/vitals.model';
+import { getPatientFromSnapshot } from 'src/app/shared/utils/patient.util';
 
 export interface PatientDashboardState {
   patient: Patient;
@@ -29,13 +30,13 @@ export class PatientDashboardStore extends ComponentStore<PatientDashboardState>
 
   // Reducers
   readonly setPatient = this.updater(
-    (state: PatientDashboardState, update: PatientDashboardState) => ({
+    (state: PatientDashboardState, update: PatientDashboardState): PatientDashboardState => ({
       patient: update.patient,
       collection: update.collection,
     })
   );
   readonly setField = this.updater(
-    (state: PatientDashboardState, update: { field: string; data: any }) => {
+    (state: PatientDashboardState, update: { field: string; data: any }): PatientDashboardState => {
       if (update.field in state.patient) {
         state.patient[update.field as keyof Patient] = update.data;
         this.updatePatient({
@@ -55,7 +56,7 @@ export class PatientDashboardStore extends ComponentStore<PatientDashboardState>
           this.patientService.getPatient(params.patientId, params.collection).pipe(
             tapResponse(
               (snapshot) => {
-                const patient = this.getPatientFromSnapshot(snapshot);
+                const patient = getPatientFromSnapshot(snapshot);
                 this.setPatient({
                   patient: patient,
                   collection: params.collection,
@@ -94,16 +95,4 @@ export class PatientDashboardStore extends ComponentStore<PatientDashboardState>
       );
     }
   );
-
-  // Utility function
-  getPatientFromSnapshot(snapshot: any): Patient {
-    let patient = new Patient();
-    let obj = {
-      id: snapshot.payload.id,
-      ...(snapshot.payload.data() as object),
-    };
-    Object.assign(patient, obj);
-    patient.toJSObject();
-    return patient;
-  }
 }

@@ -1,13 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PROGRESS_NOTES_FIELD } from 'src/app/global';
 import { HtmlDialogComponent } from 'src/app/shared/html-dialog/html-dialog.component';
 import { NoteEditDialogComponent } from 'src/app/patients/progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
 import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/dashboard-tab.component';
 import { ProgressNote } from 'src/app/shared/models/progress-note.model';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
 import { Patient } from 'src/app/shared/models/patient.model';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-progress-notes-tab',
@@ -44,10 +44,10 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
   constructor(
     patientStore: PatientDashboardStore,
-    authService: AuthService,
+    store: Store,
     public dialogService: DialogService
   ) {
-    super(patientStore, authService);
+    super(patientStore, store);
     this.patient$.subscribe((patient: Patient) => {
       this.progressNotes = patient.progressNotes;
     });
@@ -78,7 +78,7 @@ export class ProgressNotesTabComponent extends PatientDashboardTabComponent impl
 
     dialogRef.onClose.subscribe((note: ProgressNote) => {
       if (note) {
-        let indexToRemove = this.progressNotes.findIndex((n) => n.id == note.id);
+        const indexToRemove = this.progressNotes.findIndex((n) => n.id == note.id);
         this.progressNotes.splice(indexToRemove, 1, note);
         this.updatePatientField(PROGRESS_NOTES_FIELD, this.progressNotes);
       }

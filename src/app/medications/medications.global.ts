@@ -1,1 +1,1 @@
-export const PATH_MEDICATIONS: string = 'medications';
+export const PATH_MEDICATIONS = 'medications';

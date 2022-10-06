@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { AuthService } from './services/auth.service';
 import { User } from './models/user.model';
+import { Store } from '@ngrx/store';
+import { selectUser } from '../state/auth/auth.selector';
 
 /**
  * Component that provides the basic properties needed for pages.
@@ -28,12 +29,14 @@ export class PageComponent implements OnInit, OnDestroy {
    * rendered until isLoading is set to false (in the subclass),
    * which tells the progress spinner to disappear.
    *
-   * @param authService The service used to retrieve user data.
+   * @param store The NgRx store used to retrieve user data.
    */
-  constructor(public authService: AuthService) {
+  constructor(store: Store) {
     this.startLoading();
-    this.currentUserSub = authService.currentUser$.subscribe((user: User) => {
-      this.currentUser = user;
+    this.currentUserSub = store.select(selectUser).subscribe((user: User | null) => {
+      if (user) {
+        this.currentUser = user;
+      }
     });
   }
 
@@ -57,10 +60,7 @@ export class PageComponent implements OnInit, OnDestroy {
     this.isLoading = false;
   }
 
-  /**
-   * @returns whether the user has the admin role or not.
-   */
   get isAdmin(): boolean {
-    return this.authService.isCurrentUserAdmin;
+    return this.currentUser.isAdmin;
   }
 }

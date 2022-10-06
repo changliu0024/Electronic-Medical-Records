@@ -10,63 +10,6 @@
   padding: 1rem;
 }
 
-:host ::ng-deep .snapshot-panel.p-panel {
-  flex: none;
-
-  .p-panel-header {
-    display: flex;
-    justify-content: left;
-  }
-
-  .p-panel-header,
-  .p-panel-content {
-    background-color: var(--primary-800);
-    color: white;
-  }
-}
-
-:host ::ng-deep .p-panel .p-panel-header .p-panel-header-icon {
-  color: white;
-}
-
-:host ::ng-deep .settings-btn .p-button-label {
-  display: none;
-}
-
-.snapshot-header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  column-gap: 1rem;
-}
-
-.patient-headshot {
-  background: black;
-  border-radius: 50%;
-  width: auto;
-  height: 5rem;
-  border: 5px solid #fff;
-  align-self: center;
-  margin: 1vh auto;
-}
-
-.menu-btn {
-  display: flex;
-  justify-content: left;
-  align-items: center;
-}
-
-.snapshot-content {
-  margin: 1vw;
-  display: flex;
-  flex-direction: row;
-  column-gap: 1rem;
-}
-
-.snapshot-content-section {
-  flex: 1;
-}
-
 .other-info-container {
   width: 100%;
   padding: 1rem;

@@ -64,7 +64,10 @@ body {
   align-items: center;
   flex-direction: column;
 }
-
+.breadcrumb-container {
+  align-self: flex-start;
+  padding-bottom: 1rem;
+}
 .emr-page-title {
   color: #343a40;
   font-weight: 700;

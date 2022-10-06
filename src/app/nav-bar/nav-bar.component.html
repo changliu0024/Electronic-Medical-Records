@@ -18,14 +18,14 @@
         class="p-button-text"
         label="Students"
         [routerLink]="studentsPath"
-        *ngIf="(loggedIn | async) && isAdmin"
+        *ngIf="(loggedIn | async) && (isAdmin | async)"
       ></button>
       <button
         pButton
         class="p-button-text"
         label="Medications"
         [routerLink]="medicationsPath"
-        *ngIf="(loggedIn | async) && isAdmin"
+        *ngIf="(loggedIn | async) && (isAdmin | async)"
       ></button>
       <button pButton class="p-button-text" label="About" [routerLink]="aboutUsPath"></button>
       <p-splitButton

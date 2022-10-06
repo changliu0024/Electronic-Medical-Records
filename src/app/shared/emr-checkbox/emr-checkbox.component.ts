@@ -17,7 +17,7 @@ export class EmrCheckboxComponent implements OnInit {
   /**
    * The text to display next to the checkbox.
    */
-  @Input() label: string = '';
+  @Input() label = '';
 
   /**
    * The FormControl to get/set the value for.

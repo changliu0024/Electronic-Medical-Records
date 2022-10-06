@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { from } from 'rxjs';
+import { take } from 'rxjs/operators';
 import { COLLECTION_MEDICATIONS } from '../../global';
 import { Medication } from '../models/medication.model';
 
@@ -8,16 +10,6 @@ import { Medication } from '../models/medication.model';
 })
 export class MedicationService {
   constructor(private db: AngularFirestore) {}
-
-  /**
-   * Gets a medication snapshot for a single med.
-   *
-   * @param id The id of the medication to get.
-   * @returns A snapshot of the medication.
-   */
-  getMedication(id: string) {
-    return this.db.collection(COLLECTION_MEDICATIONS).doc(id).snapshotChanges();
-  }
 
   /**
    * Gets all medications from the "Medications" Firestore collection.
@@ -33,7 +25,7 @@ export class MedicationService {
    * in the backend.
    *
    * @param med The Medication object to create in Firestore.
-   * @returns A Promise
+   * @returns Observable
    */
   upsertMedication(med: Medication) {
     this.cleanMedData(med);
@@ -41,16 +33,16 @@ export class MedicationService {
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID
-    return this.db.collection(COLLECTION_MEDICATIONS).doc(med.id).set(obj);
+    return from(this.db.collection(COLLECTION_MEDICATIONS).doc(med.id).set(obj));
   }
 
   /**
    *
    * @param id The ID of the medication to delete from Firestore.
-   * @returns A Promise
+   * @returns Observable
    */
   deleteMedication(id: string) {
-    return this.db.collection(COLLECTION_MEDICATIONS).doc(id).delete();
+    return from(this.db.collection(COLLECTION_MEDICATIONS).doc(id).delete()).pipe(take(1));
   }
 
   /**
@@ -58,9 +50,9 @@ export class MedicationService {
    * @param med The Medication object to remove the ID from.
    * @returns A copy of the Medication object with the ID parameter removed.
    */
-  extractMedData(med: Medication): object {
+  private extractMedData(med: Medication): object {
     // Convert Medication object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, med)));
+    const obj = JSON.parse(JSON.stringify(Object.assign({}, med)));
     // Do this since the ID will be the document name
     delete obj.id;
 
@@ -73,7 +65,7 @@ export class MedicationService {
    *
    * @param med The Medication object to clean the data for.
    */
-  cleanMedData(med: Medication) {
+  private cleanMedData(med: Medication) {
     med.id = med.id.replace(/\s/g, '');
     med.name = med.name.trim();
     med.routes.forEach((route) => route.trim());

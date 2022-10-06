@@ -1,14 +1,14 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { Subscription } from 'rxjs';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { User } from 'src/app/shared/models/user.model';
 import {
   PATH_SETTINGS_PROFILE,
-  PATH_SETTINGS_GENERAL,
   PATH_SETTINGS_HELP,
   PATH_CHANGE_PASSWORD,
 } from '../settings.global';
+import { Store } from '@ngrx/store';
+import { selectUser } from 'src/app/state/auth/auth.selector';
 
 @Component({
   selector: 'app-settings-page',
@@ -28,11 +28,11 @@ export class SettingsPageComponent implements OnInit, OnDestroy {
       icon: 'pi pi-fw pi-user',
       routerLink: PATH_SETTINGS_PROFILE,
     },
-    {
-      label: 'General',
-      icon: 'pi pi-fw pi-cog',
-      routerLink: PATH_SETTINGS_GENERAL,
-    },
+    // {
+    //   label: 'General',
+    //   icon: 'pi pi-fw pi-cog',
+    //   routerLink: PATH_SETTINGS_GENERAL,
+    // },
     { separator: true },
     {
       label: 'Help',
@@ -41,9 +41,11 @@ export class SettingsPageComponent implements OnInit, OnDestroy {
     },
   ];
 
-  constructor(private authService: AuthService) {
-    this.currentUserSub = this.authService.currentUser$.subscribe((user: User) => {
-      this.currentUser = user;
+  constructor(private store: Store) {
+    this.currentUserSub = this.store.select(selectUser).subscribe((user: User | null) => {
+      if (user) {
+        this.currentUser = user;
+      }
     });
   }
 

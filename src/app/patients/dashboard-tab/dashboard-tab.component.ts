@@ -7,29 +7,39 @@
  * The parent component is assumed to be the PatientDashboard component of this project.
  */
 
-import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Observable, Subscription } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from '../state/dashboard-page.store';
+import { Store } from '@ngrx/store';
+import { selectIsAdmin } from 'src/app/state/auth/auth.selector';
 
 @Component({
   selector: 'app-base',
   template: ` <p>tab works!</p> `,
   styles: [],
 })
-export class PatientDashboardTabComponent implements OnInit {
+export class PatientDashboardTabComponent implements OnInit, OnDestroy {
   // For loading
   isLoading = true;
+  isAdmin = false;
 
   patient$: Observable<Patient>;
+  isAdminSub: Subscription;
 
-  constructor(private patientStore: PatientDashboardStore, private authService: AuthService) {
+  constructor(private patientStore: PatientDashboardStore, private store: Store) {
     this.patient$ = this.patientStore.patient$.pipe(takeUntil(patientStore.destroy$));
+    this.isAdminSub = this.store.select(selectIsAdmin).subscribe((isAdmin) => {
+      this.isAdmin = isAdmin;
+    });
   }
 
   ngOnInit(): void {}
+
+  ngOnDestroy(): void {
+    this.isAdminSub.unsubscribe();
+  }
 
   startLoading(): void {
     this.isLoading = true;
@@ -41,12 +51,5 @@ export class PatientDashboardTabComponent implements OnInit {
 
   updatePatientField(field: string, data: any) {
     this.patientStore.setField({ field: field, data: data });
-  }
-
-  /**
-   * @returns Whether or not current user has admin role
-   */
-  get isAdmin(): boolean {
-    return this.authService.isCurrentUserAdmin;
   }
 }

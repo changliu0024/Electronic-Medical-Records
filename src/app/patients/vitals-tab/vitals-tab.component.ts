@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { VITALS_FIELD } from 'src/app/global';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/dashboard-tab.component';
 import { Vital } from 'src/app/shared/models/vitals.model';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
 import { Patient } from 'src/app/shared/models/patient.model';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-vitals-tab',
@@ -26,8 +26,8 @@ export class VitalsTabComponent extends PatientDashboardTabComponent implements 
 
   vitals: Vital[] = [];
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService) {
-    super(patientStore, authService);
+  constructor(patientStore: PatientDashboardStore, store: Store) {
+    super(patientStore, store);
     this.patient$.subscribe((patient: Patient) => {
       this.vitals = patient.vitals;
     });

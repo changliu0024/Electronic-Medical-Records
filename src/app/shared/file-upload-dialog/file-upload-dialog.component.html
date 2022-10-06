@@ -9,9 +9,10 @@
   (onHide)="closeDialog()"
 >
   <div class="content-container">
+    <p>File must be in .csv format.</p>
     <p-fileUpload
       #fileUploader
-      accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+      accept=".csv"
       chooseLabel="Browse Files"
       [showUploadButton]="false"
       [showCancelButton]="false"

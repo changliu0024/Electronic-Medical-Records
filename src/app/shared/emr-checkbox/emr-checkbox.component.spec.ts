@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CheckboxModule } from 'primeng/checkbox';
 
 import { EmrCheckboxComponent } from './emr-checkbox.component';
 
@@ -9,6 +10,7 @@ describe('EmrCheckboxComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [EmrCheckboxComponent],
+      imports: [CheckboxModule],
     }).compileComponents();
   });
 
@@ -16,6 +18,11 @@ describe('EmrCheckboxComponent', () => {
     fixture = TestBed.createComponent(EmrCheckboxComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    fixture.destroy();
   });
 
   it('should create', () => {

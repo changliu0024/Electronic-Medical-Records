@@ -1,0 +1,21 @@
+.profile-picture {
+  display: block;
+}
+
+.card-content-container {
+  height: 4rem;
+}
+
+.team-card-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.filled-btn {
+  text-decoration: none;
+}
+
+.filled-btn:hover {
+  color: var(--primary-color);
+  background: var(--primary-color-text);
+}

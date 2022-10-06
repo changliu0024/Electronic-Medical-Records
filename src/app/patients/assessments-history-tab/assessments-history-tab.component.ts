@@ -1,11 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { HOUR24_DATE_CONFIG } from 'src/app/global';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
 import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/dashboard-tab.component';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { Assessment } from 'src/app/shared/models/assessment.model';
 import { Patient } from 'src/app/shared/models/patient.model';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-assessments-history-tab',
@@ -17,8 +17,8 @@ export class AssessmentsHistoryTabComponent extends PatientDashboardTabComponent
   menuItems: MenuItem[] = [];
   selectedAssessment: Assessment = new Assessment();
 
-  constructor(patientStore: PatientDashboardStore, authService: AuthService) {
-    super(patientStore, authService);
+  constructor(patientStore: PatientDashboardStore, store: Store) {
+    super(patientStore, store);
     this.patient$.subscribe((patient: Patient) => {
       this.assessments = patient.assessments;
 

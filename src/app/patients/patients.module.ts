@@ -28,6 +28,7 @@ import { MedicationScheduleComponent } from './mar/medication-schedule/medicatio
 import { PrnScheduleComponent } from './mar/prn-schedule/prn-schedule.component';
 import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
 import { PatientTableComponent } from './patient-table/patient-table.component';
+import { PatientSnapshotComponent } from './patient-snapshot/patient-snapshot.component';
 
 // Assessments
 import { AssessmentRowComponent } from './assessments-tab/assessment-row/assessment-row.component';
@@ -81,6 +82,7 @@ import { DividerModule } from 'primeng/divider';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FileUploadModule } from 'primeng/fileupload';
 import { FieldsetModule } from 'primeng/fieldset';
+import { BreadcrumbModule } from 'primeng/breadcrumb';
 
 @NgModule({
   declarations: [
@@ -139,6 +141,7 @@ import { FieldsetModule } from 'primeng/fieldset';
     AdministrationScheduleComponent,
     OrderViewDialogComponent,
     PatientTableComponent,
+    PatientSnapshotComponent,
   ],
   imports: [
     CommonModule,
@@ -170,8 +173,9 @@ import { FieldsetModule } from 'primeng/fieldset';
     CheckboxModule,
     FileUploadModule,
     FieldsetModule,
+    BreadcrumbModule,
   ],
   providers: [],
-  exports: [PatientTableComponent],
+  exports: [PatientDashboardComponent],
 })
 export class PatientsModule {}

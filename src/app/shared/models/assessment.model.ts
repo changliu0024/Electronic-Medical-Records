@@ -805,19 +805,4 @@ export class Assessment {
   get dateString(): string {
     return this.date.toDate().toLocaleString([], HOUR24_DATE_CONFIG).replace(',', ' @');
   }
-
-  /**
-   * Prepares the Assessment's format for Firebase by converting the assessment to JSON,
-   * with the JSON object's date being a Timestamp.
-   *
-   * @returns an Assessment represented as JSON.
-   */
-  toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
-    obj.date = Timestamp.fromMillis(obj.date.seconds * 1000);
-
-    // TODO: change date in gastrointestinal to Timestamp
-
-    return obj;
-  }
 }

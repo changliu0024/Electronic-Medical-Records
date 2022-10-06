@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { MenuItem } from 'primeng/api';
 import { forkJoin, Observable } from 'rxjs';
-import { SUCCESS } from 'src/app/global';
+import { ERROR, SUCCESS } from 'src/app/global';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { User } from 'src/app/shared/models/user.model';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserService } from 'src/app/shared/services/user.service';
 import { StudentsPageComponent } from '../students-page/students-page';
+import { PATH_STUDENTS } from '../students.global';
 
 @Component({
   selector: 'app-assign-patients-page',
@@ -15,22 +17,27 @@ import { StudentsPageComponent } from '../students-page/students-page';
   styleUrls: ['./assign-patients-page.component.scss'],
 })
 export class AssignPatientsPageComponent extends StudentsPageComponent implements OnInit {
+  breadcrumbItems: MenuItem[] = [
+    { label: 'Student List', routerLink: `/${PATH_STUDENTS}` },
+    { label: 'Assign Patients' },
+  ];
+
   selectedStudent?: User;
 
   patients: Patient[] = [];
   studentPatientIds: string[] = [];
   selectedPatients: Patient[] = [];
 
-  isSaving: boolean = false;
-  isSaveDisabled: boolean = true;
+  isSaving = false;
+  isSaveDisabled = true;
 
   constructor(
-    authService: AuthService,
+    store: Store,
     userService: UserService,
     patientService: PatientService,
     private toastService: ToastService
   ) {
-    super(authService, userService, patientService);
+    super(store, userService, patientService);
     this.fetchStudents();
     this.fetchPatients();
   }
@@ -80,7 +87,7 @@ export class AssignPatientsPageComponent extends StudentsPageComponent implement
 
     if (this.selectedStudent) {
       let toAddObservables: Observable<any>[] = [];
-      let toRemoveObservables: Observable<any>[] = [];
+      const toRemoveObservables: Observable<any>[] = [];
       const studentId = this.selectedStudent.id;
 
       // Get student's current patients and new selection
@@ -119,16 +126,26 @@ export class AssignPatientsPageComponent extends StudentsPageComponent implement
         ...toAddObservables,
         // ...toRemoveObservables,
         this.userService.setPatientIdsForUser(newPatientIds, studentId),
-      ]).subscribe(() => {
-        this.toastService.clear();
-        this.toastService.addOne({
-          severity: SUCCESS,
-          summary: 'Success',
-          detail: `Updated patients for ${this.selectedStudent?.firstNameLastName}!`,
-        });
-        this.isSaving = false;
-        this.isSaveDisabled = true;
-      });
+      ]).subscribe(
+        () => {
+          this.toastService.clearAndAddOne({
+            severity: SUCCESS,
+            summary: 'Success',
+            detail: `Updated patients for ${this.selectedStudent?.firstNameLastName}!`,
+          });
+        },
+        (error) => {
+          this.toastService.clearAndAddOne({
+            severity: ERROR,
+            summary: 'Error',
+            detail: `Unable to update patients for ${this.selectedStudent?.firstNameLastName}: ${error}`,
+          });
+        },
+        () => {
+          this.isSaving = false;
+          this.isSaveDisabled = true;
+        }
+      );
     }
   }
 

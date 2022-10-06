@@ -4,11 +4,12 @@ import { UserService } from 'src/app/shared/services/user.service';
 import { PageComponent } from 'src/app/shared/page.component';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { Router } from '@angular/router';
-import { COLLECTION_PATIENTS, ERROR, SUCCESS } from 'src/app/global';
+import { COLLECTION_PATIENTS, SUCCESS } from 'src/app/global';
 import { PATH_CREATE_PATIENT, PATH_PATIENTS } from '../patients.global';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { Store } from '@ngrx/store';
+import { selectUser } from 'src/app/state/auth/auth.selector';
 
 @Component({
   selector: 'app-patient-list-page',
@@ -27,27 +28,27 @@ export class PatientListPageComponent extends PageComponent implements OnInit, O
   // Used for importing patients
   importErrors: string[] = [];
 
-  showImportPatientsDialog: boolean = false;
-  showDeletePatientsDialog: boolean = false;
-  confirmDeletePatients: boolean = false;
+  showImportPatientsDialog = false;
+  showDeletePatientsDialog = false;
+  confirmDeletePatients = false;
 
   /**
    * Path local constant to direct to "Create Patient" page.
    */
-  createPatientPath: string = `/${PATH_PATIENTS}/${PATH_CREATE_PATIENT}`;
+  createPatientPath = `/${PATH_PATIENTS}/${PATH_CREATE_PATIENT}`;
 
   constructor(
-    authService: AuthService,
+    store: Store,
     private router: Router,
     private userService: UserService,
     private patientService: PatientService,
     private dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(authService);
+    super(store);
 
     // Get the user's patients each time the user's data changes.
-    this.currentUserSub = this.authService.currentUser$.subscribe(() => {
+    this.currentUserSub = store.select(selectUser).subscribe(() => {
       this.getPatients();
     });
   }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { FileUpload } from 'primeng/fileupload';
 import { EmrDialogComponent } from '../emr-dialog/emr-dialog.component';
 
@@ -7,7 +7,7 @@ import { EmrDialogComponent } from '../emr-dialog/emr-dialog.component';
   templateUrl: './file-upload-dialog.component.html',
   styleUrls: ['../emr-dialog/emr-dialog.component.scss', './file-upload-dialog.component.scss'],
 })
-export class FileUploadDialogComponent extends EmrDialogComponent implements OnInit {
+export class FileUploadDialogComponent extends EmrDialogComponent {
   file?: Blob;
   @Output() dialogClose = new EventEmitter<Blob>();
   @ViewChild('fileUploader') fileUploader?: FileUpload;
@@ -27,7 +27,7 @@ export class FileUploadDialogComponent extends EmrDialogComponent implements OnI
    * @param event Object passed from p-fileUpload containing file information.
    */
   onFileChange(event: any) {
-    let files = event.currentFiles as File[];
+    const files = event.currentFiles as File[];
     if (files && files.length > 0) {
       this.file = files[0];
     } else {

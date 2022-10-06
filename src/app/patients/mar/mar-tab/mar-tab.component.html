@@ -1,7 +1,7 @@
 <div *ngIf="!isVerified" class="verification-container">
   <h3>Please verify the patient's MRN by scanning the wristband.</h3>
   <emr-input type="text" label="Patient MRN" [control]="wristbandIdFormControl"></emr-input>
-  <button mat-raised-button color="primary" (click)="verify()">Verify Patient</button>
+  <button pButton pRipple (click)="verify()">Verify Patient</button>
 </div>
 
 <p-tabView *ngIf="isVerified" class="secondary-tabs" (onChange)="tabChanged($event)">

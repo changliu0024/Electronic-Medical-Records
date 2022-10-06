@@ -1,75 +1,11 @@
 <p-progressBar *ngIf="isLoading" mode="indeterminate" [style]="{ height: '6px' }"></p-progressBar>
 
 <div class="wrapper" *ngIf="!isLoading">
+  <div class="breadcrumb-container">
+    <p-breadcrumb [model]="breadcrumbItems"></p-breadcrumb>
+  </div>
   <div class="snapshot-container">
-    <p-panel
-      styleClass="snapshot-panel"
-      [toggleable]="true"
-      [collapsed]="true"
-      expandIcon="pi pi-angle-right"
-      collapseIcon="pi pi-angle-down"
-    >
-      <ng-template pTemplate="header">
-        <div class="snapshot-header">
-          <img class="patient-headshot" [src]="profilePicSrc" id="profile" />
-          <div>
-            <h1>{{ currentPatient.getLastFirstMiddleName() }}</h1>
-            <span>MRN: {{ currentPatient.mrn }}</span>
-          </div>
-        </div>
-      </ng-template>
-      <ng-template pTemplate="icons">
-        <button
-          pButton
-          class="p-panel-header-icon p-link settings-btn"
-          (click)="menu.toggle($event)"
-        >
-          <span class="pi pi-cog"></span>
-        </button>
-        <p-menu #menu id="config_menu" [model]="menuItems" [popup]="true"></p-menu>
-      </ng-template>
-      <div class="snapshot-content">
-        <div class="snapshot-content-section">
-          <p>Date of Birth: {{ currentPatient.getDOBString() }}</p>
-          <p>Age: {{ currentPatient.getAge() }}</p>
-          <p>Height: {{ currentPatient.getHeightString() }}</p>
-          <p>Weight: {{ currentPatient.getWeight() }} kgs</p>
-          <p>BMI: {{ currentPatient.getBMI() }}</p>
-        </div>
-        <div class="snapshot-content-section">
-          <p>Sex: {{ currentPatient.getSex() }}</p>
-          <p>Code Status: {{ currentPatient.getCodeStatus() }}</p>
-          <p>Isolation: {{ currentPatient.getIsolation() }}</p>
-          <p>Interdisciplinary Team Members:</p>
-          <ul class="team-members">
-            <li *ngFor="let member of currentPatient.interdisciplinaryTeam">
-              <span>{{ member.specialization }}: {{ member.name }}</span>
-              <span *ngIf="member.title && member.title !== ''"> ({{ member.title }})</span>
-            </li>
-          </ul>
-        </div>
-        <div class="snapshot-content-section">
-          <p>Allergies:</p>
-          <ul class="allergies">
-            <li *ngFor="let allergy of currentPatient.allergies">
-              <span>{{ allergy.name }}</span>
-              <span *ngIf="allergy.altName && allergy.altName !== ''">
-                ({{ allergy.altName }})</span
-              >
-            </li>
-          </ul>
-          <p>Current Active Medical Problems:</p>
-          <ul class="active-medical-problems">
-            <li *ngFor="let medProb of currentPatient.activeMedicalProblems">
-              <span>{{ medProb.name }}</span>
-              <span *ngIf="medProb.altName && medProb.altName !== ''">
-                ({{ medProb.altName }})</span
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </p-panel>
+    <app-patient-snapshot></app-patient-snapshot>
   </div>
 
   <div *ngIf="!isLoading" class="other-info-container">

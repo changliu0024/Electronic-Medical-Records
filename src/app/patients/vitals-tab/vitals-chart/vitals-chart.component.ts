@@ -15,7 +15,7 @@ import { EChartsOption } from 'echarts';
 })
 export class VitalsChartComponent implements OnInit, OnChanges {
   options: EChartsOption = {};
-  selectedVital: string = 'Heart Rate';
+  selectedVital = 'Heart Rate';
 
   @Input() data: Vital[] = [];
   @Input() viewableVitals: string[] = [];
@@ -39,10 +39,12 @@ export class VitalsChartComponent implements OnInit, OnChanges {
   configChart() {
     if (this.data.length > 0) {
       // Filter out deleted vitals
-      let filteredVitals = this.data.filter((vital) => !vital.deleted);
+      const filteredVitals = this.data.filter((vital) => !vital.deleted);
 
       // Get dates as string for x-axis
-      let dates = filteredVitals.map((vital) => new Date(vital.date.seconds * 1000).toDateString());
+      const dates = filteredVitals.map((vital) =>
+        new Date(vital.date.seconds * 1000).toDateString()
+      );
 
       // Default vital to view is heart rate
       let currentVital = 'heartRate';
@@ -116,10 +118,10 @@ export class VitalsChartComponent implements OnInit, OnChanges {
           currentVitalMax = 100;
       }
 
-      let unit = currentVitalUnit == '' ? '' : ' (' + currentVitalUnit + ')';
+      const unit = currentVitalUnit == '' ? '' : ' (' + currentVitalUnit + ')';
 
       // Get specific property from data based on user's selection
-      let dataset = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number);
+      const dataset = filteredVitals.map((vital) => vital[currentVital as keyof Vital] as number);
 
       this.setDisplayedData(dates, dataset);
 

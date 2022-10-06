@@ -16,7 +16,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ExpansionPanelComponent implements OnInit {
   // Title to display on the expansion panel
-  @Input() title: string = '';
+  @Input() title = '';
 
   constructor() {}
 

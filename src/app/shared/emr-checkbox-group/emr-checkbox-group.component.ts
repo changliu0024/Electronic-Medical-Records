@@ -26,12 +26,12 @@ export class EmrCheckboxGroupComponent implements OnInit, OnChanges {
   /**
    * Controls whether or not to display the "WNL" checkbox.
    */
-  @Input() hasWNL: boolean = false;
+  @Input() hasWNL = false;
 
   /**
    * Label that describes to the user what the input is for.
    */
-  @Input() label: string = '';
+  @Input() label = '';
 
   /**
    * The value that should automatically fill the form input when "Within Normal Limits" (WNL)
@@ -42,7 +42,7 @@ export class EmrCheckboxGroupComponent implements OnInit, OnChanges {
   /**
    * The label to display next to the checkbox representing the default option.
    */
-  @Input() wnlLabel: string = '';
+  @Input() wnlLabel = '';
 
   /**
    * The options that will be rendered next to checkboxes.
@@ -58,7 +58,7 @@ export class EmrCheckboxGroupComponent implements OnInit, OnChanges {
    * Used to toggle whether the form group is within normal limits or not. If true,
    * all of the FormControls within the FormGroup will be set to false.
    */
-  @Input() wnl: boolean = false;
+  @Input() wnl = false;
 
   /**
    * Emits when the "WNL" checkbox is changed.

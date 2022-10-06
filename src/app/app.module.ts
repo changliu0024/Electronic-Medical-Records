@@ -11,8 +11,14 @@ import { PatientsModule } from './patients/patients.module';
 import { StudentsModule } from './students/students.module';
 import { MedicationsModule } from './medications/medications.module';
 import { SettingsModule } from './settings/settings.module';
+import { AboutUsModule } from './about-us/about-us.module';
 import { SharedModule } from './shared/shared.module';
-
+import { StoreModule } from '@ngrx/store';
+import { EffectsModule } from '@ngrx/effects';
+import { AuthEffects } from './state/auth/auth.effects';
+import { AdminEffects } from './state/admin/admin.effects';
+import { authReducer } from './state/auth/auth.reducer';
+import { adminReducer } from './state/admin/admin.reducer';
 import { environment } from 'src/environments/environment';
 
 // Firebase
@@ -32,23 +38,15 @@ import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { PasswordModule } from 'primeng/password';
 import { DropdownModule } from 'primeng/dropdown';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { SplitButtonModule } from 'primeng/splitbutton';
-import { SpeedDialModule } from 'primeng/speeddial';
 import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
-import { TabViewModule } from 'primeng/tabview';
 import { PanelModule } from 'primeng/panel';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { EditorModule } from 'primeng/editor';
-import { CalendarModule } from 'primeng/calendar';
-import { AccordionModule } from 'primeng/accordion';
-// import { FieldsetModule } from 'primeng/fieldset';
-// import { FileUploadModule } from 'primeng/fileupload';
 import { DividerModule } from 'primeng/divider';
 import { ToastModule } from 'primeng/toast';
 
@@ -61,12 +59,9 @@ import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { PageComponent } from './shared/page.component';
 
 // Pages
-// import { StudentListPageComponent } from './students/student-list-page/student-list-page.component';
-import { AboutUsComponent } from './about-us/about-us.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 // Services
-import { AboutService } from './shared/services/about.service';
 import { AuthService } from './shared/services/auth.service';
 import { MedicationService } from './shared/services/medication.service';
 import { PatientService } from './shared/services/patient.service';
@@ -84,17 +79,6 @@ import { LoginGuard } from './shared/guards/login.guard';
 // Initialize firebase
 initializeApp(environment.firebaseConfig);
 
-// import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
-// // firebaseApps previously initialized using initializeApp()
-// const db = getFirestore();
-// connectFirestoreEmulator(db, 'localhost', 8080);
-
-// import { getApp } from 'firebase/app';
-// import { getFunctions, connectFunctionsEmulator } from 'firebase/functions';
-
-// const functions = getFunctions(getApp());
-// connectFunctionsEmulator(functions, 'localhost', 5001);
-
 @NgModule({
   imports: [
     // Firebase
@@ -109,6 +93,7 @@ initializeApp(environment.firebaseConfig);
     StudentsModule,
     MedicationsModule,
     SettingsModule,
+    AboutUsModule,
 
     // Angular
     BrowserModule,
@@ -140,18 +125,18 @@ initializeApp(environment.firebaseConfig);
     OverlayPanelModule,
     DividerModule,
     ToastModule,
+    StoreModule.forRoot({ auth: authReducer, admin: adminReducer }),
+    EffectsModule.forRoot([AuthEffects, AdminEffects]),
   ],
   declarations: [
     AppComponent,
     NavBarComponent,
-    AboutUsComponent,
     PageNotFoundComponent,
     PageComponent,
     PatientListDialogComponent,
   ],
   providers: [
     // Services
-    AboutService,
     AuthService,
     MedicationService,
     PatientService,

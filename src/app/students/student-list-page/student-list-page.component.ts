@@ -1,8 +1,3 @@
-/**
- * Page responsible for handling all the student/user/nurse related activities
- * including assgining or deleting patient(s) from the user or uploading more students
- */
-
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../shared/models/user.model';
 import { Patient } from 'src/app/shared/models/patient.model';
@@ -14,12 +9,16 @@ import { ERROR, SUCCESS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/students/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Subject } from 'rxjs';
 import { PATH_ASSIGN_PATIENTS, PATH_STUDENTS } from '../students.global';
 import { StudentsPageComponent } from '../students-page/students-page';
+import { Store } from '@ngrx/store';
 
+/**
+ * Page responsible for handling all the student/user/nurse related activities
+ * including assgining or deleting patient(s) from the user or uploading more students
+ */
 @Component({
   selector: 'app-student-list-page',
   templateUrl: './student-list-page.component.html',
@@ -27,6 +26,8 @@ import { StudentsPageComponent } from '../students-page/students-page';
   providers: [DialogService],
 })
 export class StudentListPageComponent extends StudentsPageComponent implements OnInit, OnDestroy {
+  private readonly onDestroy = new Subject<void>();
+
   assignPatientsPath = `/${PATH_STUDENTS}/${PATH_ASSIGN_PATIENTS}`;
 
   /**
@@ -51,14 +52,27 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   showImportStudentsDialog = false;
 
   constructor(
-    authService: AuthService,
+    store: Store,
     userService: UserService,
     patientService: PatientService,
     private dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(authService, userService, patientService);
+    super(store, userService, patientService);
     this.fetchStudents();
+    // TODO: open student dialog if the admin is navigating back from Patient Dashboard
+    // store
+    //   .select(selectStudent)
+    //   .pipe(takeUntil(this.onDestroy))
+    //   .subscribe((student: User | null) => {
+    //     if (student) {
+    //       const dialogRef = this.dialogService.open(StudentDialogComponent, {
+    //         header: `Viewing Student: ${student.firstNameLastName}`,
+    //         data: student,
+    //         width: '70%',
+    //       });
+    //     }
+    //   });
   }
 
   ngOnInit(): void {
@@ -66,7 +80,8 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   }
 
   ngOnDestroy() {
-    super.ngOnDestroy();
+    this.onDestroy.next();
+    this.onDestroy.complete();
   }
 
   /**
@@ -103,42 +118,12 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   }
 
   /**
-   * Populate the array with the
-   *
-   * @param event
-   */
-  goToStudentPatient() {
-    // if (event.action.name == ActionName.Navigate) {
-    //   let studentId = event.data; // id is passed from emr-table
-    //   let tempData: any[] = []; // temporarily store patient's full name and uid to be passed down to the dialog
-    //   // Retrieve studentPatient document from firebase linked to the template patient uID
-    //   this.patientService.getStudentPatientbyId(studentId as any).then(
-    //     (res) => {
-    //       res.forEach((doc) => {
-    //         tempData.push({
-    //           name: doc.get('firstName') + ' ' + doc.get('middleName') + ' ' + doc.get('lastName'),
-    //           uid: doc.id,
-    //         });
-    //       });
-    //       // Open dialog to allow admin to select from the list of patients assigned to student
-    //       this.openStudentPatientSelectDialog(tempData);
-    //     },
-    //     (err) => {
-    //       console.log(err);
-    //     }
-    //   );
-    // } else {
-    //   console.error("Error in navigating to patient: event is not category 'Navigate");
-    // }
-  }
-
-  /**
    * Add student object to the "students" array
    *
    * @param res User firebase document containing user information
    */
   addStudent(res: any) {
-    let student = new User();
+    const student = new User();
     Object.assign(student, res.data());
 
     this.students.push(
@@ -158,34 +143,6 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
         type: 'studentPatient',
       },
     });
-
-    // Temporary studentList to perform action to selected users
-    let tempStudentList: string[] = [];
-    // this.students.filter(this.studentChecked).forEach(
-    // obj => tempStudentList.push(obj.student.getId())
-    // )
-
-    // Ater dialog is closed, perform an appropriate action based on the operation
-    // dialogRef.afterClosed().subscribe((results) => {
-    //   results.forEach((result: Patient) => {
-    //     if (result) {
-    //       switch (operation) {
-    //         case 'assign':
-    //           this.assignPatient(result, tempStudentList);
-    //           break;
-    //         case 'delete':
-    //           this.deletePatients(result.getId(), tempStudentList, 'studentPatients');
-    //           break;
-    //         case 'update':
-    //           this.updatePatient(result.getId(), result, tempStudentList, 'studentPatients');
-    //           break;
-    //         default:
-    //           alert('Invalid operation');
-    //       }
-    //     }
-    //   });
-    //   console.log('The dialog was closed');
-    // });
   }
 
   /**
@@ -198,35 +155,6 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   studentChecked(user: any) {
     return user.checked;
   }
-
-  /**
-   * Assign studentPatient associated with the selected patient template
-   *
-   * @param patientUid  identification number for the selected patient template
-   * @param studentList list of selected students
-   */
-  // assignPatient(patient: Patient, studentList: string[]): void {
-  //   if (studentList.length > 0) {
-  //     studentList.forEach((student) => {
-  //       // Checks if student already had a patient assigned
-  //       this.patientService.patientDuplicateCheck(student, patient.getId(), 'studentPatients').then((res) => {
-  //         // If not assigned
-  //         if (res.empty) {
-  //           // append student id value to the studentPatient to identify who is responsible for this student patient
-  //           patient.setStudentId(student);
-  //           this.patientService.createStudentPatient(patient);
-  //           this.assignStudentPatientToUser(student);
-  //         }
-  //         // If assigned
-  //         else {
-  //           alert(`student ${student} already has patient ${patient.getId()} assigned`);
-  //         }
-  //       });
-  //     });
-  //   } else {
-  //     alert('no student was selected');
-  //   }
-  // }
 
   /**
    * Update studentPatient document in the firebase
@@ -279,7 +207,7 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
       const fileReader = new FileReader();
       fileReader.onload = (progressEvent) => {
         const fileResult = progressEvent.target?.result as string;
-        let studentArray = this.getStudentsFromFile(fileResult);
+        const studentArray = this.getStudentsFromFile(fileResult);
         if (studentArray.length > 0) {
           this.importStudents(studentArray);
         }
@@ -299,11 +227,11 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
    */
 
   objectDifference(origObj: Object, newObj: Object) {
-    let changes = (newObj: Object, origObj: Object) => {
+    const changes = (newObj: Object, origObj: Object) => {
       let arrayIndexCounter = 0;
       return transform(newObj, function (result: any, value, key) {
         if (!isEqual(value, origObj[key])) {
-          let resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
+          const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
           result[resultKey] =
             isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
         }
@@ -313,11 +241,11 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
   }
 
   objectSame(origObj: Object, newObj: Object) {
-    let changes = (newObj: Object, origObj: Object) => {
+    const changes = (newObj: Object, origObj: Object) => {
       let arrayIndexCounter = 0;
       return transform(newObj, function (result: any, value, key) {
         if (isEqual(value, origObj[key])) {
-          let resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
+          const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
           result[resultKey] =
             isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
         }
@@ -331,22 +259,22 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
    * @param result The string created by the FileReader.
    */
   getStudentsFromFile(result: string) {
-    let studentArray: User[] = [];
+    const studentArray: User[] = [];
 
     // Clear any previous import errors
     this.importErrors = [];
 
     // Ignore first row, since first row is column headers
-    let newStudents = result.split('\r').slice(1);
+    const newStudents = result.split('\r').slice(1);
 
     newStudents.forEach((studentInfoString) => {
       // Try to add data; if data is not valid, add to errors array
       try {
-        let params = studentInfoString
+        const params = studentInfoString
           .split(',')
           .filter((x) => x != '')
           .map((x) => x.trim());
-        let student = new User(...params);
+        const student = new User(...params);
         if (!this.isValidUser(student)) {
           throw new Error();
         }
@@ -358,7 +286,7 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
 
     // Display errors, if any
     if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join('\n');
+      const errorString = this.importErrors.join('\n');
       console.error(
         'Could not import the following data:',
         errorString,

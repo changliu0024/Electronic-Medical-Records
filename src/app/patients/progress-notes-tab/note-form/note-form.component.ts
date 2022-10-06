@@ -82,7 +82,7 @@ export class NoteFormComponent implements OnInit {
   onSubmit() {
     // We assume nothing from the providerOrders array can be truly deleted, so use
     //  array length as provider order ID
-    let note = this.getNoteFromForm();
+    const note = this.getNoteFromForm();
 
     this.form.reset();
 

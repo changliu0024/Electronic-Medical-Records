@@ -1,7 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
 import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/dashboard-tab.component';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
-import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-provider-charts-tab',
@@ -9,7 +9,7 @@ import { AuthService } from 'src/app/shared/services/auth.service';
   styleUrls: ['./provider-charts-tab.component.scss'],
 })
 export class ProviderChartsTabComponent extends PatientDashboardTabComponent implements OnInit {
-  constructor(patientStore: PatientDashboardStore, authService: AuthService) {
-    super(patientStore, authService);
+  constructor(patientStore: PatientDashboardStore, store: Store) {
+    super(patientStore, store);
   }
 }

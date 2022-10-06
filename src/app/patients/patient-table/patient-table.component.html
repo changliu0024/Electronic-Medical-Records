@@ -32,7 +32,7 @@
   </ng-template>
   <ng-template pTemplate="header">
     <tr>
-      <th *ngIf="isAdmin && isPatientListView" style="width: 3rem">
+      <th *ngIf="isAdmin" style="width: 3rem">
         <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
       </th>
       <th pSortableColumn="mrn">
@@ -84,7 +84,7 @@
 
   <ng-template pTemplate="body" let-patient>
     <tr class="p-selectable-row">
-      <td *ngIf="isAdmin && isPatientListView">
+      <td *ngIf="isAdmin">
         <p-tableCheckbox [value]="patient"></p-tableCheckbox>
       </td>
       <td>
@@ -120,12 +120,12 @@
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
-    <tr *ngIf="isAdmin && isPatientListView">
+    <tr *ngIf="isAdmin">
       <td colspan="8" style="text-align: center; padding: 3rem">
         You currently have no patients. Click the "New Patient" button to get started!
       </td>
     </tr>
-    <tr *ngIf="!isAdmin || (isAdmin && !isPatientListView)">
+    <tr *ngIf="!isAdmin">
       <td colspan="8" style="text-align: center; padding: 3rem">No patients assigned.</td>
     </tr>
   </ng-template>

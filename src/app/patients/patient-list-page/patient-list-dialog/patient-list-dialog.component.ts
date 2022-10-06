@@ -15,9 +15,9 @@ export interface PatientListDialogData {
   styleUrls: ['./patient-list-dialog.component.scss'],
 })
 export class PatientListDialogComponent implements OnInit {
-  prompt: string = '';
-  buttonLabel: string = '';
-  type: string = '';
+  prompt = '';
+  buttonLabel = '';
+  type = '';
   displayedColumns: string[] = ['id', 'name'];
   dataSource: Patient[] = [];
   selectedPatients: any[] = [];
@@ -49,7 +49,7 @@ export class PatientListDialogComponent implements OnInit {
    * @param {number} index  Index number of selected row
    */
   selectPatient(row: Patient, index: number): void {
-    let pid = row.getId();
+    const pid = row.getId();
 
     // If patient has been selected already, de-select it; otherwise, add
     // patient ID and index to arrays

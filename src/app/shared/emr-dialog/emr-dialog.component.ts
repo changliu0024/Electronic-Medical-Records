@@ -12,7 +12,7 @@ export class EmrDialogComponent implements OnInit {
   /**
    * The title to display in the dialog's header.
    */
-  @Input() title: string = '';
+  @Input() title = '';
 
   /**
    * Whether the dialog should be displayed or not.
@@ -25,9 +25,9 @@ export class EmrDialogComponent implements OnInit {
   @Output() displayChange = new EventEmitter<boolean>();
 
   // Common presets for all dialogs that extend this one.
-  isModal: boolean = true;
-  isDraggable: boolean = false;
-  isResizable: boolean = false;
+  isModal = true;
+  isDraggable = false;
+  isResizable = false;
 
   constructor() {}
 

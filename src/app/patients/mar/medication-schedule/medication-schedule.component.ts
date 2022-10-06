@@ -39,27 +39,27 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
    * The Medication object property to use in each appointment's subject line.
    * This line appears at the top of each appointment box.
    */
-  textExpr: string = 'medName';
+  textExpr = 'medName';
 
   /**
    * The Medication object property to use to define the start of an appointment.
    */
-  startDateExpr: string = 'startDate';
+  startDateExpr = 'startDate';
 
   /**
    * The Medication object property to use to define the end of an appointment.
    */
-  endDateExpr: string = 'endDate';
+  endDateExpr = 'endDate';
 
   /**
    * The hour (out of 24) to start each day on.
    */
-  startDayHour: number = 7;
+  startDayHour = 7;
 
   /**
    * The hour (out of 24) to end each day on.
    */
-  endDayHour: number = 20;
+  endDayHour = 20;
 
   /**
    * The different views that can be displayed on the scheduler.
@@ -69,7 +69,7 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
   /**
    * The default view of the scheduler. Either 'day' or 'week'.
    */
-  currentView: string = 'week';
+  currentView = 'week';
 
   /**
    * The format of the time labels on the scheduler.
@@ -81,13 +81,13 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
   /**
    * Specifies that the current day/time will be marked on the scheduler.
    */
-  showCurrentTimeIndicator: boolean = true;
+  showCurrentTimeIndicator = true;
 
   /**
    * Specifies that the scheduler will be shaded a darker gray at all times
    * before the current day/time.
    */
-  shadeUntilCurrentTime: boolean = true;
+  shadeUntilCurrentTime = true;
 
   // currentDate is s|n|D because there will be compilation errors
   // if it is only Date. No idea why; maybe TypeScript issue?
@@ -150,7 +150,7 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
     event.appointmentElement.style.backgroundColor = this.getBackgroundColor(event.appointmentData);
 
     // Specify that scheduler should show tooltip when user hovers over appointment
-    var el = event.appointmentElement;
+    const el = event.appointmentElement;
     el.onmouseenter = function () {
       event.component.showAppointmentTooltip(
         event.appointmentData,
@@ -169,7 +169,7 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
    * @param orderEvent object containing information about the appointment clicked on the dx-scheduler
    */
   overrideDefaultPopup(orderEvent: any) {
-    let displayedOrder = orderEvent.appointmentData;
+    const displayedOrder = orderEvent.appointmentData;
 
     if (displayedOrder) {
       // Cancel the default popup that dx-scheduler creates
@@ -183,7 +183,7 @@ export class MedicationScheduleComponent extends AdministrationScheduleComponent
       // }
 
       // Retrieve the actual order from the orders array
-      let order = this.orders.find((o: ProviderOrder) => o.id === displayedOrder.id);
+      const order = this.orders.find((o: ProviderOrder) => o.id === displayedOrder.id);
       if (order) {
         // Open custom dialog regardless of whether med has/hasn't been administered
         this.openAdministerMedDialog(order);

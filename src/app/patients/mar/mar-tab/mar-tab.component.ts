@@ -3,11 +3,11 @@ import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/das
 import { WARN } from 'src/app/global';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UntypedFormControl } from '@angular/forms';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { Patient } from 'src/app/shared/models/patient.model';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
 import { DialogService } from 'primeng/dynamicdialog';
 import { MedicationScheduleComponent } from '../medication-schedule/medication-schedule.component';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-mar-tab',
@@ -27,18 +27,18 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
    */
   wristbandId: UntypedFormControl = new UntypedFormControl('');
 
-  patientMrn: string = '';
+  patientMrn = '';
 
   @ViewChild('medicationSchedule')
   medicationSchedule!: MedicationScheduleComponent;
 
   constructor(
     patientStore: PatientDashboardStore,
-    authService: AuthService,
+    store: Store,
     public dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(patientStore, authService);
+    super(patientStore, store);
 
     this.patient$.subscribe((patient: Patient) => {
       this.patientMrn = patient.mrn;
@@ -68,8 +68,7 @@ export class MarTabComponent extends PatientDashboardTabComponent implements OnI
   verify() {
     this.isVerified = this.patientMrn == this.wristbandIdFormControl.value;
     if (!this.isVerified) {
-      this.toastService.clear();
-      this.toastService.addOne({
+      this.toastService.clearAndAddOne({
         severity: WARN,
         detail: 'Wristband ID does not match patient MRN!',
         life: 3000,

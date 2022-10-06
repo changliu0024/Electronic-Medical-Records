@@ -58,7 +58,7 @@ export class ProgressNote {
    * @returns a ProgressNote represented as JSON, with dates converted to Firestore Timestamps.
    */
   toFirebase() {
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
+    const obj = JSON.parse(JSON.stringify(Object.assign({}, this)));
     obj.simDateCreated = this.simDateCreated;
     obj.dateCreated = this.dateCreated;
 

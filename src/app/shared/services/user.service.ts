@@ -15,7 +15,6 @@ import 'firebase/compat/auth';
 import 'firebase/compat/functions';
 import { arrayRemove } from 'firebase/firestore';
 import { ROLE_STUDENT, COLLECTION_USERS } from '../../global';
-import { AuthService } from './auth.service';
 import { from } from 'rxjs';
 
 @Injectable({
@@ -26,7 +25,11 @@ export class UserService {
    *
    * @param db The Firestore instance used to call REST operations.
    */
-  constructor(private db: AngularFirestore, private authService: AuthService) {}
+  constructor(private db: AngularFirestore) {}
+
+  getUser(id: string) {
+    return this.db.collection(COLLECTION_USERS).doc(id).get();
+  }
 
   /**
    *
@@ -34,7 +37,7 @@ export class UserService {
    * @param userId The ID of the user to add the patient IDs to.
    * @returns Observable
    */
-  public addPatientIdsToUser(patientIds: string[], userId: string) {
+  addPatientIdsToUser(patientIds: string[], userId: string) {
     const updateRef = this.db.collection(COLLECTION_USERS).doc(userId);
     return from(
       updateRef.update({
@@ -49,7 +52,7 @@ export class UserService {
    * @param userId The ID of the user to remove the patient IDs from.
    * @returns Observable
    */
-  public removePatientIdsFromUser(patientIds: string[], userId: string) {
+  removePatientIdsFromUser(patientIds: string[], userId: string) {
     const updateRef = this.db.collection(COLLECTION_USERS).doc(userId);
     return from(
       updateRef.update({
@@ -64,7 +67,7 @@ export class UserService {
    * @param userId The ID of the user to set the patient IDs for.
    * @returns Observable
    */
-  public setPatientIdsForUser(patientIds: string[], userId: string) {
+  setPatientIdsForUser(patientIds: string[], userId: string) {
     return from(
       this.db.collection(COLLECTION_USERS).doc(userId).set({ patientIds }, { merge: true })
     );
@@ -77,7 +80,7 @@ export class UserService {
    * @param id The patient ID to remove from all user documents.
    * @returns Observable
    */
-  public deletePatientIdFromAllUsers(id: string) {
+  deletePatientIdFromAllUsers(id: string) {
     return from(
       this.db
         .collection(COLLECTION_USERS)
@@ -98,7 +101,7 @@ export class UserService {
    * @returns Observable of QuerySnapshot of all users with the role "student".
    * The Observable completes with the results of the query.
    */
-  public getAllStudents() {
+  getAllStudents() {
     const db = getFirestore();
     const q = query(collection(db, COLLECTION_USERS), where('role', '==', ROLE_STUDENT));
     return from(getDocs(q));
@@ -109,7 +112,7 @@ export class UserService {
    *
    * @param user The user to create in Firestore.
    */
-  public createUserAccount(user: User) {
+  createUserAccount(user: User) {
     const createUser = firebase.functions().httpsCallable('createUser');
     return from(createUser({ user: user }));
   }
@@ -119,15 +122,15 @@ export class UserService {
    *
    * @param user The user to create a document for in Firestore.
    */
-  public upsertUserDocument(user: User) {
-    let obj = this.extractUserData(user);
+  upsertUserDocument(user: User) {
+    const obj = this.extractUserData(user);
     return from(this.db.collection(COLLECTION_USERS).doc(user.id).set(obj));
   }
 
   /**
    * @param id The ID of the user to delete from Firestore.
    */
-  public deleteUser(id: string) {
+  deleteUser(id: string) {
     const deleteUser = firebase.functions().httpsCallable('deleteUser');
     return deleteUser({
       id: id,
@@ -142,7 +145,7 @@ export class UserService {
    */
   private extractUserData(user: User): object {
     // Convert User object to a JSON object
-    let obj = JSON.parse(JSON.stringify(Object.assign({}, user)));
+    const obj = JSON.parse(JSON.stringify(Object.assign({}, user)));
     // Do this since the ID will be the document name
     delete obj.id;
 

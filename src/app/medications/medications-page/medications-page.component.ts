@@ -13,13 +13,13 @@ import {
 } from 'src/app/global';
 import { Table } from 'primeng/table';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { AuthService } from 'src/app/shared/services/auth.service';
 
 // To download barcodes
 import * as JsBarcode from 'jsbarcode';
 import { saveAs } from 'file-saver';
 import { jsPDF } from 'jspdf';
 import { DialogService } from 'primeng/dynamicdialog';
+import { Store } from '@ngrx/store';
 
 /**
  * The page that fetches all medications from the backend and displays them in a table.
@@ -65,17 +65,17 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
   selectedMedications: Medication[] = [];
 
   // Dialog flags
-  showImportMedicationsDialog: boolean = false;
-  showDeleteMedicationsDialog: boolean = false;
-  confirmDeleteMedications: boolean = false;
+  showImportMedicationsDialog = false;
+  showDeleteMedicationsDialog = false;
+  confirmDeleteMedications = false;
 
   constructor(
-    authService: AuthService,
+    store: Store,
     private medService: MedicationService,
     public dialogService: DialogService,
     private toastService: ToastService
   ) {
-    super(authService);
+    super(store);
   }
 
   /**
@@ -102,8 +102,8 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
     this.startLoading();
     this.medicationsSub = this.medService.getAllMedications().subscribe((actionArray) => {
       this.medications = actionArray.map((item) => {
-        let med = new Medication();
-        let obj = {
+        const med = new Medication();
+        const obj = {
           id: item.payload.doc.id,
           ...(item.payload.doc.data() as object),
         };
@@ -123,8 +123,8 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
    * Opens a MedicationDialogComponent for the user to create/edit a medication.
    */
   openMedicationDialog(med?: any) {
-    let medication = med ? med : new Medication();
-    let action = med ? 'Edit' : 'Create';
+    const medication = med ? med : new Medication();
+    const action = med ? 'Edit' : 'Create';
 
     const dialogRef = this.dialogService.open(MedicationDialogComponent, {
       header: `${action} Medication`,
@@ -140,16 +140,8 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
     dialogRef.onClose.subscribe((med?: Medication) => {
       if (med) {
         this.toastService.clear();
-        this.medService
-          .upsertMedication(med)
-          .catch((error) => {
-            this.toastService.addOne({
-              severity: ERROR,
-              summary: 'Error',
-              detail: `Unable to ${action.toLocaleLowerCase()} medication ${med.name}!`,
-            });
-          })
-          .finally(() => {
+        this.medService.upsertMedication(med).subscribe(
+          () => {
             this.toastService.addOne({
               severity: SUCCESS,
               summary: 'Success',
@@ -157,7 +149,15 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
                 med.name
               }!`,
             });
-          });
+          },
+          (error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to ${action.toLocaleLowerCase()} medication ${med.name}!`,
+            });
+          }
+        );
       }
     });
   }
@@ -185,7 +185,7 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
    * @param med Medication to download barcode for
    */
   public downloadBarcode(med: Medication) {
-    let barcode = this.generateHTMLCanvasElement(med);
+    const barcode = this.generateHTMLCanvasElement(med);
     barcode.toBlob((blob) => {
       if (blob) {
         saveAs(blob, med.getId() + BARCODE_SUFFIX);
@@ -201,13 +201,13 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
    */
   public downloadBarcodes() {
     const pdf = new jsPDF(); // create PDF object
-    let pageHeight = pdf.internal.pageSize.height; // get default page height (in mm)
-    let x = 10; // barcodes will all be 10mm to the right of the page
+    const pageHeight = pdf.internal.pageSize.height; // get default page height (in mm)
+    const x = 10; // barcodes will all be 10mm to the right of the page
     let y = 10; // starting point of page will be 10mm from the top edge
     this.selectedMedications.forEach((med) => {
-      let barcode = this.generateHTMLCanvasElement(med); // generate barcode for each medication
-      let w = barcode.width / 4; // since barcodes tend to be large, scale by
-      let h = barcode.height / 4; //  1/4 of original size
+      const barcode = this.generateHTMLCanvasElement(med); // generate barcode for each medication
+      const w = barcode.width / 4; // since barcodes tend to be large, scale by
+      const h = barcode.height / 4; //  1/4 of original size
 
       // Check if the barcode will go off the page; if so, add a new page
       if (y + h >= pageHeight) {
@@ -235,7 +235,7 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
       const fileReader = new FileReader();
       fileReader.onload = (progressEvent) => {
         const fileResult = progressEvent.target?.result as string;
-        let medArray = this.getMedsFromFile(fileResult);
+        const medArray = this.getMedsFromFile(fileResult);
         if (medArray.length > 0) {
           this.createMeds(medArray);
         }
@@ -252,22 +252,22 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
     if (didConfirmDelete) {
       this.toastService.clear();
       this.selectedMedications.forEach((med: Medication) => {
-        this.medService
-          .deleteMedication(med.id)
-          .catch((error) => {
-            this.toastService.addOne({
-              severity: ERROR,
-              summary: 'Error',
-              detail: `Unable to delete medication ${med.id}: ${med.name}`,
-            });
-          })
-          .finally(() => {
+        this.medService.deleteMedication(med.id).subscribe(
+          () => {
             this.toastService.addOne({
               severity: SUCCESS,
               summary: 'Success',
               detail: `Deleted ${med.name}!`,
             });
-          });
+          },
+          (error) => {
+            this.toastService.addOne({
+              severity: ERROR,
+              summary: 'Error',
+              detail: `Unable to delete medication ${med.id}: ${med.name}`,
+            });
+          }
+        );
       });
     } else {
       this.confirmDeleteMedications = false;
@@ -275,25 +275,25 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
   }
 
   getMedsFromFile(result: string) {
-    let medArray: Medication[] = [];
+    const medArray: Medication[] = [];
 
     // Clear any previous import errors
     this.importErrors = [];
 
     // Ignore first row, since first row is column headers
-    let newMeds = result.split('\r').slice(1);
+    const newMeds = result.split('\r').slice(1);
 
     newMeds.forEach((medString) => {
       // Try to add data; if data is not valid, add to errors array
       try {
-        let params = medString
+        const params = medString
           .split(',')
           .filter((x) => x != '')
           .map((x) => x.trim());
-        let routes = params[1].split('/').sort((a, b) => a.localeCompare(b));
+        const routes = params[1].split('/').sort((a, b) => a.localeCompare(b));
 
         // Parameter order: id, name, route
-        let med = new Medication(params[2], params[0], routes);
+        const med = new Medication(params[2], params[0], routes);
         if (!this.isValidMedication(med)) {
           throw new Error();
         }
@@ -305,7 +305,7 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
 
     // Display errors, if any
     if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join('\n');
+      const errorString = this.importErrors.join('\n');
       console.error(
         'Could not import the following data:',
         errorString,
@@ -328,19 +328,19 @@ export class MedicationsPageComponent extends PageComponent implements OnInit, O
     this.startLoading();
     this.toastService.clear();
     medArray.forEach((medication: Medication) => {
-      this.medService
-        .upsertMedication(medication)
-        .catch((error) => {
+      this.medService.upsertMedication(medication).subscribe(
+        () => {
+          this.stopLoading();
+        },
+        (error) => {
           this.toastService.addOne({
             severity: ERROR,
             summary: 'Error',
             detail: `Unable to import medication ${medication.id}: ${medication.name}!`,
             life: 5000,
           });
-        })
-        .finally(() => {
-          this.stopLoading();
-        });
+        }
+      );
     });
   }
 

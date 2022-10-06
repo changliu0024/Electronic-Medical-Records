@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { PasswordModule } from 'primeng/password';
 
 import { PasswordInputComponent } from './password-input.component';
 
@@ -9,6 +11,7 @@ describe('PasswordInputComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PasswordInputComponent],
+      imports: [ReactiveFormsModule, PasswordModule],
     }).compileComponents();
   });
 

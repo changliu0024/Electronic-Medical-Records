@@ -5,8 +5,8 @@ import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/das
 import { FileUploadDialogComponent } from 'src/app/shared/file-upload-dialog/file-upload-dialog.component';
 import { HistoryAndPhysical } from 'src/app/shared/models/hist-and-phys.model';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-history-and-physical-tab',
@@ -26,11 +26,11 @@ export class HistoryAndPhysicalTabComponent extends PatientDashboardTabComponent
 
   constructor(
     patientStore: PatientDashboardStore,
-    authService: AuthService,
+    store: Store,
     private patientService: PatientService,
     private dialogService: DialogService
   ) {
-    super(patientStore, authService);
+    super(patientStore, store);
     this.patient$.subscribe((patient: Patient) => {
       this.patient = patient;
     });
@@ -44,10 +44,10 @@ export class HistoryAndPhysicalTabComponent extends PatientDashboardTabComponent
     console.log(patientHistoryList);
     console.log('Create Patient History Test 1 - Load Data...Passed!');
     // Ignore first row, since first row is column headers
-    let newPatientHistory = patientHistoryList.split('\r').slice(1);
+    const newPatientHistory = patientHistoryList.split('\r').slice(1);
     // element 0 is the MRN, and element 1 is the date of when the form was created
     // start at element 0 and remove the MRN and Date from the remaining array
-    let mrn = newPatientHistory
+    const mrn = newPatientHistory
       .splice(0, 2)[0]
       .split(',')
       .filter((x) => x != '')
@@ -58,11 +58,11 @@ export class HistoryAndPhysicalTabComponent extends PatientDashboardTabComponent
 
       // now, newPatientHistory should only have keys starting from "allergies"
       // get values from "values" column in .csv
-      let histAndPhysVal: string[] = newPatientHistory.map(
+      const histAndPhysVal: string[] = newPatientHistory.map(
         (string) => string.split(',').map((x) => x.trim())[1] // the value is element in position 1
       );
 
-      let histAndPhysForm = new HistoryAndPhysical();
+      const histAndPhysForm = new HistoryAndPhysical();
       console.log('Create Patient History Test 3 - created histAndPhysForm...Passed!');
 
       // assign values from .csv to attributes in the histAndPhysForm Object
@@ -74,7 +74,7 @@ export class HistoryAndPhysicalTabComponent extends PatientDashboardTabComponent
       console.log(mrn);
       console.log('Create Patient History Test 5 - Retrieved MRN...Passed!');
       // turns the histAndPhysForm object into something that Firebase can understand when pushing to firebase
-      let obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)));
+      const obj = JSON.parse(JSON.stringify(Object.assign({}, histAndPhysForm)));
       this.patientService.setPatient(mrn, { historyAndPhysical: obj }, 'patients'); // upload to firebase
       console.log('Create Patient History Test 6 - Pushing to firebase...Passed!');
       alert('Your history and physical form has been uploaded!');
@@ -86,7 +86,7 @@ export class HistoryAndPhysicalTabComponent extends PatientDashboardTabComponent
 
     // Display errors, if any
     if (this.importErrors.length > 0) {
-      let errorString = this.importErrors.join('\n');
+      const errorString = this.importErrors.join('\n');
       console.error(
         'Could not import the following data:',
         errorString,

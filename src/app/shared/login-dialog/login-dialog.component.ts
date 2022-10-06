@@ -28,10 +28,10 @@ export class LoginDialogComponent implements OnInit {
   cancelButtonLabel: string = BUTTON_LABEL_CANCEL;
   verifyButtonLabel: string = BUTTON_LABEL_VERIFY;
 
-  label: string = 'Enter your current password';
+  label = 'Enter your current password';
   password: UntypedFormControl = new UntypedFormControl('', [Validators.required]);
   passwordSub: Subscription;
-  error: string = '';
+  error = '';
 
   /**
    * Change the dialog's labels based on data passed in from the caller, if any.

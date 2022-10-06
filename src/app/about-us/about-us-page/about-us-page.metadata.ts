@@ -1,0 +1,56 @@
+import { Developer } from 'src/app/shared/models/developer.model';
+
+export const developers: Developer[] = [
+  {
+    firstName: 'Zach',
+    lastName: 'Chin',
+    imageName: 'zach_profile.jpeg',
+    contactLink: 'https://www.linkedin.com/in/zchin18/',
+    hasLinkedIn: true,
+    graduation: new Date('4/29/2022'),
+    degreeInfo: ['BCS Computer Science', 'BA Mathematics'],
+    hobby: 'Dancing and playing guitar',
+  },
+  {
+    firstName: 'Won-Seok',
+    lastName: 'Park',
+    imageName: 'wonseok_profile.jpeg',
+    contactLink: 'https://www.linkedin.com/in/won-seok-park-4b9a5649/',
+    hasLinkedIn: true,
+    graduation: new Date('4/29/2022'),
+    degreeInfo: ['BCS Computer Science', 'BS Biochemistry'],
+    hobby: 'E-Sports and traveling',
+  },
+  {
+    firstName: 'Nathan',
+    lastName: 'Wang',
+    imageName: 'nathan_profile.jpeg',
+    contactLink: 'https://www.linkedin.com/in/nathan-wang-from-calvin-university/',
+    hasLinkedIn: true,
+    graduation: new Date('4/29/2022'),
+    degreeInfo: ['BCS Computer Science', 'Minor in German', 'Minor in Accounting'],
+    hobby: 'Photography and traveling',
+  },
+  {
+    firstName: 'Jack',
+    lastName: 'Westel',
+    imageName: 'jack_profile.jpeg',
+    contactLink: 'https://www.linkedin.com/in/jack-westel-6b614b194/',
+    hasLinkedIn: true,
+    graduation: new Date('4/29/2022'),
+    degreeInfo: ['BCS Computer Science', 'Minor in Writing'],
+    hobby: 'Playing ultimate frisbee and badminton',
+  },
+  {
+    firstName: 'Chris',
+    lastName: 'Wierenga',
+    imageName: 'chris_profile.jpeg',
+    contactLink: 'https://calvin.edu/directory/people/christopher-wieringa',
+    hasLinkedIn: false,
+    degreeInfo: [
+      'Computer Science Adjunct Professor @ Calvin University ',
+      'MS Computer and Information Systems',
+    ],
+    hobby: 'Mentoring CS students on their senior project',
+  },
+];

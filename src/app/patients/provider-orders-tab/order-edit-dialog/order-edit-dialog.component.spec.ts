@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MarAdminDialogComponent } from './mar-admin-dialog.component';
+import { OrderEditDialogComponent } from './order-edit-dialog.component';
 
 describe('MarAdminDialogComponent', () => {
-  let component: MarAdminDialogComponent;
-  let fixture: ComponentFixture<MarAdminDialogComponent>;
+  let component: OrderEditDialogComponent;
+  let fixture: ComponentFixture<OrderEditDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MarAdminDialogComponent],
+      declarations: [OrderEditDialogComponent],
     }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(MarAdminDialogComponent);
+    fixture = TestBed.createComponent(OrderEditDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

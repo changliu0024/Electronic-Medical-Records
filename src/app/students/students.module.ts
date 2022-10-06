@@ -18,6 +18,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
+import { BreadcrumbModule } from 'primeng/breadcrumb';
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { DividerModule } from 'primeng/divider';
     ButtonModule,
     ToastModule,
     DividerModule,
+    BreadcrumbModule,
   ],
   providers: [],
 })

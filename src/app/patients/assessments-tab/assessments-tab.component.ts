@@ -9,9 +9,7 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NURSING_ASSESSMENTS_FIELD } from 'src/app/global';
-import { AuthService } from 'src/app/shared/services/auth.service';
 import { PatientDashboardTabComponent } from 'src/app/patients/dashboard-tab/dashboard-tab.component';
-import { Assessment } from 'src/app/shared/models/assessment.model';
 import { formToAssessment } from './assessment-converter.util';
 import { PatientDashboardStore } from 'src/app/patients/state/dashboard-page.store';
 import { Patient } from 'src/app/shared/models/patient.model';
@@ -24,6 +22,7 @@ import { GenitourinaryFormComponent } from './genitourinary-form/genitourinary-f
 import { PsychosocialFormComponent } from './psychosocial-form/psychosocial-form.component';
 import { IntegumentaryFormComponent } from './integumentary-form/integumentary-form.component';
 import { initialFormState } from './assessments-tab.metadata';
+import { Store } from '@ngrx/store';
 
 export interface FormControlData {
   control: UntypedFormControl;
@@ -37,7 +36,7 @@ export interface FormControlData {
   styleUrls: ['./assessments-tab.component.scss'],
 })
 export class AssessmentsTabComponent extends PatientDashboardTabComponent implements OnInit {
-  assessments: Assessment[] = [];
+  assessments: any[] = [];
 
   /**
    * Overarching nursing assessment form
@@ -206,11 +205,11 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
 
   constructor(
     patientStore: PatientDashboardStore,
-    authService: AuthService,
+    store: Store,
     private fb: UntypedFormBuilder,
     private ref: ChangeDetectorRef
   ) {
-    super(patientStore, authService);
+    super(patientStore, store);
     this.patient$.subscribe((patient: Patient) => {
       this.assessments = patient.assessments;
     });
@@ -223,7 +222,7 @@ export class AssessmentsTabComponent extends PatientDashboardTabComponent implem
     this.form.enable();
 
     // Update assessments field in current patient
-    let assessment = formToAssessment(this.form);
+    const assessment = formToAssessment(this.form);
     this.assessments.push(assessment);
     this.assessments = ([] as any[]).concat(this.assessments);
     this.updatePatientField(NURSING_ASSESSMENTS_FIELD, this.assessments);
