@@ -1,7 +1,7 @@
 import { Timestamp } from 'firebase/firestore';
-import { ProgressNote } from 'src/app/shared/models/progress-note.model';
+import { Note } from 'src/app/shared/models/note.model';
 
-export const mockProgressNote = new ProgressNote(
+export const mockProgressNote = new Note(
   'note1',
   Timestamp.fromDate(new Date('1/1/2022')),
   'Mock Note Title',

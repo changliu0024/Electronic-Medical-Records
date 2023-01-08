@@ -11,7 +11,7 @@ import { GeneralInfo } from './general-info.model';
 import { HistoryAndPhysical } from './hist-and-phys.model';
 import { Timestamp } from 'firebase/firestore';
 import { Vital } from './vitals.model';
-import { ProgressNote } from './progress-note.model';
+import { Note } from './note.model';
 import { Assessment } from './assessment.model';
 import { ProviderOrder } from './provider-order.model';
 
@@ -34,11 +34,12 @@ export class Patient {
   // History and Physical Information
   historyAndPhysical: HistoryAndPhysical;
 
-  // Provider orders
+  // Orders
+  nursingOrders: Note[];
   providerOrders: ProviderOrder[];
 
   // Progress Notes
-  progressNotes: ProgressNote[];
+  progressNotes: Note[];
 
   // Nursing Assessment
   assessments: Assessment[];
@@ -62,6 +63,7 @@ export class Patient {
     this.interdisciplinaryTeam = [];
     this.activeMedicalProblems = [];
     this.allergies = [];
+    this.nursingOrders = [];
     this.providerOrders = [];
     this.progressNotes = [];
     this.assessments = [];
@@ -342,6 +344,17 @@ export class Patient {
   }
 
   public toJSObject(): void {
+    this.nursingOrders = this.nursingOrders.map((order) => {
+      return new Note(
+        order.id,
+        order.simDateCreated,
+        order.title,
+        order.content,
+        order.signature,
+        order.dateCreated
+      );
+    });
+
     this.providerOrders = this.providerOrders.map((order: ProviderOrder) => {
       return new ProviderOrder(
         order.id,
@@ -361,7 +374,7 @@ export class Patient {
     });
 
     this.progressNotes = this.progressNotes.map((note) => {
-      return new ProgressNote(
+      return new Note(
         note.id,
         note.simDateCreated,
         note.title,
@@ -411,6 +424,7 @@ export class Patient {
 
     // Call toFirebase() in contained classes
     this.datesToFirebase(obj.assessments, ['date']);
+    this.datesToFirebase(obj.nursingOrders, ['simDateCreated', 'dateCreated']);
     this.datesToFirebase(obj.providerOrders, ['startDate', 'endDate', 'dateCreated']);
     this.datesToFirebase(obj.progressNotes, ['simDateCreated', 'dateCreated']);
     this.datesToFirebase(obj.vitals, ['date']);

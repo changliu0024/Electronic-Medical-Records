@@ -13,76 +13,59 @@ import { CreatePatientPageComponent } from './create-patient-page/create-patient
 import { PatientDashboardComponent } from './dashboard-page/dashboard-page.component';
 
 // Tabs
-import { PatientDashboardTabComponent } from './dashboard-tab/dashboard-tab.component';
-import { AssessmentsTabComponent } from './assessments-tab/assessments-tab.component';
-import { AssessmentsHistoryTabComponent } from './assessments-history-tab/assessments-history-tab.component';
-import { ProviderChartsTabComponent } from './provider-charts-tab/provider-charts-tab.component';
-import { ProviderOrdersTabComponent } from './provider-orders-tab/provider-orders-tab.component';
-import { ProgressNotesTabComponent } from './progress-notes-tab/progress-notes-tab.component';
-import { MarTabComponent } from './mar/mar-tab/mar-tab.component';
-import { VitalsTabComponent } from './vitals-tab/vitals-tab.component';
+import { PatientDashboardTabComponent } from './dashboard-page/dashboard-tab/dashboard-tab.component';
+import { AssessmentsTabComponent } from './dashboard-page/assessments-tab/assessments-tab.component';
+import { AssessmentsHistoryTabComponent } from './dashboard-page/assessments-history-tab/assessments-history-tab.component';
+import { ProviderChartsTabComponent } from './dashboard-page/provider-charts-tab/provider-charts-tab.component';
+import { ProviderOrdersTabComponent } from './dashboard-page/provider-charts-tab/provider-orders-tab/provider-orders-tab.component';
+import { ProgressNotesTabComponent } from './dashboard-page/provider-charts-tab/progress-notes-tab/progress-notes-tab.component';
+import { MarTabComponent } from './dashboard-page/mar-tab/mar-tab.component';
+import { VitalsTabComponent } from './dashboard-page/vitals-tab/vitals-tab.component';
+import { NursingOrdersTabComponent } from './dashboard-page/provider-charts-tab/nursing-orders-tab/nursing-orders-tab.component';
 
 // Other components
-import { VitalsChartComponent } from './vitals-tab/vitals-chart/vitals-chart.component';
-import { MedicationScheduleComponent } from './mar/medication-schedule/medication-schedule.component';
-import { PrnScheduleComponent } from './mar/prn-schedule/prn-schedule.component';
-import { AdministrationScheduleComponent } from './mar/administration-schedule/administration-schedule.component';
+import { VitalsChartComponent } from './dashboard-page/vitals-tab/vitals-chart/vitals-chart.component';
+import { MedicationScheduleComponent } from './dashboard-page/mar-tab/medication-schedule/medication-schedule.component';
+import { PrnScheduleComponent } from './dashboard-page/mar-tab/prn-schedule/prn-schedule.component';
+import { AdministrationScheduleComponent } from './dashboard-page/mar-tab/administration-schedule/administration-schedule.component';
 import { PatientTableComponent } from './patient-table/patient-table.component';
-import { PatientSnapshotComponent } from './patient-snapshot/patient-snapshot.component';
+import { PatientSnapshotComponent } from './dashboard-page/patient-snapshot/patient-snapshot.component';
 
 // Assessments
-import { AssessmentRowComponent } from './assessments-tab/assessment-row/assessment-row.component';
-import { CardiovascularFormComponent } from './assessments-tab/cardiovascular-form/cardiovascular-form.component';
-import { GastrointestinalFormComponent } from './assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
-import { GenitourinaryFormComponent } from './assessments-tab/genitourinary-form/genitourinary-form.component';
-import { IntegumentaryFormComponent } from './assessments-tab/integumentary-form/integumentary-form.component';
-import { MusculoskeletalFormComponent } from './assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
-import { NeurologicalFormComponent } from './assessments-tab/neurological-form/neurological-form.component';
-import { PsychosocialFormComponent } from './assessments-tab/psychosocial-form/psychosocial-form.component';
-import { RespiratoryFormComponent } from './assessments-tab/respiratory-form/respiratory-form.component';
+import { AssessmentRowComponent } from './dashboard-page/assessments-tab/assessment-row/assessment-row.component';
+import { CardiovascularFormComponent } from './dashboard-page/assessments-tab/cardiovascular-form/cardiovascular-form.component';
+import { GastrointestinalFormComponent } from './dashboard-page/assessments-tab/gastrointestinal-form/gastrointestinal-form.component';
+import { GenitourinaryFormComponent } from './dashboard-page/assessments-tab/genitourinary-form/genitourinary-form.component';
+import { IntegumentaryFormComponent } from './dashboard-page/assessments-tab/integumentary-form/integumentary-form.component';
+import { MusculoskeletalFormComponent } from './dashboard-page/assessments-tab/musculoskeletal-form/musculoskeletal-form.component';
+import { NeurologicalFormComponent } from './dashboard-page/assessments-tab/neurological-form/neurological-form.component';
+import { PsychosocialFormComponent } from './dashboard-page/assessments-tab/psychosocial-form/psychosocial-form.component';
+import { RespiratoryFormComponent } from './dashboard-page/assessments-tab/respiratory-form/respiratory-form.component';
 
 // Assessments History
-import { AssessmentInfoComponent } from './assessments-history-tab/assessment-info/assessment-info.component';
-import { CardiovascularInfoComponent } from './assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
-import { GastrointestinalInfoComponent } from './assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
-import { GenitourinaryInfoComponent } from './assessments-history-tab/genitourinary-info/genitourinary-info.component';
-import { IntegumentaryInfoComponent } from './assessments-history-tab/integumentary-info/integumentary-info.component';
-import { MusculoskeletalInfoComponent } from './assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
-import { NeurologicalInfoComponent } from './assessments-history-tab/neurological-info/neurological-info.component';
-import { PsychosocialInfoComponent } from './assessments-history-tab/psychosocial-info/psychosocial-info.component';
-import { RespiratoryInfoComponent } from './assessments-history-tab/respiratory-info/respiratory-info.component';
+import { AssessmentInfoComponent } from './dashboard-page/assessments-history-tab/assessment-info/assessment-info.component';
+import { CardiovascularInfoComponent } from './dashboard-page/assessments-history-tab/cardiovascular-info/cardiovascular-info.component';
+import { GastrointestinalInfoComponent } from './dashboard-page/assessments-history-tab/gastrointestinal-info/gastrointestinal-info.component';
+import { GenitourinaryInfoComponent } from './dashboard-page/assessments-history-tab/genitourinary-info/genitourinary-info.component';
+import { IntegumentaryInfoComponent } from './dashboard-page/assessments-history-tab/integumentary-info/integumentary-info.component';
+import { MusculoskeletalInfoComponent } from './dashboard-page/assessments-history-tab/musculoskeletal-info/musculoskeletal-info.component';
+import { NeurologicalInfoComponent } from './dashboard-page/assessments-history-tab/neurological-info/neurological-info.component';
+import { PsychosocialInfoComponent } from './dashboard-page/assessments-history-tab/psychosocial-info/psychosocial-info.component';
+import { RespiratoryInfoComponent } from './dashboard-page/assessments-history-tab/respiratory-info/respiratory-info.component';
 
 // Forms
 import { PatientFormComponent } from './create-patient-page/patient-form/patient-form.component';
-import { HistoryAndPhysicalTabComponent } from './history-and-physical-tab/history-and-physical-tab.component';
-import { OrderFormComponent } from './provider-orders-tab/order-form/order-form.component';
-import { NoteFormComponent } from './progress-notes-tab/note-form/note-form.component';
-import { VitalsFormComponent } from './vitals-tab/vitals-form/vitals-form.component';
+import { HistoryAndPhysicalTabComponent } from './dashboard-page/provider-charts-tab/history-and-physical-tab/history-and-physical-tab.component';
+import { OrderFormComponent } from './dashboard-page/provider-charts-tab/provider-orders-tab/order-form/order-form.component';
+import { RichTextFormComponent } from './dashboard-page/provider-charts-tab/rich-text-form/rich-text-form.component';
+import { VitalsFormComponent } from './dashboard-page/vitals-tab/vitals-form/vitals-form.component';
 
 // Dialogs
-import { AdministerMedDialogComponent } from './mar/administer-med-dialog/administer-med-dialog.component';
-import { OrderEditDialogComponent } from './provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
-import { NoteEditDialogComponent } from './progress-notes-tab/note-edit-dialog/note-edit-dialog.component';
-import { OrderViewDialogComponent } from './provider-orders-tab/order-view-dialog/order-view-dialog.component';
-
-// PrimeNG
-import { PanelModule } from 'primeng/panel';
-import { TabViewModule } from 'primeng/tabview';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { AccordionModule } from 'primeng/accordion';
-import { MenuModule } from 'primeng/menu';
-import { TableModule } from 'primeng/table';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { DropdownModule } from 'primeng/dropdown';
-import { ButtonModule } from 'primeng/button';
-import { EditorModule } from 'primeng/editor';
-import { DividerModule } from 'primeng/divider';
-import { CheckboxModule } from 'primeng/checkbox';
-import { FileUploadModule } from 'primeng/fileupload';
-import { FieldsetModule } from 'primeng/fieldset';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { AdministerMedDialogComponent } from './dashboard-page/mar-tab/administer-med-dialog/administer-med-dialog.component';
+import { OrderEditDialogComponent } from './dashboard-page/provider-charts-tab/provider-orders-tab/order-edit-dialog/order-edit-dialog.component';
+import { NoteDialogComponent } from './dashboard-page/provider-charts-tab/note-dialog/note-dialog.component';
+import { OrderViewDialogComponent } from './dashboard-page/provider-charts-tab/provider-orders-tab/order-view-dialog/order-view-dialog.component';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -127,13 +110,13 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
     PatientFormComponent,
     HistoryAndPhysicalTabComponent,
     OrderFormComponent,
-    NoteFormComponent,
+    RichTextFormComponent,
     VitalsFormComponent,
 
     // Dialogs
     AdministerMedDialogComponent,
     OrderEditDialogComponent,
-    NoteEditDialogComponent,
+    NoteDialogComponent,
 
     VitalsChartComponent,
     MedicationScheduleComponent,
@@ -142,6 +125,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
     OrderViewDialogComponent,
     PatientTableComponent,
     PatientSnapshotComponent,
+    NursingOrdersTabComponent,
   ],
   imports: [
     CommonModule,
@@ -150,30 +134,12 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
     SharedModule,
     MatCheckboxModule,
     PatientsRoutingModule,
+    UIModule,
 
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts'),
     }),
     DxSchedulerModule,
-
-    // PrimeNG
-    PanelModule,
-    TabViewModule,
-    ProgressSpinnerModule,
-    ProgressBarModule,
-    AccordionModule,
-    MenuModule,
-    TableModule,
-    InputTextModule,
-    InputNumberModule,
-    DropdownModule,
-    ButtonModule,
-    EditorModule,
-    DividerModule,
-    CheckboxModule,
-    FileUploadModule,
-    FieldsetModule,
-    BreadcrumbModule,
   ],
   providers: [],
   exports: [PatientDashboardComponent],

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { ProgressNote } from '../models/progress-note.model';
+import { Note } from '../models/note.model';
 
 @Component({
   selector: 'app-html-dialog',
@@ -24,7 +24,7 @@ export class HtmlDialogComponent implements OnInit {
   signature: string;
 
   constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig) {
-    const note = config.data as ProgressNote;
+    const note = config.data as Note;
     this.datetime = note.datetimeString;
     this.htmlString = note.content;
     this.signature = note.signature;

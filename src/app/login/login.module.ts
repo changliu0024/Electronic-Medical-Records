@@ -9,10 +9,7 @@ import { SharedModule } from '../shared/shared.module';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { ForgotPasswordPageComponent } from './forgot-password-page/forgot-password-page.component';
 
-// PrimeNG
-import { CardModule } from 'primeng/card';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [LoginPageComponent, ForgotPasswordPageComponent],
@@ -22,11 +19,7 @@ import { InputTextModule } from 'primeng/inputtext';
     RouterModule,
     LoginRoutingModule,
     ReactiveFormsModule,
-
-    // PrimeNG
-    CardModule,
-    InputTextModule,
-    ButtonModule,
+    UIModule,
   ],
   providers: [],
 })

@@ -6,22 +6,11 @@ import { SharedModule } from '../shared/shared.module';
 // Components
 import { AboutUsPageComponent } from './about-us-page/about-us-page.component';
 
-// PrimeNG
-import { CardModule } from 'primeng/card';
-import { ButtonModule } from 'primeng/button';
-
 import { DeveloperCardComponent } from './developer-card/developer-card.component';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [AboutUsPageComponent, DeveloperCardComponent],
-  imports: [
-    CommonModule,
-    SharedModule,
-    RouterModule,
-
-    // PrimeNG
-    ButtonModule,
-    CardModule,
-  ],
+  imports: [CommonModule, SharedModule, RouterModule, UIModule],
 })
 export class AboutUsModule {}

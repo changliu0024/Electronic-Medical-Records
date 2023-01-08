@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Patient } from '../../shared/models/patient.model';
 import { PageComponent } from 'src/app/shared/page.component';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MarTabComponent } from 'src/app/patients/mar/mar-tab/mar-tab.component';
+import { MarTabComponent } from 'src/app/patients/dashboard-page/mar-tab/mar-tab.component';
 import {
   COLLECTION_PATIENTS,
   COLLECTION_STUDENT_PATIENTS,

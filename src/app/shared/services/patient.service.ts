@@ -80,7 +80,7 @@ export class PatientService {
         });
     }
 
-    console.log(patient);
+    // console.log(patient);
 
     // Use "set" method, since we separate the ID from the data; ID
     // is used as the document ID

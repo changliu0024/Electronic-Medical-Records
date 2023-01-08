@@ -6,16 +6,10 @@ import { MedicationsPageComponent } from './medications-page/medications-page.co
 import { MedicationDialogComponent } from './med-dialog/med-dialog.component';
 
 // PrimeNG
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TableModule } from 'primeng/table';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
-import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { SharedModule } from '../shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { MedicationsRoutingModule } from './medications-routing.module';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [MedicationsPageComponent, MedicationDialogComponent],
@@ -26,15 +20,7 @@ import { MedicationsRoutingModule } from './medications-routing.module';
     SharedModule,
     RouterModule,
     MedicationsRoutingModule,
-
-    // PrimeNG
-    ProgressSpinnerModule,
-    TableModule,
-    CheckboxModule,
-    ButtonModule,
-    InputTextModule,
-    DropdownModule,
-    DynamicDialogModule,
+    UIModule,
   ],
 })
 export class MedicationsModule {}

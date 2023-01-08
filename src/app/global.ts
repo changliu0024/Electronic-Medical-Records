@@ -22,6 +22,7 @@ export const ROLE_ADMIN = 'admin';
  */
 export const NURSING_ASSESSMENTS_FIELD = 'assessments';
 export const HISTORY_AND_PHYSICAL_FIELD = 'historyAndPhysical';
+export const NURSING_ORDERS_FIELD = 'nursingOrders';
 export const PROVIDER_ORDERS_FIELD = 'providerOrders';
 export const PRN_ORDERS_FIELD = 'prnOrders';
 export const PROGRESS_NOTES_FIELD = 'progressNotes';

@@ -11,13 +11,7 @@ import { SettingsHelpComponent } from './settings-help/settings-help.component';
 import { SettingsProfileComponent } from './settings-profile/settings-profile.component';
 import { SettingsGeneralComponent } from './settings-general/settings-general.component';
 import { ChangePasswordPageComponent } from './change-password-page/change-password-page.component';
-
-// PrimeNG
-import { PanelModule } from 'primeng/panel';
-import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
-import { CardModule } from 'primeng/card';
-import { ToastModule } from 'primeng/toast';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -33,13 +27,7 @@ import { ToastModule } from 'primeng/toast';
     RouterModule,
     SettingsRoutingModule,
     ReactiveFormsModule,
-
-    // PrimeNG
-    CardModule,
-    PanelModule,
-    ButtonModule,
-    MenuModule,
-    ToastModule,
+    UIModule,
   ],
   exports: [
     SettingsPageComponent,

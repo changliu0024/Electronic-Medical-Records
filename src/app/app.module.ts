@@ -27,32 +27,6 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { initializeApp } from 'firebase/app';
 
-// PrimeNG
-import { MenubarModule } from 'primeng/menubar';
-import { SidebarModule } from 'primeng/sidebar';
-import { MenuModule } from 'primeng/menu';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { DialogModule } from 'primeng/dialog';
-import { DynamicDialogModule } from 'primeng/dynamicdialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { DropdownModule } from 'primeng/dropdown';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ButtonModule } from 'primeng/button';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { TooltipModule } from 'primeng/tooltip';
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table';
-import { PanelModule } from 'primeng/panel';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { DividerModule } from 'primeng/divider';
-import { ToastModule } from 'primeng/toast';
-
-// PrimeNG Services
-import { MessageService } from 'primeng/api';
-
 // Application stuff
 import { AppComponent } from './app.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
@@ -75,6 +49,7 @@ import { PatientListDialogComponent } from './patients/patient-list-page/patient
 import { AdminGuard } from './shared/guards/admin.guard';
 import { AuthGuard } from './shared/guards/auth.guard';
 import { LoginGuard } from './shared/guards/login.guard';
+import { UIModule } from './ui/ui.module';
 
 // Initialize firebase
 initializeApp(environment.firebaseConfig);
@@ -94,6 +69,7 @@ initializeApp(environment.firebaseConfig);
     MedicationsModule,
     SettingsModule,
     AboutUsModule,
+    UIModule,
 
     // Angular
     BrowserModule,
@@ -103,28 +79,6 @@ initializeApp(environment.firebaseConfig);
     FormsModule,
     ReactiveFormsModule,
 
-    // PrimeNG
-    MenubarModule,
-    SidebarModule,
-    MenuModule,
-    ProgressBarModule,
-    ProgressSpinnerModule,
-    DialogModule,
-    DynamicDialogModule,
-    InputTextModule,
-    InputTextareaModule,
-    InputNumberModule,
-    DropdownModule,
-    CheckboxModule,
-    ButtonModule,
-    SplitButtonModule,
-    TooltipModule,
-    CardModule,
-    TableModule,
-    PanelModule,
-    OverlayPanelModule,
-    DividerModule,
-    ToastModule,
     StoreModule.forRoot({ auth: authReducer, admin: adminReducer }),
     EffectsModule.forRoot([AuthEffects, AdminEffects]),
   ],
@@ -141,7 +95,6 @@ initializeApp(environment.firebaseConfig);
     MedicationService,
     PatientService,
     UserService,
-    MessageService,
     ToastService,
 
     // Guards

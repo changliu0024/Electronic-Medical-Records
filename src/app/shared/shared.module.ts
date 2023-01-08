@@ -11,23 +11,10 @@ import { FileUploadDialogComponent } from './file-upload-dialog/file-upload-dial
 import { HtmlDialogComponent } from './html-dialog/html-dialog.component';
 import { LoginDialogComponent } from './login-dialog/login-dialog.component';
 import { PasswordInputComponent } from './password-input/password-input.component';
-import { DialogModule } from 'primeng/dialog';
-import { DynamicDialogModule } from 'primeng/dynamicdialog';
-import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { InputTextareaModule } from 'primeng/inputtextarea';
-import { PanelModule } from 'primeng/panel';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PasswordModule } from 'primeng/password';
-import { DividerModule } from 'primeng/divider';
-import { FileUploadModule } from 'primeng/fileupload';
-import { AccordionModule } from 'primeng/accordion';
-import { CalendarModule } from 'primeng/calendar';
-import { DropdownModule } from 'primeng/dropdown';
-import { TableModule } from 'primeng/table';
 
 import { UniqueEntryValidatorDirective } from './directives/unique-entry.directive';
+import { UIModule } from '../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -44,25 +31,7 @@ import { UniqueEntryValidatorDirective } from './directives/unique-entry.directi
     PasswordInputComponent,
     UniqueEntryValidatorDirective,
   ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    AccordionModule,
-    DialogModule,
-    DynamicDialogModule,
-    CheckboxModule,
-    InputTextModule,
-    InputNumberModule,
-    InputTextareaModule,
-    CalendarModule,
-    DropdownModule,
-    PasswordModule,
-    PanelModule,
-    DividerModule,
-    FileUploadModule,
-    TableModule,
-  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, UIModule],
   exports: [
     ConfirmationDialogComponent,
     EmrCheckboxComponent,
