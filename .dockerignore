@@ -1,0 +1,8 @@
+**
+!src
+!package.json
+!package-lock.json
+
+# Angular Stuff
+!angular.json
+!tsconfig*

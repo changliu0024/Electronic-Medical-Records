@@ -12,10 +12,12 @@ doc-*
 docs
 
 # Node modules
-node_modules
+**/node_modules
 *.json
 
 # Others
+**/Dockerfile
+**/.dockerignore
 *.yml
 *.yaml
 .*
