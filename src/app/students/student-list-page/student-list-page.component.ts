@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { User } from '../../shared/models/user.model';
-import { Patient } from 'src/app/shared/models/patient.model';
 import { UserService } from 'src/app/shared/services/user.service';
 import { PatientService } from 'src/app/shared/services/patient.service';
 import { PatientListDialogComponent } from 'src/app/patients/patient-list-page/patient-list-dialog/patient-list-dialog.component';
-import { isEqual, transform, isArray, isObject, merge } from 'lodash';
+// import { isEqual, transform, isArray, isObject, merge } from 'lodash';
 import { ERROR, SUCCESS } from 'src/app/global';
 import { StudentDialogComponent } from 'src/app/students/student-dialog/student-dialog.component';
 import { Table } from 'primeng/table';
@@ -166,33 +165,33 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
    * @param studentList list of selected students
    * @param col         collection value for the firebase
    */
-  updatePatient(patientUid: string, data: Patient, studentList: string[], col: string) {
-    let tempObj: Object = {};
+  // updatePatient(patientUid: string, data: Patient, studentList: string[], col: string) {
+  //   let tempObj: Object = {};
 
-    // Check if any student is selected
-    if (studentList.length) {
-      studentList.forEach((studId) => {
-        // Checks if student has a assigned studentPatient document
-        this.patientService.patientDuplicateCheck(studId, patientUid, col).then((res) => {
-          // Student has a studentPatient document
-          if (!res.empty) {
-            res.docs.forEach((doc) => {
-              tempObj = merge(doc.data(), this.objectDifference(data, doc.data()));
-              console.log(tempObj);
-              // Update studentPatient document
-              // this.patientService.setPatient(doc.id, tempObj, "studentPatients")
-            });
-          } else {
-            alert('patient not available');
-          }
-        });
-      });
-    } else {
-      alert('no student was selected');
-    }
+  //   // Check if any student is selected
+  //   if (studentList.length) {
+  //     studentList.forEach((studId) => {
+  //       // Checks if student has a assigned studentPatient document
+  //       this.patientService.patientDuplicateCheck(studId, patientUid, col).then((res) => {
+  //         // Student has a studentPatient document
+  //         if (!res.empty) {
+  //           res.docs.forEach((doc) => {
+  //             tempObj = merge(doc.data(), this.objectDifference(data, doc.data()));
+  //             console.log(tempObj);
+  //             // Update studentPatient document
+  //             // this.patientService.setPatient(doc.id, tempObj, "studentPatients")
+  //           });
+  //         } else {
+  //           alert('patient not available');
+  //         }
+  //       });
+  //     });
+  //   } else {
+  //     alert('no student was selected');
+  //   }
 
-    console.log('updatePatient work!');
-  }
+  //   console.log('updatePatient work!');
+  // }
 
   /**
    * Open dialog box for the importing students.
@@ -226,33 +225,33 @@ export class StudentListPageComponent extends StudentsPageComponent implements O
    * @returns object type that contains difference or commonality of two objects
    */
 
-  objectDifference(origObj: Object, newObj: Object) {
-    const changes = (newObj: Object, origObj: Object) => {
-      let arrayIndexCounter = 0;
-      return transform(newObj, function (result: any, value, key) {
-        if (!isEqual(value, origObj[key])) {
-          const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
-          result[resultKey] =
-            isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
-        }
-      });
-    };
-    return changes(newObj, origObj);
-  }
+  // objectDifference(origObj: Object, newObj: Object) {
+  //   const changes = (newObj: Object, origObj: Object) => {
+  //     let arrayIndexCounter = 0;
+  //     return transform(newObj, function (result: any, value, key) {
+  //       if (!isEqual(value, origObj[key])) {
+  //         const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
+  //         result[resultKey] =
+  //           isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
+  //       }
+  //     });
+  //   };
+  //   return changes(newObj, origObj);
+  // }
 
-  objectSame(origObj: Object, newObj: Object) {
-    const changes = (newObj: Object, origObj: Object) => {
-      let arrayIndexCounter = 0;
-      return transform(newObj, function (result: any, value, key) {
-        if (isEqual(value, origObj[key])) {
-          const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
-          result[resultKey] =
-            isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
-        }
-      });
-    };
-    return changes(newObj, origObj);
-  }
+  // objectSame(origObj: Object, newObj: Object) {
+  //   const changes = (newObj: Object, origObj: Object) => {
+  //     let arrayIndexCounter = 0;
+  //     return transform(newObj, function (result: any, value, key) {
+  //       if (isEqual(value, origObj[key])) {
+  //         const resultKey = isArray(origObj) ? arrayIndexCounter++ : key;
+  //         result[resultKey] =
+  //           isObject(value) && isObject(origObj[key]) ? changes(value, origObj[key]) : value;
+  //       }
+  //     });
+  //   };
+  //   return changes(newObj, origObj);
+  // }
 
   /**
    *
