@@ -118,8 +118,8 @@ export class Vital {
    *
    * @returns whether the temperature is within a normal range.
    */
-  get isTempWithinNormalRange(): boolean {
-    return this.temp >= 36.1 && this.temp <= 37.2;
+    get isTemperatureWithinNormalRange(): boolean {
+    return this.temp >= 36.1 && this.temp <= 37.9;
   }
 
   /**
