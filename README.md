@@ -1,5 +1,7 @@
 # CalvinEmr
 
+Project website: https://calvin-emr.web.app/about-us
+
 The Calvin University Electronic Medical Record (EMR) aims to reproduce enterprise EMR software at a fraction of the cost for the purpose of educating and training aspiring nurses.
 
 The project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.6, but has been since upgraded to Angular CLI version 13.3.7.
